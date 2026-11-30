@@ -1,7 +1,6 @@
 # one game per line (project.yml target), optionally "Game ADS_TEST=0" for a release build: pushing this file builds and uploads to TestFlight
-# Rebuild of the 5 apps at 1.1: kit fonts fix (5d12c99) + effects layer fix on 2x screens (86d3e58) (retry: no macOS runner)
+# 1.1 rebuild with kit 86d3e58, remaining 4 (SudokuZen done in run 47)
 Solitaire ADS_TEST=0
 Logimages ADS_TEST=0
 MotsMeles ADS_TEST=0
-SudokuZen ADS_TEST=0
 CompteurPoints ADS_TEST=0
