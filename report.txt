@@ -1,2 +1,1 @@
-IAPSHOT com.zvisionclub.solitaire.noads uploaded MISSING_METADATA
-IAPSHOT com.zvisionclub.logimages.noads uploaded MISSING_METADATA
+SETBUILD solitaire build 1049 not found
