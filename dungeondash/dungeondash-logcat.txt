@@ -1,0 +1,200 @@
+11-30 17:58:06.759  3165  3165 D nativeloader: Configuring clns-6 for other apk /data/app/~~yc2oEuBftx6y3PrFKEelVQ==/com.zvisionclub.dungeondash-y2cPo6acKtM2xeinWeC7_A==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~yc2oEuBftx6y3PrFKEelVQ==/com.zvisionclub.dungeondash-y2cPo6acKtM2xeinWeC7_A==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.zvisionclub.dungeondash
+11-30 17:58:06.859   838   838 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: com.zvisionclub.dungeondash, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+11-30 17:58:06.914  3165  3165 V GraphicsEnvironment: ANGLE GameManagerService for com.zvisionclub.dungeondash: false
+11-30 17:58:06.914  3165  3165 V GraphicsEnvironment: com.zvisionclub.dungeondash is not listed in per-application setting
+11-30 17:58:07.744  3000  3000 W JobService: onNetworkChanged() not implemented in org.chromium.android_webview.services.AwVariationsSeedFetcher. Must override in a subclass.
+11-30 17:58:08.041  1049  1049 D CarrierSvcBindHelper: onPackageAdded: com.zvisionclub.dungeondash
+11-30 17:58:08.052  1049  1314 D ImsResolver: maybeAddedImsService, packageName: com.zvisionclub.dungeondash
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{5b14215 com.android.cts.priv.ctsshim/10188} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{fd9b92a com.google.android.youtube/10138} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{69ad31b com.android.internal.display.cutout.emulation.corner/10025} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{e204cb8 com.android.internal.display.cutout.emulation.double/10048} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{970ea91 com.google.android.googlequicksearchbox/10132} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{9b23df6 com.google.android.onetimeinitializer/10125} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{20985f7 com.google.android.ext.shared/10101} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{8e97c64 com.android.internal.systemui.navbar.gestural_wide_back/10007} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{8a89ecd com.android.virtualmachine.res/10187} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{fbc4382 com.google.android.federatedcompute/10175} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{8468a93 com.android.managedprovisioning.auto_generated_rro_product__/10024} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{4f3fad0 com.android.carrierconfig.auto_generated_rro_vendor__/10078} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{f2d5ac9 com.android.systemui.emulation.pixel_3_xl/10034} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{86f15ce com.android.systemui.emulation.pixel_4_xl/10059} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{b453cef com.android.systemui.emulation.pixel_fold/10009} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{4e5f3fc com.android.simappdialog.auto_generated_rro_product__/10030} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{727da85 com.android.htmlviewer/10114} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{86ac0da com.google.android.health.connect.backuprestore/10174} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{ed2b90b com.android.systemui.auto_generated_rro_product__/10031} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{d9c53e8 com.google.android.soundpicker/10136} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{a909a01 com.google.android.marvin.talkbackoverlay/10077} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{c4410a6 com.google.android.configupdater/10129} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{c71dae7 com.android.internal.emulation.pixel_3a_xl/10044} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{2d6c694 com.android.internal.emulation.pixel_6_pro/10018} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{6bd53d com.android.internal.emulation.pixel_7_pro/10004} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{3109132 com.android.internal.emulation.pixel_8_pro/10058} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{8f73e83 com.android.internal.emulation.pixel_3a/10053} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{2a3b800 com.android.internal.emulation.pixel_4a/10011} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{1c58839 com.android.internal.emulation.pixel_6a/10023} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{5b28e7e com.android.internal.emulation.pixel_7a/10033} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{7e53fdf com.google.android.overlay.googlewebview/10049} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{b8c542c com.google.android.hotspot2.osulogin/10181} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{26d6ef5 com.android.simappdialog/10112} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{6e5148a com.android.internal.display.cutout.emulation.hole/10073} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{887fafb com.android.internal.display.cutout.emulation.tall/10065} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{9808718 com.android.internal.systemui.navbar.threebutton/10068} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{9730571 com.android.camera2/10146} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{807ef56 com.android.systemui.auto_generated_rro_vendor__/10076} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{8d14bd7 com.google.android.deskclock/10152} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{582fcc4 com.android.internal.systemui.navbar.twobutton/10020} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{56187ad com.google.android.as/10126} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{eabaae2 com.google.android.gm/10145} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{9f4ce73 com.android.internal.systemui.navbar.gestural_extra_wide_back/10045} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{4152130 com.android.systemui.emulation.pixel_3/10015} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{83bf1a9 com.android.systemui.emulation.pixel_4/10037} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{6dd932e com.android.systemui.emulation.pixel_5/10071} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{2c3decf com.android.systemui.emulation.pixel_6/10074} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{e63205c com.android.systemui.emulation.pixel_7/10072} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{738ff65 com.android.systemui.emulation.pixel_8/10070} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{e33b43a com.android.nfc.auto_generated_rro_product__/10027} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{bc998eb com.android.printspooler/10104} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{22fe648 com.android.emergency.auto_generated_rro_product__/10041} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{a3f2ce1 com.google.android.connectivity.resources.goldfish.overlay/10079} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{398da06 com.android.dreams.basic/10103} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{126d8c7 com.google.android.networkstack.tethering.emulator/10022} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{4811ef4 com.android.providers.settings.auto_generated_rro_product__/10002} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{720b61d com.google.android.as.oss/10122} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{7d89092 com.android.traceur.auto_generated_rro_product__/10005} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{62e3a63 com.google.android.devicelockcontroller/10190} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{30b3660 com.android.internal.emulation.pixel_3/10046} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{4979719 com.android.internal.emulation.pixel_4/10060} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{aeb23de com.android.internal.emulation.pixel_5/10012} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{6c019bf com.android.internal.emulation.pixel_6/10038} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{5d588c com.android.internal.emulation.pixel_7/10067} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{1018bd5 com.android.internal.emulation.pixel_8/10039} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{2019fea com.google.android.captiveportallogin/10113} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{26692db com.android.musicfx/10088} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{c88dca8 com.google.android.apps.maps/10154} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{6cd7178 com.google.android.modulemetadata/10147} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{8dc1051 com.google.android.markup/10135} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{251d0b6 com.android.providers.settings.auto_generated_rro_vendor__/10080} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{d3181b7 com.google.android.rkpdapp/10178} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{e242d24 com.google.android.contacts/10156} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{900608d com.android.server.telecom.auto_generated_rro_product__/10032} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{ca24242 com.google.android.overlay.googleconfig/10055} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{2528253 com.android.bips.auto_generated_rro_product__/10035} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{8f790 com.google.android.apps.customization.pixel/10143} BLOCKED
+11-30 17:58:08.136   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{89f7889 com.google.android.tag/10082} BLOCKED
+11-30 17:58:08.137   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{596408e com.google.android.overlay.permissioncontroller/10003} BLOCKED
+11-30 17:58:08.139   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{478f0af com.google.android.partnersetup/10124} BLOCKED
+11-30 17:58:08.139   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{72dfcbc com.google.android.apps.wallpaper.nexus/10144} BLOCKED
+11-30 17:58:08.139   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{6fe1445 com.google.android.apps.nexuslauncher/10169} BLOCKED
+11-30 17:58:08.139   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{6b9d79a com.google.android.nearby.halfsheet/10185} BLOCKED
+11-30 17:58:08.139   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{7ede8cb com.android.theme.font.notoserifsource/10066} BLOCKED
+11-30 17:58:08.139   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{53c28a8 com.google.android.safetycenter.resources/10170} BLOCKED
+11-30 17:58:08.139   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{8f0afc1 com.android.internal.display.cutout.emulation.waterfall/10040} BLOCKED
+11-30 17:58:08.139   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{44dd366 com.android.internal.systemui.navbar.transparent/10029} BLOCKED
+11-30 17:58:08.139   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{27046a7 com.google.android.connectivity.resources/10184} BLOCKED
+11-30 17:58:08.139   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{b7f2754 com.android.providers.contacts.auto_generated_rro_product__/10019} BLOCKED
+11-30 17:58:08.139   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{21786fd com.google.android.feedback/10164} BLOCKED
+11-30 17:58:08.139   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{3d3bff2 com.google.android.printservice.recommendation/10110} BLOCKED
+11-30 17:58:08.139   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{cd0a643 com.google.android.apps.photos/10140} BLOCKED
+11-30 17:58:08.139   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{25164c0 com.google.android.documentsui/10098} BLOCKED
+11-30 17:58:08.139   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{5da95f9 com.android.systemui.emulation.pixel_3a_xl/10021} BLOCKED
+11-30 17:58:08.139   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{f59e93e com.android.systemui.emulation.pixel_6_pro/10063} BLOCKED
+11-30 17:58:08.139   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{24d639f com.android.systemui.emulation.pixel_7_pro/10054} BLOCKED
+11-30 17:58:08.139   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{b480cec com.android.systemui.emulation.pixel_8_pro/10001} BLOCKED
+11-30 17:58:08.139   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{c2598b5 com.google.mainline.telemetry/10151} BLOCKED
+11-30 17:58:08.139   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{1875b4a com.android.carrierconfig.auto_generated_rro_product__/10064} BLOCKED
+11-30 17:58:08.139   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{9ae9abb com.android.providers.partnerbookmarks/10100} BLOCKED
+11-30 17:58:08.139   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{a1f0bd8 com.android.wallpaper.livepicker/10090} BLOCKED
+11-30 17:58:08.139   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{5e40b31 com.android.providers.telephony.auto_generated_rro_product__/10062} BLOCKED
+11-30 17:58:08.139   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{667e216 com.android.phone.auto_generated_rro_vendor__/10081} BLOCKED
+11-30 17:58:08.139   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{4222797 com.google.mainline.adservices/10137} BLOCKED
+11-30 17:58:08.139   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{650d84 com.android.imsserviceentitlement/10117} BLOCKED
+11-30 17:58:08.139   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{d3d296d com.google.android.healthconnect.controller/10173} BLOCKED
+11-30 17:58:08.139   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{cf809a2 com.android.internal.emulation.pixel_2_xl/10016} BLOCKED
+11-30 17:58:08.139   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{dd7a633 com.android.internal.emulation.pixel_3_xl/10056} BLOCKED
+11-30 17:58:08.139   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{7e77df0 com.android.internal.emulation.pixel_4_xl/10047} BLOCKED
+11-30 17:58:08.139   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{d8fef69 com.android.internal.emulation.pixel_fold/10006} BLOCKED
+11-30 17:58:08.139   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{5711dee com.android.bookmarkprovider/10115} BLOCKED
+11-30 17:58:08.139   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{c5c728f com.google.android.overlay.pixelconfigcommon/10014} BLOCKED
+11-30 17:58:08.139   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{7de891c com.android.systemui.accessibility.accessibilitymenu.auto_generated_rro_product__/10050} BLOCKED
+11-30 17:58:08.139   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{f2f1925 com.android.systemui.emulation.pixel_3a/10013} BLOCKED
+11-30 17:58:08.139   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{8552afa com.android.systemui.emulation.pixel_4a/10000} BLOCKED
+11-30 17:58:08.139   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{6b7a8ab com.android.systemui.emulation.pixel_6a/10042} BLOCKED
+11-30 17:58:08.139   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{d91b08 com.android.systemui.emulation.pixel_7a/10017} BLOCKED
+11-30 17:58:08.139   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{2dd22a1 com.google.android.settings.intelligence/10118} BLOCKED
+11-30 17:58:08.139   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{dd1fd1c com.google.android.projection.gearhead/10123} BLOCKED
+11-30 17:58:08.139   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{23afcc6 com.google.android.uwb.resources/10177} BLOCKED
+11-30 17:58:08.139   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{d2f7d25 com.android.cts.ctsshim/10189} BLOCKED
+11-30 17:58:08.139   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{3462487 com.google.android.wifi.resources/10179} BLOCKED
+11-30 17:58:08.140   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{b68dfb4 com.google.android.wifi.dialog/10180} BLOCKED
+11-30 17:58:08.140   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{90847dd com.google.android.apps.wallpaper/10161} BLOCKED
+11-30 17:58:08.140   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{5a1f52 com.google.android.odad/10121} BLOCKED
+11-30 17:58:08.140   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{7568223 com.android.settings.auto_generated_rro_product__/10028} BLOCKED
+11-30 17:58:08.140   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{58e4320 com.android.internal.systemui.navbar.gestural/10051} BLOCKED
+11-30 17:58:08.140   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{c684d9 com.google.android.apps.youtube.music/10155} BLOCKED
+11-30 17:58:08.140   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{9d6de9e com.android.bluetoothmidiservice/10107} BLOCKED
+11-30 17:58:08.140   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{4851d7f com.android.storagemanager.auto_generated_rro_product__/10026} BLOCKED
+11-30 17:58:08.140   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{ae4714c com.google.android.cellbroadcastreceiver/10186} BLOCKED
+11-30 17:58:08.140   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{a919595 com.android.phone.auto_generated_rro_product__/10061} BLOCKED
+11-30 17:58:08.140   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{1ce46aa android.auto_generated_rro_product__/10069} BLOCKED
+11-30 17:58:08.140   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{fd8129b com.android.internal.systemui.navbar.gestural_narrow_back/10052} BLOCKED
+11-30 17:58:08.140   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{38d5638 com.google.android.inputmethod.latin/10142} BLOCKED
+11-30 17:58:08.140   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{ac2f611 android.auto_generated_rro_vendor__/10075} BLOCKED
+11-30 17:58:08.140   518   918 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{e222376 com.google.android.apps.restore/10119} BLOCKED
+11-30 17:58:08.243  1049  1049 D CarrierSvcBindHelper: onPackageModified: com.zvisionclub.dungeondash
+11-30 17:58:08.427  1049  1314 D ImsResolver: maybeAddedImsService, packageName: com.zvisionclub.dungeondash
+11-30 17:58:08.856  3165  3442 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.zvisionclub.dungeondash/app_webview/variations_seed_new"
+11-30 17:58:08.856  3165  3442 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.zvisionclub.dungeondash/app_webview/variations_seed"
+11-30 17:58:09.290   518   550 I ActivityManager: Start proc 3482:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.zvisionclub.dungeondash/org.chromium.content.app.SandboxedProcessService0:0}
+11-30 17:58:09.819  3482  3482 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+11-30 17:58:10.016   518   894 D ConnectivityService: requestNetwork for uid/pid:10192/3165 activeRequest: null callbackRequest: 86 [NetworkRequest [ REQUEST id=87, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.dungeondash UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+11-30 17:58:10.020   518   757 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=87, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.dungeondash UnderlyingNetworks: Null] ]
+11-30 17:58:10.020   518   757 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=87, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.dungeondash UnderlyingNetworks: Null] ]
+11-30 17:58:10.020   518   757 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=87, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.dungeondash UnderlyingNetworks: Null] ]
+11-30 17:58:10.022   518   757 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=87, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.dungeondash UnderlyingNetworks: Null] ]
+11-30 17:58:10.033   518   550 I ActivityManager: Start proc 3541:com.google.android.webview:webview_apk/u0a134 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+11-30 17:58:10.752   518  2406 D CoreBackPreview: Window{a87202 u0 com.zvisionclub.dungeondash/com.zvisionclub.shell.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@b4fdd61, mPriority=0, mIsAnimationCallback=false}
+11-30 17:58:11.013   518   535 W ziparchive: Unable to open '/data/app/~~yc2oEuBftx6y3PrFKEelVQ==/com.zvisionclub.dungeondash-y2cPo6acKtM2xeinWeC7_A==/base.dm': No such file or directory
+11-30 17:58:11.025   518   535 I ActivityTaskManager: Displayed com.zvisionclub.dungeondash/com.zvisionclub.shell.MainActivity for user 0: +5s519ms
+11-30 17:58:11.088   518  2744 W InputManager-JNI: Input channel object '720a971 Splash Screen com.zvisionclub.dungeondash (client)' was disposed without first being removed with the input manager!
+11-30 17:58:11.097   518  2751 D CoreBackPreview: Window{720a971 u0 Splash Screen com.zvisionclub.dungeondash EXITING}: Setting back callback null
+11-30 17:58:11.206  3165  3165 V ActivityThread: getPackageInfo() caused update to cached ApplicationInfo for package com.zvisionclub.dungeondash
+11-30 17:58:11.300   518  2406 I ImeTracker: com.zvisionclub.dungeondash:ba989104: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+11-30 17:58:11.301   518  2406 I ImeTracker: com.zvisionclub.dungeondash:ba989104: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-30 17:58:11.308  3541  3653 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:48)
+11-30 17:58:11.319  1542  1542 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.zvisionclub.dungeondash fieldId=0 fieldName=null extras=null}, false)
+11-30 17:58:13.483   518   574 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{970ea91 com.google.android.googlequicksearchbox/10132} BLOCKED
+11-30 17:58:13.483   518   574 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{a8dbaf0 com.android.camera2/10146} BLOCKED
+11-30 17:58:13.483   518   574 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{eabaae2 com.google.android.gm/10145} BLOCKED
+11-30 17:58:13.483   518   574 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{e242d24 com.google.android.contacts/10156} BLOCKED
+11-30 17:58:13.483   518   574 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{c684d9 com.google.android.apps.youtube.music/10155} BLOCKED
+11-30 17:58:13.637  1623  1623 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.zvisionclub.dungeondash], userId:[0], reason:[package is added.].
+11-30 17:58:13.680  1623  1623 I AiAiEcho: AppFetcherImpl onPackageChanged com.zvisionclub.dungeondash.
+11-30 17:58:13.687  1623  2871 I AiAiEcho: AppIndexer Package:[com.zvisionclub.dungeondash] UserProfile:[0] Enabled:[true].
+11-30 17:58:13.688  1623  2871 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.zvisionclub.dungeondash], userId:[0], reason:[package is updated.].
+11-30 17:58:15.395   518  1784 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{1bd64a0 com.google.android.gm/10145} BLOCKED
+11-30 17:58:15.433  1049  1049 D CarrierSvcBindHelper: onPackageModified: com.zvisionclub.dungeondash
+11-30 17:58:15.579  1049  1314 D ImsResolver: maybeAddedImsService, packageName: com.zvisionclub.dungeondash
+11-30 17:58:16.526  3165  4008 D ProfileInstaller: Installing profile for com.zvisionclub.dungeondash
+11-30 17:58:19.049  1623  1623 I AiAiEcho: AppFetcherImpl onPackageChanged com.zvisionclub.dungeondash.
+11-30 17:58:19.053  1623  3647 I AiAiEcho: AppIndexer Package:[com.zvisionclub.dungeondash] UserProfile:[0] Enabled:[true].
+11-30 17:58:19.053  1623  3647 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.zvisionclub.dungeondash], userId:[0], reason:[package is updated.].
+11-30 17:58:19.139   518  2744 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{378e7e2 com.google.android.settings.intelligence/10118} BLOCKED
+11-30 17:58:19.139   518  2748 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{bedc773 com.google.android.settings.intelligence/10118} BLOCKED
+11-30 17:58:20.474  1826  2450 E cr_CronetUrlRequestContext: 	at org.chromium.net.impl.r.run(PG:5)
+11-30 17:58:23.250  1456  3364 I BlockstoreStorage: Clearing Blockstore Data for package com.zvisionclub.dungeondash [CONTEXT service_id=258 ]
+11-30 17:58:24.036   518   574 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{1b63158 com.google.android.googlequicksearchbox/10132} BLOCKED
+11-30 17:58:24.037   518   574 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{fac02b1 com.google.android.gm/10145} BLOCKED
+11-30 17:58:24.037   518   574 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{af54396 com.google.android.devicelockcontroller/10190} BLOCKED
+11-30 17:58:24.037   518   574 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{109ab17 com.google.android.rkpdapp/10178} BLOCKED
+11-30 17:58:24.037   518   574 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{e090b04 com.google.android.settings.intelligence/10118} BLOCKED
+11-30 17:58:24.038   518   574 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{cb5dc08 com.google.android.projection.gearhead/10123} BLOCKED
+11-30 17:58:35.726   518   574 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{7100599 com.google.android.youtube/10138} BLOCKED
+11-30 17:58:35.727   518   574 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{6283f57 com.google.android.apps.maps/10154} BLOCKED
+11-30 17:58:35.727   518   574 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{dd305e com.google.android.contacts/10156} BLOCKED
+11-30 17:58:43.548  4380  4827 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@b9a5611
+11-30 17:58:50.154   518   574 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{7fb7bd6 com.google.android.googlequicksearchbox/10132} BLOCKED
+11-30 17:58:50.154   518   574 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{3531e57 com.google.android.as/10126} BLOCKED
+11-30 17:58:50.154   518   574 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{bec9d44 com.google.android.gm/10145} BLOCKED
+11-30 17:58:50.154   518   574 I AppsFilter: interaction: PackageSetting{a3cffcc com.zvisionclub.dungeondash/10192} -> PackageSetting{241de2d com.google.android.contacts/10156} BLOCKED

@@ -1,0 +1,1 @@
+    topResumedActivity=ActivityRecord{5ecd71b u0 com.zvisionclub.dungeondash/com.zvisionclub.shell.MainActivity t8}
