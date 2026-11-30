@@ -1,5 +1,5 @@
-REVIEW motsmeles ok
-REVIEW solitaire ok
-REVIEW logimages ok
-REVIEW sudokuzen ok
-REVIEW compteurpoints ok
+COPYRIGHT motsmeles ok
+COPYRIGHT solitaire ok
+COPYRIGHT logimages ok
+COPYRIGHT sudokuzen ok
+COPYRIGHT compteurpoints ok
