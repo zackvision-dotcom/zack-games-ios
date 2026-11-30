@@ -1,0 +1,80 @@
+11-30 18:10:29.544   520   906 I AppsFilter: interaction: PackageSetting{3901a3 com.zvisionclub.nimbuscatch/10192} -> PackageSetting{bd4a52 com.google.android.wifi.dialog/10190} BLOCKED
+11-30 18:10:29.544   520   906 I AppsFilter: interaction: PackageSetting{3901a3 com.zvisionclub.nimbuscatch/10192} -> PackageSetting{aa9d123 com.google.android.apps.wallpaper/10159} BLOCKED
+11-30 18:10:29.544   520   906 I AppsFilter: interaction: PackageSetting{3901a3 com.zvisionclub.nimbuscatch/10192} -> PackageSetting{c18e620 com.google.android.odad/10121} BLOCKED
+11-30 18:10:29.544   520   906 I AppsFilter: interaction: PackageSetting{3901a3 com.zvisionclub.nimbuscatch/10192} -> PackageSetting{977ebd9 com.android.settings.auto_generated_rro_product__/10028} BLOCKED
+11-30 18:10:29.544   520   906 I AppsFilter: interaction: PackageSetting{3901a3 com.zvisionclub.nimbuscatch/10192} -> PackageSetting{4c1b99e com.android.internal.systemui.navbar.gestural/10051} BLOCKED
+11-30 18:10:29.544   520   906 I AppsFilter: interaction: PackageSetting{3901a3 com.zvisionclub.nimbuscatch/10192} -> PackageSetting{b3e5c7f com.google.android.apps.youtube.music/10156} BLOCKED
+11-30 18:10:29.544   520   906 I AppsFilter: interaction: PackageSetting{3901a3 com.zvisionclub.nimbuscatch/10192} -> PackageSetting{2f6444c com.android.bluetoothmidiservice/10107} BLOCKED
+11-30 18:10:29.544   520   906 I AppsFilter: interaction: PackageSetting{3901a3 com.zvisionclub.nimbuscatch/10192} -> PackageSetting{a726c95 com.android.storagemanager.auto_generated_rro_product__/10026} BLOCKED
+11-30 18:10:29.544   520   906 I AppsFilter: interaction: PackageSetting{3901a3 com.zvisionclub.nimbuscatch/10192} -> PackageSetting{bd1aa com.google.android.cellbroadcastreceiver/10184} BLOCKED
+11-30 18:10:29.544   520   906 I AppsFilter: interaction: PackageSetting{3901a3 com.zvisionclub.nimbuscatch/10192} -> PackageSetting{266419b com.android.phone.auto_generated_rro_product__/10061} BLOCKED
+11-30 18:10:29.544   520   906 I AppsFilter: interaction: PackageSetting{3901a3 com.zvisionclub.nimbuscatch/10192} -> PackageSetting{6695938 android.auto_generated_rro_product__/10069} BLOCKED
+11-30 18:10:29.544   520   906 I AppsFilter: interaction: PackageSetting{3901a3 com.zvisionclub.nimbuscatch/10192} -> PackageSetting{d5a3d11 com.android.internal.systemui.navbar.gestural_narrow_back/10052} BLOCKED
+11-30 18:10:29.544   520   906 I AppsFilter: interaction: PackageSetting{3901a3 com.zvisionclub.nimbuscatch/10192} -> PackageSetting{a2d5e76 com.google.android.inputmethod.latin/10142} BLOCKED
+11-30 18:10:29.544   520   906 I AppsFilter: interaction: PackageSetting{3901a3 com.zvisionclub.nimbuscatch/10192} -> PackageSetting{d5d5c77 android.auto_generated_rro_vendor__/10075} BLOCKED
+11-30 18:10:29.544   520   906 I AppsFilter: interaction: PackageSetting{3901a3 com.zvisionclub.nimbuscatch/10192} -> PackageSetting{df6d0e4 com.google.android.apps.restore/10120} BLOCKED
+11-30 18:10:29.609  3028  3166 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.zvisionclub.nimbuscatch/app_webview/variations_seed_new"
+11-30 18:10:29.610  3028  3166 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.zvisionclub.nimbuscatch/app_webview/variations_seed"
+11-30 18:10:30.255   520   554 I ActivityManager: Start proc 3197:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.zvisionclub.nimbuscatch/org.chromium.content.app.SandboxedProcessService0:0}
+11-30 18:10:30.896  1059  1059 D CarrierSvcBindHelper: onPackageAdded: com.zvisionclub.nimbuscatch
+11-30 18:10:31.145  1059  1390 D ImsResolver: maybeAddedImsService, packageName: com.zvisionclub.nimbuscatch
+11-30 18:10:31.784   520  2333 D ConnectivityService: requestNetwork for uid/pid:10192/3028 activeRequest: null callbackRequest: 83 [NetworkRequest [ REQUEST id=84, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.nimbuscatch UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+11-30 18:10:31.961  1059  1059 D CarrierSvcBindHelper: onPackageModified: com.zvisionclub.nimbuscatch
+11-30 18:10:32.229   520   577 I AppsFilter: interaction: PackageSetting{3901a3 com.zvisionclub.nimbuscatch/10192} -> PackageSetting{55fd059 com.google.android.youtube/10139} BLOCKED
+11-30 18:10:32.229   520   577 I AppsFilter: interaction: PackageSetting{3901a3 com.zvisionclub.nimbuscatch/10192} -> PackageSetting{3e6aa56 com.google.android.as/10124} BLOCKED
+11-30 18:10:32.229   520   577 I AppsFilter: interaction: PackageSetting{3901a3 com.zvisionclub.nimbuscatch/10192} -> PackageSetting{4e5463a com.google.android.gm/10144} BLOCKED
+11-30 18:10:32.229   520   577 I AppsFilter: interaction: PackageSetting{3901a3 com.zvisionclub.nimbuscatch/10192} -> PackageSetting{26c91f4 com.google.android.devicelockcontroller/10182} BLOCKED
+11-30 18:10:32.229   520   577 I AppsFilter: interaction: PackageSetting{3901a3 com.zvisionclub.nimbuscatch/10192} -> PackageSetting{6545751 com.google.android.contacts/10155} BLOCKED
+11-30 18:10:32.245   520   577 I AppsFilter: interaction: PackageSetting{3901a3 com.zvisionclub.nimbuscatch/10192} -> PackageSetting{6dadb8e com.google.android.partnersetup/10125} BLOCKED
+11-30 18:10:32.248   520   577 I AppsFilter: interaction: PackageSetting{3901a3 com.zvisionclub.nimbuscatch/10192} -> PackageSetting{ee212cb com.google.android.apps.youtube.music/10156} BLOCKED
+11-30 18:10:32.250   520   577 I AppsFilter: interaction: PackageSetting{3901a3 com.zvisionclub.nimbuscatch/10192} -> PackageSetting{a2d5e76 com.google.android.inputmethod.latin/10142} BLOCKED
+11-30 18:10:32.518   520   765 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=84, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.nimbuscatch UnderlyingNetworks: Null] ]
+11-30 18:10:32.536   520   765 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=84, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.nimbuscatch UnderlyingNetworks: Null] ]
+11-30 18:10:32.536   520   765 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=84, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.nimbuscatch UnderlyingNetworks: Null] ]
+11-30 18:10:32.536   520   765 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=84, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.nimbuscatch UnderlyingNetworks: Null] ]
+11-30 18:10:32.600  1059  1390 D ImsResolver: maybeAddedImsService, packageName: com.zvisionclub.nimbuscatch
+11-30 18:10:33.952   520  2487 D CoreBackPreview: Window{a8db89b u0 com.zvisionclub.nimbuscatch/com.zvisionclub.shell.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@67af85b, mPriority=0, mIsAnimationCallback=false}
+11-30 18:10:34.513   520  2340 I WindowManager: finishDrawing of relaunch: Window{a8db89b u0 com.zvisionclub.nimbuscatch/com.zvisionclub.shell.MainActivity} 5241ms
+11-30 18:10:34.523   520   543 W ziparchive: Unable to open '/data/app/~~Myus_CrpEq6N6UtLYawIsA==/com.zvisionclub.nimbuscatch-XfDOKBJaR7Jlk7ThwhfCCg==/base.dm': No such file or directory
+11-30 18:10:34.524   520   543 I ActivityTaskManager: Displayed com.zvisionclub.nimbuscatch/com.zvisionclub.shell.MainActivity for user 0: +6s738ms
+11-30 18:10:34.589   520  2340 W InputManager-JNI: Input channel object '511d2f1 Splash Screen com.zvisionclub.nimbuscatch (client)' was disposed without first being removed with the input manager!
+11-30 18:10:34.680   520  2487 D CoreBackPreview: Window{a8db89b u0 com.zvisionclub.nimbuscatch/com.zvisionclub.shell.MainActivity}: Setting back callback null
+11-30 18:10:34.684   520  2683 W InputManager-JNI: Input channel object 'a8db89b com.zvisionclub.nimbuscatch/com.zvisionclub.shell.MainActivity (client)' was disposed without first being removed with the input manager!
+11-30 18:10:35.072   520   909 E JobScheduler.JobStatus: App com.zvisionclub.nimbuscatch became active but still in NEVER bucket
+11-30 18:10:35.422   520  1673 D CoreBackPreview: Window{da05d8 u0 com.zvisionclub.nimbuscatch/com.zvisionclub.shell.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@f218b80, mPriority=0, mIsAnimationCallback=false}
+11-30 18:10:35.512   520   540 I ImeTracker: com.zvisionclub.nimbuscatch:9eb5932f: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+11-30 18:10:35.512   520   540 I ImeTracker: com.zvisionclub.nimbuscatch:9eb5932f: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-30 18:10:35.565  1589  1589 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.zvisionclub.nimbuscatch fieldId=0 fieldName=null extras=null}, false)
+11-30 18:10:35.915  1662  1662 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.zvisionclub.nimbuscatch], userId:[0], reason:[package is added.].
+11-30 18:10:37.092  1662  1662 I AiAiEcho: AppFetcherImpl onPackageChanged com.zvisionclub.nimbuscatch.
+11-30 18:10:37.092  1662  3189 I AiAiEcho: AppIndexer Package:[com.zvisionclub.nimbuscatch] UserProfile:[0] Enabled:[true].
+11-30 18:10:37.092  1662  3189 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.zvisionclub.nimbuscatch], userId:[0], reason:[package is updated.].
+11-30 18:10:37.268  1059  1059 D CarrierSvcBindHelper: onPackageModified: com.zvisionclub.nimbuscatch
+11-30 18:10:37.443  1059  1390 D ImsResolver: maybeAddedImsService, packageName: com.zvisionclub.nimbuscatch
+11-30 18:10:39.717  3028  3743 D ProfileInstaller: Installing profile for com.zvisionclub.nimbuscatch
+11-30 18:10:42.537   520   577 I AppsFilter: interaction: PackageSetting{3901a3 com.zvisionclub.nimbuscatch/10192} -> PackageSetting{e590828 com.google.android.googlequicksearchbox/10132} BLOCKED
+11-30 18:10:42.537   520   577 I AppsFilter: interaction: PackageSetting{3901a3 com.zvisionclub.nimbuscatch/10192} -> PackageSetting{354d941 com.android.camera2/10145} BLOCKED
+11-30 18:10:42.538   520   577 I AppsFilter: interaction: PackageSetting{3901a3 com.zvisionclub.nimbuscatch/10192} -> PackageSetting{e987ee6 com.google.android.gm/10144} BLOCKED
+11-30 18:10:42.538   520   577 I AppsFilter: interaction: PackageSetting{3901a3 com.zvisionclub.nimbuscatch/10192} -> PackageSetting{97c4c27 com.google.android.rkpdapp/10180} BLOCKED
+11-30 18:10:42.539   520   577 I AppsFilter: interaction: PackageSetting{3901a3 com.zvisionclub.nimbuscatch/10192} -> PackageSetting{64a7ed4 com.google.android.contacts/10155} BLOCKED
+11-30 18:10:42.752  1662  1662 I AiAiEcho: AppFetcherImpl onPackageChanged com.zvisionclub.nimbuscatch.
+11-30 18:10:42.755  1662  2532 I AiAiEcho: AppIndexer Package:[com.zvisionclub.nimbuscatch] UserProfile:[0] Enabled:[true].
+11-30 18:10:42.755  1662  2532 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.zvisionclub.nimbuscatch], userId:[0], reason:[package is updated.].
+11-30 18:10:43.941   520  2168 I AppsFilter: interaction: PackageSetting{3901a3 com.zvisionclub.nimbuscatch/10192} -> PackageSetting{67b3dc9 com.google.android.gm/10144} BLOCKED
+11-30 18:10:46.964   520  2301 I AppsFilter: interaction: PackageSetting{3901a3 com.zvisionclub.nimbuscatch/10192} -> PackageSetting{756f447 com.google.android.settings.intelligence/10118} BLOCKED
+11-30 18:10:46.969   520   910 I AppsFilter: interaction: PackageSetting{3901a3 com.zvisionclub.nimbuscatch/10192} -> PackageSetting{98e0212 com.google.android.settings.intelligence/10118} BLOCKED
+11-30 18:10:49.555  1520  3538 I BlockstoreStorage: Clearing Blockstore Data for package com.zvisionclub.nimbuscatch [CONTEXT service_id=258 ]
+11-30 18:10:53.405   520   577 I AppsFilter: interaction: PackageSetting{3901a3 com.zvisionclub.nimbuscatch/10192} -> PackageSetting{98de775 com.google.android.googlequicksearchbox/10132} BLOCKED
+11-30 18:10:53.405   520   577 I AppsFilter: interaction: PackageSetting{3901a3 com.zvisionclub.nimbuscatch/10192} -> PackageSetting{e56677b com.google.android.gm/10144} BLOCKED
+11-30 18:10:53.405   520   577 I AppsFilter: interaction: PackageSetting{3901a3 com.zvisionclub.nimbuscatch/10192} -> PackageSetting{273b998 com.google.android.devicelockcontroller/10182} BLOCKED
+11-30 18:10:53.405   520   577 I AppsFilter: interaction: PackageSetting{3901a3 com.zvisionclub.nimbuscatch/10192} -> PackageSetting{16285f1 com.google.android.rkpdapp/10180} BLOCKED
+11-30 18:10:53.405   520   577 I AppsFilter: interaction: PackageSetting{3901a3 com.zvisionclub.nimbuscatch/10192} -> PackageSetting{b0929df com.google.android.projection.gearhead/10123} BLOCKED
+11-30 18:11:03.686   520   577 I AppsFilter: interaction: PackageSetting{3901a3 com.zvisionclub.nimbuscatch/10192} -> PackageSetting{fbf51c com.google.android.youtube/10139} BLOCKED
+11-30 18:11:03.686   520   577 I AppsFilter: interaction: PackageSetting{3901a3 com.zvisionclub.nimbuscatch/10192} -> PackageSetting{f9e1525 com.google.android.as/10124} BLOCKED
+11-30 18:11:03.686   520   577 I AppsFilter: interaction: PackageSetting{3901a3 com.zvisionclub.nimbuscatch/10192} -> PackageSetting{3ef7073 com.google.android.apps.maps/10154} BLOCKED
+11-30 18:11:03.686   520   577 I AppsFilter: interaction: PackageSetting{3901a3 com.zvisionclub.nimbuscatch/10192} -> PackageSetting{5e76fa com.google.android.contacts/10155} BLOCKED
+11-30 18:11:06.608   520   577 I AppsFilter: interaction: PackageSetting{3901a3 com.zvisionclub.nimbuscatch/10192} -> PackageSetting{ecf227 com.google.android.googlequicksearchbox/10132} BLOCKED
+11-30 18:11:08.754   520   577 I AppsFilter: interaction: PackageSetting{3901a3 com.zvisionclub.nimbuscatch/10192} -> PackageSetting{df802a3 com.google.android.contacts/10155} BLOCKED
+11-30 18:11:14.719   520   577 I AppsFilter: interaction: PackageSetting{3901a3 com.zvisionclub.nimbuscatch/10192} -> PackageSetting{6c3c2a com.google.android.gm/10144} BLOCKED
+11-30 18:11:20.985   520  2332 I AppsFilter: interaction: PackageSetting{3901a3 com.zvisionclub.nimbuscatch/10192} -> PackageSetting{ebd3a8e com.google.android.settings.intelligence/10118} BLOCKED
+11-30 18:11:21.723   520   577 I AppsFilter: interaction: PackageSetting{3901a3 com.zvisionclub.nimbuscatch/10192} -> PackageSetting{3ab8e6c com.google.android.as/10124} BLOCKED
