@@ -356,6 +356,7 @@
     '.zvk-card{width:min(360px,100%);border-radius:26px;padding:26px 22px 20px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.35);',
     ' transform:scale(.7) translateY(30px);transition:transform .45s cubic-bezier(.2,1.5,.4,1);font-family:inherit}',
     '.zvk-win.on .zvk-card{transform:none}',
+    '.zvk-art{display:flex;justify-content:center;margin:-4px 0 6px}.zvk-art img{width:min(190px,62%);aspect-ratio:1;object-fit:contain;border-radius:14px;background:rgba(127,127,127,.08);padding:6px;box-shadow:0 6px 18px rgba(0,0,0,.18)}',
     '.zvk-title{font-size:30px;font-weight:800;margin:4px 0 4px;letter-spacing:.01em}',
     '.zvk-sub{font-size:15px;opacity:.75;margin:0 0 10px}',
     '.zvk-stars{display:flex;justify-content:center;gap:10px;margin:12px 0 16px;height:64px;align-items:flex-end}',
@@ -452,7 +453,7 @@
     });
   };
   ZVK.transition = function (change, o) {      // fondu court (couleur du thème) pendant que l'écran change
-    o = o || {}; var v = D.createElement('div'); v.className = 'zvk-veil'; v.style.background = o.color || 'rgba(0,0,0,.85)'; D.body.appendChild(v);
+    o = o || {}; ZVK.clearFx(); var v = D.createElement('div'); v.className = 'zvk-veil'; v.style.background = o.color || 'rgba(0,0,0,.85)'; D.body.appendChild(v);
     if (!o.silent) sfx('whoosh', { vol: 0.6 });
     return new Promise(function (ok) {
       W.requestAnimationFrame(function () { v.classList.add('on'); });
@@ -481,6 +482,10 @@
     }
     h += '<div class="zvk-title"></div><p class="zvk-sub"></p><div class="zvk-stats"></div><div class="zvk-actions"></div>';
     card.innerHTML = h;
+    if (o.image) {   // la récompense montrée en grand en haut du panneau (dessin révélé, objet gagné…)
+      const art = D.createElement('div'); art.className = 'zvk-art'; const im = D.createElement('img'); im.alt = ''; im.src = o.image.toDataURL ? o.image.toDataURL() : o.image;
+      if (o.pixelated) im.style.imageRendering = 'pixelated'; art.appendChild(im); card.insertBefore(art, card.firstChild); setTimeout(function () { ZVK.pop(art); }, 280);
+    }
     card.querySelector('.zvk-title').textContent = o.title || 'Bravo !';
     var sub = card.querySelector('.zvk-sub'); if (o.subtitle) sub.textContent = o.subtitle; else sub.remove();
     var st = card.querySelector('.zvk-stats');
@@ -586,7 +591,15 @@
     bolt: '<path d="M13.5 2.5L5 13.5h6l-1 8 8.5-11h-6z"/>',
     coin: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5.5"/><path d="M12 9.5v5"/>',
     globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.4 3.6 5.2 3.6 8.5s-1.1 6.1-3.6 8.5c-2.5-2.4-3.6-5.2-3.6-8.5s1.1-6.1 3.6-8.5z"/>',
-    video: '<rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3z"/>'
+    video: '<rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3z"/>',
+    paw: '<circle cx="6.5" cy="9.5" r="2"/><circle cx="10" cy="5.5" r="2"/><circle cx="14" cy="5.5" r="2"/><circle cx="17.5" cy="9.5" r="2"/><path d="M12 11.5c-3 0-5.5 3.2-5.5 5.5 0 1.6 1.3 2.5 2.6 2.5 1.2 0 1.9-.6 2.9-.6s1.7.6 2.9.6c1.3 0 2.6-.9 2.6-2.5 0-2.3-2.5-5.5-5.5-5.5z"/>',
+    pan: '<circle cx="10" cy="13" r="6.5"/><path d="M16.3 11.2l5.2-2.7"/><path d="M7.2 11.2a3.5 3.5 0 012.8-1.7"/>',
+    plane: '<path d="M10.5 13.5L3 11l1.5-1.5 7.5.5 4.5-4.5c1-1 2.5-1.5 3.2-.8.7.7.2 2.2-.8 3.2L14.4 12.4l.5 7.5L13.4 21.4l-2.5-7.5-3.4 3.4.3 2.5-1.3 1.3-1.4-3.3-3.3-1.4 1.3-1.3 2.5.3z"/>',
+    ball: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.6l3.7 2.7-1.4 4.4H9.7l-1.4-4.4z"/><path d="M12 3.5v4.1M15.7 10.3l4.2-1.3M14.3 14.7l2.6 3.6M9.7 14.7l-2.6 3.6M8.3 10.3L4.1 9"/>',
+    music: '<path d="M9 18V6l11-2.5V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/><path d="M9 9.5l11-2.5"/>',
+    wrench: '<path d="M14.7 6.3a4.2 4.2 0 00-5.4 5.4l-5.6 5.6a1.9 1.9 0 002.7 2.7l5.6-5.6a4.2 4.2 0 005.4-5.4l-2.5 2.5-2.5-.6-.6-2.5z"/>',
+    apple: '<path d="M12 7.6c-1.6-1.2-5.1-1.3-6.4 1.9-1.3 3.2.6 8.2 3 10.2 1.2 1 2.2.6 3.4.2 1.2.4 2.2.8 3.4-.2 2.4-2 4.3-7 3-10.2-1.3-3.2-4.8-3.1-6.4-1.9z"/><path d="M12 7.6c0-2 .9-3.4 2.6-4.1"/>',
+    wave: '<path d="M2.5 15.5c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 1.5-1.2 2.5-1.8"/><path d="M2.5 19.5c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 1.5-1.2 2.5-1.8"/><path d="M7.5 11.5c0-3.8 2.8-7 6.8-7 1.4 0 2.6.4 3.5 1-2.1.3-3.6 1.9-3.6 4 0 .8.2 1.5.6 2.1"/>'
   };
   var EMOJI = { '📅': 'calendar', '🚫': 'noads', '🔀': 'shuffle', '🌿': 'leaf', '🃏': 'cards', '☀️': 'sun', '☀': 'sun', '🌙': 'moon', '🔍': 'search',
                 '💡': 'hint', '↩️': 'undo', '↩': 'undo', '⚙️': 'settings', '⚙': 'settings', '🔊': 'sound', '🔇': 'mute', '🏠': 'home', '▶️': 'play',
@@ -940,7 +953,7 @@ function toast(msg) { const t = $('toast'); if (!msg) { t.style.opacity = 0; set
 
 // ---------- menu: donnes, calendrier des défis, apparence ----------
 function menu(won, stuck) {
-  const t = T(); ZVK.hand.hide(); $('mT').textContent = won ? t.win : stuck ? t.stuck : t.menu;
+  const t = T(); ZVK.hand.hide(); ZVK.clearFx(); $('mT').textContent = won ? t.win : stuck ? t.stuck : t.menu;
   $('mS').textContent = fmt(t.stats, { w: S.wins, s: S.daily === dayKey(Date.now()) || S.daily === dayKey(Date.now() - 864e5) ? S.streak : 0 });
   const done = S.daily === dayKey(Date.now());
   $('dailyB').innerHTML = I(done ? 'check' : 'calendar') + esc(t.daily); $('randB').innerHTML = I('shuffle') + esc(t.rand); $('closeB').textContent = t.close; $('closeB').hidden = !!won;
@@ -959,7 +972,7 @@ $('backs').onclick = e => { const b = e.target.closest('[data-b]'); if (!b) retu
 $('felts').onclick = e => { const b = e.target.closest('[data-f]'); if (!b) return; S.felt = +b.dataset.f; save(); applyFelt(); ZVK.sfx('tap'); menu(G && G.won); };
 const applyFelt = () => { document.body.className = S.felt ? 'felt-' + S.felt : ''; };
 $('newB').onclick = () => { ZVK.sfx('tap'); menu(false); }; $('closeB').onclick = () => { ZVK.sfx('back'); $('menu').hidden = true; };
-const begin = async daily => { $('menu').hidden = true; if (S.plays > 0 && S.plays % 2 === 0) await ad('interstitial'); deal(daily ? hash('daily' + dayKey(Date.now())) : (Math.random() * 4294967296) >>> 0, daily); };
+const begin = async daily => { ZVK.clearFx(); $('menu').hidden = true; if (S.plays > 0 && S.plays % 2 === 0) await ad('interstitial'); deal(daily ? hash('daily' + dayKey(Date.now())) : (Math.random() * 4294967296) >>> 0, daily); };
 $('dailyB').onclick = () => begin(true); $('randB').onclick = () => begin(false);
 function texts() {
   const t = T(); document.title = t.title; document.documentElement.lang = lang; $('ttl').textContent = t.title;
