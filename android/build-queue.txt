@@ -1,6 +1,14 @@
-# Rebuild of the 5 apps at 1.1: kit fonts + effects layer fix (86d3e58)
-solitaire
-logimages
-motsmeles
-sudokuzen
-compteurpoints
+# Google Play production 30/11: 13 IAP games, real AdMob Android units + Play Billing products (play_iap.py)
+gullstreet ADS_TEST=0
+silkhop ADS_TEST=0
+clockpawsquad ADS_TEST=0
+dungeondash ADS_TEST=0
+vanvoyage ADS_TEST=0
+circuitcaper ADS_TEST=0
+crumblecrew ADS_TEST=0
+pulsepost ADS_TEST=0
+coralstack ADS_TEST=0
+lanternhold ADS_TEST=0
+tossbistro ADS_TEST=0
+nimbuscatch ADS_TEST=0
+jamline ADS_TEST=0

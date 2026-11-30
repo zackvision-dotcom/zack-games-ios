@@ -28,5 +28,70 @@
   "app": "ca-app-pub-3447270747554208~3186965640",
   "interstitial": "ca-app-pub-3447270747554208/8809285425",
   "rewarded": "ca-app-pub-3447270747554208/4914659482"
+ },
+ "circuitcaper": {
+  "app": "ca-app-pub-3447270747554208~3104159451",
+  "interstitial": "ca-app-pub-3447270747554208/5862184739",
+  "rewarded": "ca-app-pub-3447270747554208/9088268827"
+ },
+ "clockpawsquad": {
+  "app": "ca-app-pub-3447270747554208~6775811154",
+  "interstitial": "ca-app-pub-3447270747554208/6221277380",
+  "rewarded": "ca-app-pub-3447270747554208/8314243206"
+ },
+ "coralstack": {
+  "app": "ca-app-pub-3447270747554208~8567852083",
+  "interstitial": "ca-app-pub-3447270747554208/7993137013",
+  "rewarded": "ca-app-pub-3447270747554208/7910918524"
+ },
+ "crumblecrew": {
+  "app": "ca-app-pub-3447270747554208~5061393907",
+  "interstitial": "ca-app-pub-3447270747554208/8903281043",
+  "rewarded": "ca-app-pub-3447270747554208/8122671511"
+ },
+ "dungeondash": {
+  "app": "ca-app-pub-3447270747554208~2689226480",
+  "interstitial": "ca-app-pub-3447270747554208/6217020916",
+  "rewarded": "ca-app-pub-3447270747554208/3590857573"
+ },
+ "gullstreet": {
+  "app": "ca-app-pub-3447270747554208~9401974491",
+  "interstitial": "ca-app-pub-3447270747554208/1668943800",
+  "rewarded": "ca-app-pub-3447270747554208/4712367550"
+ },
+ "jamline": {
+  "app": "ca-app-pub-3447270747554208~4869822215",
+  "interstitial": "ca-app-pub-3447270747554208/5175401986",
+  "rewarded": "ca-app-pub-3447270747554208/5304936488"
+ },
+ "lanternhold": {
+  "app": "ca-app-pub-3447270747554208~8888958276",
+  "interstitial": "ca-app-pub-3447270747554208/3452798763",
+  "rewarded": "ca-app-pub-3447270747554208/8460040878"
+ },
+ "nimbuscatch": {
+  "app": "ca-app-pub-3447270747554208~4548716020",
+  "interstitial": "ca-app-pub-3447270747554208/2549238643",
+  "rewarded": "ca-app-pub-3447270747554208/7851208772"
+ },
+ "pulsepost": {
+  "app": "ca-app-pub-3447270747554208~2114124379",
+  "interstitial": "ca-app-pub-3447270747554208/5642305849",
+  "rewarded": "ca-app-pub-3447270747554208/9032428505"
+ },
+ "silkhop": {
+  "app": "ca-app-pub-3447270747554208~9992614392",
+  "interstitial": "ca-app-pub-3447270747554208/6406265166",
+  "rewarded": "ca-app-pub-3447270747554208/7659637084"
+ },
+ "tossbistro": {
+  "app": "ca-app-pub-3447270747554208~9993001432",
+  "interstitial": "ca-app-pub-3447270747554208/2467020151",
+  "rewarded": "ca-app-pub-3447270747554208/8861038113"
+ },
+ "vanvoyage": {
+  "app": "ca-app-pub-3447270747554208~6436899808",
+  "interstitial": "ca-app-pub-3447270747554208/5893974322",
+  "rewarded": "ca-app-pub-3447270747554208/3267810985"
  }
 }
