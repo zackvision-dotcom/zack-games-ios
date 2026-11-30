@@ -1,5 +1,12 @@
-SETBUILD solitaire version 1.0 PREPARE_FOR_SUBMISSION -> build 1049 VALID
-  notes 1078 chars, UMP/ATT sentence: True | attachments ['gameplay-solitaire.mp4']
-  appInfo PREPARE_FOR_SUBMISSION lootBox False advertising True
-  privacy fr-FR https://zackvision.fr/jeux/confidentialite/
-  privacy en-US https://zackvision.fr/jeux/confidentialite/
+SUBMIT motsmeles version item added
+SUBMIT motsmeles draft only, items: [dict_keys([])]
+SUBMIT logimages version item added
+SUBMIT logimages draft only, items: [dict_keys([])]
+SUBMIT sudokuzen version item added
+SUBMIT sudokuzen draft only, items: [dict_keys([])]
+SUBMIT compteurpoints version item added
+SUBMIT compteurpoints draft only, items: [dict_keys([])]
+SUBMIT solitaire content rights: no third-party content
+SUBMIT solitaire release type MANUAL
+SUBMIT solitaire version item added
+SUBMIT solitaire draft only, items: [dict_keys([])]
