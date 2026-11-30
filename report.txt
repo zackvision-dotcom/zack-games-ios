@@ -1,1 +1,20 @@
-ATTACH kunaigaiden gameplay-kunaigaiden.mp4 29602 KB {'errors': [], 'warnings': None, 'state': 'UPLOAD_COMPLETE'}
+PREP motsmeles availability NOT SET
+PREP motsmeles age nulls ['kidsAgeBand', 'gracRatingClassificationNumber', 'developerAgeRatingInfoUrl'] id 72a5ff4b-2115-4de9-ae35-4067c232476a
+PREP motsmeles price schedule True
+PREP motsmeles iap noads MISSING_METADATA
+PREP solitaire availability NOT SET
+PREP solitaire age nulls ['kidsAgeBand', 'gracRatingClassificationNumber', 'developerAgeRatingInfoUrl'] id d7818395-4546-47eb-9586-3048e2626e69
+PREP solitaire price schedule True
+PREP solitaire iap noads MISSING_METADATA
+PREP logimages availability NOT SET
+PREP logimages age nulls ['kidsAgeBand', 'gracRatingClassificationNumber', 'developerAgeRatingInfoUrl'] id a1d652f0-3d28-4f94-b487-d4af1b0206e3
+PREP logimages price schedule True
+PREP logimages iap noads MISSING_METADATA
+PREP sudokuzen availability NOT SET
+PREP sudokuzen age nulls ['kidsAgeBand', 'gracRatingClassificationNumber', 'developerAgeRatingInfoUrl'] id 91928c2d-5cba-46ec-92b1-498561b15462
+PREP sudokuzen price schedule True
+PREP sudokuzen iap noads MISSING_METADATA
+PREP compteurpoints availability NOT SET
+PREP compteurpoints age nulls ['kidsAgeBand', 'gracRatingClassificationNumber', 'developerAgeRatingInfoUrl'] id 05b355cd-1dc8-4762-97b2-6c6d5253d9d2
+PREP compteurpoints price schedule True
+PREP compteurpoints iap noads MISSING_METADATA
