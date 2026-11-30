@@ -146,6 +146,8 @@ def sync(suffix, fiches):
     shots = sorted(os.path.join(base, 'screens', f) for f in os.listdir(os.path.join(base, 'screens'))) if os.path.isdir(os.path.join(base, 'screens')) else []
     previews = sorted(os.path.join(base, 'previews', f) for f in os.listdir(os.path.join(base, 'previews'))) if os.path.isdir(os.path.join(base, 'previews')) else []
     for loc, loc_id in locs.items():
+        d_loc = os.path.join(base, 'screens-' + loc)   # optional per-language set (screens-fr-FR, screens-en-US)
+        shots = sorted(os.path.join(d_loc, f) for f in os.listdir(d_loc)) if os.path.isdir(d_loc) else shots
         if shots:
             sid = media_set('shot', loc_id, 'APP_IPHONE_67')
             for p in shots[:10]:
