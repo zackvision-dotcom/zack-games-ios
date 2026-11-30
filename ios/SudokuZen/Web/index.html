@@ -16,6 +16,9 @@ body.sombre{--bg:#16201c;--grille:#1d2924;--txt:#e6efe9;--doux:#93a39a;--ligne:#
 html,body{height:100%}
 body{background:var(--bg);color:var(--txt);font-family:var(--zv-text,-apple-system,"Segoe UI",Roboto,system-ui,sans-serif);transition:background .3s}
 .titre,h1,.case,.pave button,.btn,.defi b,.stats b,.boite h2{font-family:var(--zv-display,-apple-system,system-ui,sans-serif)}
+.grille{position:relative}.grille.fin::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,233,168,.8) 50%,transparent 70%);transform:translateX(-110%);will-change:transform;animation:balaye 1s ease-out forwards}
+@keyframes balaye{to{transform:translateX(110%)}}
+body.sombre .grille.fin::after{background:linear-gradient(115deg,transparent 30%,rgba(143,193,165,.45) 50%,transparent 70%)}
 .case.vague{animation:vague .7s ease-out both}
 @keyframes vague{0%{background:var(--sel)}35%{background:#ffe9a8;transform:scale(1.06)}100%{background:transparent;transform:none}}
 body.sombre .case.vague{animation-name:vagueS}@keyframes vagueS{35%{background:#4a5e3a;transform:scale(1.06)}100%{transform:none}}
@@ -763,9 +766,9 @@ function accueil() {
   var dj = S.defis[cleJour()];
   var h = '<div class="haut"><span></span><button class="ico" data-reg aria-label="' + T.reglages + '">' + IC.reg + "</button></div>";
   h += '<div class="ecran"><div class="logo">' + [5, "", 3, "", 9, "", 7, "", 1].map(function (x) { return "<i>" + x + "</i>"; }).join("") + "</div><div><h1>Sudoku Zen</h1><p class=\"sous\">" + T.sous + "</p></div>";
-  h += '<button class="defi" data-defi>' + I(dj ? "check" : "sun") + '<span><b>' + T.defi + "</b><p>" + (dj ? T.defiFait + " · " + fmt(dj) : T.defiTxt) + "</p></span></button>" + calendrier();
+  h += '<button class="defi" data-defi>' + I(dj ? "check" : "sun") + '<span><b>' + T.defi + "</b><p>" + (dj ? T.defiFait + " · " + fmt(dj) : T.defiTxt) + "</p></span></button>";
   if (P && P.val.some(function (v, i) { return v !== P.sol[i]; })) h += '<button class="btn princ" data-reprendre>' + T.reprendre + "<small>" + T.niveaux[P.niveau] + " · " + fmt(P.temps) + "</small></button>";
-  h += '<p class="sous" style="margin-top:6px;font-weight:600">' + T.nouvelle + '</p><div class="niveaux">' + T.niveaux.map(function (n, k) { return '<button class="btn" data-niv="' + k + '">' + n + "</button>"; }).join("") + "</div>";
+  h += '<p class="sous" style="margin-top:6px;font-weight:600">' + T.nouvelle + '</p><div class="niveaux">' + T.niveaux.map(function (n, k) { return '<button class="btn" data-niv="' + k + '">' + n + "</button>"; }).join("") + "</div>" + calendrier();
   h += '<div class="stats"><div><b>' + S.stats.fini.reduce(function (a, b) { return a + b; }, 0) + "</b>" + T.jouees + "</div><div><b>" + serieDefi() + T.jours + "</b>" + T.serie + "</div><div><b>" + (S.stats.meilleur[1] ? fmt(S.stats.meilleur[1]) : "–") + "</b>" + T.meilleur + " (" + T.niveaux[1] + ")</div></div></div>";
   APP.innerHTML = h;
   APP.querySelector("[data-reg]").onclick = reglages;
@@ -872,7 +875,7 @@ function verifierFin() {
   arreter();
   var k = P.niveau; S.stats.fini[k]++; var record = !!S.stats.meilleur[k] && P.temps < S.stats.meilleur[k]; if (!S.stats.meilleur[k] || P.temps < S.stats.meilleur[k]) S.stats.meilleur[k] = P.temps;
   var image = imageGrille(P);
-  APP.querySelectorAll(".case").forEach(function (c, i) { c.style.animationDelay = ((LIG[i] + COL[i]) * 35) + "ms"; c.classList.add("vague"); }); ZVK.sfx("line");
+  var gr = APP.querySelector(".grille"); if (gr) gr.classList.add("fin"); ZVK.sfx("line");
   if (P.defi) S.defis[P.defi] = P.temps;
   var proposerRappel = !!P.defi && !S.rappel && !S.rappelDemande;
   S.parties++; var t = P.temps, err = P.erreurs, niv = P.niveau, defi = !!P.defi; S.partie = null; P = null; sauver();
