@@ -478,6 +478,26 @@ if __name__ == '__main__':
                      'relationships': {'appStoreVersion': {'data': {'type': 'appStoreVersions', 'id': ver['id']}}}}})
             print('REVIEW', g, 'ok')
         sys.exit(0)
+    if os.environ.get('IAPDUMP'):
+        # Catalogue for Google Play: one JSON line per in-app purchase (type, FR/EN name + description, FRA price). Read-only.
+        for g in sys.argv[1:]:
+            app = find_app(g)
+            for iap in call('GET', f"/apps/{app['id']}/inAppPurchasesV2?limit=50")['data']:
+                a = iap['attributes']; loc = {}
+                for l in call('GET', f"https://api.appstoreconnect.apple.com/v2/inAppPurchases/{iap['id']}/inAppPurchaseLocalizations?limit=50")['data']:
+                    loc[l['attributes']['locale']] = {'name': l['attributes'].get('name'), 'description': l['attributes'].get('description')}
+                prix = None
+                try:
+                    ps = call('GET', f"https://api.appstoreconnect.apple.com/v2/inAppPurchases/{iap['id']}/iapPriceSchedule?include=manualPrices,baseTerritory")
+                    for x in ps.get('included', []):
+                        if x['type'] == 'inAppPurchasePrices':
+                            pp = (x.get('relationships', {}).get('inAppPurchasePricePoint') or {}).get('data')
+                            if pp:
+                                pt = call('GET', f"/inAppPurchasePricePoints/{pp['id']}")['data']
+                                prix = pt['attributes'].get('customerPrice'); break
+                except Exception as e: prix = 'ERR ' + str(e)[:80]
+                print('IAPDUMP ' + json.dumps({'game': g, 'productId': a['productId'], 'type': a.get('inAppPurchaseType'), 'state': a['state'], 'prixFRA': prix, 'loc': loc}, ensure_ascii=False))
+        sys.exit(0)
     if os.environ.get('IAPSTATE'):
         for g in sys.argv[1:]:
             app = find_app(g)
