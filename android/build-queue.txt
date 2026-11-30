@@ -1,4 +1,4 @@
-# Rebuild of the 5 apps at 1.1 with the kit fonts fix
+# Rebuild of the 5 apps at 1.1: kit fonts + effects layer fix (86d3e58)
 solitaire
 logimages
 motsmeles

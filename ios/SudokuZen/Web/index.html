@@ -361,7 +361,7 @@ h1{font-size:1.9rem;font-weight:700;letter-spacing:.01em}
   /* ===================================================================== EFFETS ===== */
   var css = D.createElement('style');
   css.textContent = [
-    '.zvk-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000}',
+    '.zvk-layer{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:2147483000}',
     '.zvk-veil{position:fixed;inset:0;z-index:2147483100;pointer-events:none;opacity:0;transition:opacity .22s ease}',
     '.zvk-veil.on{opacity:1;pointer-events:auto}',
     '.zvk-win{position:fixed;inset:0;z-index:2147483200;display:flex;align-items:center;justify-content:center;padding:24px;',
@@ -402,7 +402,7 @@ h1{font-size:1.9rem;font-weight:700;letter-spacing:.01em}
     layer = D.createElement('canvas'); layer.className = 'zvk-layer'; D.body.appendChild(layer);
     lctx = layer.getContext('2d'); size(); W.addEventListener('resize', size);
   }
-  function size() { dpr = Math.min(2, W.devicePixelRatio || 1); layer.width = W.innerWidth * dpr; layer.height = W.innerHeight * dpr; }
+  function size() { dpr = Math.min(2, W.devicePixelRatio || 1); layer.width = W.innerWidth * dpr; layer.height = W.innerHeight * dpr; layer.style.width = W.innerWidth + 'px'; layer.style.height = W.innerHeight + 'px'; }
   function tick() {
     var w = layer.width, h = layer.height; lctx.clearRect(0, 0, w, h);
     for (var i = parts.length - 1; i >= 0; i--) {
