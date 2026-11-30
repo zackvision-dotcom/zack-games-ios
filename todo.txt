@@ -1,3 +1,2 @@
-iapshot
+setbuild 1049
 solitaire
-logimages
