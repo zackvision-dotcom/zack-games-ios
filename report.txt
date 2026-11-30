@@ -1,5 +1,8 @@
-Traceback (most recent call last):
-  File "/home/runner/work/zack-games-ios/zack-games-ios/asc_sync.py", line 621, in <module>
-    d = det.get(x['relationships']['buildBetaDetail']['data']['id'], {})
-                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
-TypeError: 'NoneType' object is not subscriptable
+BUILD motsmeles v1048 VALID internal=None uploaded=2026-11-30T07:00
+BUILD motsmeles v1045 VALID internal=IN_BETA_TESTING uploaded=2026-11-30T05:49
+BUILD logimages v1048 VALID internal=IN_BETA_TESTING uploaded=2026-11-30T06:57
+BUILD logimages v1045 VALID internal=IN_BETA_TESTING uploaded=2026-11-30T05:45
+BUILD sudokuzen v1047 VALID internal=IN_BETA_TESTING uploaded=2026-11-30T06:33
+BUILD sudokuzen v1045 VALID internal=IN_BETA_TESTING uploaded=2026-11-30T05:59
+BUILD compteurpoints v1048 VALID internal=None uploaded=2026-11-30T07:01
+BUILD compteurpoints v1045 VALID internal=IN_BETA_TESTING uploaded=2026-11-30T05:55
