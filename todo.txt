@@ -1,2 +1,5 @@
-textonly
+builds
+motsmeles
+logimages
+sudokuzen
 compteurpoints
