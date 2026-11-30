@@ -740,7 +740,7 @@ function nomsGagnants(p, brut) {
   return g.slice(0, -1).map(function (i) { return esc(p.noms[i]); }).join(", ") + " et " + esc(p.noms[g[g.length - 1]]) + " ex æquo";
   } finally { esc = esc0; }
 }
-function phraseGagne(p, suite) { return gagnants(p).length > 1 ? nomsGagnants(p) + (gagnants(p).length === p.noms.length ? " !" : "") : nomsGagnants(p) + " gagne" + suite; }
+function phraseGagne(p) { return gagnants(p).length > 1 ? nomsGagnants(p) + (gagnants(p).length === p.noms.length ? " !" : "") : "Victoire : " + nomsGagnants(p) + " !"; }
 function partieFinie(p) {
   var t = totaux(p);
   if (p.jeu === "belote") return t.some(function (v) { return v >= p.cible; });
@@ -817,7 +817,7 @@ function ouvrir(id) {
   var t = totaux(p), gs = gagnants(p);
   var h = '<div class="entete"><div class="l1"><button class="ico" data-retour aria-label="Retour">' + I("back") + '</button><div style="flex:1"><h1>' + I(JEUX[p.jeu].ic) + JEUX[p.jeu].nom + "</h1><p>" + (p.cible ? "Partie en " + p.cible + " pts · " : "") + p.manches.length + " manche(s)</p></div></div></div><div class=\"corps\">";
   h += '<div class="scores">' + p.noms.map(function (n, i) { return '<div class="score' + (p.manches.length && gs.indexOf(i) >= 0 ? " tete" : "") + '"><b>' + (p.manches.length && gs.indexOf(i) >= 0 ? I("crown") : "") + esc(n) + '</b><span class="pts' + (t[i] < 0 ? " neg" : "") + '">' + t[i] + "</span></div>"; }).join("") + "</div>";
-  if (p.fin) h += '<div class="carte" style="margin-top:14px;text-align:center"><b>' + I("trophy") + " " + phraseGagne(p, " la partie") + "</b></div>";
+  if (p.fin) h += '<div class="carte" style="margin-top:14px;text-align:center"><b>' + I("trophy") + " " + phraseGagne(p) + "</b></div>";
   else h += (p.litige ? '<div class="carte" style="margin-top:14px;text-align:center"><b>' + I("info") + ' ' + p.litige + ' en jeu</b><p class="aide">Litige : ces points iront à l’équipe qui gagne la prochaine donne.</p></div>' : "") + '<div style="margin-top:14px" class="pile"><button class="btn vert" data-manche>+ Nouvelle manche</button>' + (p.manches.length ? '<button class="btn petit annule" data-annuler>' + I("undo") + "Annuler la dernière manche</button>" : "") + "</div>";
   if (p.manches.length >= 2) h += graphique(p);
   if (p.manches.length) {
@@ -836,9 +836,9 @@ function ouvrir(id) {
   APP.querySelector("[data-supprimer]").onclick = function () { if (confirm("Supprimer cette partie ?")) { S.parties = S.parties.filter(function (x) { return x.id !== p.id; }); sauver(); accueil(); } };
 }
 function terminer(p) {
-  p.fin = true; S.finies++; sauver(); var t = totaux(p);
+  p.fin = true; S.finies++; sauver(); ouvrir(p.id); var t = totaux(p);
   var rang = p.noms.map(function (n, i) { return i; }).sort(function (a, b) { return p.jeu === "rami" ? t[a] - t[b] : t[b] - t[a]; });
-  ZVK.victory({ title: gagnants(p).length > 1 ? (gagnants(p).length === p.noms.length ? "Égalité !" : nomsGagnants(p, true) + " !") : p.noms[gagnant(p)] + " gagne !", subtitle: JEUX[p.jeu].nom + " · " + (p.jeu === "yams" ? "feuille complète" : p.manches.length + " manche(s)"), stars: false, big: true,
+  ZVK.victory({ title: gagnants(p).length > 1 ? (gagnants(p).length === p.noms.length ? "Égalité !" : nomsGagnants(p, true) + " !") : "Victoire : " + p.noms[gagnant(p)] + " !", subtitle: JEUX[p.jeu].nom + " · " + (p.jeu === "yams" ? "feuille complète" : p.manches.length + " manche(s)"), stars: false, big: true,
     stats: rang.slice(0, 3).map(function (i) { return { label: p.noms[i], value: t[i] }; }), theme: { card: "#fbf7ee", fg: "#1d2a24", accent: "#15523e" },
     buttons: [{ label: "Revanche", primary: true, action: function () { interstitiel().then(function () { revanche(p); }); } }, { label: "Voir la partie", action: function () { interstitiel().then(function () { ouvrir(p.id); }); } }] });
 }
@@ -987,7 +987,7 @@ function feuilleYams(p) {
     }
   });
   h += '<tr class="total"><td>Total</td>' + p.feuilles.map(function (f) { return "<td>" + totauxYams(f).total + "</td>"; }).join("") + "</tr></table></div>";
-  h += p.fin ? '<div class="carte" style="margin-top:14px;text-align:center"><b>' + I("trophy") + " " + phraseGagne(p, "") + "</b></div>" : "";
+  h += p.fin ? '<div class="carte" style="margin-top:14px;text-align:center"><b>' + I("trophy") + " " + phraseGagne(p) + "</b></div>" : "";
   h += '<div class="deux" style="margin-top:16px">' + (p.fin ? '<button class="btn" data-rouvrir>Reprendre</button>' : '<button class="btn" data-terminer>Terminer</button>') + '<button class="btn" data-supprimer style="color:var(--rouge)">Supprimer</button></div></div>';
   APP.innerHTML = h;
   APP.querySelector("[data-retour]").onclick = accueil;

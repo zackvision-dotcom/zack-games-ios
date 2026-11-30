@@ -1,3 +1,7 @@
 # one game per line (project.yml target), optionally "Game ADS_TEST=0" for a release build: pushing this file builds and uploads to TestFlight
+# Rebuild of the 5 apps at 1.1 with the kit fonts fix (games-kit 5d12c99): the earlier builds had blank glyphs (e.g. U+25B6)
+Solitaire ADS_TEST=0
+Logimages ADS_TEST=0
+MotsMeles ADS_TEST=0
 SudokuZen ADS_TEST=0
-# Sudoku Zen 1.1 (Expert OK 17/20, 3 conditions verified by the tester)
+CompteurPoints ADS_TEST=0
