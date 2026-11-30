@@ -488,13 +488,13 @@ if __name__ == '__main__':
                     loc[l['attributes']['locale']] = {'name': l['attributes'].get('name'), 'description': l['attributes'].get('description')}
                 prix = None
                 try:
-                    ps = call('GET', f"https://api.appstoreconnect.apple.com/v2/inAppPurchases/{iap['id']}/iapPriceSchedule?include=manualPrices,baseTerritory")
-                    for x in ps.get('included', []):
-                        if x['type'] == 'inAppPurchasePrices':
-                            pp = (x.get('relationships', {}).get('inAppPurchasePricePoint') or {}).get('data')
-                            if pp:
-                                pt = call('GET', f"/inAppPurchasePricePoints/{pp['id']}")['data']
-                                prix = pt['attributes'].get('customerPrice'); break
+                    mp = call('GET', f"/inAppPurchasePriceSchedules/{iap['id']}/manualPrices?include=inAppPurchasePricePoint,territory&limit=200")
+                    pts = {x['id']: x['attributes'].get('customerPrice') for x in mp.get('included', []) if x['type'] == 'inAppPurchasePricePoints'}
+                    for x in mp.get('data', []):
+                        rel = x.get('relationships', {})
+                        if ((rel.get('territory') or {}).get('data') or {}).get('id') == 'FRA':
+                            prix = pts.get(((rel.get('inAppPurchasePricePoint') or {}).get('data') or {}).get('id')); break
+                    if prix is None and pts: prix = 'base? ' + str(sorted(set(pts.values()))[:3])
                 except Exception as e: prix = 'ERR ' + str(e)[:80]
                 print('IAPDUMP ' + json.dumps({'game': g, 'productId': a['productId'], 'type': a.get('inAppPurchaseType'), 'state': a['state'], 'prixFRA': prix, 'loc': loc}, ensure_ascii=False))
         sys.exit(0)
