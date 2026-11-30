@@ -1,8 +1,5 @@
-== compteurpoints
-  version text fr-FR ok
-  version text en-US ok
-  app info fr-FR ok
-  app info en-US ok
-CHECK compteurpoints fr-FR desc=458 kw=67 screens=['COMPLETE', 'COMPLETE', 'COMPLETE'] previews=[]
-CHECK compteurpoints en-US desc=826 kw=92 screens=['COMPLETE', 'COMPLETE', 'COMPLETE'] previews=[]
-done; failed: []
+Traceback (most recent call last):
+  File "/home/runner/work/zack-games-ios/zack-games-ios/asc_sync.py", line 621, in <module>
+    d = det.get(x['relationships']['buildBetaDetail']['data']['id'], {})
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+TypeError: 'NoneType' object is not subscriptable
