@@ -1,2 +1,6 @@
-attach
-kunaigaiden
+prep
+motsmeles
+solitaire
+logimages
+sudokuzen
+compteurpoints
