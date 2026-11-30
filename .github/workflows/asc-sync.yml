@@ -31,6 +31,7 @@ jobs:
           if grep -q '^lootbox' todo.txt; then export LOOTBOX=1; fi
           if grep -q '^previews' todo.txt; then export PREVIEWS2=1; fi
           if grep -q '^iapshot' todo.txt; then export IAPSHOT=1; fi
+          if grep -q '^iapshotforce' todo.txt; then export IAPFORCE=1; fi
           if grep -q '^review' todo.txt; then export REVIEW=1; fi
           if grep -q '^attach' todo.txt; then export ATTACH=1; fi
           if grep -q '^adsrating' todo.txt; then export ADSRATING=1; fi

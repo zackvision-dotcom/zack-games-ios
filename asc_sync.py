@@ -536,7 +536,7 @@ if __name__ == '__main__':
                 cur = call('GET', f"/inAppPurchases/{iap['id']}/appStoreReviewScreenshot", ok=(200, 404))
                 if cur.get('data'):
                     st = (cur['data']['attributes'].get('assetDeliveryState') or {}).get('state')
-                    if st == 'COMPLETE':
+                    if st == 'COMPLETE' and not os.environ.get('IAPFORCE'):
                         print('IAPSHOT', pid, 'already'); continue
                     call('DELETE', f"/inAppPurchaseAppStoreReviewScreenshots/{cur['data']['id']}"); time.sleep(8)   # a failed shot must be gone before the new POST
                 if not os.path.exists(path):
