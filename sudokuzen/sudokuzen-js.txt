@@ -1,0 +1,80 @@
+11-30 14:08:12.751   520   534 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{dfc571e com.android.carrierconfig.auto_generated_rro_product__/10064} BLOCKED
+11-30 14:08:12.751   520   534 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{6306bff com.android.providers.partnerbookmarks/10101} BLOCKED
+11-30 14:08:12.751   520   534 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{9bfddcc com.android.wallpaper.livepicker/10091} BLOCKED
+11-30 14:08:12.751   520   534 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{40dc815 com.android.providers.telephony.auto_generated_rro_product__/10062} BLOCKED
+11-30 14:08:12.751   520   534 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{b1e085 com.android.phone.auto_generated_rro_vendor__/10081} BLOCKED
+11-30 14:08:12.751   520   534 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{a034eda com.google.mainline.adservices/10137} BLOCKED
+11-30 14:08:12.751   520   534 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{c0b2f0b com.android.imsserviceentitlement/10117} BLOCKED
+11-30 14:08:12.751   520   534 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{69a91e8 com.google.android.healthconnect.controller/10190} BLOCKED
+11-30 14:08:12.751   520   534 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{9b50001 com.android.internal.emulation.pixel_2_xl/10016} BLOCKED
+11-30 14:08:12.751   520   534 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{9d77ea6 com.android.internal.emulation.pixel_3_xl/10056} BLOCKED
+11-30 14:08:12.751   520   534 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{3bbb0e7 com.android.internal.emulation.pixel_4_xl/10047} BLOCKED
+11-30 14:08:12.751   520   534 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{7ae494 com.android.internal.emulation.pixel_fold/10006} BLOCKED
+11-30 14:08:12.751   520   534 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{4709b3d com.android.bookmarkprovider/10113} BLOCKED
+11-30 14:08:12.751   520   534 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{16cdf32 com.google.android.overlay.pixelconfigcommon/10014} BLOCKED
+11-30 14:08:12.751   520   534 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{a087483 com.android.systemui.accessibility.accessibilitymenu.auto_generated_rro_product__/10050} BLOCKED
+11-30 14:08:12.751   520   534 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{96bb600 com.android.systemui.emulation.pixel_3a/10013} BLOCKED
+11-30 14:08:12.751   520   534 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{850ae39 com.android.systemui.emulation.pixel_4a/10000} BLOCKED
+11-30 14:08:12.751   520   534 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{885bc7e com.android.systemui.emulation.pixel_6a/10042} BLOCKED
+11-30 14:08:12.751   520   534 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{7d3d5df com.android.systemui.emulation.pixel_7a/10017} BLOCKED
+11-30 14:08:12.751   520   534 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{9d6322c com.google.android.settings.intelligence/10118} BLOCKED
+11-30 14:08:12.752   520   534 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{d5be169 com.google.android.projection.gearhead/10123} BLOCKED
+11-30 14:08:12.752   520   534 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{d84f4f5 com.google.android.uwb.resources/10176} BLOCKED
+11-30 14:08:12.752   520   534 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{f3eb68a com.android.cts.ctsshim/10178} BLOCKED
+11-30 14:08:12.752   520   534 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{ebd228a com.google.android.wifi.resources/10185} BLOCKED
+11-30 14:08:12.752   520   534 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{7c9f0fb com.google.android.wifi.dialog/10187} BLOCKED
+11-30 14:08:12.753   520   534 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{58a4518 com.google.android.apps.wallpaper/10161} BLOCKED
+11-30 14:08:12.753   520   534 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{57ceb71 com.google.android.odad/10121} BLOCKED
+11-30 14:08:12.753   520   534 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{52dd56 com.android.settings.auto_generated_rro_product__/10028} BLOCKED
+11-30 14:08:12.753   520   534 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{93ca1d7 com.android.internal.systemui.navbar.gestural/10051} BLOCKED
+11-30 14:08:12.753   520   534 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{55bc34c com.google.android.apps.youtube.music/10156} BLOCKED
+11-30 14:08:12.753   520   534 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{b6a9ac4 com.android.bluetoothmidiservice/10107} BLOCKED
+11-30 14:08:12.753   520   534 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{f23cdad com.android.storagemanager.auto_generated_rro_product__/10026} BLOCKED
+11-30 14:08:12.753   520   534 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{65b7f95 com.google.android.cellbroadcastreceiver/10189} BLOCKED
+11-30 14:08:12.753   520   534 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{bb778e2 com.android.phone.auto_generated_rro_product__/10061} BLOCKED
+11-30 14:08:12.753   520   534 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{4bf8473 android.auto_generated_rro_product__/10069} BLOCKED
+11-30 14:08:12.753   520   534 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{3d89f30 com.android.internal.systemui.navbar.gestural_narrow_back/10052} BLOCKED
+11-30 14:08:12.753   520   534 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{812e8aa com.google.android.inputmethod.latin/10143} BLOCKED
+11-30 14:08:12.753   520   534 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{2dc97a9 android.auto_generated_rro_vendor__/10075} BLOCKED
+11-30 14:08:12.753   520   534 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{3d8412e com.google.android.apps.restore/10120} BLOCKED
+11-30 14:08:12.776   520   592 D ConnectivityService: requestNetwork for uid/pid:10192/3335 activeRequest: null callbackRequest: 112 [NetworkRequest [ REQUEST id=113, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.sudokuzen UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+11-30 14:08:12.778   520   754 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=113, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.sudokuzen UnderlyingNetworks: Null] ]
+11-30 14:08:12.778   520   754 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=113, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.sudokuzen UnderlyingNetworks: Null] ]
+11-30 14:08:12.778   520   754 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=113, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.sudokuzen UnderlyingNetworks: Null] ]
+11-30 14:08:12.778   520   754 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=113, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.sudokuzen UnderlyingNetworks: Null] ]
+11-30 14:08:12.807   520  2563 D ConnectivityService: requestNetwork for uid/pid:10192/3335 activeRequest: null callbackRequest: 114 [NetworkRequest [ REQUEST id=115, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.sudokuzen UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+11-30 14:08:12.809   520   754 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=115, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.sudokuzen UnderlyingNetworks: Null] ]
+11-30 14:08:12.809   520   754 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=115, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.sudokuzen UnderlyingNetworks: Null] ]
+11-30 14:08:12.809   520   754 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=115, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.sudokuzen UnderlyingNetworks: Null] ]
+11-30 14:08:12.809   520   754 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=115, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.sudokuzen UnderlyingNetworks: Null] ]
+11-30 14:08:13.117   520  2567 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{b7afff6 com.google.android.apps.maps/10155} BLOCKED
+11-30 14:08:13.188  3335  4116 W GooglePlayServicesUtil: Google Play services out of date for com.zvisionclub.sudokuzen.  Requires 243734000 but found 231818047
+11-30 14:08:13.833  3335  4152 W GooglePlayServicesUtil: Google Play services out of date for com.zvisionclub.sudokuzen.  Requires 243734000 but found 231818047
+11-30 14:08:14.263  1455  1503 I BlockstoreStorage: Clearing Blockstore Data for package com.zvisionclub.sudokuzen [CONTEXT service_id=258 ]
+11-30 14:08:14.700   520  2556 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{5617a42 com.google.android.settings.intelligence/10118} BLOCKED
+11-30 14:08:14.702   520  2565 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{e26ef90 com.google.android.settings.intelligence/10118} BLOCKED
+11-30 14:08:15.010  3335  4238 D ProfileInstaller: Installing profile for com.zvisionclub.sudokuzen
+11-30 14:08:15.059   520   574 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{69b96be com.google.android.googlequicksearchbox/10132} BLOCKED
+11-30 14:08:15.060   520   574 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{aa714b7 com.android.camera2/10146} BLOCKED
+11-30 14:08:15.060   520   574 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{fb73142 com.google.android.devicelockcontroller/10182} BLOCKED
+11-30 14:08:15.060   520   574 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{8f07389 com.google.android.rkpdapp/10179} BLOCKED
+11-30 14:08:15.060   520   574 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{8a94ba com.google.android.contacts/10152} BLOCKED
+11-30 14:08:15.060   520   574 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{d5be169 com.google.android.projection.gearhead/10123} BLOCKED
+11-30 14:08:15.140  1049  1049 D CarrierSvcBindHelper: onPackageModified: com.zvisionclub.sudokuzen
+11-30 14:08:15.146  1049  1337 D ImsResolver: maybeAddedImsService, packageName: com.zvisionclub.sudokuzen
+11-30 14:08:16.635  1599  1599 I AiAiEcho: AppFetcherImpl onPackageChanged com.zvisionclub.sudokuzen.
+11-30 14:08:16.640  1599  2703 I AiAiEcho: AppIndexer Package:[com.zvisionclub.sudokuzen] UserProfile:[0] Enabled:[true].
+11-30 14:08:16.640  1599  2703 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.zvisionclub.sudokuzen], userId:[0], reason:[package is updated.].
+11-30 14:08:25.544   520   574 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{77ff73c com.google.android.youtube/10139} BLOCKED
+11-30 14:08:25.545   520   574 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{338bcc5 com.google.android.gm/10141} BLOCKED
+11-30 14:08:25.545   520   574 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{611128d com.google.android.apps.maps/10155} BLOCKED
+11-30 14:08:25.545   520   574 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{e0a961a com.google.android.settings.intelligence/10118} BLOCKED
+11-30 14:08:33.895   520  2565 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{73ebee7 com.google.android.settings.intelligence/10118} BLOCKED
+11-30 14:08:35.991   520   574 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{7764994 com.google.android.googlequicksearchbox/10132} BLOCKED
+11-30 14:08:35.991   520   574 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{4409c3d com.google.android.as/10125} BLOCKED
+11-30 14:08:35.991   520   574 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{34b4c32 com.google.android.contacts/10152} BLOCKED
+11-30 14:08:46.847   520   574 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{46bfdd6 com.google.android.as/10125} BLOCKED
+11-30 14:08:46.847   520   574 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{2d67857 com.google.android.contacts/10152} BLOCKED
+11-30 14:08:49.792   520   574 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{bd28f0b com.google.android.contacts/10152} BLOCKED
+11-30 14:08:51.581  1525  1525 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.zvisionclub.sudokuzen fieldId=0 fieldName=null extras=null}, false)
+11-30 14:08:59.265   520   574 I AppsFilter: interaction: PackageSetting{15f60f6 com.zvisionclub.sudokuzen/10192} -> PackageSetting{49c9893 com.google.android.contacts/10152} BLOCKED
