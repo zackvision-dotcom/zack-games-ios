@@ -1,6 +1,5 @@
-attach
+draftver
 motsmeles
-solitaire
 logimages
 sudokuzen
 compteurpoints
