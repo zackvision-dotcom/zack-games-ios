@@ -1,0 +1,80 @@
+11-30 17:58:00.331   521   534 I AppsFilter: interaction: PackageSetting{c37cb4 com.zvisionclub.silkhop/10192} -> PackageSetting{698cc04 com.android.internal.emulation.pixel_fold/10006} BLOCKED
+11-30 17:58:00.331   521   534 I AppsFilter: interaction: PackageSetting{c37cb4 com.zvisionclub.silkhop/10192} -> PackageSetting{c5045ed com.android.bookmarkprovider/10115} BLOCKED
+11-30 17:58:00.331   521   534 I AppsFilter: interaction: PackageSetting{c37cb4 com.zvisionclub.silkhop/10192} -> PackageSetting{5ca2c22 com.google.android.overlay.pixelconfigcommon/10014} BLOCKED
+11-30 17:58:00.331   521   534 I AppsFilter: interaction: PackageSetting{c37cb4 com.zvisionclub.silkhop/10192} -> PackageSetting{4d356b3 com.android.systemui.accessibility.accessibilitymenu.auto_generated_rro_product__/10050} BLOCKED
+11-30 17:58:00.332   521   534 I AppsFilter: interaction: PackageSetting{c37cb4 com.zvisionclub.silkhop/10192} -> PackageSetting{3d8a470 com.android.systemui.emulation.pixel_3a/10013} BLOCKED
+11-30 17:58:00.332   521   534 I AppsFilter: interaction: PackageSetting{c37cb4 com.zvisionclub.silkhop/10192} -> PackageSetting{3f853e9 com.android.systemui.emulation.pixel_4a/10000} BLOCKED
+11-30 17:58:00.365  3177  3420 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.zvisionclub.silkhop/app_webview/variations_seed_new"
+11-30 17:58:00.365  3177  3420 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.zvisionclub.silkhop/app_webview/variations_seed"
+11-30 17:58:00.332   521   534 I AppsFilter: interaction: PackageSetting{c37cb4 com.zvisionclub.silkhop/10192} -> PackageSetting{982e86e com.android.systemui.emulation.pixel_6a/10042} BLOCKED
+11-30 17:58:00.398   521   534 I AppsFilter: interaction: PackageSetting{c37cb4 com.zvisionclub.silkhop/10192} -> PackageSetting{5898a91 com.android.systemui.emulation.pixel_7a/10017} BLOCKED
+11-30 17:58:00.399   521   534 I AppsFilter: interaction: PackageSetting{c37cb4 com.zvisionclub.silkhop/10192} -> PackageSetting{ee5df6 com.google.android.settings.intelligence/10118} BLOCKED
+11-30 17:58:00.399   521   534 I AppsFilter: interaction: PackageSetting{c37cb4 com.zvisionclub.silkhop/10192} -> PackageSetting{1960f51 com.google.android.projection.gearhead/10123} BLOCKED
+11-30 17:58:00.400   521   534 I AppsFilter: interaction: PackageSetting{c37cb4 com.zvisionclub.silkhop/10192} -> PackageSetting{86325f7 com.google.android.uwb.resources/10189} BLOCKED
+11-30 17:58:00.400   521   534 I AppsFilter: interaction: PackageSetting{c37cb4 com.zvisionclub.silkhop/10192} -> PackageSetting{f3563b6 com.android.cts.ctsshim/10179} BLOCKED
+11-30 17:58:00.400   521   534 I AppsFilter: interaction: PackageSetting{c37cb4 com.zvisionclub.silkhop/10192} -> PackageSetting{bd29c64 com.google.android.wifi.resources/10174} BLOCKED
+11-30 17:58:00.400   521   534 I AppsFilter: interaction: PackageSetting{c37cb4 com.zvisionclub.silkhop/10192} -> PackageSetting{dab3ecd com.google.android.wifi.dialog/10175} BLOCKED
+11-30 17:58:00.401   521   534 I AppsFilter: interaction: PackageSetting{c37cb4 com.zvisionclub.silkhop/10192} -> PackageSetting{e9a6382 com.google.android.apps.wallpaper/10159} BLOCKED
+11-30 17:58:00.401   521   534 I AppsFilter: interaction: PackageSetting{c37cb4 com.zvisionclub.silkhop/10192} -> PackageSetting{a9a2a93 com.google.android.odad/10121} BLOCKED
+11-30 17:58:00.401   521   534 I AppsFilter: interaction: PackageSetting{c37cb4 com.zvisionclub.silkhop/10192} -> PackageSetting{d4f1ad0 com.android.settings.auto_generated_rro_product__/10028} BLOCKED
+11-30 17:58:00.401   521   534 I AppsFilter: interaction: PackageSetting{c37cb4 com.zvisionclub.silkhop/10192} -> PackageSetting{1b9fac9 com.android.internal.systemui.navbar.gestural/10051} BLOCKED
+11-30 17:58:00.402   521   534 I AppsFilter: interaction: PackageSetting{c37cb4 com.zvisionclub.silkhop/10192} -> PackageSetting{70f35ce com.google.android.apps.youtube.music/10156} BLOCKED
+11-30 17:58:00.402   521   534 I AppsFilter: interaction: PackageSetting{c37cb4 com.zvisionclub.silkhop/10192} -> PackageSetting{f32dcef com.android.bluetoothmidiservice/10107} BLOCKED
+11-30 17:58:00.402   521   534 I AppsFilter: interaction: PackageSetting{c37cb4 com.zvisionclub.silkhop/10192} -> PackageSetting{7d313fc com.android.storagemanager.auto_generated_rro_product__/10026} BLOCKED
+11-30 17:58:00.402   521   534 I AppsFilter: interaction: PackageSetting{c37cb4 com.zvisionclub.silkhop/10192} -> PackageSetting{5de7a85 com.google.android.cellbroadcastreceiver/10172} BLOCKED
+11-30 17:58:00.402   521   534 I AppsFilter: interaction: PackageSetting{c37cb4 com.zvisionclub.silkhop/10192} -> PackageSetting{ece0da com.android.phone.auto_generated_rro_product__/10061} BLOCKED
+11-30 17:58:00.405   521   534 I AppsFilter: interaction: PackageSetting{c37cb4 com.zvisionclub.silkhop/10192} -> PackageSetting{3fa590b android.auto_generated_rro_product__/10069} BLOCKED
+11-30 17:58:00.406   521   534 I AppsFilter: interaction: PackageSetting{c37cb4 com.zvisionclub.silkhop/10192} -> PackageSetting{23b73e8 com.android.internal.systemui.navbar.gestural_narrow_back/10052} BLOCKED
+11-30 17:58:00.406   521   534 I AppsFilter: interaction: PackageSetting{c37cb4 com.zvisionclub.silkhop/10192} -> PackageSetting{e113a01 com.google.android.inputmethod.latin/10140} BLOCKED
+11-30 17:58:00.406   521   534 I AppsFilter: interaction: PackageSetting{c37cb4 com.zvisionclub.silkhop/10192} -> PackageSetting{ac830a6 android.auto_generated_rro_vendor__/10075} BLOCKED
+11-30 17:58:00.406   521   534 I AppsFilter: interaction: PackageSetting{c37cb4 com.zvisionclub.silkhop/10192} -> PackageSetting{c737ae7 com.google.android.apps.restore/10120} BLOCKED
+11-30 17:58:00.659  1043  1043 D CarrierSvcBindHelper: onPackageModified: com.zvisionclub.silkhop
+11-30 17:58:00.715  1043  1363 D ImsResolver: maybeAddedImsService, packageName: com.zvisionclub.silkhop
+11-30 17:58:00.959   521   551 I ActivityManager: Start proc 3488:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.zvisionclub.silkhop/org.chromium.content.app.SandboxedProcessService0:0}
+11-30 17:58:01.365   521  1819 D ConnectivityService: requestNetwork for uid/pid:10192/3177 activeRequest: null callbackRequest: 85 [NetworkRequest [ REQUEST id=86, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.silkhop UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+11-30 17:58:01.368   521   757 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=86, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.silkhop UnderlyingNetworks: Null] ]
+11-30 17:58:01.368   521   757 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=86, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.silkhop UnderlyingNetworks: Null] ]
+11-30 17:58:01.368   521   757 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=86, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.silkhop UnderlyingNetworks: Null] ]
+11-30 17:58:01.368   521   757 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=86, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.silkhop UnderlyingNetworks: Null] ]
+11-30 17:58:02.431   521  2778 D CoreBackPreview: Window{37b5ea7 u0 com.zvisionclub.silkhop/com.zvisionclub.shell.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@f58a94c, mPriority=0, mIsAnimationCallback=false}
+11-30 17:58:02.528  1549  1549 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.zvisionclub.silkhop], userId:[0], reason:[package is added.].
+11-30 17:58:02.892   521   538 W ziparchive: Unable to open '/data/app/~~WgxVfHyeU9RTGCaDMlmmYg==/com.zvisionclub.silkhop-RIWOKe4AH8xkBalCTMoHlQ==/base.dm': No such file or directory
+11-30 17:58:02.911   521  2723 W InputManager-JNI: Input channel object 'd9cd932 Splash Screen com.zvisionclub.silkhop (client)' was disposed without first being removed with the input manager!
+11-30 17:58:02.915   521  1086 D CoreBackPreview: Window{d9cd932 u0 Splash Screen com.zvisionclub.silkhop EXITING}: Setting back callback null
+11-30 17:58:02.918   521   538 I ActivityTaskManager: Displayed com.zvisionclub.silkhop/com.zvisionclub.shell.MainActivity for user 0: +5s294ms
+11-30 17:58:03.019  3177  3177 V ActivityThread: getPackageInfo() caused update to cached ApplicationInfo for package com.zvisionclub.silkhop
+11-30 17:58:03.044   521   534 I ImeTracker: com.zvisionclub.silkhop:8b47288d: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+11-30 17:58:03.044   521   534 I ImeTracker: com.zvisionclub.silkhop:8b47288d: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-30 17:58:03.058  1486  1486 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.zvisionclub.silkhop fieldId=0 fieldName=null extras=null}, false)
+11-30 17:58:04.542   521   574 I AppsFilter: interaction: PackageSetting{c37cb4 com.zvisionclub.silkhop/10192} -> PackageSetting{c7d3bc5 com.google.android.googlequicksearchbox/10132} BLOCKED
+11-30 17:58:04.543   521   574 I AppsFilter: interaction: PackageSetting{c37cb4 com.zvisionclub.silkhop/10192} -> PackageSetting{8e6a91a com.android.camera2/10146} BLOCKED
+11-30 17:58:04.543   521   574 I AppsFilter: interaction: PackageSetting{c37cb4 com.zvisionclub.silkhop/10192} -> PackageSetting{2b8e70a com.google.android.gm/10142} BLOCKED
+11-30 17:58:04.543   521   574 I AppsFilter: interaction: PackageSetting{c37cb4 com.zvisionclub.silkhop/10192} -> PackageSetting{e14735b com.google.android.contacts/10155} BLOCKED
+11-30 17:58:04.543   521   574 I AppsFilter: interaction: PackageSetting{c37cb4 com.zvisionclub.silkhop/10192} -> PackageSetting{70f35ce com.google.android.apps.youtube.music/10156} BLOCKED
+11-30 17:58:04.903  1549  1549 I AiAiEcho: AppFetcherImpl onPackageChanged com.zvisionclub.silkhop.
+11-30 17:58:04.910  1549  2939 I AiAiEcho: AppIndexer Package:[com.zvisionclub.silkhop] UserProfile:[0] Enabled:[true].
+11-30 17:58:04.911  1549  2939 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.zvisionclub.silkhop], userId:[0], reason:[package is updated.].
+11-30 17:58:06.226  1043  1043 D CarrierSvcBindHelper: onPackageModified: com.zvisionclub.silkhop
+11-30 17:58:06.302  1043  1363 D ImsResolver: maybeAddedImsService, packageName: com.zvisionclub.silkhop
+11-30 17:58:06.948  1549  1549 I AiAiEcho: AppFetcherImpl onPackageChanged com.zvisionclub.silkhop.
+11-30 17:58:06.948  1549  2678 I AiAiEcho: AppIndexer Package:[com.zvisionclub.silkhop] UserProfile:[0] Enabled:[true].
+11-30 17:58:06.948  1549  2678 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.zvisionclub.silkhop], userId:[0], reason:[package is updated.].
+11-30 17:58:07.547  3177  3931 D ProfileInstaller: Installing profile for com.zvisionclub.silkhop
+11-30 17:58:13.319   521  1780 I AppsFilter: interaction: PackageSetting{c37cb4 com.zvisionclub.silkhop/10192} -> PackageSetting{175d1c4 com.google.android.settings.intelligence/10118} BLOCKED
+11-30 17:58:13.319   521  1881 I AppsFilter: interaction: PackageSetting{c37cb4 com.zvisionclub.silkhop/10192} -> PackageSetting{6ac38ad com.google.android.settings.intelligence/10118} BLOCKED
+11-30 17:58:13.493  3177  3177 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@com.zvisionclub.silkhop>
+11-30 17:58:15.022   521   574 I AppsFilter: interaction: PackageSetting{c37cb4 com.zvisionclub.silkhop/10192} -> PackageSetting{d9f011f com.google.android.googlequicksearchbox/10132} BLOCKED
+11-30 17:58:15.023   521   574 I AppsFilter: interaction: PackageSetting{c37cb4 com.zvisionclub.silkhop/10192} -> PackageSetting{c051c6c com.google.android.devicelockcontroller/10177} BLOCKED
+11-30 17:58:15.023   521   574 I AppsFilter: interaction: PackageSetting{c37cb4 com.zvisionclub.silkhop/10192} -> PackageSetting{45e3235 com.google.android.rkpdapp/10173} BLOCKED
+11-30 17:58:15.023   521   574 I AppsFilter: interaction: PackageSetting{c37cb4 com.zvisionclub.silkhop/10192} -> PackageSetting{bd6d1da com.google.android.projection.gearhead/10123} BLOCKED
+11-30 17:58:17.110  1677  2766 I BlockstoreStorage: Clearing Blockstore Data for package com.zvisionclub.silkhop [CONTEXT service_id=258 ]
+11-30 17:58:25.095   521   574 I AppsFilter: interaction: PackageSetting{c37cb4 com.zvisionclub.silkhop/10192} -> PackageSetting{ed1302 com.google.android.settings.intelligence/10118} BLOCKED
+11-30 17:58:37.641   521   574 I AppsFilter: interaction: PackageSetting{c37cb4 com.zvisionclub.silkhop/10192} -> PackageSetting{70ee8c8 com.google.android.as/10126} BLOCKED
+11-30 17:58:37.641   521   574 I AppsFilter: interaction: PackageSetting{c37cb4 com.zvisionclub.silkhop/10192} -> PackageSetting{ef63d61 com.google.android.contacts/10155} BLOCKED
+11-30 17:58:44.202   521   574 I AppsFilter: interaction: PackageSetting{c37cb4 com.zvisionclub.silkhop/10192} -> PackageSetting{4a05b3a com.google.android.contacts/10155} BLOCKED
+11-30 17:58:44.325  1486  1486 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.zvisionclub.silkhop fieldId=0 fieldName=null extras=null}, false)
+11-30 17:58:48.245   521   574 I AppsFilter: interaction: PackageSetting{c37cb4 com.zvisionclub.silkhop/10192} -> PackageSetting{d8623a7 com.google.android.googlequicksearchbox/10132} BLOCKED
+11-30 17:58:48.246   521   574 I AppsFilter: interaction: PackageSetting{c37cb4 com.zvisionclub.silkhop/10192} -> PackageSetting{b244054 com.google.android.gm/10142} BLOCKED
+11-30 17:58:51.927   521   574 I AppsFilter: interaction: PackageSetting{c37cb4 com.zvisionclub.silkhop/10192} -> PackageSetting{3ed1862 com.google.android.youtube/10139} BLOCKED
+11-30 17:58:51.927   521   574 I AppsFilter: interaction: PackageSetting{c37cb4 com.zvisionclub.silkhop/10192} -> PackageSetting{fda14ad com.google.android.apps.maps/10154} BLOCKED
+11-30 17:58:53.303   521  1987 I AppsFilter: interaction: PackageSetting{c37cb4 com.zvisionclub.silkhop/10192} -> PackageSetting{6753141 com.google.android.settings.intelligence/10118} BLOCKED
