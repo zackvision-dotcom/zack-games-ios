@@ -19,6 +19,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--zv-text,-apple-syst
 .grille{position:relative}.grille.fin::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,233,168,.8) 50%,transparent 70%);transform:translateX(-110%);will-change:transform;animation:balaye 1s ease-out forwards}
 @keyframes balaye{to{transform:translateX(110%)}}
 body.sombre .grille.fin::after{background:linear-gradient(115deg,transparent 30%,rgba(143,193,165,.45) 50%,transparent 70%)}
+.zonefx{position:absolute;z-index:2;pointer-events:none;background:rgba(255,226,140,.6);opacity:0;will-change:opacity;animation:zonefx .75s ease-out forwards}@keyframes zonefx{30%{opacity:1}100%{opacity:0}}body.sombre .zonefx{background:rgba(143,193,165,.35)}
 .case.vague{animation:vague .7s ease-out both}
 @keyframes vague{0%{background:var(--sel)}35%{background:#ffe9a8;transform:scale(1.06)}100%{background:transparent;transform:none}}
 body.sombre .case.vague{animation-name:vagueS}@keyframes vagueS{35%{background:#4a5e3a;transform:scale(1.06)}100%{transform:none}}
@@ -854,14 +855,18 @@ function saisir(n) {
 }
 function completes(i) { // ligne, colonne et bloc de la case i terminés juste
   var g = [], ok = function (f) { for (var k = 0; k < 81; k++) if (f(k) && P.val[k] !== P.sol[k]) return false; return true; };
-  if (ok(function (k) { return LIG[k] === LIG[i]; })) g.push(function (k) { return LIG[k] === LIG[i]; });
-  if (ok(function (k) { return COL[k] === COL[i]; })) g.push(function (k) { return COL[k] === COL[i]; });
-  if (ok(function (k) { return BLO[k] === BLO[i]; })) g.push(function (k) { return BLO[k] === BLO[i]; });
+  if (ok(function (k) { return LIG[k] === LIG[i]; })) g.push({ kind: "l" });
+  if (ok(function (k) { return COL[k] === COL[i]; })) g.push({ kind: "c" });
+  if (ok(function (k) { return BLO[k] === BLO[i]; })) g.push({ kind: "b" });
   return g; }
 function vague(i, groupes) { // vague de lumière depuis la case jouée
   ZVK.sfx("line", { vol: .5 }); ZVK.haptic("medium");
-  setTimeout(function () { APP.querySelectorAll(".case").forEach(function (c, k) { if (!groupes.some(function (f) { return f(k); })) return;
-    var d = Math.abs(LIG[k] - LIG[i]) + Math.abs(COL[k] - COL[i]); c.style.animationDelay = (d * 45) + "ms"; c.classList.remove("vague"); void c.offsetWidth; c.classList.add("vague"); setTimeout(function () { c.classList.remove("vague"); c.style.animationDelay = ""; }, 800 + d * 45); }); }, 0); }
+  var gr = APP.querySelector(".grille"); if (!gr) return; var u = 100 / 9;   // un seul calque par zone, animé en opacité (compositeur)
+  groupes.forEach(function (g) { var z = document.createElement("i"), st;
+    if (g.kind === "l") st = "left:0;width:100%;top:" + (LIG[i] * u) + "%;height:" + u + "%";
+    else if (g.kind === "c") st = "top:0;height:100%;left:" + (COL[i] * u) + "%;width:" + u + "%";
+    else st = "left:" + ((BLO[i] % 3) * 3 * u) + "%;top:" + (Math.floor(BLO[i] / 3) * 3 * u) + "%;width:" + (3 * u) + "%;height:" + (3 * u) + "%";
+    z.className = "zonefx"; z.style.cssText = st; gr.appendChild(z); setTimeout(function () { z.remove(); }, 800); }); }
 function annuler() { ZVK.sfx("undo", { vol: .5 }); var h = histo.pop(); if (!h) return; P.val[h.i] = h.v; P.notes[h.i] = h.n; sel = h.i; sauver(); dessiner(); }
 function indice() {
   if (S.indices <= 0) {
@@ -878,7 +883,7 @@ function verifierFin() {
   if (P.val.some(function (v, i) { return v !== P.sol[i]; })) return;
   arreter();
   var k = P.niveau; S.stats.fini[k]++; var record = !!S.stats.meilleur[k] && P.temps < S.stats.meilleur[k]; if (!S.stats.meilleur[k] || P.temps < S.stats.meilleur[k]) S.stats.meilleur[k] = P.temps;
-  var image = imageGrille(P);
+  var fini = P;
   var gr = APP.querySelector(".grille"); if (gr) gr.classList.add("fin"); ZVK.sfx("line");
   if (P.defi) S.defis[P.defi] = P.temps;
   var proposerRappel = !!P.defi && !S.rappel && !S.rappelDemande;
@@ -886,7 +891,7 @@ function verifierFin() {
   var sombre = !!S.reg.sombre, etoiles = err === 0 ? 3 : err <= 2 ? 2 : 1, stats = [{ label: T.temps, value: fmt(t) }, { label: T.erreurs, value: err }];
   if (defi) stats.push({ label: T.serie, value: serieDefi() + T.jours });
   setTimeout(function () {
-    ZVK.victory({ title: T.bravo, subtitle: record ? T.record : T.niveaux[niv], stars: etoiles, big: record || defi, image: image,
+    ZVK.victory({ title: T.bravo, subtitle: record ? T.record : T.niveaux[niv], stars: etoiles, big: record || defi, image: imageGrille(fini),
       theme: sombre ? { card: "#1d2924", fg: "#e6efe9", accent: "#8fc1a5" } : { card: "#fffdf8", fg: "#2f3a35", accent: "#6f9a83" }, stats: stats,
       buttons: [{ label: T.rejouer, primary: true, action: function () { interstitiel().then(function () { lancer(niv, false); }); } }, { label: T.menu, action: function () { interstitiel().then(function () { accueil(); if (proposerRappel) demanderRappel(); }); } }] });
   }, 1200);
