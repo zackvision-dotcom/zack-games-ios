@@ -1,0 +1,80 @@
+11-30 18:03:29.064   521  1710 I AppsFilter: interaction: PackageSetting{4648482 com.zvisionclub.circuitcaper/10192} -> PackageSetting{1df6fbe com.android.internal.emulation.pixel_fold/10006} BLOCKED
+11-30 18:03:29.064   521  1710 I AppsFilter: interaction: PackageSetting{4648482 com.zvisionclub.circuitcaper/10192} -> PackageSetting{b22a81f com.android.bookmarkprovider/10115} BLOCKED
+11-30 18:03:29.064   521  1710 I AppsFilter: interaction: PackageSetting{4648482 com.zvisionclub.circuitcaper/10192} -> PackageSetting{3f5376c com.google.android.overlay.pixelconfigcommon/10014} BLOCKED
+11-30 18:03:29.064   521  1710 I AppsFilter: interaction: PackageSetting{4648482 com.zvisionclub.circuitcaper/10192} -> PackageSetting{fd3b135 com.android.systemui.accessibility.accessibilitymenu.auto_generated_rro_product__/10050} BLOCKED
+11-30 18:03:29.064   521  1710 I AppsFilter: interaction: PackageSetting{4648482 com.zvisionclub.circuitcaper/10192} -> PackageSetting{11ec9ca com.android.systemui.emulation.pixel_3a/10013} BLOCKED
+11-30 18:03:29.064   521  1710 I AppsFilter: interaction: PackageSetting{4648482 com.zvisionclub.circuitcaper/10192} -> PackageSetting{7d3a73b com.android.systemui.emulation.pixel_4a/10000} BLOCKED
+11-30 18:03:29.064   521  1710 I AppsFilter: interaction: PackageSetting{4648482 com.zvisionclub.circuitcaper/10192} -> PackageSetting{4b45e58 com.android.systemui.emulation.pixel_6a/10042} BLOCKED
+11-30 18:03:29.064   521  1710 I AppsFilter: interaction: PackageSetting{4648482 com.zvisionclub.circuitcaper/10192} -> PackageSetting{59b2bb1 com.android.systemui.emulation.pixel_7a/10017} BLOCKED
+11-30 18:03:29.064   521  1710 I AppsFilter: interaction: PackageSetting{4648482 com.zvisionclub.circuitcaper/10192} -> PackageSetting{647b896 com.google.android.settings.intelligence/10118} BLOCKED
+11-30 18:03:29.064   521  1710 I AppsFilter: interaction: PackageSetting{4648482 com.zvisionclub.circuitcaper/10192} -> PackageSetting{fc46d60 com.google.android.projection.gearhead/10123} BLOCKED
+11-30 18:03:29.064   521  1710 I AppsFilter: interaction: PackageSetting{4648482 com.zvisionclub.circuitcaper/10192} -> PackageSetting{cb7c17 com.google.android.uwb.resources/10182} BLOCKED
+11-30 18:03:29.064   521  1710 I AppsFilter: interaction: PackageSetting{4648482 com.zvisionclub.circuitcaper/10192} -> PackageSetting{8360219 com.android.cts.ctsshim/10184} BLOCKED
+11-30 18:03:29.064   521  1710 I AppsFilter: interaction: PackageSetting{4648482 com.zvisionclub.circuitcaper/10192} -> PackageSetting{73d0804 com.google.android.wifi.resources/10185} BLOCKED
+11-30 18:03:29.064   521  1710 I AppsFilter: interaction: PackageSetting{4648482 com.zvisionclub.circuitcaper/10192} -> PackageSetting{485d1ed com.google.android.wifi.dialog/10186} BLOCKED
+11-30 18:03:29.064   521  1710 I AppsFilter: interaction: PackageSetting{4648482 com.zvisionclub.circuitcaper/10192} -> PackageSetting{d3ec822 com.google.android.apps.wallpaper/10161} BLOCKED
+11-30 18:03:29.064   521  1710 I AppsFilter: interaction: PackageSetting{4648482 com.zvisionclub.circuitcaper/10192} -> PackageSetting{101c2b3 com.google.android.odad/10121} BLOCKED
+11-30 18:03:29.064   521  1710 I AppsFilter: interaction: PackageSetting{4648482 com.zvisionclub.circuitcaper/10192} -> PackageSetting{84a070 com.android.settings.auto_generated_rro_product__/10028} BLOCKED
+11-30 18:03:29.064   521  1710 I AppsFilter: interaction: PackageSetting{4648482 com.zvisionclub.circuitcaper/10192} -> PackageSetting{7fa9fe9 com.android.internal.systemui.navbar.gestural/10051} BLOCKED
+11-30 18:03:29.064   521  1710 I AppsFilter: interaction: PackageSetting{4648482 com.zvisionclub.circuitcaper/10192} -> PackageSetting{12d060b com.google.android.apps.youtube.music/10156} BLOCKED
+11-30 18:03:29.064   521  1710 I AppsFilter: interaction: PackageSetting{4648482 com.zvisionclub.circuitcaper/10192} -> PackageSetting{9a5446e com.android.bluetoothmidiservice/10108} BLOCKED
+11-30 18:03:29.064   521  1710 I AppsFilter: interaction: PackageSetting{4648482 com.zvisionclub.circuitcaper/10192} -> PackageSetting{14bd70f com.android.storagemanager.auto_generated_rro_product__/10026} BLOCKED
+11-30 18:03:29.064   521  1710 I AppsFilter: interaction: PackageSetting{4648482 com.zvisionclub.circuitcaper/10192} -> PackageSetting{f851ce8 com.google.android.cellbroadcastreceiver/10172} BLOCKED
+11-30 18:03:29.064   521  1710 I AppsFilter: interaction: PackageSetting{4648482 com.zvisionclub.circuitcaper/10192} -> PackageSetting{d6b539c com.android.phone.auto_generated_rro_product__/10061} BLOCKED
+11-30 18:03:29.064   521  1710 I AppsFilter: interaction: PackageSetting{4648482 com.zvisionclub.circuitcaper/10192} -> PackageSetting{d451a5 android.auto_generated_rro_product__/10069} BLOCKED
+11-30 18:03:29.064   521  1710 I AppsFilter: interaction: PackageSetting{4648482 com.zvisionclub.circuitcaper/10192} -> PackageSetting{5e5397a com.android.internal.systemui.navbar.gestural_narrow_back/10052} BLOCKED
+11-30 18:03:29.064   521  1710 I AppsFilter: interaction: PackageSetting{4648482 com.zvisionclub.circuitcaper/10192} -> PackageSetting{dec2f01 com.google.android.inputmethod.latin/10142} BLOCKED
+11-30 18:03:29.064   521  1710 I AppsFilter: interaction: PackageSetting{4648482 com.zvisionclub.circuitcaper/10192} -> PackageSetting{878d52b android.auto_generated_rro_vendor__/10075} BLOCKED
+11-30 18:03:29.064   521  1710 I AppsFilter: interaction: PackageSetting{4648482 com.zvisionclub.circuitcaper/10192} -> PackageSetting{6a80d88 com.google.android.apps.restore/10120} BLOCKED
+11-30 18:03:29.174  2992  3281 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.zvisionclub.circuitcaper/app_webview/variations_seed_new"
+11-30 18:03:29.174  2992  3281 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.zvisionclub.circuitcaper/app_webview/variations_seed"
+11-30 18:03:29.679   521   558 I ActivityManager: Start proc 3312:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.zvisionclub.circuitcaper/org.chromium.content.app.SandboxedProcessService0:0}
+11-30 18:03:30.044  1048  1048 D CarrierSvcBindHelper: onPackageModified: com.zvisionclub.circuitcaper
+11-30 18:03:30.049  1048  1357 D ImsResolver: maybeAddedImsService, packageName: com.zvisionclub.circuitcaper
+11-30 18:03:30.539   521  2660 D ConnectivityService: requestNetwork for uid/pid:10192/2992 activeRequest: null callbackRequest: 86 [NetworkRequest [ REQUEST id=87, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.circuitcaper UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+11-30 18:03:30.542   521   762 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=87, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.circuitcaper UnderlyingNetworks: Null] ]
+11-30 18:03:30.542   521   762 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=87, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.circuitcaper UnderlyingNetworks: Null] ]
+11-30 18:03:30.542   521   762 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=87, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.circuitcaper UnderlyingNetworks: Null] ]
+11-30 18:03:30.543   521   762 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=87, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.circuitcaper UnderlyingNetworks: Null] ]
+11-30 18:03:31.099   521  1123 D CoreBackPreview: Window{5af6065 u0 com.zvisionclub.circuitcaper/com.zvisionclub.shell.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@8b1cc2d, mPriority=0, mIsAnimationCallback=false}
+11-30 18:03:31.352   521   544 W ziparchive: Unable to open '/data/app/~~mj2_Lkj9zVa4NoFtlywmsA==/com.zvisionclub.circuitcaper-PQ9uYbpIAxVCeh7245CPQw==/base.dm': No such file or directory
+11-30 18:03:31.409   521   544 I ActivityTaskManager: Displayed com.zvisionclub.circuitcaper/com.zvisionclub.shell.MainActivity for user 0: +5s437ms
+11-30 18:03:31.652   521  3205 D CoreBackPreview: Window{16b701c u0 Splash Screen com.zvisionclub.circuitcaper EXITING}: Setting back callback null
+11-30 18:03:31.654   521  3205 W InputManager-JNI: Input channel object '16b701c Splash Screen com.zvisionclub.circuitcaper (client)' was disposed without first being removed with the input manager!
+11-30 18:03:31.949   521  2672 I ImeTracker: com.zvisionclub.circuitcaper:cdf6e134: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+11-30 18:03:31.949   521  2672 I ImeTracker: com.zvisionclub.circuitcaper:cdf6e134: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-30 18:03:31.957  1541  1541 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.zvisionclub.circuitcaper fieldId=0 fieldName=null extras=null}, false)
+11-30 18:03:32.021  1602  1602 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.zvisionclub.circuitcaper], userId:[0], reason:[package is added.].
+11-30 18:03:32.184  2992  2992 V ActivityThread: getPackageInfo() caused update to cached ApplicationInfo for package com.zvisionclub.circuitcaper
+11-30 18:03:32.309  1602  1602 I AiAiEcho: AppFetcherImpl onPackageChanged com.zvisionclub.circuitcaper.
+11-30 18:03:32.309  1602  2494 I AiAiEcho: AppIndexer Package:[com.zvisionclub.circuitcaper] UserProfile:[0] Enabled:[true].
+11-30 18:03:32.309  1602  2494 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.zvisionclub.circuitcaper], userId:[0], reason:[package is updated.].
+11-30 18:03:34.767  1602  1602 I AiAiEcho: AppFetcherImpl onPackageChanged com.zvisionclub.circuitcaper.
+11-30 18:03:34.782  1602  2494 I AiAiEcho: AppIndexer Package:[com.zvisionclub.circuitcaper] UserProfile:[0] Enabled:[true].
+11-30 18:03:34.782  1602  2494 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.zvisionclub.circuitcaper], userId:[0], reason:[package is updated.].
+11-30 18:03:35.658   521  3057 I AppsFilter: interaction: PackageSetting{4648482 com.zvisionclub.circuitcaper/10192} -> PackageSetting{c4f802b com.google.android.gm/10140} BLOCKED
+11-30 18:03:36.231  1481  1525 I BlockstoreStorage: Clearing Blockstore Data for package com.zvisionclub.circuitcaper [CONTEXT service_id=258 ]
+11-30 18:03:36.796  2992  4034 D ProfileInstaller: Installing profile for com.zvisionclub.circuitcaper
+11-30 18:03:36.808   521  2721 I AppsFilter: interaction: PackageSetting{4648482 com.zvisionclub.circuitcaper/10192} -> PackageSetting{9072629 com.google.android.settings.intelligence/10118} BLOCKED
+11-30 18:03:36.832   521  1085 I AppsFilter: interaction: PackageSetting{4648482 com.zvisionclub.circuitcaper/10192} -> PackageSetting{be7d5d4 com.google.android.settings.intelligence/10118} BLOCKED
+11-30 18:03:39.073   521   580 I AppsFilter: interaction: PackageSetting{4648482 com.zvisionclub.circuitcaper/10192} -> PackageSetting{2c164cf com.google.android.googlequicksearchbox/10132} BLOCKED
+11-30 18:03:39.074   521   580 I AppsFilter: interaction: PackageSetting{4648482 com.zvisionclub.circuitcaper/10192} -> PackageSetting{292e5c com.android.camera2/10144} BLOCKED
+11-30 18:03:39.074   521   580 I AppsFilter: interaction: PackageSetting{4648482 com.zvisionclub.circuitcaper/10192} -> PackageSetting{4d0f565 com.google.android.devicelockcontroller/10174} BLOCKED
+11-30 18:03:39.074   521   580 I AppsFilter: interaction: PackageSetting{4648482 com.zvisionclub.circuitcaper/10192} -> PackageSetting{8db723a com.google.android.rkpdapp/10191} BLOCKED
+11-30 18:03:39.074   521   580 I AppsFilter: interaction: PackageSetting{4648482 com.zvisionclub.circuitcaper/10192} -> PackageSetting{5197eeb com.google.android.contacts/10153} BLOCKED
+11-30 18:03:39.074   521   580 I AppsFilter: interaction: PackageSetting{4648482 com.zvisionclub.circuitcaper/10192} -> PackageSetting{548d448 com.google.android.settings.intelligence/10118} BLOCKED
+11-30 18:03:39.074   521   580 I AppsFilter: interaction: PackageSetting{4648482 com.zvisionclub.circuitcaper/10192} -> PackageSetting{412519a com.google.android.projection.gearhead/10123} BLOCKED
+11-30 18:03:39.074   521   580 I AppsFilter: interaction: PackageSetting{4648482 com.zvisionclub.circuitcaper/10192} -> PackageSetting{86082e1 com.google.android.apps.youtube.music/10156} BLOCKED
+11-30 18:03:49.783   521   580 I AppsFilter: interaction: PackageSetting{4648482 com.zvisionclub.circuitcaper/10192} -> PackageSetting{72d8e5c com.google.android.youtube/10139} BLOCKED
+11-30 18:03:49.783   521   580 I AppsFilter: interaction: PackageSetting{4648482 com.zvisionclub.circuitcaper/10192} -> PackageSetting{6edd565 com.google.android.googlequicksearchbox/10132} BLOCKED
+11-30 18:03:49.783   521   580 I AppsFilter: interaction: PackageSetting{4648482 com.zvisionclub.circuitcaper/10192} -> PackageSetting{b66d23a com.google.android.as/10124} BLOCKED
+11-30 18:03:49.783   521   580 I AppsFilter: interaction: PackageSetting{4648482 com.zvisionclub.circuitcaper/10192} -> PackageSetting{bde6098 com.google.android.apps.maps/10155} BLOCKED
+11-30 18:03:49.783   521   580 I AppsFilter: interaction: PackageSetting{4648482 com.zvisionclub.circuitcaper/10192} -> PackageSetting{1b15eeb com.google.android.contacts/10153} BLOCKED
+11-30 18:03:56.539   521  1123 I AppsFilter: interaction: PackageSetting{4648482 com.zvisionclub.circuitcaper/10192} -> PackageSetting{67ceccc com.google.android.settings.intelligence/10118} BLOCKED
+11-30 18:04:02.363   521   580 I AppsFilter: interaction: PackageSetting{4648482 com.zvisionclub.circuitcaper/10192} -> PackageSetting{81a9107 com.google.android.as/10124} BLOCKED
+11-30 18:04:02.363   521   580 I AppsFilter: interaction: PackageSetting{4648482 com.zvisionclub.circuitcaper/10192} -> PackageSetting{dea1234 com.google.android.contacts/10153} BLOCKED
+11-30 18:04:12.571  1541  1541 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.zvisionclub.circuitcaper fieldId=0 fieldName=null extras=null}, false)
+11-30 18:04:13.068   521   580 I AppsFilter: interaction: PackageSetting{4648482 com.zvisionclub.circuitcaper/10192} -> PackageSetting{f6301db com.google.android.gm/10140} BLOCKED
+11-30 18:04:13.070   521   580 I AppsFilter: interaction: PackageSetting{4648482 com.zvisionclub.circuitcaper/10192} -> PackageSetting{21ab478 com.google.android.contacts/10153} BLOCKED
+11-30 18:04:15.133   521   580 I AppsFilter: interaction: PackageSetting{4648482 com.zvisionclub.circuitcaper/10192} -> PackageSetting{f8ef5f4 com.google.android.contacts/10153} BLOCKED
+11-30 18:04:25.842   521   580 I AppsFilter: interaction: PackageSetting{4648482 com.zvisionclub.circuitcaper/10192} -> PackageSetting{7193baa com.google.android.contacts/10153} BLOCKED
