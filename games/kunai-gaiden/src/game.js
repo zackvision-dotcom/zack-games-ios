@@ -945,7 +945,15 @@ window.KGAME = (() => {
 
   /* ================= drawing (called by the map inside its sorted pass) ================= */
   const wbank = {}, WBMAX = (navigator.deviceMemory && navigator.deviceMemory <= 4) || (window.matchMedia && matchMedia('(pointer:coarse)').matches) || (window.KTOUCH && KTOUCH.enabled) || /[?&](lowmem|touch=1)/.test(location.search) ? 40 : 96;
-  function wolfFrames(anim, yaw, T) { const cre = (T && T.cre) || {}, kind = (T && T.draw) || 'wolf', px = A.heroPx() * 120 / 185, k = (T ? T.name : '') + anim + yaw + px; if (!wbank[k]) { const ks = Object.keys(wbank); if (ks.length >= WBMAX) { let o = ks[0]; for (const q of ks) if (wbank[q].t < wbank[o].t) o = q; delete wbank[o]; } wbank[k] = CREATURE.bake(kind, anim, { idle: 8, run: 10, attack: 8, hurt: 6 }[anim] || 8, px, yaw, cre, true); if (A.bakeK) wbank[k].s = A.bakeK(); } const ws = wbank[k]; ws.t = performance.now(); if (ws.fill && ws.t - wFillT > 24 && ws.fill()) wFillT = performance.now(); return ws; }
+  // wolves: 45 deg steps and mirrors like the people (5 directions drawn); the map's context draws {_flip} stand-ins flipped
+  const WFLIP = new WeakMap(), wflip = c => { let o = WFLIP.get(c); if (!o) { o = { _flip: c, width: c.width, height: c.height }; WFLIP.set(c, o); } return o; }, WMIR = {};
+  function wolfFrames(anim, yaw, T) { yaw = ((Math.round((+yaw || 0) / 45) * 45) % 360 + 360) % 360; if (yaw <= 180) return wolfRaw(anim, yaw, T);
+    const m = wolfRaw(anim, 360 - yaw, T), mk = (T ? T.name : '') + anim + yaw; let w = WMIR[mk]; if (!w || w.src !== m) { w = WMIR[mk] = new Proxy(m, { get(t, pr) { if (pr === 'src') return m; if (typeof pr === 'string' && pr.length < 4 && pr >= '0' && pr <= '9') { const f = t[pr]; return f ? wflip(f) : f; } return t[pr]; } }); } return w; }
+  function warmCreatures(ms) { // fill every wolf pose of the enemies around, in slices of ms (preparation screen); true while work remains
+    const t0 = performance.now(), types = []; for (const e of enemies) { const T = e.T; if (T && ((T.base || e.type) === 'wolf') && !types.includes(T)) types.push(T); }
+    for (const T of types) for (const an of ['idle', 'run', 'attack', 'hurt']) for (let y = 0; y <= 180; y += 45) { const set = wolfRaw(an, y, T); while (set.fill && set.fill()) if (performance.now() - t0 > ms) return true; }
+    return false; }
+  function wolfRaw(anim, yaw, T) { const cre = (T && T.cre) || {}, kind = (T && T.draw) || 'wolf', px = A.heroPx() * 120 / 185, k = (T ? T.name : '') + anim + yaw + px; if (!wbank[k]) { const ks = Object.keys(wbank); if (ks.length >= WBMAX) { let o = ks[0]; for (const q of ks) if (wbank[q].t < wbank[o].t) o = q; delete wbank[o]; } wbank[k] = CREATURE.bake(kind, anim, { idle: 8, run: 10, attack: 8, hurt: 6 }[anim] || 8, px, yaw, cre, true); if (A.bakeK) wbank[k].s = A.bakeK(); } const ws = wbank[k]; ws.t = performance.now(); if (ws.fill && ws.t - wFillT > 24 && ws.fill()) wFillT = performance.now(); return ws; }
   let wFillT = 0;
   function sortItems(Ls, vis) { for (const e of enemies) if (!e.dead && !e.pvp && vis(e.x, e.y)) Ls.push({ y: e.y, game: e, kind: 'enemy' });
     for (const n of NPCS) if (vis(n.x, n.y)) Ls.push({ y: n.y, game: n, kind: 'qnpc' });
@@ -1167,5 +1175,5 @@ window.KGAME = (() => {
   Object.assign(EXT, { netApi: NETAPI, Q, DLG, ETYPE, enemies, NPCS, S: () => S, qStep, kill, startQuest, finishQuest, spawn, toast, gainXp, refresh, save, sfx, fx, region: () => A.region, hero: () => A.hero,
     free: (x, y, r) => { for (let a = 0; a < 6; a += .7) if (A.blocked(x + Math.cos(a) * r, y + Math.sin(a) * r)) return false; return !A.blocked(x, y); },
     end: html => setTimeout(() => { openPanel('quests'); $('#k-panel .scr').insertAdjacentHTML('afterbegin', html); }, 400) });
-  return { ext: EXT, travel, intro, init, onReady, update, sortItems, timeScale, setPrompt, say, openChest, speedMul, pickAt, slashOn, slashWants, tap, slashStart, slashMove, slashEnd, drawItem, drawOverlay, miniMarks, blockInput, canWaterWalk, drainCk, inCombat, sinkHint, isStarted: () => started, dbg: () => ({ enemies, NPCS, S, Q, openPanel, closePanel, openDlg, closeDlg, toast }) };
+  return { warmCreatures, ext: EXT, travel, intro, init, onReady, update, sortItems, timeScale, setPrompt, say, openChest, speedMul, pickAt, slashOn, slashWants, tap, slashStart, slashMove, slashEnd, drawItem, drawOverlay, miniMarks, blockInput, canWaterWalk, drainCk, inCombat, sinkHint, isStarted: () => started, dbg: () => ({ enemies, NPCS, S, Q, openPanel, closePanel, openDlg, closeDlg, toast }) };
 })();

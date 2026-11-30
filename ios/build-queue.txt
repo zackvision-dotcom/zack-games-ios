@@ -3,3 +3,4 @@ KunaiGaiden ADS_TEST=0
 # Kunai: iPhone hitches fix 30/11 — poses drawn in a Worker (OffscreenCanvas), 45 deg yaws + mirrors, 60 MB pose cache, no ctx.filter/shadowBlur in loops, hidden perf counter (5 taps on the top strip)
 # 30/11 ~18h: + "Préparation du village" screen (max 6 s) so the fight poses are ready before the player moves; in-game warm-up one pose at a time
 # 30/11 ~13h20: phones use lighter pose sets (about half the frames), prep screen up to 9 s, in-game warm-up only after 1.5 s without input
+# 30/11 ~13h40: wolves prepared on the preparation screen (45 deg + mirrors), in-game warm-up after 3 s idle
