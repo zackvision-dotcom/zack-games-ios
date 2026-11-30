@@ -183,10 +183,10 @@
  },
  "compteurpoints": {
   "en-US": {
-   "subtitle": "Belote, Tarot, Dice & Rummy",
-   "promotionalText": "Keep the score of your card and dice nights: big keypad, automatic totals, score chart and a winner at the end.",
+   "subtitle": "French card & dice scores",
+   "promotionalText": "French interface for now. Keep the score of Belote, Tarot, dice and rummy nights: big keypad, automatic totals, chart and winner.",
    "keywords": "score,keeper,scorecard,belote,tarot,yahtzee,dice,rummy,cards,points,counter,game night,tally",
-   "description": "Score Keeper turns your phone into the scorekeeper of the table, for the classic French card games and dice games.\n\n- Belote: 2 teams, 162 points per deal, belote-rebelote, capot, \"dedans\" and ties carried to the next deal.\n- Tarot: 3 to 5 players, official scoring (bids, oudlers, petit au bout, handful, slam).\n- Dice: a full score sheet with upper bonus.\n- Rummy: penalty points and the limit you choose.\n\nEnter each round on a big keypad: the other side is computed for you. Totals, a score chart round after round, undo of the last round, a crown on the leader and a winner screen with a rematch button.\nYour players are remembered for the next games and the scoring rules are included.\n\nWorks offline, no account. The app is in French. Ads between games only; \"No ads\" option in Settings."
+   "description": "French interface only for now — English coming soon.\n\nScore Keeper turns your phone into the scorekeeper of the table, for the classic French card games and dice games.\n\n- Belote: 2 teams, 162 points per deal, belote-rebelote, capot, \"dedans\" and ties carried to the next deal.\n- Tarot: 3 to 5 players, official scoring (bids, oudlers, petit au bout, handful, slam).\n- Dice: a full score sheet with upper bonus.\n- Rummy: penalty points and the limit you choose.\n\nEnter each round on a big keypad: the other side is computed for you. Totals, a score chart round after round, undo of the last round, a crown on the leader and a winner screen with a rematch button.\nYour players are remembered for the next games and the scoring rules are included.\n\nWorks offline, no account. Ads between games only; \"No ads\" option in Settings."
   }
  }
 }
