@@ -1,5 +1,3 @@
 # one game per line (project.yml target), optionally "Game ADS_TEST=0" for a release build: pushing this file builds and uploads to TestFlight
-Logimages ADS_TEST=0
-Solitaire ADS_TEST=0
-# Logimages 1.1 (Expert OK 18/20 + tester conditions met) and Solitaire 1.1 + clearFx on screen changes
-# 30/11 ~14h30: per-frame cost: cloud sprite, cached labels, lighter tufts on phones, prep in 10 ms slices + CSS bar, perf counter shows JS time
+MotsMeles ADS_TEST=0
+# Mots Meles 1.1 (Expert OK 17/20 + tester checks at 320/360 px)
