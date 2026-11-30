@@ -1,8 +1,15 @@
-BUILD motsmeles v1048 VALID internal=None uploaded=2026-11-30T07:00
-BUILD motsmeles v1045 VALID internal=IN_BETA_TESTING uploaded=2026-11-30T05:49
-BUILD logimages v1048 VALID internal=IN_BETA_TESTING uploaded=2026-11-30T06:57
-BUILD logimages v1045 VALID internal=IN_BETA_TESTING uploaded=2026-11-30T05:45
-BUILD sudokuzen v1047 VALID internal=IN_BETA_TESTING uploaded=2026-11-30T06:33
-BUILD sudokuzen v1045 VALID internal=IN_BETA_TESTING uploaded=2026-11-30T05:59
-BUILD compteurpoints v1048 VALID internal=None uploaded=2026-11-30T07:01
-BUILD compteurpoints v1045 VALID internal=IN_BETA_TESTING uploaded=2026-11-30T05:55
+SETBUILD motsmeles version 1.0 PREPARE_FOR_SUBMISSION -> build 1048 VALID
+  notes 1081 chars, UMP/ATT sentence: True | attachments []
+  appInfo PREPARE_FOR_SUBMISSION lootBox False advertising True
+  privacy fr-FR https://zackvision.fr/jeux/confidentialite/
+  privacy en-US https://zackvision.fr/jeux/confidentialite/
+SETBUILD logimages version 1.0 PREPARE_FOR_SUBMISSION -> build 1048 VALID
+  notes 1145 chars, UMP/ATT sentence: True | attachments []
+  appInfo PREPARE_FOR_SUBMISSION lootBox False advertising True
+  privacy en-US https://zackvision.fr/jeux/confidentialite/
+  privacy fr-FR https://zackvision.fr/jeux/confidentialite/
+SETBUILD compteurpoints version 1.0 PREPARE_FOR_SUBMISSION -> build 1048 VALID
+  notes 1166 chars, UMP/ATT sentence: True | attachments []
+  appInfo PREPARE_FOR_SUBMISSION lootBox False advertising True
+  privacy fr-FR https://zackvision.fr/jeux/confidentialite/
+  privacy en-US https://zackvision.fr/jeux/confidentialite/
