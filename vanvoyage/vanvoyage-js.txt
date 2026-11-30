@@ -1,0 +1,80 @@
+11-30 18:03:30.349   518  2766 I AppsFilter: interaction: PackageSetting{a543c12 com.zvisionclub.vanvoyage/10192} -> PackageSetting{2210ceb com.android.internal.emulation.pixel_4_xl/10047} BLOCKED
+11-30 18:03:30.349   518  2766 I AppsFilter: interaction: PackageSetting{a543c12 com.zvisionclub.vanvoyage/10192} -> PackageSetting{2c44a48 com.android.internal.emulation.pixel_fold/10006} BLOCKED
+11-30 18:03:30.349   518  2766 I AppsFilter: interaction: PackageSetting{a543c12 com.zvisionclub.vanvoyage/10192} -> PackageSetting{7e5c0e1 com.android.bookmarkprovider/10114} BLOCKED
+11-30 18:03:30.349   518  2766 I AppsFilter: interaction: PackageSetting{a543c12 com.zvisionclub.vanvoyage/10192} -> PackageSetting{c9dde06 com.google.android.overlay.pixelconfigcommon/10014} BLOCKED
+11-30 18:03:30.349   518  2766 I AppsFilter: interaction: PackageSetting{a543c12 com.zvisionclub.vanvoyage/10192} -> PackageSetting{7818cc7 com.android.systemui.accessibility.accessibilitymenu.auto_generated_rro_product__/10050} BLOCKED
+11-30 18:03:30.349   518  2766 I AppsFilter: interaction: PackageSetting{a543c12 com.zvisionclub.vanvoyage/10192} -> PackageSetting{3f7c2f4 com.android.systemui.emulation.pixel_3a/10013} BLOCKED
+11-30 18:03:30.349   518  2766 I AppsFilter: interaction: PackageSetting{a543c12 com.zvisionclub.vanvoyage/10192} -> PackageSetting{a9c8a1d com.android.systemui.emulation.pixel_4a/10000} BLOCKED
+11-30 18:03:30.349   518  2766 I AppsFilter: interaction: PackageSetting{a543c12 com.zvisionclub.vanvoyage/10192} -> PackageSetting{629d492 com.android.systemui.emulation.pixel_6a/10042} BLOCKED
+11-30 18:03:30.349   518  2766 I AppsFilter: interaction: PackageSetting{a543c12 com.zvisionclub.vanvoyage/10192} -> PackageSetting{9802e63 com.android.systemui.emulation.pixel_7a/10017} BLOCKED
+11-30 18:03:30.349   518  2766 I AppsFilter: interaction: PackageSetting{a543c12 com.zvisionclub.vanvoyage/10192} -> PackageSetting{d481a60 com.google.android.settings.intelligence/10118} BLOCKED
+11-30 18:03:30.349   518  2766 I AppsFilter: interaction: PackageSetting{a543c12 com.zvisionclub.vanvoyage/10192} -> PackageSetting{b093399 com.google.android.projection.gearhead/10123} BLOCKED
+11-30 18:03:30.349   518  2766 I AppsFilter: interaction: PackageSetting{a543c12 com.zvisionclub.vanvoyage/10192} -> PackageSetting{5fcab19 com.google.android.uwb.resources/10185} BLOCKED
+11-30 18:03:30.349   518  2766 I AppsFilter: interaction: PackageSetting{a543c12 com.zvisionclub.vanvoyage/10192} -> PackageSetting{1f9c65e com.android.cts.ctsshim/10173} BLOCKED
+11-30 18:03:30.349   518  2766 I AppsFilter: interaction: PackageSetting{a543c12 com.zvisionclub.vanvoyage/10192} -> PackageSetting{70ca7de com.google.android.wifi.resources/10180} BLOCKED
+11-30 18:03:30.349   518  2766 I AppsFilter: interaction: PackageSetting{a543c12 com.zvisionclub.vanvoyage/10192} -> PackageSetting{f3d4dbf com.google.android.wifi.dialog/10181} BLOCKED
+11-30 18:03:30.349   518  2766 I AppsFilter: interaction: PackageSetting{a543c12 com.zvisionclub.vanvoyage/10192} -> PackageSetting{b847c8c com.google.android.apps.wallpaper/10161} BLOCKED
+11-30 18:03:30.349   518  2766 I AppsFilter: interaction: PackageSetting{a543c12 com.zvisionclub.vanvoyage/10192} -> PackageSetting{5a3dfd5 com.google.android.odad/10121} BLOCKED
+11-30 18:03:30.349   518  2766 I AppsFilter: interaction: PackageSetting{a543c12 com.zvisionclub.vanvoyage/10192} -> PackageSetting{8b763ea com.android.settings.auto_generated_rro_product__/10028} BLOCKED
+11-30 18:03:30.349   518  2766 I AppsFilter: interaction: PackageSetting{a543c12 com.zvisionclub.vanvoyage/10192} -> PackageSetting{78306db com.android.internal.systemui.navbar.gestural/10051} BLOCKED
+11-30 18:03:30.349   518  2766 I AppsFilter: interaction: PackageSetting{a543c12 com.zvisionclub.vanvoyage/10192} -> PackageSetting{bd73b6a com.google.android.apps.youtube.music/10156} BLOCKED
+11-30 18:03:30.349   518  2766 I AppsFilter: interaction: PackageSetting{a543c12 com.zvisionclub.vanvoyage/10192} -> PackageSetting{742d578 com.android.bluetoothmidiservice/10107} BLOCKED
+11-30 18:03:30.349   518  2766 I AppsFilter: interaction: PackageSetting{a543c12 com.zvisionclub.vanvoyage/10192} -> PackageSetting{74fa451 com.android.storagemanager.auto_generated_rro_product__/10026} BLOCKED
+11-30 18:03:30.349   518  2766 I AppsFilter: interaction: PackageSetting{a543c12 com.zvisionclub.vanvoyage/10192} -> PackageSetting{cbac85b com.google.android.cellbroadcastreceiver/10191} BLOCKED
+11-30 18:03:30.349   518  2766 I AppsFilter: interaction: PackageSetting{a543c12 com.zvisionclub.vanvoyage/10192} -> PackageSetting{89fd4b6 com.android.phone.auto_generated_rro_product__/10061} BLOCKED
+11-30 18:03:30.349   518  2766 I AppsFilter: interaction: PackageSetting{a543c12 com.zvisionclub.vanvoyage/10192} -> PackageSetting{9a135b7 android.auto_generated_rro_product__/10069} BLOCKED
+11-30 18:03:30.349   518  2766 I AppsFilter: interaction: PackageSetting{a543c12 com.zvisionclub.vanvoyage/10192} -> PackageSetting{a8bd124 com.android.internal.systemui.navbar.gestural_narrow_back/10052} BLOCKED
+11-30 18:03:30.349   518  2766 I AppsFilter: interaction: PackageSetting{a543c12 com.zvisionclub.vanvoyage/10192} -> PackageSetting{5f538f8 com.google.android.inputmethod.latin/10142} BLOCKED
+11-30 18:03:30.349   518  2766 I AppsFilter: interaction: PackageSetting{a543c12 com.zvisionclub.vanvoyage/10192} -> PackageSetting{d19348d android.auto_generated_rro_vendor__/10075} BLOCKED
+11-30 18:03:30.349   518  2766 I AppsFilter: interaction: PackageSetting{a543c12 com.zvisionclub.vanvoyage/10192} -> PackageSetting{3cc8642 com.google.android.apps.restore/10120} BLOCKED
+11-30 18:03:30.428  3075  3256 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.zvisionclub.vanvoyage/app_webview/variations_seed_new"
+11-30 18:03:30.428  3075  3256 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.zvisionclub.vanvoyage/app_webview/variations_seed"
+11-30 18:03:30.637   837   837 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: com.zvisionclub.vanvoyage, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+11-30 18:03:30.754  1046  1046 D CarrierSvcBindHelper: onPackageModified: com.zvisionclub.vanvoyage
+11-30 18:03:31.164  1046  1327 D ImsResolver: maybeAddedImsService, packageName: com.zvisionclub.vanvoyage
+11-30 18:03:31.173   518   550 I ActivityManager: Start proc 3317:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.zvisionclub.vanvoyage/org.chromium.content.app.SandboxedProcessService0:0}
+11-30 18:03:31.663  1593  1593 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.zvisionclub.vanvoyage], userId:[0], reason:[package is added.].
+11-30 18:03:31.826  1046  1046 D CarrierSvcBindHelper: onPackageModified: com.zvisionclub.vanvoyage
+11-30 18:03:31.830  1046  1327 D ImsResolver: maybeAddedImsService, packageName: com.zvisionclub.vanvoyage
+11-30 18:03:32.352   518  2768 D ConnectivityService: requestNetwork for uid/pid:10192/3075 activeRequest: null callbackRequest: 84 [NetworkRequest [ REQUEST id=85, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.vanvoyage UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+11-30 18:03:32.442   518   756 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=85, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.vanvoyage UnderlyingNetworks: Null] ]
+11-30 18:03:32.470   518   756 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=85, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.vanvoyage UnderlyingNetworks: Null] ]
+11-30 18:03:32.472   518   756 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=85, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.vanvoyage UnderlyingNetworks: Null] ]
+11-30 18:03:32.472   518   756 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=85, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.vanvoyage UnderlyingNetworks: Null] ]
+11-30 18:03:32.684  1593  1593 I AiAiEcho: AppFetcherImpl onPackageChanged com.zvisionclub.vanvoyage.
+11-30 18:03:32.685  1593  2792 I AiAiEcho: AppIndexer Package:[com.zvisionclub.vanvoyage] UserProfile:[0] Enabled:[true].
+11-30 18:03:32.685  1593  2792 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.zvisionclub.vanvoyage], userId:[0], reason:[package is updated.].
+11-30 18:03:33.460  1593  1593 I AiAiEcho: AppFetcherImpl onPackageChanged com.zvisionclub.vanvoyage.
+11-30 18:03:33.462  1593  2792 I AiAiEcho: AppIndexer Package:[com.zvisionclub.vanvoyage] UserProfile:[0] Enabled:[true].
+11-30 18:03:33.462  1593  2792 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.zvisionclub.vanvoyage], userId:[0], reason:[package is updated.].
+11-30 18:03:34.650   518  1997 D CoreBackPreview: Window{12fd432 u0 com.zvisionclub.vanvoyage/com.zvisionclub.shell.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@1344cfe, mPriority=0, mIsAnimationCallback=false}
+11-30 18:03:34.919   518   539 W ziparchive: Unable to open '/data/app/~~1D7PoEhOLymHRKVcrb3bDw==/com.zvisionclub.vanvoyage-CkfHR395mIXEENR8ls_RRA==/base.dm': No such file or directory
+11-30 18:03:34.943   518   539 I ActivityTaskManager: Displayed com.zvisionclub.vanvoyage/com.zvisionclub.shell.MainActivity for user 0: +6s350ms
+11-30 18:03:34.949  3075  3075 V ActivityThread: getPackageInfo() caused update to cached ApplicationInfo for package com.zvisionclub.vanvoyage
+11-30 18:03:35.001   518   535 W InputManager-JNI: Input channel object '529bdd4 Splash Screen com.zvisionclub.vanvoyage (client)' was disposed without first being removed with the input manager!
+11-30 18:03:35.253   518  2752 I ImeTracker: com.zvisionclub.vanvoyage:5d6d652: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+11-30 18:03:35.253   518  2752 I ImeTracker: com.zvisionclub.vanvoyage:5d6d652: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-30 18:03:35.305  1475  1475 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.zvisionclub.vanvoyage fieldId=0 fieldName=null extras=null}, false)
+11-30 18:03:38.812   518   906 I AppsFilter: interaction: PackageSetting{a543c12 com.zvisionclub.vanvoyage/10192} -> PackageSetting{ac67dac com.google.android.gm/10141} BLOCKED
+11-30 18:03:39.978   518   573 I AppsFilter: interaction: PackageSetting{a543c12 com.zvisionclub.vanvoyage/10192} -> PackageSetting{efc7957 com.android.camera2/10147} BLOCKED
+11-30 18:03:39.978   518   573 I AppsFilter: interaction: PackageSetting{a543c12 com.zvisionclub.vanvoyage/10192} -> PackageSetting{ec25c44 com.google.android.devicelockcontroller/10190} BLOCKED
+11-30 18:03:39.978   518   573 I AppsFilter: interaction: PackageSetting{a543c12 com.zvisionclub.vanvoyage/10192} -> PackageSetting{176312d com.google.android.rkpdapp/10177} BLOCKED
+11-30 18:03:39.978   518   573 I AppsFilter: interaction: PackageSetting{a543c12 com.zvisionclub.vanvoyage/10192} -> PackageSetting{81cd662 com.google.android.contacts/10154} BLOCKED
+11-30 18:03:39.978   518   573 I AppsFilter: interaction: PackageSetting{a543c12 com.zvisionclub.vanvoyage/10192} -> PackageSetting{f6553f3 com.google.android.apps.youtube.music/10156} BLOCKED
+11-30 18:03:40.479  3075  4041 D ProfileInstaller: Installing profile for com.zvisionclub.vanvoyage
+11-30 18:03:41.630   518  1995 I AppsFilter: interaction: PackageSetting{a543c12 com.zvisionclub.vanvoyage/10192} -> PackageSetting{cd2c8bd com.google.android.settings.intelligence/10118} BLOCKED
+11-30 18:03:41.642   518  1995 I AppsFilter: interaction: PackageSetting{a543c12 com.zvisionclub.vanvoyage/10192} -> PackageSetting{c2eee44 com.google.android.settings.intelligence/10118} BLOCKED
+11-30 18:03:44.031  1448  3940 I BlockstoreStorage: Clearing Blockstore Data for package com.zvisionclub.vanvoyage [CONTEXT service_id=258 ]
+11-30 18:03:49.984   518   573 I AppsFilter: interaction: PackageSetting{a543c12 com.zvisionclub.vanvoyage/10192} -> PackageSetting{b21cabe com.google.android.googlequicksearchbox/10132} BLOCKED
+11-30 18:03:49.984   518   573 I AppsFilter: interaction: PackageSetting{a543c12 com.zvisionclub.vanvoyage/10192} -> PackageSetting{61d671f com.google.android.gm/10141} BLOCKED
+11-30 18:03:49.984   518   573 I AppsFilter: interaction: PackageSetting{a543c12 com.zvisionclub.vanvoyage/10192} -> PackageSetting{ea8a6c com.google.android.settings.intelligence/10118} BLOCKED
+11-30 18:03:49.984   518   573 I AppsFilter: interaction: PackageSetting{a543c12 com.zvisionclub.vanvoyage/10192} -> PackageSetting{f5f6ae com.google.android.projection.gearhead/10123} BLOCKED
+11-30 18:04:02.623   518   573 I AppsFilter: interaction: PackageSetting{a543c12 com.zvisionclub.vanvoyage/10192} -> PackageSetting{66b5aae com.google.android.youtube/10139} BLOCKED
+11-30 18:04:02.624   518   573 I AppsFilter: interaction: PackageSetting{a543c12 com.zvisionclub.vanvoyage/10192} -> PackageSetting{1ead04f com.google.android.as/10125} BLOCKED
+11-30 18:04:02.624   518   573 I AppsFilter: interaction: PackageSetting{a543c12 com.zvisionclub.vanvoyage/10192} -> PackageSetting{1ed4cc7 com.google.android.apps.maps/10153} BLOCKED
+11-30 18:04:02.624   518   573 I AppsFilter: interaction: PackageSetting{a543c12 com.zvisionclub.vanvoyage/10192} -> PackageSetting{88cf3dc com.google.android.contacts/10154} BLOCKED
+11-30 18:04:12.878   518   573 I AppsFilter: interaction: PackageSetting{a543c12 com.zvisionclub.vanvoyage/10192} -> PackageSetting{8579bef com.google.android.googlequicksearchbox/10132} BLOCKED
+11-30 18:04:12.878   518   573 I AppsFilter: interaction: PackageSetting{a543c12 com.zvisionclub.vanvoyage/10192} -> PackageSetting{222ac3d com.google.android.gm/10141} BLOCKED
+11-30 18:04:12.879   518   573 I AppsFilter: interaction: PackageSetting{a543c12 com.zvisionclub.vanvoyage/10192} -> PackageSetting{d6c1c32 com.google.android.contacts/10154} BLOCKED
+11-30 18:04:15.924  1475  1475 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.zvisionclub.vanvoyage fieldId=0 fieldName=null extras=null}, false)
+11-30 18:04:17.330   518   535 I AppsFilter: interaction: PackageSetting{a543c12 com.zvisionclub.vanvoyage/10192} -> PackageSetting{673ac19 com.google.android.settings.intelligence/10118} BLOCKED
