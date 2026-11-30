@@ -4,5 +4,5 @@
   app info fr-FR ok
   app info en-US ok
 CHECK compteurpoints fr-FR desc=458 kw=67 screens=['COMPLETE', 'COMPLETE', 'COMPLETE'] previews=[]
-CHECK compteurpoints en-US desc=794 kw=92 screens=['COMPLETE', 'COMPLETE', 'COMPLETE'] previews=[]
+CHECK compteurpoints en-US desc=826 kw=92 screens=['COMPLETE', 'COMPLETE', 'COMPLETE'] previews=[]
 done; failed: []
