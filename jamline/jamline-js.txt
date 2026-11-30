@@ -1,0 +1,80 @@
+11-30 18:15:20.196   520  2808 I AppsFilter: interaction: PackageSetting{92b60cd com.zvisionclub.jamline/10192} -> PackageSetting{225bb4c com.google.android.settings.intelligence/10118} BLOCKED
+11-30 18:15:20.196   520  2808 I AppsFilter: interaction: PackageSetting{92b60cd com.zvisionclub.jamline/10192} -> PackageSetting{e2442c0 com.google.android.projection.gearhead/10123} BLOCKED
+11-30 18:15:20.196   520  2808 I AppsFilter: interaction: PackageSetting{92b60cd com.zvisionclub.jamline/10192} -> PackageSetting{1ea1795 com.google.android.uwb.resources/10178} BLOCKED
+11-30 18:15:20.196   520  2808 I AppsFilter: interaction: PackageSetting{92b60cd com.zvisionclub.jamline/10192} -> PackageSetting{2471bf9 com.android.cts.ctsshim/10182} BLOCKED
+11-30 18:15:20.196   520  2808 I AppsFilter: interaction: PackageSetting{92b60cd com.zvisionclub.jamline/10192} -> PackageSetting{619a0aa com.google.android.wifi.resources/10183} BLOCKED
+11-30 18:15:20.196   520  2808 I AppsFilter: interaction: PackageSetting{92b60cd com.zvisionclub.jamline/10192} -> PackageSetting{559649b com.google.android.wifi.dialog/10184} BLOCKED
+11-30 18:15:20.196   520  2808 I AppsFilter: interaction: PackageSetting{92b60cd com.zvisionclub.jamline/10192} -> PackageSetting{e994038 com.google.android.apps.wallpaper/10159} BLOCKED
+11-30 18:15:20.196   520  2808 I AppsFilter: interaction: PackageSetting{92b60cd com.zvisionclub.jamline/10192} -> PackageSetting{c219811 com.google.android.odad/10121} BLOCKED
+11-30 18:15:20.196   520  2808 I AppsFilter: interaction: PackageSetting{92b60cd com.zvisionclub.jamline/10192} -> PackageSetting{4c91d76 com.android.settings.auto_generated_rro_product__/10028} BLOCKED
+11-30 18:15:20.196   520  2808 I AppsFilter: interaction: PackageSetting{92b60cd com.zvisionclub.jamline/10192} -> PackageSetting{fdfaf77 com.android.internal.systemui.navbar.gestural/10051} BLOCKED
+11-30 18:15:20.196   520  2808 I AppsFilter: interaction: PackageSetting{92b60cd com.zvisionclub.jamline/10192} -> PackageSetting{6be27e4 com.google.android.apps.youtube.music/10156} BLOCKED
+11-30 18:15:20.196   520  2808 I AppsFilter: interaction: PackageSetting{92b60cd com.zvisionclub.jamline/10192} -> PackageSetting{d76a44d com.android.bluetoothmidiservice/10107} BLOCKED
+11-30 18:15:20.196   520  2808 I AppsFilter: interaction: PackageSetting{92b60cd com.zvisionclub.jamline/10192} -> PackageSetting{2219b02 com.android.storagemanager.auto_generated_rro_product__/10026} BLOCKED
+11-30 18:15:20.196   520  2808 I AppsFilter: interaction: PackageSetting{92b60cd com.zvisionclub.jamline/10192} -> PackageSetting{b15cc13 com.google.android.cellbroadcastreceiver/10177} BLOCKED
+11-30 18:15:20.196   520  2808 I AppsFilter: interaction: PackageSetting{92b60cd com.zvisionclub.jamline/10192} -> PackageSetting{627de50 com.android.phone.auto_generated_rro_product__/10061} BLOCKED
+11-30 18:15:20.196   520  2808 I AppsFilter: interaction: PackageSetting{92b60cd com.zvisionclub.jamline/10192} -> PackageSetting{6963849 android.auto_generated_rro_product__/10069} BLOCKED
+11-30 18:15:20.196   520  2808 I AppsFilter: interaction: PackageSetting{92b60cd com.zvisionclub.jamline/10192} -> PackageSetting{492654e com.android.internal.systemui.navbar.gestural_narrow_back/10052} BLOCKED
+11-30 18:15:20.196   520  2808 I AppsFilter: interaction: PackageSetting{92b60cd com.zvisionclub.jamline/10192} -> PackageSetting{587166f com.google.android.inputmethod.latin/10144} BLOCKED
+11-30 18:15:20.196   520  2808 I AppsFilter: interaction: PackageSetting{92b60cd com.zvisionclub.jamline/10192} -> PackageSetting{c348f7c android.auto_generated_rro_vendor__/10075} BLOCKED
+11-30 18:15:20.196   520  2808 I AppsFilter: interaction: PackageSetting{92b60cd com.zvisionclub.jamline/10192} -> PackageSetting{c011005 com.google.android.apps.restore/10120} BLOCKED
+11-30 18:15:20.223   520   574 I AppsFilter: interaction: PackageSetting{92b60cd com.zvisionclub.jamline/10192} -> PackageSetting{a9c1c93 com.google.android.youtube/10139} BLOCKED
+11-30 18:15:20.223   520   574 I AppsFilter: interaction: PackageSetting{92b60cd com.zvisionclub.jamline/10192} -> PackageSetting{274fce com.google.android.googlequicksearchbox/10132} BLOCKED
+11-30 18:15:20.223   520   574 I AppsFilter: interaction: PackageSetting{92b60cd com.zvisionclub.jamline/10192} -> PackageSetting{42a8e3a com.google.android.as/10125} BLOCKED
+11-30 18:15:20.223   520   574 I AppsFilter: interaction: PackageSetting{92b60cd com.zvisionclub.jamline/10192} -> PackageSetting{8506aeb com.google.android.gm/10141} BLOCKED
+11-30 18:15:20.223   520   574 I AppsFilter: interaction: PackageSetting{92b60cd com.zvisionclub.jamline/10192} -> PackageSetting{8df5b78 com.google.android.devicelockcontroller/10179} BLOCKED
+11-30 18:15:20.223   520   574 I AppsFilter: interaction: PackageSetting{92b60cd com.zvisionclub.jamline/10192} -> PackageSetting{aa91645 com.google.android.contacts/10153} BLOCKED
+11-30 18:15:20.223   520   574 I AppsFilter: interaction: PackageSetting{92b60cd com.zvisionclub.jamline/10192} -> PackageSetting{97c3154 com.google.android.partnersetup/10124} BLOCKED
+11-30 18:15:20.223   520   574 I AppsFilter: interaction: PackageSetting{92b60cd com.zvisionclub.jamline/10192} -> PackageSetting{6be27e4 com.google.android.apps.youtube.music/10156} BLOCKED
+11-30 18:15:20.223   520   574 I AppsFilter: interaction: PackageSetting{92b60cd com.zvisionclub.jamline/10192} -> PackageSetting{b15cc13 com.google.android.cellbroadcastreceiver/10177} BLOCKED
+11-30 18:15:20.223   520   574 I AppsFilter: interaction: PackageSetting{92b60cd com.zvisionclub.jamline/10192} -> PackageSetting{587166f com.google.android.inputmethod.latin/10144} BLOCKED
+11-30 18:15:20.518  3077  3294 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.zvisionclub.jamline/app_webview/variations_seed_new"
+11-30 18:15:20.518  3077  3294 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.zvisionclub.jamline/app_webview/variations_seed"
+11-30 18:15:20.777  1575  1575 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.zvisionclub.jamline], userId:[0], reason:[package is added.].
+11-30 18:15:21.121   520   828 I ActivityManager: Start proc 3350:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.zvisionclub.jamline/org.chromium.content.app.SandboxedProcessService0:0}
+11-30 18:15:21.319  1040  1040 D CarrierSvcBindHelper: onPackageModified: com.zvisionclub.jamline
+11-30 18:15:21.332  1040  1341 D ImsResolver: maybeAddedImsService, packageName: com.zvisionclub.jamline
+11-30 18:15:21.633   520  2364 D ConnectivityService: requestNetwork for uid/pid:10192/3077 activeRequest: null callbackRequest: 85 [NetworkRequest [ REQUEST id=86, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.jamline UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+11-30 18:15:21.634   520   758 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=86, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.jamline UnderlyingNetworks: Null] ]
+11-30 18:15:21.634   520   758 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=86, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.jamline UnderlyingNetworks: Null] ]
+11-30 18:15:21.634   520   758 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=86, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.jamline UnderlyingNetworks: Null] ]
+11-30 18:15:21.634   520   758 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=86, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.jamline UnderlyingNetworks: Null] ]
+11-30 18:15:21.656  1575  1575 I AiAiEcho: AppFetcherImpl onPackageChanged com.zvisionclub.jamline.
+11-30 18:15:21.658  1575  2725 I AiAiEcho: AppIndexer Package:[com.zvisionclub.jamline] UserProfile:[0] Enabled:[true].
+11-30 18:15:21.658  1575  2725 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.zvisionclub.jamline], userId:[0], reason:[package is updated.].
+11-30 18:15:22.131  1575  1575 I AiAiEcho: AppFetcherImpl onPackageChanged com.zvisionclub.jamline.
+11-30 18:15:22.144  1575  3316 I AiAiEcho: AppIndexer Package:[com.zvisionclub.jamline] UserProfile:[0] Enabled:[true].
+11-30 18:15:22.144  1575  3316 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.zvisionclub.jamline], userId:[0], reason:[package is updated.].
+11-30 18:15:22.476   520   986 D CoreBackPreview: Window{1a5dd6 u0 com.zvisionclub.jamline/com.zvisionclub.shell.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@8e7bd1e, mPriority=0, mIsAnimationCallback=false}
+11-30 18:15:22.743   520   539 W ziparchive: Unable to open '/data/app/~~sP9g5PzTGg49wruEHEBAHA==/com.zvisionclub.jamline-SPGd7lD3iRV6R6CMKc26Zw==/base.dm': No such file or directory
+11-30 18:15:22.755   520   539 I ActivityTaskManager: Displayed com.zvisionclub.jamline/com.zvisionclub.shell.MainActivity for user 0: +4s871ms
+11-30 18:15:22.766   520  1938 D CoreBackPreview: Window{180ddb4 u0 Splash Screen com.zvisionclub.jamline EXITING}: Setting back callback null
+11-30 18:15:22.767   520  1771 W InputManager-JNI: Input channel object '180ddb4 Splash Screen com.zvisionclub.jamline (client)' was disposed without first being removed with the input manager!
+11-30 18:15:23.031   520  2212 I ImeTracker: com.zvisionclub.jamline:294dc66d: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+11-30 18:15:23.031   520  2212 I ImeTracker: com.zvisionclub.jamline:294dc66d: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-30 18:15:23.059  1521  1521 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.zvisionclub.jamline fieldId=0 fieldName=null extras=null}, false)
+11-30 18:15:23.159  3077  3077 V ActivityThread: getPackageInfo() caused update to cached ApplicationInfo for package com.zvisionclub.jamline
+11-30 18:15:27.918   520  1109 I AppsFilter: interaction: PackageSetting{92b60cd com.zvisionclub.jamline/10192} -> PackageSetting{fe7b62a com.google.android.gm/10141} BLOCKED
+11-30 18:15:28.022  3077  3895 D ProfileInstaller: Installing profile for com.zvisionclub.jamline
+11-30 18:15:30.301  1464  3533 I BlockstoreStorage: Clearing Blockstore Data for package com.zvisionclub.jamline [CONTEXT service_id=258 ]
+11-30 18:15:30.499   520  2809 I AppsFilter: interaction: PackageSetting{92b60cd com.zvisionclub.jamline/10192} -> PackageSetting{abc2352 com.google.android.settings.intelligence/10118} BLOCKED
+11-30 18:15:30.500   520  2809 I AppsFilter: interaction: PackageSetting{92b60cd com.zvisionclub.jamline/10192} -> PackageSetting{84a3623 com.google.android.settings.intelligence/10118} BLOCKED
+11-30 18:15:30.808   520   574 I AppsFilter: interaction: PackageSetting{92b60cd com.zvisionclub.jamline/10192} -> PackageSetting{f0efd15 com.android.camera2/10145} BLOCKED
+11-30 18:15:30.809   520   574 I AppsFilter: interaction: PackageSetting{92b60cd com.zvisionclub.jamline/10192} -> PackageSetting{dbc582a com.google.android.gm/10141} BLOCKED
+11-30 18:15:30.809   520   574 I AppsFilter: interaction: PackageSetting{92b60cd com.zvisionclub.jamline/10192} -> PackageSetting{68a861b com.google.android.devicelockcontroller/10179} BLOCKED
+11-30 18:15:30.809   520   574 I AppsFilter: interaction: PackageSetting{92b60cd com.zvisionclub.jamline/10192} -> PackageSetting{1b983b8 com.google.android.rkpdapp/10176} BLOCKED
+11-30 18:15:30.809   520   574 I AppsFilter: interaction: PackageSetting{92b60cd com.zvisionclub.jamline/10192} -> PackageSetting{a6f5591 com.google.android.contacts/10153} BLOCKED
+11-30 18:15:30.809   520   574 I AppsFilter: interaction: PackageSetting{92b60cd com.zvisionclub.jamline/10192} -> PackageSetting{d54ead9 com.google.android.projection.gearhead/10123} BLOCKED
+11-30 18:15:30.810   520   574 I AppsFilter: interaction: PackageSetting{92b60cd com.zvisionclub.jamline/10192} -> PackageSetting{c9fccf6 com.google.android.apps.youtube.music/10156} BLOCKED
+11-30 18:15:41.220   520   574 I AppsFilter: interaction: PackageSetting{92b60cd com.zvisionclub.jamline/10192} -> PackageSetting{c549752 com.google.android.googlequicksearchbox/10132} BLOCKED
+11-30 18:15:41.221   520   574 I AppsFilter: interaction: PackageSetting{92b60cd com.zvisionclub.jamline/10192} -> PackageSetting{18b9a23 com.google.android.gm/10141} BLOCKED
+11-30 18:15:51.883   520   574 I AppsFilter: interaction: PackageSetting{92b60cd com.zvisionclub.jamline/10192} -> PackageSetting{255c574 com.google.android.youtube/10139} BLOCKED
+11-30 18:15:51.883   520   574 I AppsFilter: interaction: PackageSetting{92b60cd com.zvisionclub.jamline/10192} -> PackageSetting{c669a9d com.google.android.as/10125} BLOCKED
+11-30 18:15:51.883   520   574 I AppsFilter: interaction: PackageSetting{92b60cd com.zvisionclub.jamline/10192} -> PackageSetting{12accc4 com.google.android.apps.maps/10155} BLOCKED
+11-30 18:15:51.883   520   574 I AppsFilter: interaction: PackageSetting{92b60cd com.zvisionclub.jamline/10192} -> PackageSetting{d39db12 com.google.android.contacts/10153} BLOCKED
+11-30 18:16:04.063  1521  1521 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.zvisionclub.jamline fieldId=0 fieldName=null extras=null}, false)
+11-30 18:16:05.534   520   574 I AppsFilter: interaction: PackageSetting{92b60cd com.zvisionclub.jamline/10192} -> PackageSetting{c21294f com.google.android.googlequicksearchbox/10132} BLOCKED
+11-30 18:16:05.535   520   574 I AppsFilter: interaction: PackageSetting{92b60cd com.zvisionclub.jamline/10192} -> PackageSetting{6ced8dc com.google.android.contacts/10153} BLOCKED
+11-30 18:16:05.535   520   574 I AppsFilter: interaction: PackageSetting{92b60cd com.zvisionclub.jamline/10192} -> PackageSetting{24d8de5 com.google.android.settings.intelligence/10118} BLOCKED
+11-30 18:16:05.539   520  1938 I AppsFilter: interaction: PackageSetting{92b60cd com.zvisionclub.jamline/10192} -> PackageSetting{e12ce86 com.google.android.settings.intelligence/10118} BLOCKED
+11-30 18:16:08.824   520   574 I AppsFilter: interaction: PackageSetting{92b60cd com.zvisionclub.jamline/10192} -> PackageSetting{6097aae com.google.android.as/10125} BLOCKED
