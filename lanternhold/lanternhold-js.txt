@@ -1,0 +1,80 @@
+11-30 18:08:43.316   520  2879 I AppsFilter: interaction: PackageSetting{eeb7c41 com.zvisionclub.lanternhold/10192} -> PackageSetting{3f25b9f com.android.systemui.emulation.pixel_7a/10017} BLOCKED
+11-30 18:08:43.316   520  2879 I AppsFilter: interaction: PackageSetting{eeb7c41 com.zvisionclub.lanternhold/10192} -> PackageSetting{215a4ec com.google.android.settings.intelligence/10118} BLOCKED
+11-30 18:08:43.316   520  2879 I AppsFilter: interaction: PackageSetting{eeb7c41 com.zvisionclub.lanternhold/10192} -> PackageSetting{5c4ec37 com.google.android.projection.gearhead/10123} BLOCKED
+11-30 18:08:43.316   520  2879 I AppsFilter: interaction: PackageSetting{eeb7c41 com.zvisionclub.lanternhold/10192} -> PackageSetting{5ff50b5 com.google.android.uwb.resources/10172} BLOCKED
+11-30 18:08:43.316   520  2879 I AppsFilter: interaction: PackageSetting{eeb7c41 com.zvisionclub.lanternhold/10192} -> PackageSetting{e5b85a4 com.android.cts.ctsshim/10181} BLOCKED
+11-30 18:08:43.316   520  2879 I AppsFilter: interaction: PackageSetting{eeb7c41 com.zvisionclub.lanternhold/10192} -> PackageSetting{94ab34a com.google.android.wifi.resources/10187} BLOCKED
+11-30 18:08:43.316   520  2879 I AppsFilter: interaction: PackageSetting{eeb7c41 com.zvisionclub.lanternhold/10192} -> PackageSetting{cab12bb com.google.android.wifi.dialog/10188} BLOCKED
+11-30 18:08:43.316   520  2879 I AppsFilter: interaction: PackageSetting{eeb7c41 com.zvisionclub.lanternhold/10192} -> PackageSetting{c2e23d8 com.google.android.apps.wallpaper/10161} BLOCKED
+11-30 18:08:43.316   520  2879 I AppsFilter: interaction: PackageSetting{eeb7c41 com.zvisionclub.lanternhold/10192} -> PackageSetting{fa14331 com.google.android.odad/10121} BLOCKED
+11-30 18:08:43.316   520  2879 I AppsFilter: interaction: PackageSetting{eeb7c41 com.zvisionclub.lanternhold/10192} -> PackageSetting{308ba16 com.android.settings.auto_generated_rro_product__/10028} BLOCKED
+11-30 18:08:43.316   520  2879 I AppsFilter: interaction: PackageSetting{eeb7c41 com.zvisionclub.lanternhold/10192} -> PackageSetting{66e1f97 com.android.internal.systemui.navbar.gestural/10051} BLOCKED
+11-30 18:08:43.316   520  2879 I AppsFilter: interaction: PackageSetting{eeb7c41 com.zvisionclub.lanternhold/10192} -> PackageSetting{4da584 com.google.android.apps.youtube.music/10156} BLOCKED
+11-30 18:08:43.316   520  2879 I AppsFilter: interaction: PackageSetting{eeb7c41 com.zvisionclub.lanternhold/10192} -> PackageSetting{195e16d com.android.bluetoothmidiservice/10108} BLOCKED
+11-30 18:08:43.316   520  2879 I AppsFilter: interaction: PackageSetting{eeb7c41 com.zvisionclub.lanternhold/10192} -> PackageSetting{ece61a2 com.android.storagemanager.auto_generated_rro_product__/10026} BLOCKED
+11-30 18:08:43.316   520  2879 I AppsFilter: interaction: PackageSetting{eeb7c41 com.zvisionclub.lanternhold/10192} -> PackageSetting{4eb1e33 com.google.android.cellbroadcastreceiver/10190} BLOCKED
+11-30 18:08:43.316   520  2879 I AppsFilter: interaction: PackageSetting{eeb7c41 com.zvisionclub.lanternhold/10192} -> PackageSetting{9c195f0 com.android.phone.auto_generated_rro_product__/10061} BLOCKED
+11-30 18:08:43.316   520  2879 I AppsFilter: interaction: PackageSetting{eeb7c41 com.zvisionclub.lanternhold/10192} -> PackageSetting{abc2769 android.auto_generated_rro_product__/10069} BLOCKED
+11-30 18:08:43.316   520  2879 I AppsFilter: interaction: PackageSetting{eeb7c41 com.zvisionclub.lanternhold/10192} -> PackageSetting{a54f5ee com.android.internal.systemui.navbar.gestural_narrow_back/10052} BLOCKED
+11-30 18:08:43.316   520  2879 I AppsFilter: interaction: PackageSetting{eeb7c41 com.zvisionclub.lanternhold/10192} -> PackageSetting{d2f6a8f com.google.android.inputmethod.latin/10143} BLOCKED
+11-30 18:08:43.316   520  2879 I AppsFilter: interaction: PackageSetting{eeb7c41 com.zvisionclub.lanternhold/10192} -> PackageSetting{942211c android.auto_generated_rro_vendor__/10075} BLOCKED
+11-30 18:08:43.316   520  2879 I AppsFilter: interaction: PackageSetting{eeb7c41 com.zvisionclub.lanternhold/10192} -> PackageSetting{ee6d125 com.google.android.apps.restore/10120} BLOCKED
+11-30 18:08:43.513  2955  3314 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.zvisionclub.lanternhold/app_webview/variations_seed_new"
+11-30 18:08:43.514  2955  3314 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.zvisionclub.lanternhold/app_webview/variations_seed"
+11-30 18:08:43.818   520   550 I ActivityManager: Start proc 3340:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.zvisionclub.lanternhold/org.chromium.content.app.SandboxedProcessService0:0}
+11-30 18:08:43.946   520   572 I AppsFilter: interaction: PackageSetting{eeb7c41 com.zvisionclub.lanternhold/10192} -> PackageSetting{e532727 com.google.android.youtube/10139} BLOCKED
+11-30 18:08:43.947   520   572 I AppsFilter: interaction: PackageSetting{eeb7c41 com.zvisionclub.lanternhold/10192} -> PackageSetting{69a7a72 com.google.android.googlequicksearchbox/10132} BLOCKED
+11-30 18:08:43.948   520   572 I AppsFilter: interaction: PackageSetting{eeb7c41 com.zvisionclub.lanternhold/10192} -> PackageSetting{bd5cdff com.google.android.as/10125} BLOCKED
+11-30 18:08:43.948   520   572 I AppsFilter: interaction: PackageSetting{eeb7c41 com.zvisionclub.lanternhold/10192} -> PackageSetting{46a9438 com.google.android.gm/10141} BLOCKED
+11-30 18:08:43.949   520   572 I AppsFilter: interaction: PackageSetting{eeb7c41 com.zvisionclub.lanternhold/10192} -> PackageSetting{2b79f18 com.google.android.devicelockcontroller/10170} BLOCKED
+11-30 18:08:43.949   520   572 I AppsFilter: interaction: PackageSetting{eeb7c41 com.zvisionclub.lanternhold/10192} -> PackageSetting{478b765 com.google.android.contacts/10154} BLOCKED
+11-30 18:08:43.949   520   572 I AppsFilter: interaction: PackageSetting{eeb7c41 com.zvisionclub.lanternhold/10192} -> PackageSetting{767b6f4 com.google.android.partnersetup/10124} BLOCKED
+11-30 18:08:43.951   520   572 I AppsFilter: interaction: PackageSetting{eeb7c41 com.zvisionclub.lanternhold/10192} -> PackageSetting{4da584 com.google.android.apps.youtube.music/10156} BLOCKED
+11-30 18:08:43.951   520   572 I AppsFilter: interaction: PackageSetting{eeb7c41 com.zvisionclub.lanternhold/10192} -> PackageSetting{4eb1e33 com.google.android.cellbroadcastreceiver/10190} BLOCKED
+11-30 18:08:43.951   520   572 I AppsFilter: interaction: PackageSetting{eeb7c41 com.zvisionclub.lanternhold/10192} -> PackageSetting{d2f6a8f com.google.android.inputmethod.latin/10143} BLOCKED
+11-30 18:08:44.013   520   974 D ConnectivityService: requestNetwork for uid/pid:10192/2955 activeRequest: null callbackRequest: 84 [NetworkRequest [ REQUEST id=85, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.lanternhold UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+11-30 18:08:44.014   520   752 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=85, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.lanternhold UnderlyingNetworks: Null] ]
+11-30 18:08:44.014   520   752 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=85, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.lanternhold UnderlyingNetworks: Null] ]
+11-30 18:08:44.014   520   752 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=85, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.lanternhold UnderlyingNetworks: Null] ]
+11-30 18:08:44.014   520   752 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=85, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.lanternhold UnderlyingNetworks: Null] ]
+11-30 18:08:44.471   520  1743 D CoreBackPreview: Window{721b24c u0 com.zvisionclub.lanternhold/com.zvisionclub.shell.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@5c9caba, mPriority=0, mIsAnimationCallback=false}
+11-30 18:08:44.712   520   600 W InputManager-JNI: Input channel object 'c19a754 Splash Screen com.zvisionclub.lanternhold (client)' was disposed without first being removed with the input manager!
+11-30 18:08:44.880   520   537 W ziparchive: Unable to open '/data/app/~~GLss4vjLYV3SsVk9ldO6cA==/com.zvisionclub.lanternhold-WHwe9wdV42oE-bRlAjW6Xg==/base.dm': No such file or directory
+11-30 18:08:44.887   520   537 I ActivityTaskManager: Displayed com.zvisionclub.lanternhold/com.zvisionclub.shell.MainActivity for user 0: +4s111ms
+11-30 18:08:44.897   520  1176 I ImeTracker: com.zvisionclub.lanternhold:d03885c8: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+11-30 18:08:44.897   520  1176 I ImeTracker: com.zvisionclub.lanternhold:d03885c8: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-30 18:08:44.907  1510  1510 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.zvisionclub.lanternhold fieldId=0 fieldName=null extras=null}, false)
+11-30 18:08:45.091  1593  1593 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.zvisionclub.lanternhold], userId:[0], reason:[package is added.].
+11-30 18:08:45.628  1042  1042 D CarrierSvcBindHelper: onPackageModified: com.zvisionclub.lanternhold
+11-30 18:08:45.643  1042  1372 D ImsResolver: maybeAddedImsService, packageName: com.zvisionclub.lanternhold
+11-30 18:08:46.350  1593  1593 I AiAiEcho: AppFetcherImpl onPackageChanged com.zvisionclub.lanternhold.
+11-30 18:08:46.353  1593  2468 I AiAiEcho: AppIndexer Package:[com.zvisionclub.lanternhold] UserProfile:[0] Enabled:[true].
+11-30 18:08:46.353  1593  2468 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.zvisionclub.lanternhold], userId:[0], reason:[package is updated.].
+11-30 18:08:48.085  1593  1593 I AiAiEcho: AppFetcherImpl onPackageChanged com.zvisionclub.lanternhold.
+11-30 18:08:48.087  1593  2733 I AiAiEcho: AppIndexer Package:[com.zvisionclub.lanternhold] UserProfile:[0] Enabled:[true].
+11-30 18:08:48.087  1593  2733 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.zvisionclub.lanternhold], userId:[0], reason:[package is updated.].
+11-30 18:08:49.689  2955  3887 D ProfileInstaller: Installing profile for com.zvisionclub.lanternhold
+11-30 18:08:51.625   520   821 I AppsFilter: interaction: PackageSetting{eeb7c41 com.zvisionclub.lanternhold/10192} -> PackageSetting{6ff626f com.google.android.settings.intelligence/10118} BLOCKED
+11-30 18:08:51.659   520   821 I AppsFilter: interaction: PackageSetting{eeb7c41 com.zvisionclub.lanternhold/10192} -> PackageSetting{fc9b68b com.google.android.settings.intelligence/10118} BLOCKED
+11-30 18:08:54.163   520   572 I AppsFilter: interaction: PackageSetting{eeb7c41 com.zvisionclub.lanternhold/10192} -> PackageSetting{dff4bed com.google.android.googlequicksearchbox/10132} BLOCKED
+11-30 18:08:54.163   520   572 I AppsFilter: interaction: PackageSetting{eeb7c41 com.zvisionclub.lanternhold/10192} -> PackageSetting{523ba22 com.android.camera2/10147} BLOCKED
+11-30 18:08:54.163   520   572 I AppsFilter: interaction: PackageSetting{eeb7c41 com.zvisionclub.lanternhold/10192} -> PackageSetting{b38ccb3 com.google.android.gm/10141} BLOCKED
+11-30 18:08:54.166   520   572 I AppsFilter: interaction: PackageSetting{eeb7c41 com.zvisionclub.lanternhold/10192} -> PackageSetting{affe270 com.google.android.devicelockcontroller/10170} BLOCKED
+11-30 18:08:54.166   520   572 I AppsFilter: interaction: PackageSetting{eeb7c41 com.zvisionclub.lanternhold/10192} -> PackageSetting{891b9e9 com.google.android.rkpdapp/10171} BLOCKED
+11-30 18:08:54.166   520   572 I AppsFilter: interaction: PackageSetting{eeb7c41 com.zvisionclub.lanternhold/10192} -> PackageSetting{fe7566e com.google.android.contacts/10154} BLOCKED
+11-30 18:08:54.166   520   572 I AppsFilter: interaction: PackageSetting{eeb7c41 com.zvisionclub.lanternhold/10192} -> PackageSetting{8e9810f com.google.android.settings.intelligence/10118} BLOCKED
+11-30 18:08:54.166   520   572 I AppsFilter: interaction: PackageSetting{eeb7c41 com.zvisionclub.lanternhold/10192} -> PackageSetting{576bebe com.google.android.projection.gearhead/10123} BLOCKED
+11-30 18:08:56.261   520   910 I AppsFilter: interaction: PackageSetting{eeb7c41 com.zvisionclub.lanternhold/10192} -> PackageSetting{d3598ed com.google.android.gm/10141} BLOCKED
+11-30 18:09:03.974  1456  4115 I BlockstoreStorage: Clearing Blockstore Data for package com.zvisionclub.lanternhold [CONTEXT service_id=258 ]
+11-30 18:09:04.809   520   572 I AppsFilter: interaction: PackageSetting{eeb7c41 com.zvisionclub.lanternhold/10192} -> PackageSetting{9eaa5ef com.google.android.googlequicksearchbox/10132} BLOCKED
+11-30 18:09:04.812   520   572 I AppsFilter: interaction: PackageSetting{eeb7c41 com.zvisionclub.lanternhold/10192} -> PackageSetting{d51a8fc com.google.android.gm/10141} BLOCKED
+11-30 18:09:15.160   520   572 I AppsFilter: interaction: PackageSetting{eeb7c41 com.zvisionclub.lanternhold/10192} -> PackageSetting{fb53b8f com.google.android.youtube/10139} BLOCKED
+11-30 18:09:15.161   520   572 I AppsFilter: interaction: PackageSetting{eeb7c41 com.zvisionclub.lanternhold/10192} -> PackageSetting{7ea1e1c com.google.android.as/10125} BLOCKED
+11-30 18:09:15.161   520   572 I AppsFilter: interaction: PackageSetting{eeb7c41 com.zvisionclub.lanternhold/10192} -> PackageSetting{e4595 com.google.android.apps.maps/10155} BLOCKED
+11-30 18:09:17.687   520  2770 I AppsFilter: interaction: PackageSetting{eeb7c41 com.zvisionclub.lanternhold/10192} -> PackageSetting{8b188f1 com.google.android.settings.intelligence/10118} BLOCKED
+11-30 18:09:25.195   520   572 I AppsFilter: interaction: PackageSetting{eeb7c41 com.zvisionclub.lanternhold/10192} -> PackageSetting{1ac3a8b com.google.android.as/10125} BLOCKED
+11-30 18:09:25.195   520   572 I AppsFilter: interaction: PackageSetting{eeb7c41 com.zvisionclub.lanternhold/10192} -> PackageSetting{2ad7768 com.google.android.contacts/10154} BLOCKED
+11-30 18:09:26.636   520   572 I AppsFilter: interaction: PackageSetting{eeb7c41 com.zvisionclub.lanternhold/10192} -> PackageSetting{34fc236 com.google.android.gm/10141} BLOCKED
+11-30 18:09:26.636   520   572 I AppsFilter: interaction: PackageSetting{eeb7c41 com.zvisionclub.lanternhold/10192} -> PackageSetting{1e65537 com.google.android.contacts/10154} BLOCKED
+11-30 18:09:27.615  1510  1510 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.zvisionclub.lanternhold fieldId=0 fieldName=null extras=null}, false)
+11-30 18:09:35.586   520   572 I AppsFilter: interaction: PackageSetting{eeb7c41 com.zvisionclub.lanternhold/10192} -> PackageSetting{2554f57 com.google.android.contacts/10154} BLOCKED
