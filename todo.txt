@@ -1,4 +1,2 @@
-setbuild 1048
-motsmeles
-logimages
-compteurpoints
+setbuild 1047
+sudokuzen
