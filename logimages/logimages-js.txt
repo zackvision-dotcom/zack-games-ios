@@ -1,0 +1,80 @@
+11-30 14:08:41.236   522   825 I AppsFilter: interaction: PackageSetting{accb7d com.zvisionclub.logimages/10192} -> PackageSetting{b770a42 com.android.systemui.emulation.pixel_3a/10013} BLOCKED
+11-30 14:08:41.236   522   825 I AppsFilter: interaction: PackageSetting{accb7d com.zvisionclub.logimages/10192} -> PackageSetting{7dbaa53 com.android.systemui.emulation.pixel_4a/10000} BLOCKED
+11-30 14:08:41.236   522   825 I AppsFilter: interaction: PackageSetting{accb7d com.zvisionclub.logimages/10192} -> PackageSetting{59eff90 com.android.systemui.emulation.pixel_6a/10042} BLOCKED
+11-30 14:08:41.236   522   825 I AppsFilter: interaction: PackageSetting{accb7d com.zvisionclub.logimages/10192} -> PackageSetting{ff0e089 com.android.systemui.emulation.pixel_7a/10017} BLOCKED
+11-30 14:08:41.236   522   825 I AppsFilter: interaction: PackageSetting{accb7d com.zvisionclub.logimages/10192} -> PackageSetting{ef888e com.google.android.settings.intelligence/10118} BLOCKED
+11-30 14:08:41.236   522   825 I AppsFilter: interaction: PackageSetting{accb7d com.zvisionclub.logimages/10192} -> PackageSetting{f7f1033 com.google.android.projection.gearhead/10123} BLOCKED
+11-30 14:08:41.236   522   825 I AppsFilter: interaction: PackageSetting{accb7d com.zvisionclub.logimages/10192} -> PackageSetting{d6c98af com.google.android.uwb.resources/10179} BLOCKED
+11-30 14:08:41.236   522   825 I AppsFilter: interaction: PackageSetting{accb7d com.zvisionclub.logimages/10192} -> PackageSetting{a7b9ff0 com.android.cts.ctsshim/10184} BLOCKED
+11-30 14:08:41.236   522   825 I AppsFilter: interaction: PackageSetting{accb7d com.zvisionclub.logimages/10192} -> PackageSetting{41c84bc com.google.android.wifi.resources/10175} BLOCKED
+11-30 14:08:41.236   522   825 I AppsFilter: interaction: PackageSetting{accb7d com.zvisionclub.logimages/10192} -> PackageSetting{5fdfc45 com.google.android.wifi.dialog/10176} BLOCKED
+11-30 14:08:41.236   522   825 I AppsFilter: interaction: PackageSetting{accb7d com.zvisionclub.logimages/10192} -> PackageSetting{25f9f9a com.google.android.apps.wallpaper/10161} BLOCKED
+11-30 14:08:41.236   522   825 I AppsFilter: interaction: PackageSetting{accb7d com.zvisionclub.logimages/10192} -> PackageSetting{7410cb com.google.android.odad/10122} BLOCKED
+11-30 14:08:41.236   522   825 I AppsFilter: interaction: PackageSetting{accb7d com.zvisionclub.logimages/10192} -> PackageSetting{68b30a8 com.android.settings.auto_generated_rro_product__/10028} BLOCKED
+11-30 14:08:41.236   522   825 I AppsFilter: interaction: PackageSetting{accb7d com.zvisionclub.logimages/10192} -> PackageSetting{c0717c1 com.android.internal.systemui.navbar.gestural/10051} BLOCKED
+11-30 14:08:41.236   522   825 I AppsFilter: interaction: PackageSetting{accb7d com.zvisionclub.logimages/10192} -> PackageSetting{8881b66 com.google.android.apps.youtube.music/10156} BLOCKED
+11-30 14:08:41.236   522   825 I AppsFilter: interaction: PackageSetting{accb7d com.zvisionclub.logimages/10192} -> PackageSetting{130eea7 com.android.bluetoothmidiservice/10108} BLOCKED
+11-30 14:08:41.236   522   825 I AppsFilter: interaction: PackageSetting{accb7d com.zvisionclub.logimages/10192} -> PackageSetting{6b6af54 com.android.storagemanager.auto_generated_rro_product__/10026} BLOCKED
+11-30 14:08:41.236   522   825 I AppsFilter: interaction: PackageSetting{accb7d com.zvisionclub.logimages/10192} -> PackageSetting{42c6efd com.google.android.cellbroadcastreceiver/10178} BLOCKED
+11-30 14:08:41.236   522   825 I AppsFilter: interaction: PackageSetting{accb7d com.zvisionclub.logimages/10192} -> PackageSetting{56a87f2 com.android.phone.auto_generated_rro_product__/10061} BLOCKED
+11-30 14:08:41.236   522   825 I AppsFilter: interaction: PackageSetting{accb7d com.zvisionclub.logimages/10192} -> PackageSetting{af3ce43 android.auto_generated_rro_product__/10069} BLOCKED
+11-30 14:08:41.236   522   825 I AppsFilter: interaction: PackageSetting{accb7d com.zvisionclub.logimages/10192} -> PackageSetting{d796cc0 com.android.internal.systemui.navbar.gestural_narrow_back/10052} BLOCKED
+11-30 14:08:41.236   522   825 I AppsFilter: interaction: PackageSetting{accb7d com.zvisionclub.logimages/10192} -> PackageSetting{855fdf9 com.google.android.inputmethod.latin/10140} BLOCKED
+11-30 14:08:41.236   522   825 I AppsFilter: interaction: PackageSetting{accb7d com.zvisionclub.logimages/10192} -> PackageSetting{795313e android.auto_generated_rro_vendor__/10075} BLOCKED
+11-30 14:08:41.236   522   825 I AppsFilter: interaction: PackageSetting{accb7d com.zvisionclub.logimages/10192} -> PackageSetting{37b0b9f com.google.android.apps.restore/10119} BLOCKED
+11-30 14:08:41.342  3225  3361 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.zvisionclub.logimages/app_webview/variations_seed_new"
+11-30 14:08:41.342  3225  3361 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.zvisionclub.logimages/app_webview/variations_seed"
+11-30 14:08:42.123  1050  1050 D CarrierSvcBindHelper: onPackageModified: com.zvisionclub.logimages
+11-30 14:08:42.128  1050  1355 D ImsResolver: maybeAddedImsService, packageName: com.zvisionclub.logimages
+11-30 14:08:42.373   522   551 I ActivityManager: Start proc 3447:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.zvisionclub.logimages/org.chromium.content.app.SandboxedProcessService0:0}
+11-30 14:08:42.866   522   536 D ConnectivityService: requestNetwork for uid/pid:10192/3225 activeRequest: null callbackRequest: 89 [NetworkRequest [ REQUEST id=90, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.logimages UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+11-30 14:08:42.870   522   760 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=90, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.logimages UnderlyingNetworks: Null] ]
+11-30 14:08:42.870   522   760 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=90, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.logimages UnderlyingNetworks: Null] ]
+11-30 14:08:42.870   522   760 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=90, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.logimages UnderlyingNetworks: Null] ]
+11-30 14:08:42.871   522   760 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=90, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.logimages UnderlyingNetworks: Null] ]
+11-30 14:08:43.791   522  2066 W InputManager-JNI: Input channel object '153a177 com.zvisionclub.logimages/com.zvisionclub.shell.MainActivity (client)' was disposed without first being removed with the input manager!
+11-30 14:08:43.958   522   596 E JobScheduler.JobStatus: App com.zvisionclub.logimages became active but still in NEVER bucket
+11-30 14:08:44.351   522  1780 D CoreBackPreview: Window{b6e34ce u0 com.zvisionclub.logimages/com.zvisionclub.shell.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@d4b82de, mPriority=0, mIsAnimationCallback=false}
+11-30 14:08:44.582   522  2374 I WindowManager: finishDrawing of relaunch: Window{b6e34ce u0 com.zvisionclub.logimages/com.zvisionclub.shell.MainActivity} 4122ms
+11-30 14:08:44.626   522   539 W ziparchive: Unable to open '/data/app/~~raBo-rAGJzoWGpYiWQ0_Ug==/com.zvisionclub.logimages-ThImAQV2q-IHvdbmNxslWQ==/base.dm': No such file or directory
+11-30 14:08:44.635   522   539 I ActivityTaskManager: Displayed com.zvisionclub.logimages/com.zvisionclub.shell.MainActivity for user 0: +5s143ms
+11-30 14:08:44.667   522   596 W InputManager-JNI: Input channel object 'cc226d7 Splash Screen com.zvisionclub.logimages (client)' was disposed without first being removed with the input manager!
+11-30 14:08:44.800   522   913 I ImeTracker: com.zvisionclub.logimages:63c86580: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+11-30 14:08:44.800   522   913 I ImeTracker: com.zvisionclub.logimages:63c86580: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-30 14:08:44.834  1559  1559 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.zvisionclub.logimages fieldId=0 fieldName=null extras=null}, false)
+11-30 14:08:46.752   522   576 I AppsFilter: interaction: PackageSetting{accb7d com.zvisionclub.logimages/10192} -> PackageSetting{db47f79 com.google.android.googlequicksearchbox/10131} BLOCKED
+11-30 14:08:46.752   522   576 I AppsFilter: interaction: PackageSetting{accb7d com.zvisionclub.logimages/10192} -> PackageSetting{54754be com.android.camera2/10146} BLOCKED
+11-30 14:08:46.752   522   576 I AppsFilter: interaction: PackageSetting{accb7d com.zvisionclub.logimages/10192} -> PackageSetting{35efb1b com.google.android.gm/10141} BLOCKED
+11-30 14:08:46.752   522   576 I AppsFilter: interaction: PackageSetting{accb7d com.zvisionclub.logimages/10192} -> PackageSetting{425291f com.google.android.rkpdapp/10170} BLOCKED
+11-30 14:08:46.752   522   576 I AppsFilter: interaction: PackageSetting{accb7d com.zvisionclub.logimages/10192} -> PackageSetting{d0f56f5 com.google.android.contacts/10155} BLOCKED
+11-30 14:08:46.752   522   576 I AppsFilter: interaction: PackageSetting{accb7d com.zvisionclub.logimages/10192} -> PackageSetting{8881b66 com.google.android.apps.youtube.music/10156} BLOCKED
+11-30 14:08:47.354  1050  1050 D CarrierSvcBindHelper: onPackageModified: com.zvisionclub.logimages
+11-30 14:08:47.378  1050  1355 D ImsResolver: maybeAddedImsService, packageName: com.zvisionclub.logimages
+11-30 14:08:48.699  1629  1629 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.zvisionclub.logimages], userId:[0], reason:[package is added.].
+11-30 14:08:48.713   522  2066 I AppsFilter: interaction: PackageSetting{accb7d com.zvisionclub.logimages/10192} -> PackageSetting{41a0657 com.google.android.gm/10141} BLOCKED
+11-30 14:08:49.358  1629  1629 I AiAiEcho: AppFetcherImpl onPackageChanged com.zvisionclub.logimages.
+11-30 14:08:49.359  1629  2619 I AiAiEcho: AppIndexer Package:[com.zvisionclub.logimages] UserProfile:[0] Enabled:[true].
+11-30 14:08:49.359  1629  2619 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.zvisionclub.logimages], userId:[0], reason:[package is updated.].
+11-30 14:08:49.378  3225  4046 D ProfileInstaller: Installing profile for com.zvisionclub.logimages
+11-30 14:08:50.649   522  2114 I AppsFilter: interaction: PackageSetting{accb7d com.zvisionclub.logimages/10192} -> PackageSetting{d65abf5 com.google.android.settings.intelligence/10118} BLOCKED
+11-30 14:08:50.663   522  2277 I AppsFilter: interaction: PackageSetting{accb7d com.zvisionclub.logimages/10192} -> PackageSetting{8321271 com.google.android.settings.intelligence/10118} BLOCKED
+11-30 14:08:50.919  1629  1629 I AiAiEcho: AppFetcherImpl onPackageChanged com.zvisionclub.logimages.
+11-30 14:08:50.919  1629  3471 I AiAiEcho: AppIndexer Package:[com.zvisionclub.logimages] UserProfile:[0] Enabled:[true].
+11-30 14:08:50.920  1629  3471 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.zvisionclub.logimages], userId:[0], reason:[package is updated.].
+11-30 14:08:53.885  1478  3318 I BlockstoreStorage: Clearing Blockstore Data for package com.zvisionclub.logimages [CONTEXT service_id=258 ]
+11-30 14:08:57.281   522   576 I AppsFilter: interaction: PackageSetting{accb7d com.zvisionclub.logimages/10192} -> PackageSetting{2b41aab com.google.android.googlequicksearchbox/10131} BLOCKED
+11-30 14:08:57.281   522   576 I AppsFilter: interaction: PackageSetting{accb7d com.zvisionclub.logimages/10192} -> PackageSetting{211a508 com.google.android.gm/10141} BLOCKED
+11-30 14:08:57.281   522   576 I AppsFilter: interaction: PackageSetting{accb7d com.zvisionclub.logimages/10192} -> PackageSetting{dfbe4a1 com.google.android.devicelockcontroller/10189} BLOCKED
+11-30 14:08:57.281   522   576 I AppsFilter: interaction: PackageSetting{accb7d com.zvisionclub.logimages/10192} -> PackageSetting{96f96c6 com.google.android.rkpdapp/10170} BLOCKED
+11-30 14:08:57.281   522   576 I AppsFilter: interaction: PackageSetting{accb7d com.zvisionclub.logimages/10192} -> PackageSetting{af1d305 com.google.android.projection.gearhead/10123} BLOCKED
+11-30 14:09:08.493   522   576 I AppsFilter: interaction: PackageSetting{accb7d com.zvisionclub.logimages/10192} -> PackageSetting{6b8040d com.google.android.youtube/10139} BLOCKED
+11-30 14:09:08.493   522   576 I AppsFilter: interaction: PackageSetting{accb7d com.zvisionclub.logimages/10192} -> PackageSetting{ca3dfc2 com.google.android.as/10126} BLOCKED
+11-30 14:09:08.493   522   576 I AppsFilter: interaction: PackageSetting{accb7d com.zvisionclub.logimages/10192} -> PackageSetting{9e9b575 com.google.android.apps.maps/10153} BLOCKED
+11-30 14:09:08.493   522   576 I AppsFilter: interaction: PackageSetting{accb7d com.zvisionclub.logimages/10192} -> PackageSetting{1ff91d3 com.google.android.contacts/10155} BLOCKED
+11-30 14:09:13.068   522  2357 I AppsFilter: interaction: PackageSetting{accb7d com.zvisionclub.logimages/10192} -> PackageSetting{98fe7dc com.google.android.settings.intelligence/10118} BLOCKED
+11-30 14:09:20.127   522   576 I AppsFilter: interaction: PackageSetting{accb7d com.zvisionclub.logimages/10192} -> PackageSetting{f11404f com.google.android.googlequicksearchbox/10131} BLOCKED
+11-30 14:09:20.127   522   576 I AppsFilter: interaction: PackageSetting{accb7d com.zvisionclub.logimages/10192} -> PackageSetting{80aa3dc com.google.android.as/10126} BLOCKED
+11-30 14:09:20.127   522   576 I AppsFilter: interaction: PackageSetting{accb7d com.zvisionclub.logimages/10192} -> PackageSetting{29cfce5 com.google.android.gm/10141} BLOCKED
+11-30 14:09:20.128   522   576 I AppsFilter: interaction: PackageSetting{accb7d com.zvisionclub.logimages/10192} -> PackageSetting{3a3ba com.google.android.contacts/10155} BLOCKED
+11-30 14:09:28.747   522   576 I AppsFilter: interaction: PackageSetting{accb7d com.zvisionclub.logimages/10192} -> PackageSetting{639a751 com.google.android.contacts/10155} BLOCKED
+11-30 14:09:37.467   522   576 I AppsFilter: interaction: PackageSetting{accb7d com.zvisionclub.logimages/10192} -> PackageSetting{3eac01b com.google.android.contacts/10155} BLOCKED
