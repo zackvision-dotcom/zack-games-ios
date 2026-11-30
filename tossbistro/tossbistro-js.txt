@@ -1,0 +1,80 @@
+11-30 18:09:30.468   521   987 I AppsFilter: interaction: PackageSetting{e1e7fa7 com.zvisionclub.tossbistro/10192} -> PackageSetting{3366279 com.google.android.wifi.dialog/10177} BLOCKED
+11-30 18:09:30.468   521   987 I AppsFilter: interaction: PackageSetting{e1e7fa7 com.zvisionclub.tossbistro/10192} -> PackageSetting{2befbbe com.google.android.apps.wallpaper/10161} BLOCKED
+11-30 18:09:30.468   521   987 I AppsFilter: interaction: PackageSetting{e1e7fa7 com.zvisionclub.tossbistro/10192} -> PackageSetting{ef9441f com.google.android.odad/10122} BLOCKED
+11-30 18:09:30.468   521   987 I AppsFilter: interaction: PackageSetting{e1e7fa7 com.zvisionclub.tossbistro/10192} -> PackageSetting{1dda36c com.android.settings.auto_generated_rro_product__/10028} BLOCKED
+11-30 18:09:30.468   521   987 I AppsFilter: interaction: PackageSetting{e1e7fa7 com.zvisionclub.tossbistro/10192} -> PackageSetting{4b1ad35 com.android.internal.systemui.navbar.gestural/10051} BLOCKED
+11-30 18:09:30.468   521   987 I AppsFilter: interaction: PackageSetting{e1e7fa7 com.zvisionclub.tossbistro/10192} -> PackageSetting{e6b15ca com.google.android.apps.youtube.music/10156} BLOCKED
+11-30 18:09:30.468   521   987 I AppsFilter: interaction: PackageSetting{e1e7fa7 com.zvisionclub.tossbistro/10192} -> PackageSetting{878033b com.android.bluetoothmidiservice/10107} BLOCKED
+11-30 18:09:30.468   521   987 I AppsFilter: interaction: PackageSetting{e1e7fa7 com.zvisionclub.tossbistro/10192} -> PackageSetting{6b78a58 com.android.storagemanager.auto_generated_rro_product__/10026} BLOCKED
+11-30 18:09:30.468   521   987 I AppsFilter: interaction: PackageSetting{e1e7fa7 com.zvisionclub.tossbistro/10192} -> PackageSetting{5ce7b1 com.google.android.cellbroadcastreceiver/10172} BLOCKED
+11-30 18:09:30.468   521   987 I AppsFilter: interaction: PackageSetting{e1e7fa7 com.zvisionclub.tossbistro/10192} -> PackageSetting{a0cc496 com.android.phone.auto_generated_rro_product__/10061} BLOCKED
+11-30 18:09:30.468   521   987 I AppsFilter: interaction: PackageSetting{e1e7fa7 com.zvisionclub.tossbistro/10192} -> PackageSetting{d599817 android.auto_generated_rro_product__/10069} BLOCKED
+11-30 18:09:30.468   521   987 I AppsFilter: interaction: PackageSetting{e1e7fa7 com.zvisionclub.tossbistro/10192} -> PackageSetting{446f404 com.android.internal.systemui.navbar.gestural_narrow_back/10052} BLOCKED
+11-30 18:09:30.468   521   987 I AppsFilter: interaction: PackageSetting{e1e7fa7 com.zvisionclub.tossbistro/10192} -> PackageSetting{fa74ded com.google.android.inputmethod.latin/10144} BLOCKED
+11-30 18:09:30.468   521   987 I AppsFilter: interaction: PackageSetting{e1e7fa7 com.zvisionclub.tossbistro/10192} -> PackageSetting{6489422 android.auto_generated_rro_vendor__/10075} BLOCKED
+11-30 18:09:30.468   521   987 I AppsFilter: interaction: PackageSetting{e1e7fa7 com.zvisionclub.tossbistro/10192} -> PackageSetting{e559eb3 com.google.android.apps.restore/10119} BLOCKED
+11-30 18:09:30.568  2680  2812 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.zvisionclub.tossbistro/app_webview/variations_seed_new"
+11-30 18:09:30.568  2680  2812 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.zvisionclub.tossbistro/app_webview/variations_seed"
+11-30 18:09:30.598  1080  1080 D CarrierSvcBindHelper: onPackageAdded: com.zvisionclub.tossbistro
+11-30 18:09:30.714  1080  1389 D ImsResolver: maybeAddedImsService, packageName: com.zvisionclub.tossbistro
+11-30 18:09:31.032   869   869 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: com.zvisionclub.tossbistro, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+11-30 18:09:31.585   521  2411 I ActivityManager: Start proc 2891:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.zvisionclub.tossbistro/org.chromium.content.app.SandboxedProcessService0:0}
+11-30 18:09:31.701  1080  1080 D CarrierSvcBindHelper: onPackageModified: com.zvisionclub.tossbistro
+11-30 18:09:31.707  1080  1389 D ImsResolver: maybeAddedImsService, packageName: com.zvisionclub.tossbistro
+11-30 18:09:32.080  1642  1642 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.zvisionclub.tossbistro], userId:[0], reason:[package is added.].
+11-30 18:09:32.081   521  2097 D ConnectivityService: requestNetwork for uid/pid:10192/2680 activeRequest: null callbackRequest: 68 [NetworkRequest [ REQUEST id=69, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.tossbistro UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+11-30 18:09:32.084   521   789 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=69, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.tossbistro UnderlyingNetworks: Null] ]
+11-30 18:09:32.084   521   789 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=69, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.tossbistro UnderlyingNetworks: Null] ]
+11-30 18:09:32.084   521   789 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=69, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.tossbistro UnderlyingNetworks: Null] ]
+11-30 18:09:32.084   521   789 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=69, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.tossbistro UnderlyingNetworks: Null] ]
+11-30 18:09:32.345  1642  1642 I AiAiEcho: AppFetcherImpl onPackageChanged com.zvisionclub.tossbistro.
+11-30 18:09:32.346  1642  2762 I AiAiEcho: AppIndexer Package:[com.zvisionclub.tossbistro] UserProfile:[0] Enabled:[true].
+11-30 18:09:32.349  1642  2762 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.zvisionclub.tossbistro], userId:[0], reason:[package is updated.].
+11-30 18:09:33.478   521  1967 D CoreBackPreview: Window{1e0f28c u0 com.zvisionclub.tossbistro/com.zvisionclub.shell.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@2a0a6ec, mPriority=0, mIsAnimationCallback=false}
+11-30 18:09:33.728   521   572 W ziparchive: Unable to open '/data/app/~~hxP36mNB9JGb3QROkXCq2Q==/com.zvisionclub.tossbistro-CSt2vE80g3VJWXcBRDwQvg==/base.dm': No such file or directory
+11-30 18:09:33.729   521   572 I ActivityTaskManager: Displayed com.zvisionclub.tossbistro/com.zvisionclub.shell.MainActivity for user 0: +4s850ms
+11-30 18:09:33.772   521  2411 W InputManager-JNI: Input channel object 'a1b1a5 Splash Screen com.zvisionclub.tossbistro (client)' was disposed without first being removed with the input manager!
+11-30 18:09:33.772   521   931 D CoreBackPreview: Window{a1b1a5 u0 Splash Screen com.zvisionclub.tossbistro EXITING}: Setting back callback null
+11-30 18:09:33.896   521   568 I ImeTracker: com.zvisionclub.tossbistro:de3adcb9: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+11-30 18:09:33.896   521   568 I ImeTracker: com.zvisionclub.tossbistro:de3adcb9: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-30 18:09:33.914  1558  1558 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.zvisionclub.tossbistro fieldId=0 fieldName=null extras=null}, false)
+11-30 18:09:35.154   521   606 I AppsFilter: interaction: PackageSetting{e1e7fa7 com.zvisionclub.tossbistro/10192} -> PackageSetting{cd6e7fd com.google.android.youtube/10139} BLOCKED
+11-30 18:09:35.155   521   606 I AppsFilter: interaction: PackageSetting{e1e7fa7 com.zvisionclub.tossbistro/10192} -> PackageSetting{755ba0f com.google.android.googlequicksearchbox/10132} BLOCKED
+11-30 18:09:35.155   521   606 I AppsFilter: interaction: PackageSetting{e1e7fa7 com.zvisionclub.tossbistro/10192} -> PackageSetting{dead64c com.google.android.as/10124} BLOCKED
+11-30 18:09:35.155   521   606 I AppsFilter: interaction: PackageSetting{e1e7fa7 com.zvisionclub.tossbistro/10192} -> PackageSetting{4cafa9c com.google.android.gm/10142} BLOCKED
+11-30 18:09:35.155   521   606 I AppsFilter: interaction: PackageSetting{e1e7fa7 com.zvisionclub.tossbistro/10192} -> PackageSetting{b745b5a com.google.android.devicelockcontroller/10186} BLOCKED
+11-30 18:09:35.155   521   606 I AppsFilter: interaction: PackageSetting{e1e7fa7 com.zvisionclub.tossbistro/10192} -> PackageSetting{3706ca5 com.google.android.contacts/10154} BLOCKED
+11-30 18:09:35.155   521   606 I AppsFilter: interaction: PackageSetting{e1e7fa7 com.zvisionclub.tossbistro/10192} -> PackageSetting{42284c8 com.google.android.partnersetup/10125} BLOCKED
+11-30 18:09:35.155   521   606 I AppsFilter: interaction: PackageSetting{e1e7fa7 com.zvisionclub.tossbistro/10192} -> PackageSetting{496b87a com.google.android.apps.youtube.music/10156} BLOCKED
+11-30 18:09:35.155   521   606 I AppsFilter: interaction: PackageSetting{e1e7fa7 com.zvisionclub.tossbistro/10192} -> PackageSetting{8bde82b com.google.android.cellbroadcastreceiver/10172} BLOCKED
+11-30 18:09:35.155   521   606 I AppsFilter: interaction: PackageSetting{e1e7fa7 com.zvisionclub.tossbistro/10192} -> PackageSetting{fa74ded com.google.android.inputmethod.latin/10144} BLOCKED
+11-30 18:09:36.969   521   926 W ProcessStats: Tracking association SourceState{83eee9b com.zvisionclub.tossbistro/10192 BTop #1053} whose proc state 2 is better than process ProcessState{7e68275 com.google.android.gms.persistent/10131 pkg=com.google.android.gms} proc state 4 (6087 skipped)
+11-30 18:09:37.579  1080  1080 D CarrierSvcBindHelper: onPackageModified: com.zvisionclub.tossbistro
+11-30 18:09:37.718  1080  1389 D ImsResolver: maybeAddedImsService, packageName: com.zvisionclub.tossbistro
+11-30 18:09:39.485  1642  1642 I AiAiEcho: AppFetcherImpl onPackageChanged com.zvisionclub.tossbistro.
+11-30 18:09:39.485  1642  3045 I AiAiEcho: AppIndexer Package:[com.zvisionclub.tossbistro] UserProfile:[0] Enabled:[true].
+11-30 18:09:39.485  1642  3045 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.zvisionclub.tossbistro], userId:[0], reason:[package is updated.].
+11-30 18:09:39.497  2680  3812 D ProfileInstaller: Installing profile for com.zvisionclub.tossbistro
+11-30 18:09:42.518   521   627 I AppsFilter: interaction: PackageSetting{e1e7fa7 com.zvisionclub.tossbistro/10192} -> PackageSetting{a9d254 com.google.android.gm/10142} BLOCKED
+11-30 18:09:45.236   521   606 I AppsFilter: interaction: PackageSetting{e1e7fa7 com.zvisionclub.tossbistro/10192} -> PackageSetting{208150e com.google.android.googlequicksearchbox/10132} BLOCKED
+11-30 18:09:45.236   521   606 I AppsFilter: interaction: PackageSetting{e1e7fa7 com.zvisionclub.tossbistro/10192} -> PackageSetting{aaf6b2f com.android.camera2/10146} BLOCKED
+11-30 18:09:45.236   521   606 I AppsFilter: interaction: PackageSetting{e1e7fa7 com.zvisionclub.tossbistro/10192} -> PackageSetting{4b3253c com.google.android.devicelockcontroller/10186} BLOCKED
+11-30 18:09:45.237   521   606 I AppsFilter: interaction: PackageSetting{e1e7fa7 com.zvisionclub.tossbistro/10192} -> PackageSetting{e0752c5 com.google.android.rkpdapp/10191} BLOCKED
+11-30 18:09:45.237   521   606 I AppsFilter: interaction: PackageSetting{e1e7fa7 com.zvisionclub.tossbistro/10192} -> PackageSetting{db4741a com.google.android.contacts/10154} BLOCKED
+11-30 18:09:45.237   521   606 I AppsFilter: interaction: PackageSetting{e1e7fa7 com.zvisionclub.tossbistro/10192} -> PackageSetting{4859f45 com.google.android.projection.gearhead/10123} BLOCKED
+11-30 18:09:45.237   521   606 I AppsFilter: interaction: PackageSetting{e1e7fa7 com.zvisionclub.tossbistro/10192} -> PackageSetting{7518b4b com.google.android.apps.youtube.music/10156} BLOCKED
+11-30 18:09:45.333   521  1448 I AppsFilter: interaction: PackageSetting{e1e7fa7 com.zvisionclub.tossbistro/10192} -> PackageSetting{84f2146 com.google.android.settings.intelligence/10118} BLOCKED
+11-30 18:09:45.340   521  1448 I AppsFilter: interaction: PackageSetting{e1e7fa7 com.zvisionclub.tossbistro/10192} -> PackageSetting{294165d com.google.android.settings.intelligence/10118} BLOCKED
+11-30 18:09:49.567  1499  4252 I BlockstoreStorage: Clearing Blockstore Data for package com.zvisionclub.tossbistro [CONTEXT service_id=258 ]
+11-30 18:09:55.264   521   606 I AppsFilter: interaction: PackageSetting{e1e7fa7 com.zvisionclub.tossbistro/10192} -> PackageSetting{abbf5fe com.google.android.googlequicksearchbox/10132} BLOCKED
+11-30 18:09:55.264   521   606 I AppsFilter: interaction: PackageSetting{e1e7fa7 com.zvisionclub.tossbistro/10192} -> PackageSetting{76f515f com.google.android.gm/10142} BLOCKED
+11-30 18:10:05.601   521   606 I AppsFilter: interaction: PackageSetting{e1e7fa7 com.zvisionclub.tossbistro/10192} -> PackageSetting{e552661 com.google.android.as/10124} BLOCKED
+11-30 18:10:05.601   521   606 I AppsFilter: interaction: PackageSetting{e1e7fa7 com.zvisionclub.tossbistro/10192} -> PackageSetting{bf91586 com.google.android.contacts/10154} BLOCKED
+11-30 18:10:16.278   521   606 I AppsFilter: interaction: PackageSetting{e1e7fa7 com.zvisionclub.tossbistro/10192} -> PackageSetting{b77e775 com.google.android.youtube/10139} BLOCKED
+11-30 18:10:16.278   521   606 I AppsFilter: interaction: PackageSetting{e1e7fa7 com.zvisionclub.tossbistro/10192} -> PackageSetting{411630a com.google.android.googlequicksearchbox/10132} BLOCKED
+11-30 18:10:16.278   521   606 I AppsFilter: interaction: PackageSetting{e1e7fa7 com.zvisionclub.tossbistro/10192} -> PackageSetting{b50677b com.google.android.as/10124} BLOCKED
+11-30 18:10:16.278   521   606 I AppsFilter: interaction: PackageSetting{e1e7fa7 com.zvisionclub.tossbistro/10192} -> PackageSetting{6cbff3d com.google.android.apps.maps/10155} BLOCKED
+11-30 18:10:16.278   521   606 I AppsFilter: interaction: PackageSetting{e1e7fa7 com.zvisionclub.tossbistro/10192} -> PackageSetting{4e5b998 com.google.android.contacts/10154} BLOCKED
+11-30 18:10:16.278   521   606 I AppsFilter: interaction: PackageSetting{e1e7fa7 com.zvisionclub.tossbistro/10192} -> PackageSetting{7ec85f1 com.google.android.settings.intelligence/10118} BLOCKED
+11-30 18:10:16.371  1558  1558 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.zvisionclub.tossbistro fieldId=0 fieldName=null extras=null}, false)
+11-30 18:10:28.738   521   606 I AppsFilter: interaction: PackageSetting{e1e7fa7 com.zvisionclub.tossbistro/10192} -> PackageSetting{b1bb8b7 com.google.android.contacts/10154} BLOCKED
