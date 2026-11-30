@@ -1,3 +1,4 @@
 # one game per line (project.yml target), optionally "Game ADS_TEST=0" for a release build: pushing this file builds and uploads to TestFlight
 KunaiGaiden ADS_TEST=0
 # Kunai: iPhone hitches fix 30/11 — poses drawn in a Worker (OffscreenCanvas), 45 deg yaws + mirrors, 60 MB pose cache, no ctx.filter/shadowBlur in loops, hidden perf counter (5 taps on the top strip)
+# 30/11 ~18h: + "Préparation du village" screen (max 6 s) so the fight poses are ready before the player moves; in-game warm-up one pose at a time
