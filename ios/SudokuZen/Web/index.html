@@ -826,10 +826,12 @@ function dessiner() {
     if (c.className.indexOf("indice") >= 0) cls += " indice";
     if (c.className.indexOf("vague") >= 0) cls += " vague";
     if (c.className.indexOf("tremble") >= 0) cls += " tremble";
-    c.className = cls;
-    if (v) c.textContent = v;
-    else if (P.notes[i]) { var s = '<div class="notes">'; for (var n = 1; n <= 9; n++) s += "<span>" + (P.notes[i] & (1 << n) ? n : "") + "</span>"; c.innerHTML = s + "</div>"; }
-    else c.textContent = "";
+    if (c.className !== cls) c.className = cls;   // ne touche que les cases qui changent (évite de recalculer toute la grille)
+    var cle = v ? "v" + v : P.notes[i] ? "n" + P.notes[i] : "";
+    if (c._cle !== cle) { c._cle = cle;
+      if (v) c.textContent = v;
+      else if (P.notes[i]) { var s = '<div class="notes">'; for (var n = 1; n <= 9; n++) s += "<span>" + (P.notes[i] & (1 << n) ? n : "") + "</span>"; c.innerHTML = s + "</div>"; }
+      else c.textContent = ""; }
   });
   var compte = new Array(10).fill(0); P.val.forEach(function (v) { if (v && (!S.reg.verifier || true)) compte[v]++; });
   APP.querySelectorAll("[data-n]").forEach(function (b) { var n = +b.dataset.n; b.classList.toggle("fini", compte[n] >= 9); b.querySelector("small").textContent = compte[n] >= 9 ? "" : 9 - compte[n]; });
@@ -883,7 +885,7 @@ function verifierFin() {
   if (P.val.some(function (v, i) { return v !== P.sol[i]; })) return;
   arreter();
   var k = P.niveau; S.stats.fini[k]++; var record = !!S.stats.meilleur[k] && P.temps < S.stats.meilleur[k]; if (!S.stats.meilleur[k] || P.temps < S.stats.meilleur[k]) S.stats.meilleur[k] = P.temps;
-  var fini = P;
+  var fini = P; setTimeout(function () { var f = function () { fini.img = imageGrille(fini); }; if (window.requestIdleCallback) window.requestIdleCallback(f, { timeout: 600 }); else setTimeout(f, 0); }, 450);
   var gr = APP.querySelector(".grille"); if (gr) gr.classList.add("fin"); ZVK.sfx("line");
   if (P.defi) S.defis[P.defi] = P.temps;
   var proposerRappel = !!P.defi && !S.rappel && !S.rappelDemande;
@@ -891,7 +893,7 @@ function verifierFin() {
   var sombre = !!S.reg.sombre, etoiles = err === 0 ? 3 : err <= 2 ? 2 : 1, stats = [{ label: T.temps, value: fmt(t) }, { label: T.erreurs, value: err }];
   if (defi) stats.push({ label: T.serie, value: serieDefi() + T.jours });
   setTimeout(function () {
-    ZVK.victory({ title: T.bravo, subtitle: record ? T.record : T.niveaux[niv], stars: etoiles, big: record || defi, image: imageGrille(fini),
+    ZVK.victory({ title: T.bravo, subtitle: record ? T.record : T.niveaux[niv], stars: etoiles, big: record || defi, image: fini.img || imageGrille(fini),
       theme: sombre ? { card: "#1d2924", fg: "#e6efe9", accent: "#8fc1a5" } : { card: "#fffdf8", fg: "#2f3a35", accent: "#6f9a83" }, stats: stats,
       buttons: [{ label: T.rejouer, primary: true, action: function () { interstitiel().then(function () { lancer(niv, false); }); } }, { label: T.menu, action: function () { interstitiel().then(function () { accueil(); if (proposerRappel) demanderRappel(); }); } }] });
   }, 1200);
