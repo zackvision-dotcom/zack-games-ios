@@ -1,0 +1,1 @@
+    topResumedActivity=ActivityRecord{95aebb5 u0 com.zvisionclub.compteurpoints/com.zvisionclub.shell.MainActivity t8}
