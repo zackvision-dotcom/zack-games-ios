@@ -1,12 +1,5 @@
-SUBMIT motsmeles content rights: no third-party content
-SUBMIT motsmeles release type MANUAL
-SUBMIT motsmeles ITEM ERR STATE_ERROR.ENTITY_STATE_INVALID | appStoreVersions with id '5fef16b7-c174-43e0-98d0-1e3d7fbc3a37' is not in valid state. | This resource cannot be reviewed, please check associated errors to see why. | STATE_ERROR.APP_PRICING_REQUIRED | App is missing required pricing. | App is not eligible for submission until pricing has been set.
-SUBMIT logimages content rights: no third-party content
-SUBMIT logimages release type MANUAL
-SUBMIT logimages ITEM ERR STATE_ERROR.ENTITY_STATE_INVALID | appStoreVersions with id 'e472ba47-e429-42a1-8bd9-6be968b57b51' is not in valid state. | This resource cannot be reviewed, please check associated errors to see why. | STATE_ERROR.APP_PRICING_REQUIRED | App is missing required pricing. | App is not eligible for submission until pricing has been set.
-SUBMIT sudokuzen content rights: no third-party content
-SUBMIT sudokuzen release type MANUAL
-SUBMIT sudokuzen ITEM ERR STATE_ERROR.ENTITY_STATE_INVALID | appStoreVersions with id '006bd30b-cf12-4d47-b1dc-d80ee68f80a3' is not in valid state. | This resource cannot be reviewed, please check associated errors to see why. | STATE_ERROR.APP_PRICING_REQUIRED | App is missing required pricing. | App is not eligible for submission until pricing has been set.
-SUBMIT compteurpoints content rights: no third-party content
-SUBMIT compteurpoints release type MANUAL
-SUBMIT compteurpoints ITEM ERR STATE_ERROR.ENTITY_STATE_INVALID | appStoreVersions with id 'eda994df-380c-4455-b5d1-a25e7b17a674' is not in valid state. | This resource cannot be reviewed, please check associated errors to see why. | STATE_ERROR.APP_PRICING_REQUIRED | App is missing required pricing. | App is not eligible for submission until pricing has been set.
+SETBUILD solitaire version 1.0 PREPARE_FOR_SUBMISSION -> build 1049 VALID
+  notes 1078 chars, UMP/ATT sentence: True | attachments ['gameplay-solitaire.mp4']
+  appInfo PREPARE_FOR_SUBMISSION lootBox False advertising True
+  privacy fr-FR https://zackvision.fr/jeux/confidentialite/
+  privacy en-US https://zackvision.fr/jeux/confidentialite/
