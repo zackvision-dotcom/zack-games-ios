@@ -1,2 +1,6 @@
-setbuild 1049
+draftver
+motsmeles
+logimages
+sudokuzen
+compteurpoints
 solitaire
