@@ -1,0 +1,80 @@
+11-30 18:03:33.455   518  2210 I AppsFilter: interaction: PackageSetting{d173658 com.zvisionclub.pulsepost/10192} -> PackageSetting{9f05ab7 com.android.cts.ctsshim/10180} BLOCKED
+11-30 18:03:33.455   518  2210 I AppsFilter: interaction: PackageSetting{d173658 com.zvisionclub.pulsepost/10192} -> PackageSetting{467ea43 com.google.android.wifi.resources/10184} BLOCKED
+11-30 18:03:33.455   518  2210 I AppsFilter: interaction: PackageSetting{d173658 com.zvisionclub.pulsepost/10192} -> PackageSetting{c7158c0 com.google.android.wifi.dialog/10185} BLOCKED
+11-30 18:03:33.455   518  2210 I AppsFilter: interaction: PackageSetting{d173658 com.zvisionclub.pulsepost/10192} -> PackageSetting{9cd79f9 com.google.android.apps.wallpaper/10159} BLOCKED
+11-30 18:03:33.455   518  2210 I AppsFilter: interaction: PackageSetting{d173658 com.zvisionclub.pulsepost/10192} -> PackageSetting{73cfd3e com.google.android.odad/10121} BLOCKED
+11-30 18:03:33.455   518  2210 I AppsFilter: interaction: PackageSetting{d173658 com.zvisionclub.pulsepost/10192} -> PackageSetting{614e79f com.android.settings.auto_generated_rro_product__/10028} BLOCKED
+11-30 18:03:33.455   518  2210 I AppsFilter: interaction: PackageSetting{d173658 com.zvisionclub.pulsepost/10192} -> PackageSetting{97340ec com.android.internal.systemui.navbar.gestural/10051} BLOCKED
+11-30 18:03:33.455   518  2210 I AppsFilter: interaction: PackageSetting{d173658 com.zvisionclub.pulsepost/10192} -> PackageSetting{662bcb5 com.google.android.apps.youtube.music/10156} BLOCKED
+11-30 18:03:33.455   518  2210 I AppsFilter: interaction: PackageSetting{d173658 com.zvisionclub.pulsepost/10192} -> PackageSetting{687af4a com.android.bluetoothmidiservice/10108} BLOCKED
+11-30 18:03:33.455   518  2210 I AppsFilter: interaction: PackageSetting{d173658 com.zvisionclub.pulsepost/10192} -> PackageSetting{c6a5ebb com.android.storagemanager.auto_generated_rro_product__/10026} BLOCKED
+11-30 18:03:33.455   518  2210 I AppsFilter: interaction: PackageSetting{d173658 com.zvisionclub.pulsepost/10192} -> PackageSetting{1c97fd8 com.google.android.cellbroadcastreceiver/10175} BLOCKED
+11-30 18:03:33.455   518  2210 I AppsFilter: interaction: PackageSetting{d173658 com.zvisionclub.pulsepost/10192} -> PackageSetting{cf6f31 com.android.phone.auto_generated_rro_product__/10061} BLOCKED
+11-30 18:03:33.455   518  2210 I AppsFilter: interaction: PackageSetting{d173658 com.zvisionclub.pulsepost/10192} -> PackageSetting{d197616 android.auto_generated_rro_product__/10069} BLOCKED
+11-30 18:03:33.455   518  2210 I AppsFilter: interaction: PackageSetting{d173658 com.zvisionclub.pulsepost/10192} -> PackageSetting{d62b97 com.android.internal.systemui.navbar.gestural_narrow_back/10052} BLOCKED
+11-30 18:03:33.455   518  2210 I AppsFilter: interaction: PackageSetting{d173658 com.zvisionclub.pulsepost/10192} -> PackageSetting{a42c184 com.google.android.inputmethod.latin/10143} BLOCKED
+11-30 18:03:33.455   518  2210 I AppsFilter: interaction: PackageSetting{d173658 com.zvisionclub.pulsepost/10192} -> PackageSetting{57acd6d android.auto_generated_rro_vendor__/10075} BLOCKED
+11-30 18:03:33.455   518  2210 I AppsFilter: interaction: PackageSetting{d173658 com.zvisionclub.pulsepost/10192} -> PackageSetting{f2edda2 com.google.android.apps.restore/10120} BLOCKED
+11-30 18:03:33.541  3109  3349 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.zvisionclub.pulsepost/app_webview/variations_seed_new"
+11-30 18:03:33.541  3109  3349 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.zvisionclub.pulsepost/app_webview/variations_seed"
+11-30 18:03:33.782   518   569 I AppsFilter: interaction: PackageSetting{d173658 com.zvisionclub.pulsepost/10192} -> PackageSetting{cc25096 com.google.android.youtube/10139} BLOCKED
+11-30 18:03:33.782   518   569 I AppsFilter: interaction: PackageSetting{d173658 com.zvisionclub.pulsepost/10192} -> PackageSetting{8d349ed com.google.android.googlequicksearchbox/10132} BLOCKED
+11-30 18:03:33.786   518   569 I AppsFilter: interaction: PackageSetting{d173658 com.zvisionclub.pulsepost/10192} -> PackageSetting{e5b3ec9 com.google.android.as/10125} BLOCKED
+11-30 18:03:33.788   518   569 I AppsFilter: interaction: PackageSetting{d173658 com.zvisionclub.pulsepost/10192} -> PackageSetting{ce52317 com.google.android.gm/10141} BLOCKED
+11-30 18:03:33.789   518   569 I AppsFilter: interaction: PackageSetting{d173658 com.zvisionclub.pulsepost/10192} -> PackageSetting{a88c3df com.google.android.devicelockcontroller/10189} BLOCKED
+11-30 18:03:33.873   518   569 I AppsFilter: interaction: PackageSetting{d173658 com.zvisionclub.pulsepost/10192} -> PackageSetting{c061530 com.google.android.contacts/10155} BLOCKED
+11-30 18:03:33.873   518   569 I AppsFilter: interaction: PackageSetting{d173658 com.zvisionclub.pulsepost/10192} -> PackageSetting{69a5ceb com.google.android.partnersetup/10124} BLOCKED
+11-30 18:03:33.873   518   569 I AppsFilter: interaction: PackageSetting{d173658 com.zvisionclub.pulsepost/10192} -> PackageSetting{662bcb5 com.google.android.apps.youtube.music/10156} BLOCKED
+11-30 18:03:33.874   518   569 I AppsFilter: interaction: PackageSetting{d173658 com.zvisionclub.pulsepost/10192} -> PackageSetting{1c97fd8 com.google.android.cellbroadcastreceiver/10175} BLOCKED
+11-30 18:03:33.874   518   569 I AppsFilter: interaction: PackageSetting{d173658 com.zvisionclub.pulsepost/10192} -> PackageSetting{a42c184 com.google.android.inputmethod.latin/10143} BLOCKED
+11-30 18:03:33.987  1041  1041 D CarrierSvcBindHelper: onPackageAdded: com.zvisionclub.pulsepost
+11-30 18:03:34.057   518   547 I ActivityManager: Start proc 3396:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.zvisionclub.pulsepost/org.chromium.content.app.SandboxedProcessService0:0}
+11-30 18:03:34.098  1041  1316 D ImsResolver: maybeAddedImsService, packageName: com.zvisionclub.pulsepost
+11-30 18:03:34.191   518   532 D ConnectivityService: requestNetwork for uid/pid:10192/3109 activeRequest: null callbackRequest: 82 [NetworkRequest [ REQUEST id=83, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.pulsepost UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+11-30 18:03:34.192   518   752 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=83, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.pulsepost UnderlyingNetworks: Null] ]
+11-30 18:03:34.192   518   752 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=83, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.pulsepost UnderlyingNetworks: Null] ]
+11-30 18:03:34.192   518   752 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=83, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.pulsepost UnderlyingNetworks: Null] ]
+11-30 18:03:34.192   518   752 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=83, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.pulsepost UnderlyingNetworks: Null] ]
+11-30 18:03:34.296  1041  1041 D CarrierSvcBindHelper: onPackageModified: com.zvisionclub.pulsepost
+11-30 18:03:34.444  1569  1569 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.zvisionclub.pulsepost], userId:[0], reason:[package is added.].
+11-30 18:03:34.554  1041  1316 D ImsResolver: maybeAddedImsService, packageName: com.zvisionclub.pulsepost
+11-30 18:03:34.727   518  2960 D CoreBackPreview: Window{326761d u0 com.zvisionclub.pulsepost/com.zvisionclub.shell.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@ff49366, mPriority=0, mIsAnimationCallback=false}
+11-30 18:03:34.738  1569  1569 I AiAiEcho: AppFetcherImpl onPackageChanged com.zvisionclub.pulsepost.
+11-30 18:03:34.740  1569  2383 I AiAiEcho: AppIndexer Package:[com.zvisionclub.pulsepost] UserProfile:[0] Enabled:[true].
+11-30 18:03:34.741  1569  2383 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.zvisionclub.pulsepost], userId:[0], reason:[package is updated.].
+11-30 18:03:35.140   518  2401 D CoreBackPreview: Window{ef41062 u0 Splash Screen com.zvisionclub.pulsepost EXITING}: Setting back callback null
+11-30 18:03:35.140   518  1978 W InputManager-JNI: Input channel object 'ef41062 Splash Screen com.zvisionclub.pulsepost (client)' was disposed without first being removed with the input manager!
+11-30 18:03:35.210   518   535 W ziparchive: Unable to open '/data/app/~~zpo8SH0dXuL4lpBPWEZVHw==/com.zvisionclub.pulsepost-mJEP1BQU1rF4z-zFkgB7gQ==/base.dm': No such file or directory
+11-30 18:03:35.210   518   535 I ActivityTaskManager: Displayed com.zvisionclub.pulsepost/com.zvisionclub.shell.MainActivity for user 0: +3s543ms
+11-30 18:03:35.668   518  2846 I ImeTracker: com.zvisionclub.pulsepost:55d5433a: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+11-30 18:03:35.669   518  2846 I ImeTracker: com.zvisionclub.pulsepost:55d5433a: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-30 18:03:35.694  1041  1041 D CarrierSvcBindHelper: onPackageModified: com.zvisionclub.pulsepost
+11-30 18:03:35.727  1513  1513 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.zvisionclub.pulsepost fieldId=0 fieldName=null extras=null}, false)
+11-30 18:03:35.840  1041  1316 D ImsResolver: maybeAddedImsService, packageName: com.zvisionclub.pulsepost
+11-30 18:03:36.764  1569  1569 I AiAiEcho: AppFetcherImpl onPackageChanged com.zvisionclub.pulsepost.
+11-30 18:03:36.766  1569  2287 I AiAiEcho: AppIndexer Package:[com.zvisionclub.pulsepost] UserProfile:[0] Enabled:[true].
+11-30 18:03:36.766  1569  2287 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.zvisionclub.pulsepost], userId:[0], reason:[package is updated.].
+11-30 18:03:39.877  3109  3814 D ProfileInstaller: Installing profile for com.zvisionclub.pulsepost
+11-30 18:03:43.793   518   569 I AppsFilter: interaction: PackageSetting{d173658 com.zvisionclub.pulsepost/10192} -> PackageSetting{f95e56e com.google.android.googlequicksearchbox/10132} BLOCKED
+11-30 18:03:43.794   518   569 I AppsFilter: interaction: PackageSetting{d173658 com.zvisionclub.pulsepost/10192} -> PackageSetting{fce640f com.android.camera2/10147} BLOCKED
+11-30 18:03:43.794   518   569 I AppsFilter: interaction: PackageSetting{d173658 com.zvisionclub.pulsepost/10192} -> PackageSetting{ff75c9c com.google.android.devicelockcontroller/10189} BLOCKED
+11-30 18:03:43.794   518   569 I AppsFilter: interaction: PackageSetting{d173658 com.zvisionclub.pulsepost/10192} -> PackageSetting{73226a5 com.google.android.rkpdapp/10178} BLOCKED
+11-30 18:03:43.794   518   569 I AppsFilter: interaction: PackageSetting{d173658 com.zvisionclub.pulsepost/10192} -> PackageSetting{beea7a com.google.android.contacts/10155} BLOCKED
+11-30 18:03:45.201   518   532 I AppsFilter: interaction: PackageSetting{d173658 com.zvisionclub.pulsepost/10192} -> PackageSetting{8a33120 com.google.android.settings.intelligence/10118} BLOCKED
+11-30 18:03:45.201   518  1724 I AppsFilter: interaction: PackageSetting{d173658 com.zvisionclub.pulsepost/10192} -> PackageSetting{533dad9 com.google.android.settings.intelligence/10118} BLOCKED
+11-30 18:03:53.806   518  2210 I AppsFilter: interaction: PackageSetting{d173658 com.zvisionclub.pulsepost/10192} -> PackageSetting{bc5b640 com.google.android.gm/10141} BLOCKED
+11-30 18:03:53.974   518   569 I AppsFilter: interaction: PackageSetting{d173658 com.zvisionclub.pulsepost/10192} -> PackageSetting{e5ea02b com.google.android.googlequicksearchbox/10132} BLOCKED
+11-30 18:03:53.974   518   569 I AppsFilter: interaction: PackageSetting{d173658 com.zvisionclub.pulsepost/10192} -> PackageSetting{f597c88 com.google.android.as/10125} BLOCKED
+11-30 18:03:53.974   518   569 I AppsFilter: interaction: PackageSetting{d173658 com.zvisionclub.pulsepost/10192} -> PackageSetting{63ba621 com.google.android.settings.intelligence/10118} BLOCKED
+11-30 18:03:53.975   518   569 I AppsFilter: interaction: PackageSetting{d173658 com.zvisionclub.pulsepost/10192} -> PackageSetting{d81220b com.google.android.projection.gearhead/10123} BLOCKED
+11-30 18:03:57.250  1446  3970 I BlockstoreStorage: Clearing Blockstore Data for package com.zvisionclub.pulsepost [CONTEXT service_id=258 ]
+11-30 18:04:04.763   518   569 I AppsFilter: interaction: PackageSetting{d173658 com.zvisionclub.pulsepost/10192} -> PackageSetting{d6717f2 com.google.android.youtube/10139} BLOCKED
+11-30 18:04:04.763   518   569 I AppsFilter: interaction: PackageSetting{d173658 com.zvisionclub.pulsepost/10192} -> PackageSetting{55d1e43 com.google.android.gm/10141} BLOCKED
+11-30 18:04:04.763   518   569 I AppsFilter: interaction: PackageSetting{d173658 com.zvisionclub.pulsepost/10192} -> PackageSetting{36f91a4 com.google.android.apps.maps/10153} BLOCKED
+11-30 18:04:10.351   518  2963 I AppsFilter: interaction: PackageSetting{d173658 com.zvisionclub.pulsepost/10192} -> PackageSetting{97e4f3a com.google.android.settings.intelligence/10118} BLOCKED
+11-30 18:04:14.981   518   569 I AppsFilter: interaction: PackageSetting{d173658 com.zvisionclub.pulsepost/10192} -> PackageSetting{43b39d6 com.google.android.as/10125} BLOCKED
+11-30 18:04:14.984   518   569 I AppsFilter: interaction: PackageSetting{d173658 com.zvisionclub.pulsepost/10192} -> PackageSetting{a5b0457 com.google.android.contacts/10155} BLOCKED
+11-30 18:04:18.763  1513  1513 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.zvisionclub.pulsepost fieldId=0 fieldName=null extras=null}, false)
+11-30 18:04:21.634   518   569 I AppsFilter: interaction: PackageSetting{d173658 com.zvisionclub.pulsepost/10192} -> PackageSetting{3e4811d com.google.android.contacts/10155} BLOCKED
+11-30 18:04:24.596   518   569 I AppsFilter: interaction: PackageSetting{d173658 com.zvisionclub.pulsepost/10192} -> PackageSetting{e647ebe com.google.android.gm/10141} BLOCKED
+11-30 18:04:28.698   518   569 I AppsFilter: interaction: PackageSetting{d173658 com.zvisionclub.pulsepost/10192} -> PackageSetting{4e6a92c com.google.android.contacts/10155} BLOCKED
