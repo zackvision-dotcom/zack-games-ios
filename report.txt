@@ -1,15 +1,5 @@
-SETBUILD motsmeles version 1.0 PREPARE_FOR_SUBMISSION -> build 1048 VALID
-  notes 1081 chars, UMP/ATT sentence: True | attachments []
-  appInfo PREPARE_FOR_SUBMISSION lootBox False advertising True
-  privacy fr-FR https://zackvision.fr/jeux/confidentialite/
-  privacy en-US https://zackvision.fr/jeux/confidentialite/
-SETBUILD logimages version 1.0 PREPARE_FOR_SUBMISSION -> build 1048 VALID
-  notes 1145 chars, UMP/ATT sentence: True | attachments []
+SETBUILD sudokuzen version 1.0 PREPARE_FOR_SUBMISSION -> build 1047 VALID
+  notes 1064 chars, UMP/ATT sentence: True | attachments []
   appInfo PREPARE_FOR_SUBMISSION lootBox False advertising True
   privacy en-US https://zackvision.fr/jeux/confidentialite/
   privacy fr-FR https://zackvision.fr/jeux/confidentialite/
-SETBUILD compteurpoints version 1.0 PREPARE_FOR_SUBMISSION -> build 1048 VALID
-  notes 1166 chars, UMP/ATT sentence: True | attachments []
-  appInfo PREPARE_FOR_SUBMISSION lootBox False advertising True
-  privacy fr-FR https://zackvision.fr/jeux/confidentialite/
-  privacy en-US https://zackvision.fr/jeux/confidentialite/
