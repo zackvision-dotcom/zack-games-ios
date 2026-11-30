@@ -1,0 +1,200 @@
+11-30 18:08:31.689  1044  1298 D ImsResolver: maybeAddedImsService, packageName: com.zvisionclub.coralstack
+11-30 18:08:31.690  3345  3345 V GraphicsEnvironment: ANGLE GameManagerService for com.zvisionclub.coralstack: false
+11-30 18:08:31.690  3345  3345 V GraphicsEnvironment: com.zvisionclub.coralstack is not listed in per-application setting
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{9dd9c50 com.android.cts.priv.ctsshim/10174} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{edc1e49 com.google.android.youtube/10140} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{a69534e com.android.internal.display.cutout.emulation.corner/10025} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{28e6c6f com.android.internal.display.cutout.emulation.double/10048} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{8882d7c com.google.android.googlequicksearchbox/10132} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{9bf5605 com.google.android.onetimeinitializer/10126} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{f8b565a com.google.android.ext.shared/10101} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{63f608b com.android.internal.systemui.navbar.gestural_wide_back/10007} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{ee8a568 com.android.virtualmachine.res/10176} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{1e44d81 com.google.android.federatedcompute/10187} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{987e26 com.android.managedprovisioning.auto_generated_rro_product__/10024} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{ec17a67 com.android.carrierconfig.auto_generated_rro_vendor__/10078} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{e56b014 com.android.systemui.emulation.pixel_3_xl/10034} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{80740bd com.android.systemui.emulation.pixel_4_xl/10059} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{ffe56b2 com.android.systemui.emulation.pixel_fold/10009} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{d615603 com.android.simappdialog.auto_generated_rro_product__/10030} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{3f8b980 com.android.htmlviewer/10114} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{26c2bb9 com.google.android.health.connect.backuprestore/10173} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{7772bfe com.android.systemui.auto_generated_rro_product__/10031} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{1994f5f com.google.android.soundpicker/10136} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{6efedac com.google.android.marvin.talkbackoverlay/10077} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{d9aca75 com.google.android.configupdater/10129} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{160a0a com.android.internal.emulation.pixel_3a_xl/10044} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{e2d827b com.android.internal.emulation.pixel_6_pro/10018} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{d443898 com.android.internal.emulation.pixel_7_pro/10004} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{cda98f1 com.android.internal.emulation.pixel_8_pro/10058} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{f12bcd6 com.android.internal.emulation.pixel_3a/10053} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{407cb57 com.android.internal.emulation.pixel_4a/10011} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{3904644 com.android.internal.emulation.pixel_6a/10023} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{66ed32d com.android.internal.emulation.pixel_7a/10033} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{355d062 com.google.android.overlay.googlewebview/10049} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{ed3c5f3 com.google.android.hotspot2.osulogin/10182} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{36d82b0 com.android.simappdialog/10111} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{7927529 com.android.internal.display.cutout.emulation.hole/10073} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{fc490ae com.android.internal.display.cutout.emulation.tall/10065} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{f5ace4f com.android.internal.systemui.navbar.threebutton/10068} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{4a019dc com.android.camera2/10142} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{c343ae5 com.android.systemui.auto_generated_rro_vendor__/10076} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{e4d09ba com.google.android.deskclock/10152} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{fa0006b com.android.internal.systemui.navbar.twobutton/10020} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{502f7c8 com.google.android.as/10125} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{672a061 com.google.android.gm/10143} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{7b20786 com.android.internal.systemui.navbar.gestural_extra_wide_back/10045} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{cbc3847 com.android.systemui.emulation.pixel_3/10015} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{333c874 com.android.systemui.emulation.pixel_4/10037} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{1d7e19d com.android.systemui.emulation.pixel_5/10071} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{c171612 com.android.systemui.emulation.pixel_6/10074} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{27a11e3 com.android.systemui.emulation.pixel_7/10072} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{7fef7e0 com.android.systemui.emulation.pixel_8/10070} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{e55fa99 com.android.nfc.auto_generated_rro_product__/10027} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{84c815e com.android.printspooler/10104} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{4b1e93f com.android.emergency.auto_generated_rro_product__/10041} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{a8bb20c com.google.android.connectivity.resources.goldfish.overlay/10079} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{f02a755 com.android.dreams.basic/10103} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{3db556a com.google.android.networkstack.tethering.emulator/10022} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{265da5b com.android.providers.settings.auto_generated_rro_product__/10002} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{b47e2f8 com.google.android.as.oss/10122} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{89363d1 com.android.traceur.auto_generated_rro_product__/10005} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{3d15e36 com.google.android.devicelockcontroller/10184} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{e9dc137 com.android.internal.emulation.pixel_3/10046} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{19436a4 com.android.internal.emulation.pixel_4/10060} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{b996c0d com.android.internal.emulation.pixel_5/10012} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{e4d27c2 com.android.internal.emulation.pixel_6/10038} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{b0339d3 com.android.internal.emulation.pixel_7/10067} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{8301910 com.android.internal.emulation.pixel_8/10039} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{67dbc09 com.google.android.captiveportallogin/10115} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{ac9fe0e com.android.musicfx/10088} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{e547082 com.google.android.apps.maps/10154} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{3da02f com.google.android.modulemetadata/10146} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{465b63c com.google.android.markup/10135} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{b3d0fc5 com.android.providers.settings.auto_generated_rro_vendor__/10080} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{b2bed1a com.google.android.rkpdapp/10177} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{e104b com.google.android.contacts/10155} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{3f5fa28 com.android.server.telecom.auto_generated_rro_product__/10032} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{4e3e341 com.google.android.overlay.googleconfig/10055} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{98bc0e6 com.android.bips.auto_generated_rro_product__/10035} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{d2b6627 com.google.android.apps.customization.pixel/10144} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{dc490d4 com.google.android.tag/10082} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{8ca727d com.google.android.overlay.permissioncontroller/10003} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{6c30572 com.google.android.partnersetup/10124} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{4de3dc3 com.google.android.apps.wallpaper.nexus/10141} BLOCKED
+11-30 18:08:31.946   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{143e640 com.google.android.apps.nexuslauncher/10169} BLOCKED
+11-30 18:08:31.947   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{f90b979 com.google.android.nearby.halfsheet/10179} BLOCKED
+11-30 18:08:31.947   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{5b806be com.android.theme.font.notoserifsource/10066} BLOCKED
+11-30 18:08:31.947   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{65cf31f com.google.android.safetycenter.resources/10185} BLOCKED
+11-30 18:08:31.947   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{a1266c com.android.internal.display.cutout.emulation.waterfall/10040} BLOCKED
+11-30 18:08:31.947   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{1da7435 com.android.internal.systemui.navbar.transparent/10029} BLOCKED
+11-30 18:08:31.947   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{f69d0ca com.google.android.connectivity.resources/10178} BLOCKED
+11-30 18:08:31.947   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{3e7a23b com.android.providers.contacts.auto_generated_rro_product__/10019} BLOCKED
+11-30 18:08:31.947   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{1b03d58 com.google.android.feedback/10164} BLOCKED
+11-30 18:08:31.947   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{4cb1eb1 com.google.android.printservice.recommendation/10108} BLOCKED
+11-30 18:08:31.947   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{bbc2f96 com.google.android.apps.photos/10139} BLOCKED
+11-30 18:08:31.947   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{9a42717 com.google.android.documentsui/10098} BLOCKED
+11-30 18:08:31.947   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{197d704 com.android.systemui.emulation.pixel_3a_xl/10021} BLOCKED
+11-30 18:08:31.947   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{241f4ed com.android.systemui.emulation.pixel_6_pro/10063} BLOCKED
+11-30 18:08:31.947   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{b03af22 com.android.systemui.emulation.pixel_7_pro/10054} BLOCKED
+11-30 18:08:31.947   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{63a1db3 com.android.systemui.emulation.pixel_8_pro/10001} BLOCKED
+11-30 18:08:31.947   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{73d5f70 com.google.mainline.telemetry/10151} BLOCKED
+11-30 18:08:31.947   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{8d5f2e9 com.android.carrierconfig.auto_generated_rro_product__/10064} BLOCKED
+11-30 18:08:31.947   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{c519b6e com.android.providers.partnerbookmarks/10100} BLOCKED
+11-30 18:08:31.947   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{12ee20f com.android.wallpaper.livepicker/10090} BLOCKED
+11-30 18:08:31.947   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{71029c com.android.providers.telephony.auto_generated_rro_product__/10062} BLOCKED
+11-30 18:08:31.947   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{f91d4a5 com.android.phone.auto_generated_rro_vendor__/10081} BLOCKED
+11-30 18:08:31.947   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{c80007a com.google.mainline.adservices/10137} BLOCKED
+11-30 18:08:31.947   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{b01902b com.android.imsserviceentitlement/10117} BLOCKED
+11-30 18:08:31.947   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{5d9ac88 com.google.android.healthconnect.controller/10172} BLOCKED
+11-30 18:08:31.947   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{9701621 com.android.internal.emulation.pixel_2_xl/10016} BLOCKED
+11-30 18:08:31.947   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{9fdaa46 com.android.internal.emulation.pixel_3_xl/10056} BLOCKED
+11-30 18:08:31.947   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{3070407 com.android.internal.emulation.pixel_4_xl/10047} BLOCKED
+11-30 18:08:31.947   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{1a10934 com.android.internal.emulation.pixel_fold/10006} BLOCKED
+11-30 18:08:31.947   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{496f35d com.android.bookmarkprovider/10113} BLOCKED
+11-30 18:08:31.947   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{95a24d2 com.google.android.overlay.pixelconfigcommon/10014} BLOCKED
+11-30 18:08:31.947   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{f05d9a3 com.android.systemui.accessibility.accessibilitymenu.auto_generated_rro_product__/10050} BLOCKED
+11-30 18:08:31.947   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{4df84a0 com.android.systemui.emulation.pixel_3a/10013} BLOCKED
+11-30 18:08:31.947   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{1546859 com.android.systemui.emulation.pixel_4a/10000} BLOCKED
+11-30 18:08:31.947   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{691bc1e com.android.systemui.emulation.pixel_6a/10042} BLOCKED
+11-30 18:08:31.947   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{926cff com.android.systemui.emulation.pixel_7a/10017} BLOCKED
+11-30 18:08:31.947   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{7c84acc com.google.android.settings.intelligence/10118} BLOCKED
+11-30 18:08:31.947   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{b3e3671 com.google.android.projection.gearhead/10123} BLOCKED
+11-30 18:08:31.947   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{cda3115 com.google.android.uwb.resources/10170} BLOCKED
+11-30 18:08:31.947   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{a79cc56 com.android.cts.ctsshim/10175} BLOCKED
+11-30 18:08:31.947   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{f197c2a com.google.android.wifi.resources/10180} BLOCKED
+11-30 18:08:31.947   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{42ada1b com.google.android.wifi.dialog/10181} BLOCKED
+11-30 18:08:31.947   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{9547b8 com.google.android.apps.wallpaper/10161} BLOCKED
+11-30 18:08:31.947   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{bb9c991 com.google.android.odad/10121} BLOCKED
+11-30 18:08:31.947   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{ab30f6 com.android.settings.auto_generated_rro_product__/10028} BLOCKED
+11-30 18:08:31.947   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{612fcf7 com.android.internal.systemui.navbar.gestural/10051} BLOCKED
+11-30 18:08:31.947   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{d332764 com.google.android.apps.youtube.music/10156} BLOCKED
+11-30 18:08:31.947   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{206dcd com.android.bluetoothmidiservice/10107} BLOCKED
+11-30 18:08:31.947   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{8d16682 com.android.storagemanager.auto_generated_rro_product__/10026} BLOCKED
+11-30 18:08:31.947   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{8f07193 com.google.android.cellbroadcastreceiver/10171} BLOCKED
+11-30 18:08:31.947   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{bad55d0 com.android.phone.auto_generated_rro_product__/10061} BLOCKED
+11-30 18:08:31.947   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{7d319c9 android.auto_generated_rro_product__/10069} BLOCKED
+11-30 18:08:31.947   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{13368ce com.android.internal.systemui.navbar.gestural_narrow_back/10052} BLOCKED
+11-30 18:08:31.947   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{a2693ef com.google.android.inputmethod.latin/10145} BLOCKED
+11-30 18:08:31.947   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{d59fefc android.auto_generated_rro_vendor__/10075} BLOCKED
+11-30 18:08:31.947   523  1115 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{dea8985 com.google.android.apps.restore/10120} BLOCKED
+11-30 18:08:32.064  3345  3458 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.zvisionclub.coralstack/app_webview/variations_seed_new"
+11-30 18:08:32.065  3345  3458 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.zvisionclub.coralstack/app_webview/variations_seed"
+11-30 18:08:32.457  1044  1044 D CarrierSvcBindHelper: onPackageModified: com.zvisionclub.coralstack
+11-30 18:08:32.692  1044  1298 D ImsResolver: maybeAddedImsService, packageName: com.zvisionclub.coralstack
+11-30 18:08:32.792   523   551 I ActivityManager: Start proc 3489:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.zvisionclub.coralstack/org.chromium.content.app.SandboxedProcessService0:0}
+11-30 18:08:33.010  3489  3489 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+11-30 18:08:33.168   523  1873 D ConnectivityService: requestNetwork for uid/pid:10192/3345 activeRequest: null callbackRequest: 93 [NetworkRequest [ REQUEST id=94, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.coralstack UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+11-30 18:08:33.321   523   753 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=94, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.coralstack UnderlyingNetworks: Null] ]
+11-30 18:08:33.321   523   753 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=94, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.coralstack UnderlyingNetworks: Null] ]
+11-30 18:08:33.321   523   753 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=94, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.coralstack UnderlyingNetworks: Null] ]
+11-30 18:08:33.321   523   753 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=94, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.coralstack UnderlyingNetworks: Null] ]
+11-30 18:08:33.335   523   551 I ActivityManager: Start proc 3564:com.google.android.webview:webview_apk/u0a134 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+11-30 18:08:33.426   523   573 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{edc1e49 com.google.android.youtube/10140} BLOCKED
+11-30 18:08:33.426   523   573 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{8882d7c com.google.android.googlequicksearchbox/10132} BLOCKED
+11-30 18:08:33.426   523   573 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{502f7c8 com.google.android.as/10125} BLOCKED
+11-30 18:08:33.426   523   573 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{672a061 com.google.android.gm/10143} BLOCKED
+11-30 18:08:33.426   523   573 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{e104b com.google.android.contacts/10155} BLOCKED
+11-30 18:08:33.426   523   573 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{6c30572 com.google.android.partnersetup/10124} BLOCKED
+11-30 18:08:33.426   523   573 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{d332764 com.google.android.apps.youtube.music/10156} BLOCKED
+11-30 18:08:33.426   523   573 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{8f07193 com.google.android.cellbroadcastreceiver/10171} BLOCKED
+11-30 18:08:33.691   523  3078 D CoreBackPreview: Window{8356fd5 u0 com.zvisionclub.coralstack/com.zvisionclub.shell.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@87a39f9, mPriority=0, mIsAnimationCallback=false}
+11-30 18:08:34.170   523   591 W InputManager-JNI: Input channel object '24ff0b1 Splash Screen com.zvisionclub.coralstack (client)' was disposed without first being removed with the input manager!
+11-30 18:08:34.175   523  3079 D CoreBackPreview: Window{24ff0b1 u0 Splash Screen com.zvisionclub.coralstack EXITING}: Setting back callback null
+11-30 18:08:34.176   523   540 W ziparchive: Unable to open '/data/app/~~4dFgAYinO54ygmWz78MgSg==/com.zvisionclub.coralstack-vhvYpMv62sS_uVqiXB_iow==/base.dm': No such file or directory
+11-30 18:08:34.181   523   596 I ImeTracker: com.zvisionclub.coralstack:3bb674db: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+11-30 18:08:34.181   523   596 I ImeTracker: com.zvisionclub.coralstack:3bb674db: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-30 18:08:34.197  1497  1497 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.zvisionclub.coralstack fieldId=0 fieldName=null extras=null}, false)
+11-30 18:08:34.197   523   540 I ActivityTaskManager: Displayed com.zvisionclub.coralstack/com.zvisionclub.shell.MainActivity for user 0: +3s103ms
+11-30 18:08:34.502  3564  3684 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:48)
+11-30 18:08:34.982  1044  1044 D CarrierSvcBindHelper: onPackageModified: com.zvisionclub.coralstack
+11-30 18:08:34.998  1044  1298 D ImsResolver: maybeAddedImsService, packageName: com.zvisionclub.coralstack
+11-30 18:08:36.231   523  3076 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{db2fcaa com.google.android.gm/10143} BLOCKED
+11-30 18:08:37.689  1571  1571 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.zvisionclub.coralstack], userId:[0], reason:[package is added.].
+11-30 18:08:38.352  1571  1571 I AiAiEcho: AppFetcherImpl onPackageChanged com.zvisionclub.coralstack.
+11-30 18:08:38.353  1571  2400 I AiAiEcho: AppIndexer Package:[com.zvisionclub.coralstack] UserProfile:[0] Enabled:[true].
+11-30 18:08:38.353  1571  2400 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.zvisionclub.coralstack], userId:[0], reason:[package is updated.].
+11-30 18:08:39.135   523  1191 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{f409438 com.google.android.settings.intelligence/10118} BLOCKED
+11-30 18:08:39.205   523  1908 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{60bcdc2 com.google.android.settings.intelligence/10118} BLOCKED
+11-30 18:08:39.453  3345  4139 D ProfileInstaller: Installing profile for com.zvisionclub.coralstack
+11-30 18:08:39.852  1571  1571 I AiAiEcho: AppFetcherImpl onPackageChanged com.zvisionclub.coralstack.
+11-30 18:08:39.852  1571  2908 I AiAiEcho: AppIndexer Package:[com.zvisionclub.coralstack] UserProfile:[0] Enabled:[true].
+11-30 18:08:39.852  1571  2908 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.zvisionclub.coralstack], userId:[0], reason:[package is updated.].
+11-30 18:08:42.782  1428  2007 I BlockstoreStorage: Clearing Blockstore Data for package com.zvisionclub.coralstack [CONTEXT service_id=258 ]
+11-30 18:08:43.489   523   573 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{7b8f7bb com.google.android.googlequicksearchbox/10132} BLOCKED
+11-30 18:08:43.490   523   573 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{adea4d8 com.android.camera2/10142} BLOCKED
+11-30 18:08:43.490   523   573 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{e163031 com.google.android.gm/10143} BLOCKED
+11-30 18:08:43.492   523   573 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{907a316 com.google.android.devicelockcontroller/10184} BLOCKED
+11-30 18:08:43.492   523   573 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{4f55497 com.google.android.rkpdapp/10177} BLOCKED
+11-30 18:08:43.492   523   573 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{53684 com.google.android.settings.intelligence/10118} BLOCKED
+11-30 18:08:43.493   523   573 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{a0bcb89 com.google.android.projection.gearhead/10123} BLOCKED
+11-30 18:08:54.819   523   573 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{6253a9f com.google.android.youtube/10140} BLOCKED
+11-30 18:08:54.819   523   573 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{bb097ec com.google.android.as/10125} BLOCKED
+11-30 18:08:54.819   523   573 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{1f140a3 com.google.android.apps.maps/10154} BLOCKED
+11-30 18:08:54.819   523   573 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{502c7b5 com.google.android.contacts/10155} BLOCKED
+11-30 18:09:02.779   523   934 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{de85cb1 com.google.android.settings.intelligence/10118} BLOCKED
+11-30 18:09:04.937  4371  5047 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@4d664e9
+11-30 18:09:07.087   523   573 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{404483a com.google.android.googlequicksearchbox/10132} BLOCKED
+11-30 18:09:07.087   523   573 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{ab09ceb com.google.android.as/10125} BLOCKED
+11-30 18:09:07.087   523   573 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{5c49a48 com.google.android.gm/10143} BLOCKED
+11-30 18:09:07.094   523   573 I AppsFilter: interaction: PackageSetting{533c213 com.zvisionclub.coralstack/10192} -> PackageSetting{767d0e1 com.google.android.contacts/10155} BLOCKED
