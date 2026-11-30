@@ -971,9 +971,8 @@ window.KGAME = (() => {
       else set = A.frames(e.look || e.T.look, anim, e.yaw);
       const dur = { run: .55, walk: .9, idle: 1.6, hurt: .35 }[anim] || (ACT[anim] && ACT[anim].d) || .5, ph = ACT[anim] && e.actT !== undefined && e.act ? e.actT / ACT[anim].d : (e.t / dur) % 1, f = set[Math.floor(ph * set.length) % set.length] || set[0];
       g.fillStyle = 'rgba(20,30,20,.3)'; g.beginPath(); g.ellipse(p[0], p[1], 13, 13 * A.SP * .8, 0, 0, TAU); g.fill();
-      if (e.hurtT > 0) g.filter = 'brightness(1.8)';
-      if (f) { const sc = e.T && e.T.boss ? 1.12 : 1; const K2 = (set.s || kk) * sc; g.drawImage(f, p[0] - set.ax * K2, p[1] - set.ay * K2, f.width * K2, f.height * K2); }
-      g.filter = 'none';
+      if (f) { const sc = e.T && e.T.boss ? 1.12 : 1; const K2 = (set.s || kk) * sc; g.drawImage(f, p[0] - set.ax * K2, p[1] - set.ay * K2, f.width * K2, f.height * K2);
+        if (e.hurtT > 0) { g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = .6; g.drawImage(f, p[0] - set.ax * K2, p[1] - set.ay * K2, f.width * K2, f.height * K2); g.restore(); } }   // hit flash without ctx.filter (WebKit)
       const top = p[1] - (((e.T && e.T.base) || e.type) === 'wolf' ? 52 : 100) * (e.T && e.T.boss ? 1.1 : 1);
       if (it.kind === 'enemy' && e.elite) { g.save(); g.globalCompositeOperation = 'lighter'; const gr = g.createRadialGradient(p[0], p[1] - 30, 4, p[0], p[1] - 30, 46); gr.addColorStop(0, 'rgba(255,200,60,.35)'); gr.addColorStop(1, 'rgba(255,160,20,0)'); g.fillStyle = gr; g.fillRect(p[0] - 50, p[1] - 80, 100, 100); g.restore(); }
       if (it.kind === 'enemy' && target === e) { g.strokeStyle = '#ff4a3a'; g.lineWidth = 2.5; g.setLineDash([6, 4]); g.lineDashOffset = -t * 20; g.beginPath(); g.ellipse(p[0], p[1], 20, 20 * A.SP * .8, 0, 0, TAU); g.stroke(); g.setLineDash([]); g.fillStyle = '#ff4a3a'; g.beginPath(); const ay = top - 22 + Math.sin(t * 6) * 3; g.moveTo(p[0] - 7, ay - 9); g.lineTo(p[0] + 7, ay - 9); g.lineTo(p[0], ay); g.closePath(); g.fill(); g.strokeStyle = '#2a2230'; g.lineWidth = 1.5; g.stroke(); }

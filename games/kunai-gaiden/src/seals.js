@@ -124,7 +124,7 @@ window.KSEAL = (() => {
       body.compact #k-sealpad{right:226px;width:172px;height:124px}body.compact #k-sealpad .k{font-size:38px}body.compact #k-chips .chip{width:22px;height:22px}body.compact #k-chips .chip b{font-size:10px}</style>
       <div class="k">印</div><div class="hint">Dessine un signe</div>`;
     document.body.appendChild(pad); const cb = document.createElement('div'); cb.id = 'k-chips'; document.body.appendChild(cb);
-    const fit = () => { const d = devicePixelRatio || 1; ink.width = innerWidth * d; ink.height = innerHeight * d; }; fit(); addEventListener('resize', fit);
+    const fit = () => { const d = Math.min(2, devicePixelRatio || 1); ink.width = innerWidth * d; ink.height = innerHeight * d; };   // x3 on iPhone was 9x the pixels fit(); addEventListener('resize', fit);
     pad.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); if (stroke || !O.active()) return; stroke = { id: e.pointerId, pts: [[e.clientX, e.clientY]] }; try { pad.setPointerCapture(e.pointerId); } catch (er) {} pad.classList.add('on'); trail = null; loopInk(); });
     pad.addEventListener('pointermove', e => { if (!stroke || e.pointerId !== stroke.id) return; const l = stroke.pts[stroke.pts.length - 1]; if (Math.hypot(e.clientX - l[0], e.clientY - l[1]) > 2) stroke.pts.push([e.clientX, e.clientY]); });
     const end = e => { if (!stroke || e.pointerId !== stroke.id) return; const pts = stroke.pts; stroke = null; pad.classList.remove('on');
@@ -136,12 +136,12 @@ window.KSEAL = (() => {
   function chips() { if (!pad) return; const vis = O.visible(); pad.style.display = vis ? 'block' : 'none'; const box = document.getElementById('k-chips'); box.style.display = vis ? 'flex' : 'none'; if (!vis) return; const L = O.skills(), key = L.map(s => s.id).join();
     if (key !== lastKey) { lastKey = key; box.innerHTML = ''; for (const s of L) { const c = document.createElement('div'); c.className = 'chip'; c.dataset.id = s.id; c.appendChild(O.icon(s.id)); c.insertAdjacentHTML('beforeend', `<i></i><b>${GLYPH[s.id]}</b>`); box.appendChild(c); } }
     for (const s of L) { const c = box.querySelector(`[data-id="${s.id}"]`); if (!c) continue; c.classList.toggle('no', !s.ready); c.querySelector('i').style.height = (s.cd * 100) + '%'; } }
-  function loopInk() { if (loopInk.on) return; loopInk.on = true; const f = () => { const d = devicePixelRatio || 1, g = iq, now = performance.now() / 1000; g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, innerWidth, innerHeight);
+  function loopInk() { if (loopInk.on) return; loopInk.on = true; const f = () => { const d = Math.min(2, devicePixelRatio || 1), g = iq, now = performance.now() / 1000; g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, innerWidth, innerHeight);
       const P = stroke ? stroke.pts : trail ? trail.pts : null; let a = 1, col = '#8fd0ff', glow = '#3a9cff';
       if (!stroke && trail) { const k = (now - trail.t0) / .45; a = 1 - k; if (trail.col === 'gold') { col = '#fff1b0'; glow = '#ffb020'; } else { col = '#ffb0a0'; glow = '#e2483a'; } if (a <= 0) { trail = null; } }
-      if (P && P.length > 1 && a > 0) { g.globalAlpha = a; g.lineJoin = g.lineCap = 'round'; g.shadowColor = glow; g.shadowBlur = 18; g.strokeStyle = glow; g.lineWidth = 10; const jit = trail && trail.col === 'fail' ? Math.sin(now * 80) * 4 * a : 0;
-        g.beginPath(); P.forEach(([x, y], i) => i ? g.lineTo(x + jit, y) : g.moveTo(x + jit, y)); g.stroke(); g.shadowBlur = 0; g.strokeStyle = col; g.lineWidth = 4; g.stroke(); g.globalAlpha = 1;
-        if (stroke) { const [x, y] = P[P.length - 1]; g.fillStyle = '#fff'; g.shadowColor = glow; g.shadowBlur = 16; g.beginPath(); g.arc(x, y, 6, 0, 7); g.fill(); g.shadowBlur = 0; } }
+      if (P && P.length > 1 && a > 0) { g.globalAlpha = a; g.lineJoin = g.lineCap = 'round'; g.strokeStyle = glow; g.globalAlpha = a * .25; g.lineWidth = 24; g.beginPath(); P.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); g.globalAlpha = a; g.strokeStyle = glow; g.lineWidth = 10; const jit = trail && trail.col === 'fail' ? Math.sin(now * 80) * 4 * a : 0;
+        g.beginPath(); P.forEach(([x, y], i) => i ? g.lineTo(x + jit, y) : g.moveTo(x + jit, y)); g.stroke(); g.strokeStyle = col; g.lineWidth = 4; g.stroke(); g.globalAlpha = 1;
+        if (stroke) { const [x, y] = P[P.length - 1]; g.fillStyle = glow; g.globalAlpha = .35; g.beginPath(); g.arc(x, y, 13, 0, 7); g.fill(); g.globalAlpha = 1; g.fillStyle = '#fff'; g.beginPath(); g.arc(x, y, 6, 0, 7); g.fill(); } }
       if (stroke || trail) requestAnimationFrame(f); else { g.clearRect(0, 0, innerWidth, innerHeight); loopInk.on = false; } }; requestAnimationFrame(f); }
 
   return { GLYPH, SEQ, SEALS, TECH, recognize, play, makePad, drawSeal };

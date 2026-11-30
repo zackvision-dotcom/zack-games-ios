@@ -27,17 +27,19 @@ body.minioff .zoom{bottom:16px}@media (max-width:700px){#mt{right:102px;bottom:1
 <div id="load" hidden>Préparation du monde…</div>
 <script src="touch.js"></script><script src="iso3d.js"></script><script src="konoha-gate.js"></script><script src="konoha-hokage3d.js"></script><script src="trees.js"></script><script src="flora.js"></script>
 <script src="konoha-town.js"></script><script src="konoha-more.js"></script><script src="konoha-props.js"></script><script src="konoha-world.js"></script><script src="konoha-layout.js"></script>
-<script src="ground.js"></script><script src="hero.js"></script><script src="fx.js"></script><script src="creatures.js"></script><script src="icons.js"></script><script src="ambience.js"></script><script src="streets.js"></script><script src="interiors.js"></script><script src="paintkit.js"></script><script src="biomekit.js"></script><script src="game.js"></script><script src="looks.js"></script><script src="seals.js"></script><script src="ui2.js"></script><script src="title.js"></script><script src="intro.js"></script>
+<script src="ground.js"></script><script src="hero.js"></script><script src="baker.js"></script><script src="perf.js"></script><script src="fx.js"></script><script src="creatures.js"></script><script src="icons.js"></script><script src="ambience.js"></script><script src="streets.js"></script><script src="interiors.js"></script><script src="paintkit.js"></script><script src="biomekit.js"></script><script src="game.js"></script><script src="looks.js"></script><script src="seals.js"></script><script src="ui2.js"></script><script src="title.js"></script><script src="intro.js"></script>
 <script>
 (()=>{
 const cv=document.getElementById('c'),g=cv.getContext('2d');let W=0,H=0,DPR=1;
+// mirrored poses (5 directions drawn, the 3 others flipped): a {_flip: image} stand-in is drawn flipped in its box
+{const di=g.drawImage;g.drawImage=function(im,...a){if(im&&im._flip){const c=im._flip;this.save();if(a.length>=4){this.translate(a[0]+a[2],0);this.scale(-1,1);di.call(this,c,0,a[1],a[2],a[3]);}else{this.translate(a[0]+c.width,0);this.scale(-1,1);di.call(this,c,0,a[1]);}this.restore();return;}return di.apply(this,[im,...a]);};}
 const SP=Math.sin(38*Math.PI/180),CP=Math.cos(38*Math.PI/180),P=92/(1.7*CP),GM=.6,PM=P*GM;
 const LEVELS=[.35,.5,.75,1,1.5];let level=3,Z=1,blv=3,lvSeen=3,lvAt=0,betaZ=false;   // betaZ: the BETA capture's zoom (?zoom=) bakes at its own level, even on a touch device
 // quality: 'high' = always full resolution (default), 'auto' = may drop to 85 % when frames are slow, 'perf' = 70 %
 let QUALITY='high';try{QUALITY=localStorage.getItem('kunai-quality')||(window.KTOUCH&&KTOUCH.enabled?'auto':'high');}catch(e){}   // phones: automatic quality unless the player chose
 let RS=QUALITY==='perf'?.7:1,ftAvg=16,adaptT=0;
 function adapt(dt){ftAvg+=(dt*1000-ftAvg)*.05;adaptT+=dt;if(adaptT<3||QUALITY!=='auto')return;adaptT=0;
-  if(ftAvg>42&&RS>.7){RS=RS>.85?.85:.7;resize();}else if(ftAvg>34&&RS>.85){RS=.85;resize();}else if(ftAvg<18&&RS<1){RS=RS<.8?.85:1;resize();}}
+  if(ftAvg>28&&RS>.7){RS=RS>.85?.85:.7;resize();}else if(ftAvg>20&&RS>.85){RS=.85;resize();}else if(ftAvg<15&&RS<1){RS=RS<.8?.85:1;resize();}}   // economy as soon as < 50 fps for 3 s
 function setQuality(q){QUALITY=q;try{localStorage.setItem('kunai-quality',q);}catch(e){}RS=q==='perf'?.7:1;resize();}
    // render scale, lowered automatically when frames get slow
 function resize(){DPR=Math.min(window.KTOUCH&&KTOUCH.enabled?1.25:2,devicePixelRatio||1)*RS;   // phones: fewer pixels, smooth frame rate
@@ -191,17 +193,28 @@ const pathCells=[];for(let j=0;j<GH;j+=3)for(let i=0;i<GW;i+=3)if(G[j*GW+i]===1)
 const LKS=RG&&RG.looks||['villager','merchant','student','medic','jonin','kunoichi','villager','student'];
 const npcs=[];for(let n=0;n<48;n++){const p=pathCells[(rnd()*pathCells.length)|0];if(!RG&&Math.hypot(p[0],p[1])>R0-6)continue;npcs.push({look:LKS[n%LKS.length],x:p[0],y:p[1],tx:p[0],ty:p[1],yaw:0,t:rnd()*5,wait:rnd()*3,moving:false});}
 const bank={};const heroPx=()=>92*LEVELS[blv]*DPR;
-let frameBudget=2;   // new animation frames drawn per rendered frame (each costs ~20 ms)
-function lazySet(lk,anim,n,px,yaw){const k=px/185,arr=new Array(n),base={ax:95*k,ay:200*k,length:n,s:92/px};
+let frameBudget=1,FRAME0=0;   // synchronous fallback only: at most 1 pose per frame, early in the frame (each costs ~20 ms, 2-4x on a phone)
+function lazySet(lk,anim,n,px,yaw){return KBAKE.lazy(()=>LOOKS[lk],anim,n,px,yaw,{budget:()=>frameBudget-->0&&performance.now()-FRAME0<(LOWMEM?6:10),bytes:d=>{bankBytes+=d;},
+  fallback:()=>{for(const q in bank)if(q.indexOf(lk+anim)===0){const a=bank[q].any();if(a)return a;}for(const q in bank)if(q.indexOf(lk+'idle')===0||q.indexOf(lk+'walk')===0||q.indexOf(lk+'run')===0){const a=bank[q].any();if(a)return a;}return null;}});}
+function lazySetOld(lk,anim,n,px,yaw){const k=px/185,arr=new Array(n),base={ax:95*k,ay:200*k,length:n,s:92/px};
   const bakeOne=i=>{const c=document.createElement('canvas');c.width=Math.ceil(190*k);c.height=Math.ceil(215*k);const q=c.getContext('2d');q.scale(k,k);q.translate(95,200);HERO.draw(q,{anim,phase:i/n,yaw,look:LOOKS[lk]});return c;};
   base.fill=()=>{for(let i=0;i<n;i++)if(!arr[i]){arr[i]=bakeOne(i);return true;}return false;};
   return new Proxy(base,{get(t,pr){if(typeof pr==='string'&&pr.length<4&&pr>='0'&&pr<='9'){const i=+pr;if(!arr[i]){const any=arr.find(Boolean);if(any&&frameBudget<=0)return any;frameBudget--;arr[i]=bakeOne(i);}return arr[i];}return t[pr];}});}
-const FIXPX=Math.round(92*1.5*Math.min(window.KTOUCH&&KTOUCH.enabled?1.25:2,devicePixelRatio||1));   // one bake size for every zoom level
-const BANKMAX=LOWMEM?72:110;let bankN=0;   // phones: 44 made the walkers' poses evict each other and get redrawn mid-game (hitches)
-function frames(lk,anim,yaw){if(lk==='hero')lk='player';const k=lk+anim+yaw;if(bank[k]){bank[k].t=performance.now();return bank[k];}{if(++bankN>BANKMAX){let ok=null,ot=1e18;for(const q in bank)if(bank[q].t<ot){ot=bank[q].t;ok=q;}if(ok){delete bank[ok];bankN--;}}const npc=lk!=='player',n=({idle:npc?4:8,walk:npc?6:10,run:npc?6:10,ninjarun:10,jump:7,attack:10,kick:10,throw:8,seal:8,cast:8,hurt:6,dash:6})[anim]||8;bank[k]=lazySet(lk,anim,n,FIXPX,yaw);bank[k].t=performance.now();}return bank[k];}
+const FIXPX=Math.round(92*1.5*(LOWMEM?1:Math.min(window.KTOUCH&&KTOUCH.enabled?1.25:2,devicePixelRatio||1)));   // one bake size for every zoom level (phones: x1.5 for memory)
+const BANKMAX=LOWMEM?72:110,BANKMB=LOWMEM?60:160;let bankN=0,bankBytes=0;const MIRR={},FLIP=new WeakMap();
+KPERF.setInfo(()=>'poses '+(bankBytes/1048576).toFixed(0)+' Mo  '+(KBAKE.ok()?'worker':'sync')+' '+KBAKE.pending()+NL2+'résolution '+(RS*100).toFixed(0)+' %');const NL2=String.fromCharCode(10);
+const flipOf=c=>{let o=FLIP.get(c);if(!o){o={_flip:c,width:c.width,height:c.height};FLIP.set(c,o);}return o;};
+function frames(lk,anim,yaw){yaw=((Math.round((+yaw||0)/45)*45)%360+360)%360;if(yaw<=180)return rawFrames(lk,anim,yaw);   // 45 deg steps (a free aim made a new set per cast)
+  const m=rawFrames(lk,anim,360-yaw),mk=lk+anim+yaw;let w=MIRR[mk];if(!w||w.src!==m){w=MIRR[mk]=new Proxy(m,{get(t,pr){if(pr==='src')return m;if(typeof pr==='string'&&pr.length<4&&pr>='0'&&pr<='9'){const f=t[pr];return f?flipOf(f):f;}if(pr==='any')return()=>{const a=t.any();return a?flipOf(a):a;};return t[pr];}});}return w;}   // phones: 44 made the walkers' poses evict each other and get redrawn mid-game (hitches)
+function rawFrames(lk,anim,yaw){if(lk==='hero')lk='player';const k=lk+anim+yaw;if(bank[k]){bank[k].t=performance.now();return bank[k];}{while(bankBytes>BANKMB*1048576){let ok=null,ot=1e18;for(const q in bank)if(bank[q].t<ot){ot=bank[q].t;ok=q;}if(!ok)break;bankBytes-=bank[ok].used;bank[ok].free();delete bank[ok];bankN--;}bankN++;const npc=lk!=='player',n=({idle:npc?4:8,walk:npc?6:10,run:npc?6:10,ninjarun:10,jump:7,attack:10,kick:10,throw:8,seal:8,cast:8,hurt:6,dash:6})[anim]||8;bank[k]=lazySet(lk,anim,n,FIXPX,yaw);bank[k].t=performance.now();}return bank[k];}
 // background warm-up: while frames are cheap, prepare the hero's run/idle in 8 directions, then the villagers' walk
-const WARM=[];for(const an of['run','idle'])for(let y=0;y<360;y+=45)WARM.push(['player',an,y]);for(const lk of['villager','student','merchant','medic','jonin','kunoichi'])for(let y=0;y<360;y+=45)WARM.push([lk,'walk',y]);   // phones too: bake the walkers in calm frames instead of when one turns
-function warmUp(){if(!WARM.length||ftAvg>(LOWMEM?40:24)||frameBudget<=0)return;const [lk,an,y]=WARM[0];if(!bank[(lk==='hero'?'player':lk)+an+y]&&lk==='player'&&!LOOKS.player)return;const set=frames(lk,an,y);if(!set.fill())WARM.shift();}
+const WARM=[];for(const an of['run','idle'])for(let y=0;y<=180;y+=45)WARM.push(['player',an,y]);   // 5 directions: the 3 others are mirrors
+for(const an of['attack','kick','throw','seal','cast','hurt','dash','ninjarun','jump'])for(let y=0;y<=180;y+=45)WARM.push(['player',an,y]);   // every fight pose before the first fight
+for(const lk of['bandit','rogue'])for(const an of['idle','run','attack','hurt'])for(let y=0;y<=180;y+=45)WARM.push([lk,an,y]);
+for(const lk of['villager','student','merchant','medic','jonin','kunoichi'])for(let y=0;y<=180;y+=45)WARM.push([lk,'walk',y]);   // phones too: bake the walkers in calm frames instead of when one turns
+// with the worker the warm-up costs the game nothing: keep a few poses queued at all times, from the title screen on
+setInterval(()=>{if(!KBAKE.ok()||!WARM.length||KBAKE.pending()>4||bankBytes>BANKMB*1048576*.92)return;for(let i=0;i<WARM.length&&KBAKE.pending()<=4;){const [lk,an,y]=WARM[i];if(lk==='player'&&!LOOKS.player){i++;continue;}if(!frames(lk,an,y).fill(true))WARM.splice(i,1);else i=0;}},120);
+function warmUp(){if(KBAKE.ok())return;if(!WARM.length||ftAvg>(LOWMEM?40:24)||frameBudget<=0)return;const [lk,an,y]=WARM[0];if(!bank[(lk==='hero'?'player':lk)+an+y]&&lk==='player'&&!LOOKS.player)return;const set=frames(lk,an,y);if(!set.fill())WARM.shift();}
 const yawOf=(dx,dy)=>((Math.round(Math.atan2(dx,dy)*180/Math.PI/45)*45)%360+360)%360;
 
 /* ---------------- input ---------------- */
@@ -289,7 +302,7 @@ function step(now){let dt=Math.min(.05,(now-last)/1000);last=now;const rdt=dt;dt
     if(d<.4){const p=pathCells[(rnd()*pathCells.length)|0];if(Math.hypot(p[0]-n.x,p[1]-n.y)<30&&(RG||Math.hypot(p[0],p[1])<R0-5)){n.tx=p[0];n.ty=p[1];}n.wait=.5+rnd()*2;continue;}
     n.moving=true;n.yaw=yawOf(ex,ey);const ox=n.x,oy=n.y;move(n,ex/d*2*dt,ey/d*2*dt);if(n.x===ox&&n.y===oy){n.tx=n.x;n.ty=n.y;}}
   const hp=KMAP.camTarget?toS(KMAP.camTarget.x,KMAP.camTarget.y):toS(hero.x,hero.y);if(!KMAP.camTarget)hp[1]-=hero.z*CP*PM*.7;else hp[1]-=(KMAP.camTarget.z||0)*CP*PM;cam.x+=(hp[0]-cam.x)*Math.min(1,dt*6);cam.y+=(hp[1]-40-cam.y)*Math.min(1,dt*6);Z+=(LEVELS[level]-Z)*Math.min(1,dt*8);
-  frameBudget=1;bakeNear(6);drawWorld(now/1000);pumpChunks(5);if(KGAME.isStarted())warmUp();if(!miniOff)drawMini();adapt(rdt);{const w=performance.now()-now;(KMAP.work||(KMAP.work=[])).push(w);if(KMAP.work.length>600)KMAP.work.shift();}
+  frameBudget=1;FRAME0=performance.now();KPERF.tick(rdt);bakeNear(6);drawWorld(now/1000);pumpChunks(5);if(KGAME.isStarted())warmUp();if(!miniOff)drawMini();adapt(rdt);{const w=performance.now()-now;(KMAP.work||(KMAP.work=[])).push(w);if(KMAP.work.length>600)KMAP.work.shift();}
   const zn=INT?INT.room.title||({home:'Maison',kitchen:'Maison · cuisine',study:'Maison · bibliothèque',dojo:'Dojo'})[INT.room.type]||'':(RG?RG.zone(hero.x,hero.y):ZONES(hero.x,hero.y));if(zn!==zoneT){zoneT=zn;const el=document.getElementById('zone');el.textContent=zn;el.style.opacity=1;clearTimeout(el._t);el._t=setTimeout(()=>el.style.opacity=.35,2500);}
   }catch(e){console.error(e);}
   schedule();}
@@ -394,8 +407,8 @@ let tok=0;function schedule(){const t=++tok;requestAnimationFrame(n=>{if(t===tok
 let shake=0;
 if(RG&&RG.climate)KAMB.setClimate(RG.climate);
 KGAME.init({region:RG,toClient:(x,y)=>{const s=screenOf(x,y);return[s[0],s[1],Z];},hero,blocked,move,toS,PM,SP,CP,R0,L,miniBase,mapArt:miniBase,mapPPM:MPPM,frames,heroPx,kk:()=>1/(LEVELS[level]*DPR),bakeK:()=>1/(LEVELS[blv]*DPR),zoom:()=>LEVELS[level],snap:()=>{const p=toS(hero.x,hero.y);cam.x=p[0];cam.y=p[1]-40;},
-  punch:(z,s)=>{shake=Math.max(shake,s);},clearBank:()=>{for(const k in bank)delete bank[k];bankN=0;},jump:()=>{jumpReq=true;},isReady:()=>ready,onStart:()=>{},pos:()=>INT?INT.out:[hero.x,hero.y],cls,B,support,onWater:()=>cls(hero.x,hero.y)===2&&!hero.air&&hero.z<.2,toggleSprint:()=>{sprintOn=!sprintOn;},sprintOn:()=>sprintOn});
-Object.assign(KMAP,{setQuality,quality:()=>QUALITY,PROF,toScreen:(x,y,z)=>{const s=screenOf(x,y);return [s[0],s[1]-(z||0)*CP*PM*Z];},hero,B,toS,PM,SP,CP,support,cls,frames,blocked,enterHouse,exitHouse,getInt:()=>INT,setLevel,betaZoom:z=>{betaZ=true;if(!LEVELS.includes(z)){LEVELS.push(z);LEVELS.sort((a,b)=>a-b);}level=LEVELS.indexOf(z);},snap:()=>{const p=toS(hero.x,hero.y);cam.x=p[0];cam.y=p[1]-40;},clearBank:()=>{for(const k in bank)delete bank[k];bankN=0;},level:()=>level,G,L,GW,GH,R0,isReady:()=>ready});
+  punch:(z,s)=>{shake=Math.max(shake,s);},clearBank:()=>{for(const k in bank){bank[k].free();delete bank[k];}bankN=0;bankBytes=0;for(const an of['run','idle','attack','kick','throw','seal','cast','hurt','dash','ninjarun','jump'])for(let y=0;y<=180;y+=45)WARM.unshift(['player',an,y]);},jump:()=>{jumpReq=true;},isReady:()=>ready,onStart:()=>{},pos:()=>INT?INT.out:[hero.x,hero.y],cls,B,support,onWater:()=>cls(hero.x,hero.y)===2&&!hero.air&&hero.z<.2,toggleSprint:()=>{sprintOn=!sprintOn;},sprintOn:()=>sprintOn});
+Object.assign(KMAP,{setQuality,quality:()=>QUALITY,PROF,toScreen:(x,y,z)=>{const s=screenOf(x,y);return [s[0],s[1]-(z||0)*CP*PM*Z];},hero,B,toS,PM,SP,CP,support,cls,frames,blocked,enterHouse,exitHouse,getInt:()=>INT,setLevel,betaZoom:z=>{betaZ=true;if(!LEVELS.includes(z)){LEVELS.push(z);LEVELS.sort((a,b)=>a-b);}level=LEVELS.indexOf(z);},snap:()=>{const p=toS(hero.x,hero.y);cam.x=p[0];cam.y=p[1]-40;},clearBank:()=>{for(const k in bank){bank[k].free();delete bank[k];}bankN=0;bankBytes=0;for(const an of['run','idle','attack','kick','throw','seal','cast','hurt','dash','ninjarun','jump'])for(let y=0;y<=180;y+=45)WARM.unshift(['player',an,y]);},level:()=>level,G,L,GW,GH,R0,isReady:()=>ready});
 window.__k={hero,B,setLevel,blocked,support,G,L,jump:()=>{jumpReq=true;},get level(){return level;},snap:()=>{const p=toS(hero.x,hero.y);cam.x=p[0];cam.y=p[1]-40;Z=LEVELS[level];},draw:()=>drawWorld(performance.now()/1000),enter:b=>enterHouse(b),go:l=>goRoom(l),exit:()=>INT&&exitHouse(),get inside(){return INT;}};
 schedule();
 })();

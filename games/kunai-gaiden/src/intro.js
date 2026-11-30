@@ -62,7 +62,7 @@ window.KINTRO = (() => {
 
   /* ================= 1 · the sea of whirlpools (own renderer) ================= */
   const bank = {};
-  function frames(look, anim, yaw, px) { const k = look + anim + yaw + px; if (!bank[k]) bank[k] = HERO.bake(anim, { idle: 8, run: 12, ninjarun: 12, seal: 8, cast: 8, hurt: 6, attack: 10 }[anim] || 8, px, yaw, { look: LOOKS[look] }); return bank[k]; }
+  function frames(look, anim, yaw, px) { const k = look + anim + yaw + px; if (!bank[k]) bank[k] = window.KBAKE ? KBAKE.lazy(() => LOOKS[look], anim, { idle: 8, run: 12, ninjarun: 12, seal: 8, cast: 8, hurt: 6, attack: 10 }[anim] || 8, px, yaw, {}) : HERO.bake(anim, { idle: 8, run: 12, ninjarun: 12, seal: 8, cast: 8, hurt: 6, attack: 10 }[anim] || 8, px, yaw, { look: LOOKS[look] }); return bank[k]; }   // worker: no 8-12 frame freeze per new pose
   const yawOf = (dx, dy) => ((Math.round(Math.atan2(dx, dy) * 180 / Math.PI / 45) * 45) % 360 + 360) % 360;
   async function seaSequence() { log('seaSequence');
     canvasOn(true); letterbox(true); KAMB.setWeather('storm'); Object.assign(KAMB.weather, { rain: 1, dark: .2, wind: 3, clouds: 1 }); KAMB.score('silence'); KAMB.mix(.9, .6);
@@ -73,7 +73,7 @@ window.KINTRO = (() => {
     const foes = []; for (let i = 0; i < 7; i++) foes.push({ x: (i - 3) * 2.6, y: 16 + rnd() * 4, t: rnd() * 5, cd: 1.5 + rnd() * 2, off: (i - 3) * 2.6 });
     const kunai = [], smoke = [], ripples = []; let t = 0, flash = 0, nextBolt = 3, mode = 'run', tutDone = false, tutKunai = null, ts = 1, slowT = 0, boat = null, spiral = 0, yomi = null, white = 0;
     const P = (x, y, z) => [W * DPR / 2 + (x - cam.x) * S * DPR, H * DPR / 2 + ((y - cam.y) * SP - (z || 0) * .79) * S * DPR];
-    function drawChar(look, anim, yaw, x, y, z, tt, alpha) { const set = frames(look, anim, yaw, PX), f = set[Math.floor((tt / (anim === 'ninjarun' ? .42 : 1.6)) % 1 * set.length) % set.length], p = P(x, y, z); g.globalAlpha = alpha ?? 1; g.shadowColor = 'rgba(200,225,255,.6)'; g.shadowBlur = 9 * DPR; g.drawImage(f, p[0] - set.ax, p[1] - set.ay); g.shadowBlur = 0; g.globalAlpha = 1; return p; }
+    function drawChar(look, anim, yaw, x, y, z, tt, alpha) { const set = frames(look, anim, yaw, PX), f = set[Math.floor((tt / (anim === 'ninjarun' ? .42 : 1.6)) % 1 * set.length) % set.length], p = P(x, y, z); g.globalAlpha = alpha ?? 1; if (f) g.drawImage(f, p[0] - set.ax, p[1] - set.ay); g.globalAlpha = 1; return p; }   // no shadowBlur per character per frame (slow on WebKit)
     function lanternAt(x, y, t2) { const p = P(x, y, 1.6); const gr = g.createRadialGradient(p[0], p[1], 2, p[0], p[1], 40 * DPR); gr.addColorStop(0, 'rgba(150,70,230,.55)'); gr.addColorStop(1, 'rgba(120,40,200,0)'); g.fillStyle = gr; g.fillRect(p[0] - 40 * DPR, p[1] - 40 * DPR, 80 * DPR, 80 * DPR);
       g.fillStyle = '#120a18'; g.strokeStyle = '#7a3ab0'; g.lineWidth = 1.5 * DPR; g.beginPath(); g.ellipse(p[0], p[1], 6 * DPR, 8 * DPR, 0, 0, TAU); g.fill(); g.stroke(); g.fillStyle = 'rgba(190,110,255,' + (.6 + .3 * Math.sin(t2 * 13)) + ')'; g.beginPath(); g.ellipse(p[0], p[1] - DPR, 1.8 * DPR, 3.5 * DPR, 0, 0, TAU); g.fill(); }
     function frame(dt) { t += dt; const D = DPR; KAMB.weather.dark = .1;
