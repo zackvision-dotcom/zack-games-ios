@@ -1,5 +1,4 @@
-builds
+setbuild 1048
 motsmeles
 logimages
-sudokuzen
 compteurpoints
