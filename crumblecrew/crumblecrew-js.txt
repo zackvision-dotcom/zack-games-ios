@@ -1,0 +1,80 @@
+11-30 18:04:02.759   522  2340 I AppsFilter: interaction: PackageSetting{b0e691a com.zvisionclub.crumblecrew/10192} -> PackageSetting{532e54 com.android.internal.emulation.pixel_fold/10006} BLOCKED
+11-30 18:04:02.759   522  2340 I AppsFilter: interaction: PackageSetting{b0e691a com.zvisionclub.crumblecrew/10192} -> PackageSetting{48081fd com.android.bookmarkprovider/10113} BLOCKED
+11-30 18:04:02.759   522  2340 I AppsFilter: interaction: PackageSetting{b0e691a com.zvisionclub.crumblecrew/10192} -> PackageSetting{9009ef2 com.google.android.overlay.pixelconfigcommon/10014} BLOCKED
+11-30 18:04:02.759   522  2340 I AppsFilter: interaction: PackageSetting{b0e691a com.zvisionclub.crumblecrew/10192} -> PackageSetting{6dd9943 com.android.systemui.accessibility.accessibilitymenu.auto_generated_rro_product__/10050} BLOCKED
+11-30 18:04:02.759   522  2340 I AppsFilter: interaction: PackageSetting{b0e691a com.zvisionclub.crumblecrew/10192} -> PackageSetting{ddedbc0 com.android.systemui.emulation.pixel_3a/10013} BLOCKED
+11-30 18:04:02.759   522  2340 I AppsFilter: interaction: PackageSetting{b0e691a com.zvisionclub.crumblecrew/10192} -> PackageSetting{55840f9 com.android.systemui.emulation.pixel_4a/10000} BLOCKED
+11-30 18:04:02.759   522  2340 I AppsFilter: interaction: PackageSetting{b0e691a com.zvisionclub.crumblecrew/10192} -> PackageSetting{3f5b83e com.android.systemui.emulation.pixel_6a/10042} BLOCKED
+11-30 18:04:02.759   522  2340 I AppsFilter: interaction: PackageSetting{b0e691a com.zvisionclub.crumblecrew/10192} -> PackageSetting{bb6869f com.android.systemui.emulation.pixel_7a/10017} BLOCKED
+11-30 18:04:02.759   522  2340 I AppsFilter: interaction: PackageSetting{b0e691a com.zvisionclub.crumblecrew/10192} -> PackageSetting{7b5f3ec com.google.android.settings.intelligence/10118} BLOCKED
+11-30 18:04:02.759   522  2340 I AppsFilter: interaction: PackageSetting{b0e691a com.zvisionclub.crumblecrew/10192} -> PackageSetting{f3c4a67 com.google.android.projection.gearhead/10123} BLOCKED
+11-30 18:04:02.759   522  2340 I AppsFilter: interaction: PackageSetting{b0e691a com.zvisionclub.crumblecrew/10192} -> PackageSetting{d52f3b5 com.google.android.uwb.resources/10170} BLOCKED
+11-30 18:04:02.759   522  2340 I AppsFilter: interaction: PackageSetting{b0e691a com.zvisionclub.crumblecrew/10192} -> PackageSetting{e014014 com.android.cts.ctsshim/10179} BLOCKED
+11-30 18:04:02.759   522  2340 I AppsFilter: interaction: PackageSetting{b0e691a com.zvisionclub.crumblecrew/10192} -> PackageSetting{5911a4a com.google.android.wifi.resources/10173} BLOCKED
+11-30 18:04:02.759   522  2340 I AppsFilter: interaction: PackageSetting{b0e691a com.zvisionclub.crumblecrew/10192} -> PackageSetting{406edbb com.google.android.wifi.dialog/10174} BLOCKED
+11-30 18:04:02.759   522  2340 I AppsFilter: interaction: PackageSetting{b0e691a com.zvisionclub.crumblecrew/10192} -> PackageSetting{d0462d8 com.google.android.apps.wallpaper/10159} BLOCKED
+11-30 18:04:02.759   522  2340 I AppsFilter: interaction: PackageSetting{b0e691a com.zvisionclub.crumblecrew/10192} -> PackageSetting{c0c1631 com.google.android.odad/10121} BLOCKED
+11-30 18:04:02.759   522  2340 I AppsFilter: interaction: PackageSetting{b0e691a com.zvisionclub.crumblecrew/10192} -> PackageSetting{ace9116 com.android.settings.auto_generated_rro_product__/10028} BLOCKED
+11-30 18:04:02.759   522  2340 I AppsFilter: interaction: PackageSetting{b0e691a com.zvisionclub.crumblecrew/10192} -> PackageSetting{72caa97 com.android.internal.systemui.navbar.gestural/10051} BLOCKED
+11-30 18:04:02.759   522  2340 I AppsFilter: interaction: PackageSetting{b0e691a com.zvisionclub.crumblecrew/10192} -> PackageSetting{1c8d484 com.google.android.apps.youtube.music/10155} BLOCKED
+11-30 18:04:02.759   522  2340 I AppsFilter: interaction: PackageSetting{b0e691a com.zvisionclub.crumblecrew/10192} -> PackageSetting{55ae46d com.android.bluetoothmidiservice/10108} BLOCKED
+11-30 18:04:02.759   522  2340 I AppsFilter: interaction: PackageSetting{b0e691a com.zvisionclub.crumblecrew/10192} -> PackageSetting{29aa8a2 com.android.storagemanager.auto_generated_rro_product__/10026} BLOCKED
+11-30 18:04:02.759   522  2340 I AppsFilter: interaction: PackageSetting{b0e691a com.zvisionclub.crumblecrew/10192} -> PackageSetting{a875933 com.google.android.cellbroadcastreceiver/10188} BLOCKED
+11-30 18:04:02.759   522  2340 I AppsFilter: interaction: PackageSetting{b0e691a com.zvisionclub.crumblecrew/10192} -> PackageSetting{940b4f0 com.android.phone.auto_generated_rro_product__/10061} BLOCKED
+11-30 18:04:02.759   522  2340 I AppsFilter: interaction: PackageSetting{b0e691a com.zvisionclub.crumblecrew/10192} -> PackageSetting{94e5a69 android.auto_generated_rro_product__/10069} BLOCKED
+11-30 18:04:02.759   522  2340 I AppsFilter: interaction: PackageSetting{b0e691a com.zvisionclub.crumblecrew/10192} -> PackageSetting{c1eacee com.android.internal.systemui.navbar.gestural_narrow_back/10052} BLOCKED
+11-30 18:04:02.759   522  2340 I AppsFilter: interaction: PackageSetting{b0e691a com.zvisionclub.crumblecrew/10192} -> PackageSetting{fd4558f com.google.android.inputmethod.latin/10147} BLOCKED
+11-30 18:04:02.759   522  2340 I AppsFilter: interaction: PackageSetting{b0e691a com.zvisionclub.crumblecrew/10192} -> PackageSetting{b14301c android.auto_generated_rro_vendor__/10075} BLOCKED
+11-30 18:04:02.759   522  2340 I AppsFilter: interaction: PackageSetting{b0e691a com.zvisionclub.crumblecrew/10192} -> PackageSetting{fe93425 com.google.android.apps.restore/10120} BLOCKED
+11-30 18:04:03.664   522   552 I ActivityManager: Start proc 3281:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.zvisionclub.crumblecrew/org.chromium.content.app.SandboxedProcessService0:0}
+11-30 18:04:03.682   522  2737 D ConnectivityService: requestNetwork for uid/pid:10192/3029 activeRequest: null callbackRequest: 85 [NetworkRequest [ REQUEST id=86, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.crumblecrew UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+11-30 18:04:03.698   522   759 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=86, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.crumblecrew UnderlyingNetworks: Null] ]
+11-30 18:04:03.699   522   759 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=86, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.crumblecrew UnderlyingNetworks: Null] ]
+11-30 18:04:03.699   522   759 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=86, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.crumblecrew UnderlyingNetworks: Null] ]
+11-30 18:04:03.699   522   759 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=86, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.crumblecrew UnderlyingNetworks: Null] ]
+11-30 18:04:05.521   522  2842 D CoreBackPreview: Window{bd0bc1c u0 com.zvisionclub.crumblecrew/com.zvisionclub.shell.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@545622d, mPriority=0, mIsAnimationCallback=false}
+11-30 18:04:05.900   522   541 W ziparchive: Unable to open '/data/app/~~CiNjSMDENfHzJV7WvxjbFw==/com.zvisionclub.crumblecrew-bv9fZCmHao-2_C53F3WO1g==/base.dm': No such file or directory
+11-30 18:04:05.905   522   541 I ActivityTaskManager: Displayed com.zvisionclub.crumblecrew/com.zvisionclub.shell.MainActivity for user 0: +5s279ms
+11-30 18:04:05.914   522  2842 W InputManager-JNI: Input channel object '1816f4 Splash Screen com.zvisionclub.crumblecrew (client)' was disposed without first being removed with the input manager!
+11-30 18:04:05.915   522  2424 D CoreBackPreview: Window{1816f4 u0 Splash Screen com.zvisionclub.crumblecrew EXITING}: Setting back callback null
+11-30 18:04:06.143   522  2842 I ImeTracker: com.zvisionclub.crumblecrew:d30ca9fd: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+11-30 18:04:06.148   522  2842 I ImeTracker: com.zvisionclub.crumblecrew:d30ca9fd: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-30 18:04:06.195  1539  1539 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.zvisionclub.crumblecrew fieldId=0 fieldName=null extras=null}, false)
+11-30 18:04:06.252  1046  1046 D CarrierSvcBindHelper: onPackageModified: com.zvisionclub.crumblecrew
+11-30 18:04:06.259  1046  1383 D ImsResolver: maybeAddedImsService, packageName: com.zvisionclub.crumblecrew
+11-30 18:04:06.697  3029  3029 V ActivityThread: getPackageInfo() caused update to cached ApplicationInfo for package com.zvisionclub.crumblecrew
+11-30 18:04:08.389  1662  1662 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.zvisionclub.crumblecrew], userId:[0], reason:[package is added.].
+11-30 18:04:10.139   522   575 I AppsFilter: interaction: PackageSetting{b0e691a com.zvisionclub.crumblecrew/10192} -> PackageSetting{3561e9c com.google.android.googlequicksearchbox/10132} BLOCKED
+11-30 18:04:10.139   522   575 I AppsFilter: interaction: PackageSetting{b0e691a com.zvisionclub.crumblecrew/10192} -> PackageSetting{fefd6d5 com.android.camera2/10145} BLOCKED
+11-30 18:04:10.140   522   575 I AppsFilter: interaction: PackageSetting{b0e691a com.zvisionclub.crumblecrew/10192} -> PackageSetting{a518eea com.google.android.gm/10140} BLOCKED
+11-30 18:04:10.140   522   575 I AppsFilter: interaction: PackageSetting{b0e691a com.zvisionclub.crumblecrew/10192} -> PackageSetting{14155db com.google.android.contacts/10153} BLOCKED
+11-30 18:04:10.142   522   575 I AppsFilter: interaction: PackageSetting{b0e691a com.zvisionclub.crumblecrew/10192} -> PackageSetting{6e9ef92 com.google.android.partnersetup/10124} BLOCKED
+11-30 18:04:10.142   522   575 I AppsFilter: interaction: PackageSetting{b0e691a com.zvisionclub.crumblecrew/10192} -> PackageSetting{35c7878 com.google.android.apps.youtube.music/10155} BLOCKED
+11-30 18:04:10.781  1046  1046 D CarrierSvcBindHelper: onPackageModified: com.zvisionclub.crumblecrew
+11-30 18:04:10.805  1046  1383 D ImsResolver: maybeAddedImsService, packageName: com.zvisionclub.crumblecrew
+11-30 18:04:11.566  3029  3869 D ProfileInstaller: Installing profile for com.zvisionclub.crumblecrew
+11-30 18:04:12.392  1662  1662 I AiAiEcho: AppFetcherImpl onPackageChanged com.zvisionclub.crumblecrew.
+11-30 18:04:12.392  1662  3154 I AiAiEcho: AppIndexer Package:[com.zvisionclub.crumblecrew] UserProfile:[0] Enabled:[true].
+11-30 18:04:12.392  1662  3154 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.zvisionclub.crumblecrew], userId:[0], reason:[package is updated.].
+11-30 18:04:12.495   522  2741 I AppsFilter: interaction: PackageSetting{b0e691a com.zvisionclub.crumblecrew/10192} -> PackageSetting{6b1d2b6 com.google.android.gm/10140} BLOCKED
+11-30 18:04:15.764   522  1656 I AppsFilter: interaction: PackageSetting{b0e691a com.zvisionclub.crumblecrew/10192} -> PackageSetting{6f67212 com.google.android.settings.intelligence/10118} BLOCKED
+11-30 18:04:15.765   522  2741 I AppsFilter: interaction: PackageSetting{b0e691a com.zvisionclub.crumblecrew/10192} -> PackageSetting{99c3de3 com.google.android.settings.intelligence/10118} BLOCKED
+11-30 18:04:17.479  1662  1662 I AiAiEcho: AppFetcherImpl onPackageChanged com.zvisionclub.crumblecrew.
+11-30 18:04:17.487  1662  3735 I AiAiEcho: AppIndexer Package:[com.zvisionclub.crumblecrew] UserProfile:[0] Enabled:[true].
+11-30 18:04:17.487  1662  3735 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.zvisionclub.crumblecrew], userId:[0], reason:[package is updated.].
+11-30 18:04:18.687  1469  4249 I BlockstoreStorage: Clearing Blockstore Data for package com.zvisionclub.crumblecrew [CONTEXT service_id=258 ]
+11-30 18:04:20.173   522   575 I AppsFilter: interaction: PackageSetting{b0e691a com.zvisionclub.crumblecrew/10192} -> PackageSetting{b2ee25e com.google.android.googlequicksearchbox/10132} BLOCKED
+11-30 18:04:20.174   522   575 I AppsFilter: interaction: PackageSetting{b0e691a com.zvisionclub.crumblecrew/10192} -> PackageSetting{ea3363f com.google.android.gm/10140} BLOCKED
+11-30 18:04:20.176   522   575 I AppsFilter: interaction: PackageSetting{b0e691a com.zvisionclub.crumblecrew/10192} -> PackageSetting{54d3c55 com.google.android.devicelockcontroller/10184} BLOCKED
+11-30 18:04:20.181   522   575 I AppsFilter: interaction: PackageSetting{b0e691a com.zvisionclub.crumblecrew/10192} -> PackageSetting{902c66a com.google.android.rkpdapp/10180} BLOCKED
+11-30 18:04:20.186   522   575 I AppsFilter: interaction: PackageSetting{b0e691a com.zvisionclub.crumblecrew/10192} -> PackageSetting{46f3bf8 com.google.android.settings.intelligence/10118} BLOCKED
+11-30 18:04:20.190   522   575 I AppsFilter: interaction: PackageSetting{b0e691a com.zvisionclub.crumblecrew/10192} -> PackageSetting{c59ca8d com.google.android.projection.gearhead/10123} BLOCKED
+11-30 18:04:30.880   522   575 I AppsFilter: interaction: PackageSetting{b0e691a com.zvisionclub.crumblecrew/10192} -> PackageSetting{5e5049e com.google.android.youtube/10139} BLOCKED
+11-30 18:04:30.880   522   575 I AppsFilter: interaction: PackageSetting{b0e691a com.zvisionclub.crumblecrew/10192} -> PackageSetting{af784b3 com.google.android.apps.maps/10156} BLOCKED
+11-30 18:04:30.880   522   575 I AppsFilter: interaction: PackageSetting{b0e691a com.zvisionclub.crumblecrew/10192} -> PackageSetting{a1f4b7f com.google.android.contacts/10153} BLOCKED
+11-30 18:04:41.087   522   575 I AppsFilter: interaction: PackageSetting{b0e691a com.zvisionclub.crumblecrew/10192} -> PackageSetting{33fdcfc com.google.android.as/10125} BLOCKED
+11-30 18:04:41.087   522   575 I AppsFilter: interaction: PackageSetting{b0e691a com.zvisionclub.crumblecrew/10192} -> PackageSetting{e6e0f85 com.google.android.contacts/10153} BLOCKED
+11-30 18:04:42.150   522   575 I AppsFilter: interaction: PackageSetting{b0e691a com.zvisionclub.crumblecrew/10192} -> PackageSetting{828f0b3 com.google.android.as/10125} BLOCKED
+11-30 18:04:42.153   522   575 I AppsFilter: interaction: PackageSetting{b0e691a com.zvisionclub.crumblecrew/10192} -> PackageSetting{373670 com.google.android.gm/10140} BLOCKED
+11-30 18:04:47.643  1539  1539 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.zvisionclub.crumblecrew fieldId=0 fieldName=null extras=null}, false)
+11-30 18:04:47.875   522   575 I AppsFilter: interaction: PackageSetting{b0e691a com.zvisionclub.crumblecrew/10192} -> PackageSetting{c27fe4b com.google.android.googlequicksearchbox/10132} BLOCKED
