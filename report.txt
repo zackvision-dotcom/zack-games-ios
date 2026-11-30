@@ -1,1 +1,5 @@
-SETBUILD solitaire build 1049 not found
+ATTACH motsmeles gameplay-motsmeles.mp4 231 KB {'errors': [], 'warnings': None, 'state': 'UPLOAD_COMPLETE'}
+ATTACH solitaire gameplay-solitaire.mp4 234 KB {'errors': [], 'warnings': None, 'state': 'UPLOAD_COMPLETE'}
+ATTACH logimages gameplay-logimages.mp4 189 KB {'errors': [], 'warnings': None, 'state': 'UPLOAD_COMPLETE'}
+ATTACH sudokuzen gameplay-sudokuzen.mp4 152 KB {'errors': [], 'warnings': None, 'state': 'UPLOAD_COMPLETE'}
+ATTACH compteurpoints gameplay-compteurpoints.mp4 231 KB {'errors': [], 'warnings': None, 'state': 'UPLOAD_COMPLETE'}
