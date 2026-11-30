@@ -1,5 +1,2 @@
-draftver
-motsmeles
-logimages
-sudokuzen
-compteurpoints
+setbuild 1049
+solitaire
