@@ -1,2 +1,6 @@
-setbuild 1049
+attach
+motsmeles
 solitaire
+logimages
+sudokuzen
+compteurpoints
