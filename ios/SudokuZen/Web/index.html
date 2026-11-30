@@ -29,7 +29,7 @@ body.sombre .case.vague{animation-name:vagueS}@keyframes vagueS{35%{background:#
 .mois .t .zvk-ico{width:18px;height:18px}.mois .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
 .mois .cal i{aspect-ratio:1;border-radius:7px;background:var(--bg);display:grid;place-items:center;font-style:normal;font-size:.7rem;font-weight:700;color:var(--doux)}
 .mois .cal i.ok{background:var(--acc);color:#fff}.mois .cal i.auj{box-shadow:inset 0 0 0 2px var(--acc)}.mois .cal i.vide{background:none}
-.troph{display:flex;gap:6px;margin-top:8px}.troph b{flex:1;border-radius:10px;padding:6px 4px;text-align:center;font-size:.7rem;color:var(--doux);background:var(--bg);display:flex;align-items:center;justify-content:center;gap:4px}
+.troph{display:flex;gap:6px;margin-top:8px}.voirmois{display:block;margin:8px auto 0;font-size:.8rem;font-weight:700;color:var(--acc);padding:4px 10px}.troph b{flex:1;border-radius:10px;padding:6px 4px;text-align:center;font-size:.7rem;color:var(--doux);background:var(--bg);display:flex;align-items:center;justify-content:center;gap:4px}
 .troph b .zvk-ico{width:16px;height:16px}.troph b.on{color:#fff}.troph b.on.br{background:#c98350}.troph b.on.ag{background:#a3abb8}.troph b.on.or{background:#e0ac22}
 .titre .zvk-ico{width:16px;height:16px;vertical-align:-2px;margin-right:4px}
 @media (orientation:portrait){.zone-jeu{flex:1;display:flex;flex-direction:column;justify-content:center;gap:4px}.pave button{aspect-ratio:.7}.outils{margin:18px 0 12px}}
@@ -61,9 +61,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .outil svg{width:26px;height:26px}
 .outil.on{color:var(--acc);background:var(--acc-cl)}
 .outil .pastille{position:absolute;top:0;right:18%;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--acc);color:#fff;font-size:.68rem;display:grid;place-items:center}
-.pave{display:grid;grid-template-columns:repeat(9,1fr);gap:5px}
+.pave{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}
 .pave button{aspect-ratio:.8;border-radius:12px;background:var(--carte);box-shadow:var(--ombre);font-size:min(7.2vw,28px);font-weight:600;color:var(--saisi);position:relative}
-.pave button small{position:absolute;bottom:3px;left:0;right:0;font-size:.58rem;color:var(--doux);font-weight:600}
+.pave button{min-width:0;padding:0}.pave button small{position:absolute;bottom:2px;left:0;right:0;font-size:max(10px,.62rem);line-height:1;color:var(--doux);font-weight:700}
 .pave button.fini{opacity:.25}
 .ecran{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;text-align:center;padding:10px 6px}
 .logo{width:92px;height:92px;margin:0 auto;border-radius:24px;background:var(--grille);box-shadow:var(--ombre);display:grid;grid-template-columns:repeat(3,1fr);padding:10px;gap:3px}
@@ -104,6 +104,7 @@ h1{font-size:1.9rem;font-weight:700;letter-spacing:.01em}
   .ecran{max-width:520px;margin:0 auto}
 }
 .toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--txt);color:var(--bg);padding:11px 16px;border-radius:12px;font-weight:600;font-size:.9rem;z-index:50;max-width:90%}
+@media (orientation:portrait) and (max-height:700px){.logo{width:56px;height:56px;padding:6px;border-radius:16px}.logo i{font-size:.7rem}h1{font-size:1.45rem}.ecran{gap:9px;justify-content:flex-start}.defi{padding:12px}.btn{padding:12px}.sous{font-size:.9rem}}
 </style>
 <style id="zvfonts">
 /* Polices du kit ZV (licence SIL Open Font License 1.1 : Baloo 2 © Ek Type ; Nunito © The Nunito Project Authors). Sous-ensemble latin (subset_ttf.py). */
@@ -669,16 +670,16 @@ var LANGUES = {
   pl: { sous: "Spokojne sudoku bez końca", defi: "Wyzwanie dnia", defiTxt: "Dziś jedna plansza dla wszystkich", nouvelle: "Nowa gra", reprendre: "Kontynuuj", niveaux: ["Łatwy", "Średni", "Trudny", "Ekspert"], erreurs: "Błędy", notes: "Notatki", effacer: "Usuń", annuler: "Cofnij", indice: "Podpowiedź", bravo: "Brawo!", resolu: "Rozwiązane w", rejouer: "Nowa plansza", menu: "Menu", pubIndice: "Obejrzeć krótką reklamę, by dostać 3 podpowiedzi?", oui: "Obejrzyj", non: "Później", pubTest: "Reklama (test)", reglages: "Ustawienia", sombre: "Ciemny motyw", surligner: "Podświetlaj te same cyfry", verifier: "Pokazuj błędy", sansPub: "Bez reklam", sansPubTxt: "Usuwa reklamy między planszami", acheter: "Kup", restaurer: "Przywróć zakupy", consent: "Wybory reklamowe", fermer: "Zamknij", meilleur: "Najlepszy czas", jouees: "Rozwiązane plansze", serie: "Seria dni", indicesGagnes: "+3 podpowiedzi", achatOk: "Dziękujemy! Reklamy usunięte.", restOk: "Zakupy przywrócone", gen: "Przygotowanie planszy…", defiFait: "Wyzwanie dnia ukończone", jours: "d", rappel: "Przypomnienie o wyzwaniu dnia", rappelQ: "Chcesz codzienne przypomnienie o planszy dnia?", rappelOui: "Tak, przypominaj", rappelOk: "Przypomnienie o ", notifTitre: "Twoja plansza dnia czeka", notifCorps: "Nowa plansza, kilka spokojnych minut." }
 };
 var LX = {
-  fr: { record: "Nouveau record !", mois: "Défis du mois", troph: ["Bronze", "Argent", "Or"], vers: "{n}/{m} jours", sons: "Sons", temps: "Temps" },
-  en: { record: "New record!", mois: "This month's challenges", troph: ["Bronze", "Silver", "Gold"], vers: "{n}/{m} days", sons: "Sounds", temps: "Time" },
-  es: { record: "¡Nuevo récord!", mois: "Retos del mes", troph: ["Bronce", "Plata", "Oro"], vers: "{n}/{m} días", sons: "Sonidos", temps: "Tiempo" },
-  pt: { record: "Novo recorde!", mois: "Desafios do mês", troph: ["Bronze", "Prata", "Ouro"], vers: "{n}/{m} dias", sons: "Sons", temps: "Tempo" },
-  de: { record: "Neuer Rekord!", mois: "Aufgaben des Monats", troph: ["Bronze", "Silber", "Gold"], vers: "{n}/{m} Tage", sons: "Töne", temps: "Zeit" },
-  it: { record: "Nuovo record!", mois: "Sfide del mese", troph: ["Bronzo", "Argento", "Oro"], vers: "{n}/{m} giorni", sons: "Suoni", temps: "Tempo" },
-  ja: { record: "新記録！", mois: "今月のチャレンジ", troph: ["ブロンズ", "シルバー", "ゴールド"], vers: "{n}/{m}日", sons: "サウンド", temps: "タイム" },
-  ko: { record: "신기록!", mois: "이번 달 도전", troph: ["브론즈", "실버", "골드"], vers: "{n}/{m}일", sons: "소리", temps: "시간" },
-  tr: { record: "Yeni rekor!", mois: "Ayın görevleri", troph: ["Bronz", "Gümüş", "Altın"], vers: "{n}/{m} gün", sons: "Sesler", temps: "Süre" },
-  pl: { record: "Nowy rekord!", mois: "Wyzwania miesiąca", troph: ["Brąz", "Srebro", "Złoto"], vers: "{n}/{m} dni", sons: "Dźwięki", temps: "Czas" }
+  fr: { voir: "Voir le mois", reduire: "Réduire", record: "Nouveau record !", mois: "Défis du mois", troph: ["Bronze", "Argent", "Or"], vers: "{n}/{m} jours", sons: "Sons", temps: "Temps" },
+  en: { voir: "See the month", reduire: "Collapse", record: "New record!", mois: "This month's challenges", troph: ["Bronze", "Silver", "Gold"], vers: "{n}/{m} days", sons: "Sounds", temps: "Time" },
+  es: { voir: "Ver el mes", reduire: "Reducir", record: "¡Nuevo récord!", mois: "Retos del mes", troph: ["Bronce", "Plata", "Oro"], vers: "{n}/{m} días", sons: "Sonidos", temps: "Tiempo" },
+  pt: { voir: "Ver o mês", reduire: "Recolher", record: "Novo recorde!", mois: "Desafios do mês", troph: ["Bronze", "Prata", "Ouro"], vers: "{n}/{m} dias", sons: "Sons", temps: "Tempo" },
+  de: { voir: "Monat anzeigen", reduire: "Einklappen", record: "Neuer Rekord!", mois: "Aufgaben des Monats", troph: ["Bronze", "Silber", "Gold"], vers: "{n}/{m} Tage", sons: "Töne", temps: "Zeit" },
+  it: { voir: "Vedi il mese", reduire: "Riduci", record: "Nuovo record!", mois: "Sfide del mese", troph: ["Bronzo", "Argento", "Oro"], vers: "{n}/{m} giorni", sons: "Suoni", temps: "Tempo" },
+  ja: { voir: "月を見る", reduire: "閉じる", record: "新記録！", mois: "今月のチャレンジ", troph: ["ブロンズ", "シルバー", "ゴールド"], vers: "{n}/{m}日", sons: "サウンド", temps: "タイム" },
+  ko: { voir: "한 달 보기", reduire: "접기", record: "신기록!", mois: "이번 달 도전", troph: ["브론즈", "실버", "골드"], vers: "{n}/{m}일", sons: "소리", temps: "시간" },
+  tr: { voir: "Ayı gör", reduire: "Daralt", record: "Yeni rekor!", mois: "Ayın görevleri", troph: ["Bronz", "Gümüş", "Altın"], vers: "{n}/{m} gün", sons: "Sesler", temps: "Süre" },
+  pl: { voir: "Pokaż miesiąc", reduire: "Zwiń", record: "Nowy rekord!", mois: "Wyzwania miesiąca", troph: ["Brąz", "Srebro", "Złoto"], vers: "{n}/{m} dni", sons: "Dźwięki", temps: "Czas" }
 };
 for (var lx in LX) for (var kx in LX[lx]) LANGUES[lx][kx] = LX[lx][kx];
 var I = function (n, o) { return ZVK.icon(n, o); };
@@ -774,15 +775,18 @@ function accueil() {
   APP.querySelector("[data-reg]").onclick = reglages;
   APP.querySelector("[data-defi]").onclick = function () { if (P && P.defi === cleJour() && P.val.some(function (v, i) { return v !== P.sol[i]; })) jeu(); else lancer(1, true); };
   var r = APP.querySelector("[data-reprendre]"); if (r) r.onclick = jeu;
+  APP.querySelector("[data-mois]").onclick = function () { S.moisOuvert = !S.moisOuvert; sauver(); ZVK.sfx("tap"); accueil(); };
   APP.querySelectorAll("[data-niv]").forEach(function (b) { b.onclick = function () { lancer(+b.dataset.niv, false); }; });
 }
 function calendrier() { // défis du mois : un jour coloré par défi réussi, trophées à 7 / 15 jours / mois complet
   var d = new Date(), y = d.getFullYear(), m = d.getMonth(), nbj = new Date(y, m + 1, 0).getDate(), prem = (new Date(y, m, 1).getDay() + 6) % 7, faits = 0, h = "";
-  for (var k = 0; k < prem; k++) h += '<i class="vide"></i>';
-  for (var j = 1; j <= nbj; j++) { var ok = !!S.defis[cleJour(new Date(y, m, j))]; if (ok) faits++; h += '<i class="' + (ok ? "ok" : "") + (j === d.getDate() ? " auj" : "") + '">' + j + "</i>"; }
+  for (var j = 1; j <= nbj; j++) if (S.defis[cleJour(new Date(y, m, j))]) faits++;
+  if (S.moisOuvert) { for (var k = 0; k < prem; k++) h += '<i class="vide"></i>';
+    for (var j2 = 1; j2 <= nbj; j2++) h += '<i class="' + (S.defis[cleJour(new Date(y, m, j2))] ? "ok" : "") + (j2 === d.getDate() ? " auj" : "") + '">' + j2 + "</i>"; }
+  else for (var w = 6; w >= 0; w--) { var dj = new Date(y, m, d.getDate() - w); h += '<i class="' + (S.defis[cleJour(dj)] ? "ok" : "") + (w === 0 ? " auj" : "") + '">' + dj.getDate() + "</i>"; }   
   var seuils = [7, 15, nbj], cls = ["br", "ag", "or"], prochain = seuils.find(function (x) { return faits < x; }) || nbj;
   return '<div class="mois"><div class="t">' + T.mois + '<span>' + I("trophy") + T.vers.replace("{n}", faits).replace("{m}", prochain) + '</span></div><div class="cal">' + h + '</div><div class="troph">' +
-    seuils.map(function (x, k) { return '<b class="' + cls[k] + (faits >= x ? " on" : "") + '">' + I(k === 2 ? "trophy" : "medal") + T.troph[k] + "</b>"; }).join("") + "</div></div>";
+    seuils.map(function (x, k) { return '<b class="' + cls[k] + (faits >= x ? " on" : "") + '">' + I(k === 2 ? "trophy" : "medal") + T.troph[k] + "</b>"; }).join("") + '</div><button class="voirmois" data-mois>' + (S.moisOuvert ? T.reduire : T.voir) + "</button></div>";
 }
 function lancer(niv, defi) { ZVK.clearFx(); APP.innerHTML = '<div class="ecran"><p class="sous">' + T.gen + "</p></div>"; setTimeout(function () { nouvellePartie(niv, defi); }, 30); }
 function serieDefi() { var n = 0, d = new Date(); for (;;) { var k = cleJour(d); if (!S.defis[k]) { if (n === 0 && k === cleJour()) { d.setDate(d.getDate() - 1); continue; } break; } n++; d.setDate(d.getDate() - 1); } return n; }
