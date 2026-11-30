@@ -1,0 +1,200 @@
+11-30 17:57:45.297   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{b1ba852 com.android.htmlviewer/10114} BLOCKED
+11-30 17:57:45.297   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{97bd723 com.google.android.health.connect.backuprestore/10180} BLOCKED
+11-30 17:57:45.297   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{d597420 com.android.systemui.auto_generated_rro_product__/10031} BLOCKED
+11-30 17:57:45.297   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{13861d9 com.google.android.soundpicker/10137} BLOCKED
+11-30 17:57:45.297   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{9a7f79e com.google.android.marvin.talkbackoverlay/10077} BLOCKED
+11-30 17:57:45.297   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{c2ac27f com.google.android.configupdater/10130} BLOCKED
+11-30 17:57:45.297   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{2b1b24c com.android.internal.emulation.pixel_3a_xl/10044} BLOCKED
+11-30 17:57:45.297   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{cc44295 com.android.internal.emulation.pixel_6_pro/10018} BLOCKED
+11-30 17:57:45.297   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{17efaa com.android.internal.emulation.pixel_7_pro/10004} BLOCKED
+11-30 17:57:45.297   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{cb3079b com.android.internal.emulation.pixel_8_pro/10058} BLOCKED
+11-30 17:57:45.297   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{16da738 com.android.internal.emulation.pixel_3a/10053} BLOCKED
+11-30 17:57:45.297   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{1f37311 com.android.internal.emulation.pixel_4a/10011} BLOCKED
+11-30 17:57:45.297   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{1dd5c76 com.android.internal.emulation.pixel_6a/10023} BLOCKED
+11-30 17:57:45.297   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{6b08277 com.android.internal.emulation.pixel_7a/10033} BLOCKED
+11-30 17:57:45.297   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{ff1fee4 com.google.android.overlay.googlewebview/10049} BLOCKED
+11-30 17:57:45.297   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{e0b2f4d com.google.android.hotspot2.osulogin/10187} BLOCKED
+11-30 17:57:45.297   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{5baca02 com.android.simappdialog/10112} BLOCKED
+11-30 17:57:45.297   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{9a0cf13 com.android.internal.display.cutout.emulation.hole/10073} BLOCKED
+11-30 17:57:45.297   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{4422550 com.android.internal.display.cutout.emulation.tall/10065} BLOCKED
+11-30 17:57:45.297   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{3687349 com.android.internal.systemui.navbar.threebutton/10068} BLOCKED
+11-30 17:57:45.297   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{a0f844e com.android.camera2/10145} BLOCKED
+11-30 17:57:45.297   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{53f496f com.android.systemui.auto_generated_rro_vendor__/10076} BLOCKED
+11-30 17:57:45.297   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{f2c467c com.google.android.deskclock/10152} BLOCKED
+11-30 17:57:45.297   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{33bfb05 com.android.internal.systemui.navbar.twobutton/10020} BLOCKED
+11-30 17:57:45.297   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{1e3975a com.google.android.as/10126} BLOCKED
+11-30 17:57:45.297   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{fa10d8b com.google.android.gm/10146} BLOCKED
+11-30 17:57:45.297   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{e354e68 com.android.internal.systemui.navbar.gestural_extra_wide_back/10045} BLOCKED
+11-30 17:57:45.297   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{7064281 com.android.systemui.emulation.pixel_3/10015} BLOCKED
+11-30 17:57:45.297   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{6b3cf26 com.android.systemui.emulation.pixel_4/10037} BLOCKED
+11-30 17:57:45.297   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{110f767 com.android.systemui.emulation.pixel_5/10071} BLOCKED
+11-30 17:57:45.297   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{44e914 com.android.systemui.emulation.pixel_6/10074} BLOCKED
+11-30 17:57:45.297   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{5d385bd com.android.systemui.emulation.pixel_7/10072} BLOCKED
+11-30 17:57:45.297   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{afdb7b2 com.android.systemui.emulation.pixel_8/10070} BLOCKED
+11-30 17:57:45.297   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{1aba303 com.android.nfc.auto_generated_rro_product__/10027} BLOCKED
+11-30 17:57:45.297   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{9118280 com.android.printspooler/10107} BLOCKED
+11-30 17:57:45.297   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{137c0b9 com.android.emergency.auto_generated_rro_product__/10041} BLOCKED
+11-30 17:57:45.297   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{98b9cfe com.google.android.connectivity.resources.goldfish.overlay/10079} BLOCKED
+11-30 17:57:45.297   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{4bb6c5f com.android.dreams.basic/10103} BLOCKED
+11-30 17:57:45.297   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{f4c46ac com.google.android.networkstack.tethering.emulator/10022} BLOCKED
+11-30 17:57:45.297   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{60aaf75 com.android.providers.settings.auto_generated_rro_product__/10002} BLOCKED
+11-30 17:57:45.297   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{d808b0a com.google.android.as.oss/10121} BLOCKED
+11-30 17:57:45.297   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{dd46f7b com.android.traceur.auto_generated_rro_product__/10005} BLOCKED
+11-30 17:57:45.297   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{18d2198 com.google.android.devicelockcontroller/10190} BLOCKED
+11-30 17:57:45.298   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{ce3cdf1 com.android.internal.emulation.pixel_3/10046} BLOCKED
+11-30 17:57:45.298   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{f244dd6 com.android.internal.emulation.pixel_4/10060} BLOCKED
+11-30 17:57:45.298   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{bb08857 com.android.internal.emulation.pixel_5/10012} BLOCKED
+11-30 17:57:45.298   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{dfebf44 com.android.internal.emulation.pixel_6/10038} BLOCKED
+11-30 17:57:45.298   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{656582d com.android.internal.emulation.pixel_7/10067} BLOCKED
+11-30 17:57:45.298   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{16f7162 com.android.internal.emulation.pixel_8/10039} BLOCKED
+11-30 17:57:45.298   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{4cb52f3 com.google.android.captiveportallogin/10113} BLOCKED
+11-30 17:57:45.298   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{8ca8bb0 com.android.musicfx/10088} BLOCKED
+11-30 17:57:45.298   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{e00adc9 com.google.android.apps.maps/10155} BLOCKED
+11-30 17:57:45.298   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{eed4a29 com.google.android.modulemetadata/10147} BLOCKED
+11-30 17:57:45.298   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{c5741ae com.google.android.markup/10135} BLOCKED
+11-30 17:57:45.298   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{1be2b4f com.android.providers.settings.auto_generated_rro_vendor__/10080} BLOCKED
+11-30 17:57:45.298   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{d44b2dc com.google.android.rkpdapp/10184} BLOCKED
+11-30 17:57:45.298   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{6e75fe5 com.google.android.contacts/10153} BLOCKED
+11-30 17:57:45.298   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{fd9caba com.android.server.telecom.auto_generated_rro_product__/10032} BLOCKED
+11-30 17:57:45.298   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{15c2d6b com.google.android.overlay.googleconfig/10055} BLOCKED
+11-30 17:57:45.298   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{5d820c8 com.android.bips.auto_generated_rro_product__/10035} BLOCKED
+11-30 17:57:45.298   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{9b31561 com.google.android.apps.customization.pixel/10144} BLOCKED
+11-30 17:57:45.298   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{bc9d886 com.google.android.tag/10082} BLOCKED
+11-30 17:57:45.298   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{28e3547 com.google.android.overlay.permissioncontroller/10003} BLOCKED
+11-30 17:57:45.298   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{6b28174 com.google.android.partnersetup/10124} BLOCKED
+11-30 17:57:45.298   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{12aa69d com.google.android.apps.wallpaper.nexus/10142} BLOCKED
+11-30 17:57:45.298   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{85af712 com.google.android.apps.nexuslauncher/10169} BLOCKED
+11-30 17:57:45.298   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{feedee3 com.google.android.nearby.halfsheet/10189} BLOCKED
+11-30 17:57:45.298   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{73040e0 com.android.theme.font.notoserifsource/10066} BLOCKED
+11-30 17:57:45.298   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{900f99 com.google.android.safetycenter.resources/10170} BLOCKED
+11-30 17:57:45.298   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{b6d725e com.android.internal.display.cutout.emulation.waterfall/10040} BLOCKED
+11-30 17:57:45.298   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{926863f com.android.internal.systemui.navbar.transparent/10029} BLOCKED
+11-30 17:57:45.298   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{6088b0c com.google.android.connectivity.resources/10188} BLOCKED
+11-30 17:57:45.298   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{3490c55 com.android.providers.contacts.auto_generated_rro_product__/10019} BLOCKED
+11-30 17:57:45.298   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{69a566a com.google.android.feedback/10162} BLOCKED
+11-30 17:57:45.298   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{607475b com.google.android.printservice.recommendation/10109} BLOCKED
+11-30 17:57:45.298   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{4394bf8 com.google.android.apps.photos/10140} BLOCKED
+11-30 17:57:45.298   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{b5b18d1 com.google.android.documentsui/10098} BLOCKED
+11-30 17:57:45.298   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{9ff6f36 com.android.systemui.emulation.pixel_3a_xl/10021} BLOCKED
+11-30 17:57:45.298   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{f68fe37 com.android.systemui.emulation.pixel_6_pro/10063} BLOCKED
+11-30 17:57:45.298   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{2b32fa4 com.android.systemui.emulation.pixel_7_pro/10054} BLOCKED
+11-30 17:57:45.298   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{ba7710d com.android.systemui.emulation.pixel_8_pro/10001} BLOCKED
+11-30 17:57:45.298   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{7cb48c2 com.google.mainline.telemetry/10151} BLOCKED
+11-30 17:57:45.298   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{9c546d3 com.android.carrierconfig.auto_generated_rro_product__/10064} BLOCKED
+11-30 17:57:45.298   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{ec5a210 com.android.providers.partnerbookmarks/10101} BLOCKED
+11-30 17:57:45.298   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{9e71109 com.android.wallpaper.livepicker/10090} BLOCKED
+11-30 17:57:45.298   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{4892f0e com.android.providers.telephony.auto_generated_rro_product__/10062} BLOCKED
+11-30 17:57:45.298   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{d937d2f com.android.phone.auto_generated_rro_vendor__/10081} BLOCKED
+11-30 17:57:45.298   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{94acf3c com.google.mainline.adservices/10136} BLOCKED
+11-30 17:57:45.298   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{466b4c5 com.android.imsserviceentitlement/10117} BLOCKED
+11-30 17:57:45.298   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{2d2e1a com.google.android.healthconnect.controller/10179} BLOCKED
+11-30 17:57:45.298   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{964bd4b com.android.internal.emulation.pixel_2_xl/10016} BLOCKED
+11-30 17:57:45.298   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{493a328 com.android.internal.emulation.pixel_3_xl/10056} BLOCKED
+11-30 17:57:45.298   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{782d841 com.android.internal.emulation.pixel_4_xl/10047} BLOCKED
+11-30 17:57:45.298   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{3e011e6 com.android.internal.emulation.pixel_fold/10006} BLOCKED
+11-30 17:57:45.298   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{9bfe327 com.android.bookmarkprovider/10115} BLOCKED
+11-30 17:57:45.298   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{513c9d4 com.google.android.overlay.pixelconfigcommon/10014} BLOCKED
+11-30 17:57:45.299   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{ee3b77d com.android.systemui.accessibility.accessibilitymenu.auto_generated_rro_product__/10050} BLOCKED
+11-30 17:57:45.299   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{8b6672 com.android.systemui.emulation.pixel_3a/10013} BLOCKED
+11-30 17:57:45.299   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{2bd8ac3 com.android.systemui.emulation.pixel_4a/10000} BLOCKED
+11-30 17:57:45.299   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{cdaf40 com.android.systemui.emulation.pixel_6a/10042} BLOCKED
+11-30 17:57:45.299   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{e794e79 com.android.systemui.emulation.pixel_7a/10017} BLOCKED
+11-30 17:57:45.299   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{a2577be com.google.android.settings.intelligence/10118} BLOCKED
+11-30 17:57:45.299   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{c94bc4 com.google.android.projection.gearhead/10123} BLOCKED
+11-30 17:57:45.299   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{764101f com.google.android.uwb.resources/10191} BLOCKED
+11-30 17:57:45.299   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{8632aad com.android.cts.ctsshim/10175} BLOCKED
+11-30 17:57:45.299   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{97e7f6c com.google.android.wifi.resources/10185} BLOCKED
+11-30 17:57:45.299   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{f375935 com.google.android.wifi.dialog/10186} BLOCKED
+11-30 17:57:45.299   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{bbd51ca com.google.android.apps.wallpaper/10161} BLOCKED
+11-30 17:57:45.299   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{ac38f3b com.google.android.odad/10122} BLOCKED
+11-30 17:57:45.299   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{d8a2658 com.android.settings.auto_generated_rro_product__/10028} BLOCKED
+11-30 17:57:45.299   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{b9153b1 com.android.internal.systemui.navbar.gestural/10051} BLOCKED
+11-30 17:57:45.299   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{46c096 com.google.android.apps.youtube.music/10156} BLOCKED
+11-30 17:57:45.299   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{6d1e417 com.android.bluetoothmidiservice/10106} BLOCKED
+11-30 17:57:45.299   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{ba75004 com.android.storagemanager.auto_generated_rro_product__/10026} BLOCKED
+11-30 17:57:45.299   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{7b679ed com.google.android.cellbroadcastreceiver/10176} BLOCKED
+11-30 17:57:45.299   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{c265022 com.android.phone.auto_generated_rro_product__/10061} BLOCKED
+11-30 17:57:45.299   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{506aab3 android.auto_generated_rro_product__/10069} BLOCKED
+11-30 17:57:45.299   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{54b6870 com.android.internal.systemui.navbar.gestural_narrow_back/10052} BLOCKED
+11-30 17:57:45.299   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{18dc7e9 com.google.android.inputmethod.latin/10141} BLOCKED
+11-30 17:57:45.299   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{37d4c6e android.auto_generated_rro_vendor__/10075} BLOCKED
+11-30 17:57:45.299   519  2747 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{4b73f0f com.google.android.apps.restore/10119} BLOCKED
+11-30 17:57:45.494  1053  1053 D CarrierSvcBindHelper: onPackageAdded: com.zvisionclub.clockpawsquad
+11-30 17:57:45.607  1053  1362 D ImsResolver: maybeAddedImsService, packageName: com.zvisionclub.clockpawsquad
+11-30 17:57:45.925  1053  1053 D CarrierSvcBindHelper: onPackageModified: com.zvisionclub.clockpawsquad
+11-30 17:57:45.929  1053  1362 D ImsResolver: maybeAddedImsService, packageName: com.zvisionclub.clockpawsquad
+11-30 17:57:46.124  3026  3284 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.zvisionclub.clockpawsquad/app_webview/variations_seed_new"
+11-30 17:57:46.124  3026  3284 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.zvisionclub.clockpawsquad/app_webview/variations_seed"
+11-30 17:57:46.926   519   551 I ActivityManager: Start proc 3361:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.zvisionclub.clockpawsquad/org.chromium.content.app.SandboxedProcessService0:0}
+11-30 17:57:47.064  3361  3361 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+11-30 17:57:48.340   519  1909 D ConnectivityService: requestNetwork for uid/pid:10192/3026 activeRequest: null callbackRequest: 84 [NetworkRequest [ REQUEST id=86, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.clockpawsquad UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+11-30 17:57:48.356   519   758 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=86, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.clockpawsquad UnderlyingNetworks: Null] ]
+11-30 17:57:48.356   519   758 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=86, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.clockpawsquad UnderlyingNetworks: Null] ]
+11-30 17:57:48.356   519   758 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=86, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.clockpawsquad UnderlyingNetworks: Null] ]
+11-30 17:57:48.357   519   758 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=86, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.clockpawsquad UnderlyingNetworks: Null] ]
+11-30 17:57:48.779   519   551 I ActivityManager: Start proc 3544:com.google.android.webview:webview_apk/u0a134 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+11-30 17:57:49.043   519   533 D CoreBackPreview: Window{19b0164 u0 com.zvisionclub.clockpawsquad/com.zvisionclub.shell.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@b5b01c4, mPriority=0, mIsAnimationCallback=false}
+11-30 17:57:49.383   519   539 W ziparchive: Unable to open '/data/app/~~oqtXohZE2HEbexc2vl0Arw==/com.zvisionclub.clockpawsquad-g38D7jyqj-5NHnaJeZmRHw==/base.dm': No such file or directory
+11-30 17:57:49.385   519   539 I ActivityTaskManager: Displayed com.zvisionclub.clockpawsquad/com.zvisionclub.shell.MainActivity for user 0: +5s633ms
+11-30 17:57:49.408   519  1803 D CoreBackPreview: Window{306892c u0 Splash Screen com.zvisionclub.clockpawsquad EXITING}: Setting back callback null
+11-30 17:57:49.408   519  2533 W InputManager-JNI: Input channel object '306892c Splash Screen com.zvisionclub.clockpawsquad (client)' was disposed without first being removed with the input manager!
+11-30 17:57:49.468   519  1855 I ImeTracker: com.zvisionclub.clockpawsquad:a39c782c: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+11-30 17:57:49.468   519  1855 I ImeTracker: com.zvisionclub.clockpawsquad:a39c782c: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-30 17:57:49.490  1517  1517 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.zvisionclub.clockpawsquad fieldId=0 fieldName=null extras=null}, false)
+11-30 17:57:49.890  1589  1589 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.zvisionclub.clockpawsquad], userId:[0], reason:[package is added.].
+11-30 17:57:50.134  1405  1494 W .gms.persistent: Verification of void org.chromium.net.impl.CronetUrlRequestContext.<init>(hr) took 108.278ms (9327.84 bytecodes/s) (27720B approximate peak alloc)
+11-30 17:57:50.288  1589  1589 I AiAiEcho: AppFetcherImpl onPackageChanged com.zvisionclub.clockpawsquad.
+11-30 17:57:50.356  1589  3029 I AiAiEcho: AppIndexer Package:[com.zvisionclub.clockpawsquad] UserProfile:[0] Enabled:[true].
+11-30 17:57:50.356  1589  3029 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.zvisionclub.clockpawsquad], userId:[0], reason:[package is updated.].
+11-30 17:57:50.398  3544  3675 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:48)
+11-30 17:57:50.902  3026  3026 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint (unset) for first_image_paint 1.797 s
+11-30 17:57:50.937  3026  3026 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 1.957 s for first_image_paint 1.797 s
+11-30 17:57:50.962   519   574 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{365ab88 com.google.android.googlequicksearchbox/10132} BLOCKED
+11-30 17:57:50.962   519   574 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{fbda921 com.android.camera2/10145} BLOCKED
+11-30 17:57:50.962   519   574 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{1e3975a com.google.android.as/10126} BLOCKED
+11-30 17:57:50.962   519   574 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{dcf4146 com.google.android.gm/10146} BLOCKED
+11-30 17:57:50.963   519   574 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{6e75fe5 com.google.android.contacts/10153} BLOCKED
+11-30 17:57:50.963   519   574 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{56df834 com.google.android.apps.youtube.music/10156} BLOCKED
+11-30 17:57:50.963   519   574 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{7b679ed com.google.android.cellbroadcastreceiver/10176} BLOCKED
+11-30 17:57:51.511  1405  1494 W .gms.persistent: Long monitor contention with owner CronetInit (3666) at void il.run()(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):3) waiters=0 in iu org.chromium.net.impl.CronetUrlRequestContext.b(java.lang.String, org.chromium.net.UrlRequest$Callback, java.util.concurrent.Executor, int, java.util.Collection, boolean, boolean, boolean, boolean, int, boolean, int, org.chromium.net.RequestFinishedInfo$Listener, int, long) for 340ms
+11-30 17:57:51.565  3026  3026 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 1.957 s for first_image_paint 1.797 s
+11-30 17:57:51.678  3026  3026 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 1.957 s for first_image_paint 1.797 s
+11-30 17:57:51.808  1053  1053 D CarrierSvcBindHelper: onPackageModified: com.zvisionclub.clockpawsquad
+11-30 17:57:51.886  1053  1362 D ImsResolver: maybeAddedImsService, packageName: com.zvisionclub.clockpawsquad
+11-30 17:57:54.185  3026  3026 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 1.957 s for first_image_paint 1.797 s
+11-30 17:57:54.740  3026  3892 D ProfileInstaller: Installing profile for com.zvisionclub.clockpawsquad
+11-30 17:57:55.615  3026  3026 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 1.957 s for first_image_paint 1.797 s
+11-30 17:57:56.024   519  1690 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{9668b6f com.google.android.gm/10146} BLOCKED
+11-30 17:57:57.035  3026  3026 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 1.957 s for first_image_paint 1.797 s
+11-30 17:57:57.484  3026  3026 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 1.957 s for first_image_paint 1.797 s
+11-30 17:57:58.837  3026  3026 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 1.957 s for first_image_paint 1.797 s
+11-30 17:57:59.258   519  1884 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{fbe19b com.google.android.settings.intelligence/10118} BLOCKED
+11-30 17:57:59.259   519   533 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{2de7938 com.google.android.settings.intelligence/10118} BLOCKED
+11-30 17:58:01.324  1452  3402 I BlockstoreStorage: Clearing Blockstore Data for package com.zvisionclub.clockpawsquad [CONTEXT service_id=258 ]
+11-30 17:58:02.406   519   574 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{74aed7c com.google.android.googlequicksearchbox/10132} BLOCKED
+11-30 17:58:02.406   519   574 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{92b1605 com.google.android.gm/10146} BLOCKED
+11-30 17:58:02.406   519   574 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{4ec165a com.google.android.devicelockcontroller/10190} BLOCKED
+11-30 17:58:02.406   519   574 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{af1208b com.google.android.rkpdapp/10184} BLOCKED
+11-30 17:58:02.406   519   574 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{408ed8b com.google.android.projection.gearhead/10123} BLOCKED
+11-30 17:58:02.764  3026  3026 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 1.957 s for first_image_paint 1.797 s
+11-30 17:58:02.893  1589  1589 I AiAiEcho: AppFetcherImpl onPackageChanged com.zvisionclub.clockpawsquad.
+11-30 17:58:02.896  1589  3030 I AiAiEcho: AppIndexer Package:[com.zvisionclub.clockpawsquad] UserProfile:[0] Enabled:[true].
+11-30 17:58:02.896  1589  3030 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.zvisionclub.clockpawsquad], userId:[0], reason:[package is updated.].
+11-30 17:58:05.282  3026  3026 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 1.957 s for first_image_paint 1.797 s
+11-30 17:58:05.950  3026  3026 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 1.957 s for first_image_paint 1.797 s
+11-30 17:58:06.791  3026  3026 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 1.957 s for first_image_paint 1.797 s
+11-30 17:58:09.264  3026  3026 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 1.957 s for first_image_paint 1.797 s
+11-30 17:58:12.091  3026  3026 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 1.957 s for first_image_paint 1.797 s
+11-30 17:58:13.326  3026  3026 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 1.957 s for first_image_paint 1.797 s
+11-30 17:58:15.119  3026  3026 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 1.957 s for first_image_paint 1.797 s
+11-30 17:58:15.888   519   574 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{fd4da7d com.google.android.youtube/10139} BLOCKED
+11-30 17:58:15.888   519   574 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{4aaa611 com.google.android.apps.maps/10155} BLOCKED
+11-30 17:58:15.888   519   574 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{1e14d72 com.google.android.contacts/10153} BLOCKED
+11-30 17:58:17.707  3026  3026 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 1.957 s for first_image_paint 1.797 s
+11-30 17:58:21.025  3026  3026 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 1.957 s for first_image_paint 1.797 s
+11-30 17:58:24.537  4370  4837 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@ef5d830
+11-30 17:58:24.602  3026  3026 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 1.957 s for first_image_paint 1.797 s
+11-30 17:58:26.134   519   574 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{14a3ba6 com.google.android.as/10126} BLOCKED
+11-30 17:58:26.134   519   574 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{32c29e7 com.google.android.gm/10146} BLOCKED
+11-30 17:58:26.135   519   574 I AppsFilter: interaction: PackageSetting{50df66d com.zvisionclub.clockpawsquad/10192} -> PackageSetting{e3c6994 com.google.android.contacts/10153} BLOCKED
+11-30 17:58:30.466  3026  3026 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 1.957 s for first_image_paint 1.797 s
