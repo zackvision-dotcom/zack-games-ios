@@ -953,6 +953,14 @@ window.KGAME = (() => {
     const t0 = performance.now(), types = []; for (const e of enemies) { const T = e.T; if (T && ((T.base || e.type) === 'wolf') && !types.includes(T)) types.push(T); }
     for (const T of types) for (const an of ['idle', 'run', 'attack', 'hurt']) for (let y = 0; y <= 180; y += 45) { const set = wolfRaw(an, y, T); while (set.fill && set.fill()) if (performance.now() - t0 > ms) return true; }
     return false; }
+  const TXC = new Map();
+  function ctext(g, s, x, y, font, fill, stroke, lw) { // cached label: one drawImage per frame instead of strokeText + fillText
+    const m = g.getTransform(), sc = Math.max(1, Math.round(Math.hypot(m.a, m.b) * 4) / 4), key = s + '|' + font + '|' + fill + '|' + stroke + '|' + lw + '|' + sc; let c = TXC.get(key);
+    if (!c) { if (TXC.size > 400) TXC.clear(); const q = document.createElement('canvas').getContext('2d'); q.font = font; const px = parseFloat((font.match(/([0-9.]+)px/) || [0, 12])[1]);
+      const w = Math.ceil(q.measureText(s).width + lw * 2 + 4), h = Math.ceil(px * 1.45 + lw * 2), by = Math.round(h - lw - px * .3);
+      q.canvas.width = Math.ceil(w * sc); q.canvas.height = Math.ceil(h * sc); q.scale(sc, sc); q.font = font; q.textAlign = 'center';
+      if (lw) { q.lineWidth = lw; q.strokeStyle = stroke; q.strokeText(s, w / 2, by); } q.fillStyle = fill; q.fillText(s, w / 2, by); c = { cv: q.canvas, w, h, by }; TXC.set(key, c); }
+    g.drawImage(c.cv, x - c.w / 2, y - c.by, c.w, c.h); }
   function wolfRaw(anim, yaw, T) { const cre = (T && T.cre) || {}, kind = (T && T.draw) || 'wolf', px = A.heroPx() * 120 / 185, k = (T ? T.name : '') + anim + yaw + px; if (!wbank[k]) { const ks = Object.keys(wbank); if (ks.length >= WBMAX) { let o = ks[0]; for (const q of ks) if (wbank[q].t < wbank[o].t) o = q; delete wbank[o]; } wbank[k] = CREATURE.bake(kind, anim, { idle: 8, run: 10, attack: 8, hurt: 6 }[anim] || 8, px, yaw, cre, true); if (A.bakeK) wbank[k].s = A.bakeK(); } const ws = wbank[k]; ws.t = performance.now(); if (ws.fill && ws.t - wFillT > 24 && ws.fill()) wFillT = performance.now(); return ws; }
   let wFillT = 0;
   function sortItems(Ls, vis) { for (const e of enemies) if (!e.dead && !e.pvp && vis(e.x, e.y)) Ls.push({ y: e.y, game: e, kind: 'enemy' });
@@ -970,7 +978,7 @@ window.KGAME = (() => {
       if (f) { const K2 = set.s || kk; g.drawImage(f, p[0] - set.ax * K2, py - set.ay * K2, f.width * K2, f.height * K2); }
       const top = py - 100; g.font = '800 10px system-ui'; g.textAlign = 'center'; g.lineWidth = 3; g.strokeStyle = 'rgba(0,0,0,.7)'; g.fillStyle = e.pvp ? '#ff7a6a' : '#9fd4ff'; const lab = (e.talk ? '🔊 ' : '') + (e.pvp ? '⚔ ' : '') + e.name + (e.lvl ? ' · ' + e.lvl : '');
       if (target && target.pvp && target.peer === e) { g.strokeStyle = '#ff4a3a'; g.lineWidth = 2.5; g.setLineDash([6, 4]); g.lineDashOffset = -t * 20; g.beginPath(); g.ellipse(p[0], p[1], 20, 20 * A.SP * .8, 0, 0, TAU); g.stroke(); g.setLineDash([]); g.lineWidth = 3; g.strokeStyle = 'rgba(0,0,0,.7)'; }
-      g.strokeText(lab, p[0], top + 4); g.fillText(lab, p[0], top + 4);
+      ctext(g, lab, p[0], top + 4, g.font, g.fillStyle, g.strokeStyle, g.lineWidth);
       if (e.say && t - e.sayT < 6) { g.font = '700 11px system-ui'; const txt = e.say.length > 42 ? e.say.slice(0, 40) + '…' : e.say, w = Math.min(240, g.measureText(txt).width + 16), y = top - 14; g.globalAlpha = Math.min(1, (6 - (t - e.sayT)) * 2);
         g.fillStyle = 'rgba(246,235,211,.95)'; g.beginPath(); g.roundRect(p[0] - w / 2, y - 18, w, 20, 8); g.fill(); g.beginPath(); g.moveTo(p[0] - 5, y + 2); g.lineTo(p[0] + 5, y + 2); g.lineTo(p[0], y + 7); g.fill(); g.fillStyle = '#120E18'; g.fillText(txt, p[0], y - 4); g.globalAlpha = 1; }
       g.textAlign = 'start'; return; }
@@ -985,8 +993,8 @@ window.KGAME = (() => {
       if (it.kind === 'enemy' && e.elite) { g.save(); g.globalCompositeOperation = 'lighter'; const gr = g.createRadialGradient(p[0], p[1] - 30, 4, p[0], p[1] - 30, 46); gr.addColorStop(0, 'rgba(255,200,60,.35)'); gr.addColorStop(1, 'rgba(255,160,20,0)'); g.fillStyle = gr; g.fillRect(p[0] - 50, p[1] - 80, 100, 100); g.restore(); }
       if (it.kind === 'enemy' && target === e) { g.strokeStyle = '#ff4a3a'; g.lineWidth = 2.5; g.setLineDash([6, 4]); g.lineDashOffset = -t * 20; g.beginPath(); g.ellipse(p[0], p[1], 20, 20 * A.SP * .8, 0, 0, TAU); g.stroke(); g.setLineDash([]); g.fillStyle = '#ff4a3a'; g.beginPath(); const ay = top - 22 + Math.sin(t * 6) * 3; g.moveTo(p[0] - 7, ay - 9); g.lineTo(p[0] + 7, ay - 9); g.lineTo(p[0], ay); g.closePath(); g.fill(); g.strokeStyle = '#2a2230'; g.lineWidth = 1.5; g.stroke(); }
       if (it.kind === 'enemy' && (e.show > 0 || target === e || e.elite || e.T.boss && e.state === 'chase')) { const w = e.T.boss ? 60 : 40; g.fillStyle = 'rgba(30,10,5,.75)'; g.fillRect(p[0] - w / 2 - 1, top - 1, w + 2, 6); g.fillStyle = '#e2483a'; g.fillRect(p[0] - w / 2, top, w * e.hp / e.max, 4);
-        g.font = '700 9px system-ui'; g.textAlign = 'center'; g.fillStyle = '#fff'; g.strokeStyle = 'rgba(0,0,0,.7)'; g.lineWidth = 2.5; const lab = (e.elite ? '★ Élite · ' : '') + e.T.name + ' · ' + e.lvl; g.strokeText(lab, p[0], top - 3); g.fillText(lab, p[0], top - 3); }
-      if (it.kind === 'qnpc') { g.font = '700 10px system-ui'; g.textAlign = 'center'; g.lineWidth = 3; g.strokeStyle = 'rgba(0,0,0,.65)'; g.fillStyle = '#fff4dc'; g.strokeText(e.name, p[0], top + 4); g.fillText(e.name, p[0], top + 4);
+        g.font = '700 9px system-ui'; g.textAlign = 'center'; g.fillStyle = '#fff'; g.strokeStyle = 'rgba(0,0,0,.7)'; g.lineWidth = 2.5; const lab = (e.elite ? '★ Élite · ' : '') + e.T.name + ' · ' + e.lvl; ctext(g, lab, p[0], top - 3, '700 9px system-ui', '#fff', 'rgba(0,0,0,.7)', 2.5); }
+      if (it.kind === 'qnpc') { g.font = '700 10px system-ui'; g.textAlign = 'center'; g.lineWidth = 3; g.strokeStyle = 'rgba(0,0,0,.65)'; ctext(g, e.name, p[0], top + 4, '700 10px system-ui', '#fff4dc', 'rgba(0,0,0,.65)', 3);
         const mk = marker(e); if (mk) { const bob = Math.sin(t * 4) * 3, y = top - 14 + bob; g.fillStyle = '#e0b04a'; g.strokeStyle = '#5a2e16'; g.lineWidth = 2; g.beginPath(); g.arc(p[0], y, 9, 0, TAU); g.fill(); g.stroke(); g.fillStyle = '#7a2a18'; g.font = '900 14px serif'; g.fillText(mk, p[0], y + 5); } }
       g.textAlign = 'start'; return; }
     if (it.kind === 'shot' && e.k === 'clone') { const set = A.frames('hero', 'ninjarun', yawOf(e.vx, e.vy)), f = set[Math.floor((t / .42) % 1 * set.length) % set.length], K2 = set.s || kk; if (f) { g.globalAlpha = .82; g.drawImage(f, p[0] - set.ax * K2, p[1] - set.ay * K2, f.width * K2, f.height * K2); g.globalAlpha = 1; } return; }
@@ -1003,8 +1011,8 @@ window.KGAME = (() => {
     if (it.kind === 'drop') { const b = Math.abs(Math.sin(t * 3 + e.x)) * 4; g.fillStyle = 'rgba(0,0,0,.25)'; g.beginPath(); g.ellipse(p[0], p[1], 7, 3, 0, 0, TAU); g.fill(); g.fillStyle = '#e0b04a'; g.strokeStyle = '#7a4a10'; g.lineWidth = 1.5; g.beginPath(); g.ellipse(p[0], p[1] - 6 - b, 6, 6, 0, 0, TAU); g.fill(); g.stroke(); g.fillStyle = '#7a4a10'; g.fillRect(p[0] - 1.5, p[1] - 8 - b, 3, 4); }
   }
   function drawOverlay(g, t) { gpsTick(); drawGps(g, t); for (const T of texts) { const p = A.toS(T.x, T.y), a = 1 - Math.max(0, T.t - .7) / .4; g.globalAlpha = clamp(a, 0, 1); g.font = '900 ' + Math.round(15 * T.sz) + 'px "M PLUS Rounded 1c",system-ui'; g.textAlign = 'center'; g.lineWidth = 3.5; g.strokeStyle = 'rgba(30,10,5,.85)'; g.fillStyle = T.c;
-      const y = p[1] - 96 - T.t * 40; g.strokeText(T.s, p[0], y); g.fillText(T.s, p[0], y); } g.globalAlpha = 1; g.textAlign = 'start';
-    const h = H(); if (started && !h.dead) { const p = A.toS(h.x, h.y); g.font = '800 11px "M PLUS Rounded 1c",system-ui'; g.textAlign = 'center'; g.lineWidth = 3; g.strokeStyle = 'rgba(0,0,0,.6)'; g.fillStyle = '#fff4dc'; const y = p[1] - 100 - h.z * A.CP * A.PM; g.strokeText(S.name, p[0], y); g.fillText(S.name, p[0], y); g.textAlign = 'start';
+      const y = p[1] - 96 - T.t * 40; ctext(g, T.s, p[0], y, g.font, T.c, 'rgba(30,10,5,.85)', 3.5); } g.globalAlpha = 1; g.textAlign = 'start';
+    const h = H(); if (started && !h.dead) { const p = A.toS(h.x, h.y); g.font = '800 11px "M PLUS Rounded 1c",system-ui'; g.textAlign = 'center'; g.lineWidth = 3; g.strokeStyle = 'rgba(0,0,0,.6)'; g.fillStyle = '#fff4dc'; const y = p[1] - 100 - h.z * A.CP * A.PM; ctext(g, S.name, p[0], y, g.font, '#fff4dc', 'rgba(0,0,0,.6)', 3); g.textAlign = 'start';
       if (h.act === 'seal' || h.act === 'cast') { g.save(); g.translate(p[0], p[1] - h.z * A.CP * A.PM); FX.draw(g, 'aura', (t * 1.2) % 1, { size: .9 }); g.restore(); } } }
   const marker = n => { const em = EXT.marker && EXT.marker(n); if (em) return em; if (A.region) return null; for (const id in Q) { const q = Q[id]; if (q.giver === n.id && !S.q[id] && (!q.need || q.need()) && canOffer(id)) return '!'; }
     if (n.id === 'mei' && ((S.q.q2 === 'active' && qStep('q2') >= 1) || (S.q.q5 === 'active' && qStep('q5') >= 2))) return '?'; if (n.id === 'mei' && S.q.q1 === 'active') return '?';

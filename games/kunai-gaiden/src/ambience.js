@@ -114,9 +114,11 @@ window.KAMB = (() => {
     for (let i = splashes.length - 1; i >= 0; i--) { const s = splashes[i]; s.t += .05; if (s.t > 1) { splashes.splice(i, 1); continue; } g.strokeStyle = `rgba(220,235,250,${.5 * (1 - s.t)})`; g.lineWidth = dpr; g.beginPath(); g.ellipse(s.x, s.y, (2 + s.t * 7) * dpr, (1 + s.t * 3) * dpr, 0, 0, 6.3); g.stroke(); }
     if (W.flash > 0) { g.fillStyle = `rgba(235,240,255,${W.flash * (W.flash2 ? .55 : .35)})`; g.fillRect(0, 0, w, h); } }
   // drifting cloud shadows on the world (world space, called by the map before the weather overlay)
+  let CSPR = null; const cloudSprite = () => { if (CSPR) return CSPR; CSPR = document.createElement('canvas'); CSPR.width = CSPR.height = 128; const q = CSPR.getContext('2d'), gr = q.createRadialGradient(64, 64, 0, 64, 64, 64);
+    gr.addColorStop(0, 'rgba(20,30,40,1)'); gr.addColorStop(1, 'rgba(20,30,40,0)'); q.fillStyle = gr; q.fillRect(0, 0, 128, 128); return CSPR; };
   function drawClouds(g, vx0, vy0, vw, vh, t, PM) { if (W.clouds < .05) return; g.save(); g.globalAlpha = W.clouds * .22; const sp = 2.2 * W.wind;
-    for (let i = 0; i < 9; i++) { const R = (40 + (i * 37) % 50) * PM, x = ((i * 913 + t * sp * PM) % (vw + 2 * R)) + vx0 - R, y = vy0 + ((i * 577) % 100) / 100 * vh, gr = g.createRadialGradient(x, y, 0, x, y, R);
-      gr.addColorStop(0, 'rgba(20,30,40,1)'); gr.addColorStop(1, 'rgba(20,30,40,0)'); g.fillStyle = gr; g.fillRect(x - R, y - R, R * 2, R * 2); } g.restore(); }
+    for (let i = 0; i < 9; i++) { const R = (40 + (i * 37) % 50) * PM, x = ((i * 913 + t * sp * PM) % (vw + 2 * R)) + vx0 - R, y = vy0 + ((i * 577) % 100) / 100 * vh;
+      g.drawImage(cloudSprite(), x - R, y - R, R * 2, R * 2); } g.restore(); }
   setWeather('clear'); W.t = 50;
   // cinematic cues
   function hit(v) { if (!unlocked || muted) return; const t = ac.currentTime; taiko(t, v || 1.2); burst(t, .9, 'lowpass', 200, .7, .5, music); }

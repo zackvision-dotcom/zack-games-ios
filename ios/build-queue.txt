@@ -2,3 +2,4 @@
 Logimages ADS_TEST=0
 Solitaire ADS_TEST=0
 # Logimages 1.1 (Expert OK 18/20 + tester conditions met) and Solitaire 1.1 + clearFx on screen changes
+# 30/11 ~14h30: per-frame cost: cloud sprite, cached labels, lighter tufts on phones, prep in 10 ms slices + CSS bar, perf counter shows JS time
