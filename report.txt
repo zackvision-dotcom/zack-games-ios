@@ -1,5 +1,5 @@
-IAPSHOT com.zvisionclub.motsmeles.noads uploaded MISSING_METADATA
-IAPSHOT com.zvisionclub.solitaire.noads uploaded MISSING_METADATA
-IAPSHOT com.zvisionclub.logimages.noads uploaded MISSING_METADATA
-IAPSHOT com.zvisionclub.sudokuzen.noads uploaded MISSING_METADATA
-IAPSHOT com.zvisionclub.compteurpoints.noads uploaded MISSING_METADATA
+REVIEW motsmeles ok
+REVIEW solitaire ok
+REVIEW logimages ok
+REVIEW sudokuzen ok
+REVIEW compteurpoints ok
