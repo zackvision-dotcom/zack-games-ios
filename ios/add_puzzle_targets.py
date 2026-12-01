@@ -1,4 +1,4 @@
-"""Adds the 5 puzzle/utility web games to the iOS project (one target each, same shell as Tuck Still, no Firebase).
+"""Adds the one-file web games (5 puzzle/utility games, then Escarpot) to the iOS project (one target each, same shell as Tuck Still, no Firebase).
 Copies each game's index.html into <Target>/Web, makes a temporary icon (replaced by the ChatGPT key art later)
 and appends the target to project.yml (Google TEST AdMob ids until the real AdMob apps exist).
 Re-run safe: an existing target is left as is in project.yml; Web/index.html is refreshed.
@@ -13,6 +13,7 @@ GAMES = [  # target, display name, bundle suffix, source html, category, icon (b
     ('Logimages', 'Logimages', 'logimages', os.path.join(DOCS, 'Logimages', 'index.html'), 'puzzle-games', ('#b9c8ff', '#1f2a55', '▦')),
     ('SudokuZen', 'Sudoku Zen', 'sudokuzen', os.path.join(JR, 'sudoku-zen', 'index.html'), 'puzzle-games', os.path.join(JR, 'sudoku-zen', 'icone-512.png')),
     ('CompteurPoints', 'Compteur', 'compteurpoints', os.path.join(JR, 'compteur-points', 'index.html'), 'card-games', os.path.join(JR, 'compteur-points', 'icone-512.png')),
+    ('Escarpot', 'Escarpot', 'escarpot', os.path.join(DOCS, 'Escarpot', 'index.html'), 'casual-games', os.path.join(HERE, '..', 'art', 'escarpot', 'icon-1024.png')),   # 01/12, ASC app 6841113161
 ]
 TEST = {'app': 'ca-app-pub-3940256099942544~1458002511', 'interstitial': 'ca-app-pub-3940256099942544/4411468910', 'rewarded': 'ca-app-pub-3940256099942544/1712485313'}
 ids = json.load(open(os.path.join(DOCS, 'games-kit', 'admob-ids.json'), encoding='utf-8'))['apps']

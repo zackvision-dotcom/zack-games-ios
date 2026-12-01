@@ -1,3 +1,5 @@
 # one game per line (project.yml target), optionally "Game ADS_TEST=0" for a release build: pushing this file builds and uploads to TestFlight
 # 1.1 rebuild with kit 86d3e58: Solitaire (cancelled in runs 46-48)
 Solitaire ADS_TEST=0
+# 01/12 Escarpot first TestFlight build (test ads until the AdMob app exists)
+Escarpot
