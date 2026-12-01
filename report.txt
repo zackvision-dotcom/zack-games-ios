@@ -1,1 +1,5 @@
-COPYRIGHT escarpot ok
+SETBUILD escarpot version 1.0 PREPARE_FOR_SUBMISSION -> build 1051 VALID
+  notes 1909 chars, UMP/ATT sentence: True | attachments ['gameplay-escarpot.mp4']
+  appInfo PREPARE_FOR_SUBMISSION lootBox False advertising True
+  privacy en-US https://zackvision.fr/jeux/confidentialite/
+  privacy fr-FR https://zackvision.fr/jeux/confidentialite/
