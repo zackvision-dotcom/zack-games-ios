@@ -1,2 +1,2 @@
-setbuild 1051
+submit
 escarpot
