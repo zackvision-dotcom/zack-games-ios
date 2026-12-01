@@ -937,7 +937,7 @@ function restaurer(id) {
     if (masc) { masc.innerHTML = escarpot("saut"); masc.classList.add("joie"); }
     if (id === 1 && masc) { var m0 = masc; setTimeout(function () { m0.style.transition = "opacity .5s"; m0.style.opacity = "0"; }, 1600); }
     setTimeout(function () {
-      dire(t("p" + id) + " : " + t("restoTitre") + " " + t("merci"), 2600, "mamie");
+      dire(t("p" + id) + (LG === "fr" ? " : " : ": ") + t("restoTitre") + " " + t("merci"), 2600, "mamie");
       setTimeout(function () {
         if (S.resto.length >= 5) { afficherJardin(); return finZone(); }
         afficherJardin();
