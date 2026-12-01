@@ -1,32 +1,3 @@
-== escarpot
-  version text fr-FR ok
-  version text en-US ok
-  app info fr-FR ok
-  app info en-US ok
-    ops 1 [(0, 809334)]
-    shot 1.jpg 790 KB
-    ops 1 [(0, 1042474)]
-    shot 2.jpg 1018 KB
-    ops 1 [(0, 1118524)]
-    shot 3.jpg 1092 KB
-    ops 1 [(0, 1120598)]
-    shot 4.jpg 1094 KB
-    ops 1 [(0, 625402)]
-    shot 5.jpg 610 KB
-  media fr-FR 5 screens, 0 previews
-    ops 1 [(0, 808730)]
-    shot 1.jpg 789 KB
-    ops 1 [(0, 1066003)]
-    shot 2.jpg 1041 KB
-    ops 1 [(0, 1117904)]
-    shot 3.jpg 1091 KB
-    ops 1 [(0, 1103039)]
-    shot 4.jpg 1077 KB
-    ops 1 [(0, 612811)]
-    shot 5.jpg 598 KB
-  media en-US 5 screens, 0 previews
-== previews escarpot
-  no preview files
-CHECK escarpot fr-FR desc=917 kw=93 screens=['COMPLETE', 'COMPLETE', 'COMPLETE', 'COMPLETE', 'COMPLETE'] previews=[]
-CHECK escarpot en-US desc=834 kw=87 screens=['COMPLETE', 'COMPLETE', 'COMPLETE', 'COMPLETE', 'COMPLETE'] previews=[]
-done; failed: []
+PREP escarpot territories 174 CHN False eyJzIjoiNjg0MTExMzE2MSIsInQiOiJDSE4ifQ
+PREP escarpot age nulls ['kidsAgeBand', 'gracRatingClassificationNumber', 'developerAgeRatingInfoUrl'] id 8157ec28-bd44-48c4-88a7-c4b9d635cea4
+PREP escarpot price schedule True
