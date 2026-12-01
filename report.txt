@@ -1,5 +1,1 @@
-SUBMIT escarpot content rights: no third-party content
-SUBMIT escarpot release type MANUAL
-SUBMIT escarpot version item added
-SUBMIT escarpot submission WAITING_FOR_REVIEW
-SUBMIT escarpot version 1.0 WAITING_FOR_REVIEW
+CANCELSUB escarpot WAITING_FOR_REVIEW -> CANCELING
