@@ -3,3 +3,5 @@
 Solitaire ADS_TEST=0
 # 01/12 Escarpot first TestFlight build (test ads until the AdMob app exists)
 Escarpot
+# 01/12 Escarpot 1.0 release build (real AdMob), Zack OK to submit (via Jarvis)
+Escarpot ADS_TEST=0
