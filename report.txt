@@ -1,3 +1,1 @@
-PREP escarpot territories 174 CHN False eyJzIjoiNjg0MTExMzE2MSIsInQiOiJDSE4ifQ
-PREP escarpot age nulls ['kidsAgeBand', 'gracRatingClassificationNumber', 'developerAgeRatingInfoUrl'] id 8157ec28-bd44-48c4-88a7-c4b9d635cea4
-PREP escarpot price schedule True
+REVIEW escarpot ok
