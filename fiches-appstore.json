@@ -188,5 +188,19 @@
    "keywords": "score,keeper,scorecard,belote,tarot,yahtzee,dice,rummy,cards,points,counter,game night,tally",
    "description": "French interface only for now — English coming soon.\n\nScore Keeper turns your phone into the scorekeeper of the table, for the classic French card games and dice games.\n\n- Belote: 2 teams, 162 points per deal, belote-rebelote, capot, \"dedans\" and ties carried to the next deal.\n- Tarot: 3 to 5 players, official scoring (bids, oudlers, petit au bout, handful, slam).\n- Dice: a full score sheet with upper bonus.\n- Rummy: penalty points and the limit you choose.\n\nEnter each round on a big keypad: the other side is computed for you. Totals, a score chart round after round, undo of the last round, a crown on the leader and a winner screen with a rematch button.\nYour players are remembered for the next games and the scoring rules are included.\n\nWorks offline, no account. Ads between games only; \"No ads\" option in Settings."
   }
+ },
+ "escarpot": {
+  "fr-FR": {
+   "subtitle": "Fusionne et fais fleurir",
+   "keywords": "fusion,merge,jardin,potager,fleurs,cosy,escargot,mamie,déco,restaurer,puzzle,relaxant,détente",
+   "promotionalText": "Escarpot, le petit escargot à la coquille-pot, t’aide à faire revivre le jardin abandonné de Mamie Rose. Fusionne, livre, restaure !",
+   "description": "Le jardin de Mamie Rose est envahi par les ronces. Avec Escarpot, le petit escargot dont la coquille est un pot de terre cuite, fais-le revivre, parcelle par parcelle !\n\n• Fusionne deux objets identiques pour obtenir mieux : la graine devient pousse, puis bouton, marguerite, rose et bouquet\n• Trois familles à faire grandir : les fleurs, les outils du jardinier et l’eau, de la goutte à l’arrosoir\n• Livre les commandes de Mamie Rose pour gagner des pétales\n• Dépense tes pétales pour restaurer l’allée, le banc, les carrés de légumes, la tonnelle et le bassin, et regarde le jardin reprendre ses couleurs\n• Coupe les ronces en fusionnant à côté : des paniers surprises se cachent dessous\n• Un style unique d’affiche imprimée en risographie, doux et coloré\n\nUne partie calme, à ton rythme, hors ligne et sans compte. L’énergie revient toute seule ; une vidéo facultative peut la recharger.\n\nDisponible en 10 langues."
+  },
+  "en-US": {
+   "subtitle": "Merge and make it bloom",
+   "keywords": "merge,garden,cozy,flowers,snail,grandma,restore,relaxing,puzzle,decor,farm,bloom,casual",
+   "promotionalText": "Escarpot, the little snail with a flowerpot shell, helps you bring Grandma Rose’s overgrown garden back to life. Merge, deliver, restore!",
+   "description": "Grandma Rose’s garden is overrun with brambles. With Escarpot, the little snail whose shell is a terracotta pot, bring it back to life, one plot at a time!\n\n• Merge two identical items into something better: a seed becomes a sprout, then a bud, a daisy, a rose and a bouquet\n• Three families to grow: flowers, gardening tools and water, from a single drop to a watering can\n• Deliver Grandma Rose’s orders to earn petals\n• Spend petals to restore the path, the bench, the vegetable beds, the arbour and the pond, and watch the garden bloom again\n• Cut the brambles by merging next to them: surprise baskets are hidden underneath\n• A one-of-a-kind risograph print look, soft and colourful\n\nA calm game at your own pace, offline and with no account. Energy refills by itself; an optional video can top it up.\n\nAvailable in 10 languages."
+  }
  }
 }
