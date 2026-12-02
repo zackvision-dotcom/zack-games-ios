@@ -1,3 +1,35 @@
-SUBMIT escarpot version item added
-SUBMIT escarpot submission WAITING_FOR_REVIEW
-SUBMIT escarpot version 1.0 WAITING_FOR_REVIEW
+TESTFLIGHT escarpot build 1050 | tester linked | WAITING_FOR_BETA_REVIEW
+TESTFLIGHT solitaire build 1051 | tester linked | WAITING_FOR_BETA_REVIEW
+TESTFLIGHT sudokuzen build 1047 | tester linked | WAITING_FOR_BETA_REVIEW
+TESTFLIGHT motsmeles build 1048 | tester linked | WAITING_FOR_BETA_REVIEW
+TESTFLIGHT compteurpoints build 1048 | tester linked | WAITING_FOR_BETA_REVIEW
+TESTFLIGHT logimages build 1048 | tester linked | WAITING_FOR_BETA_REVIEW
+TESTFLIGHT kunaigaiden build 1040 | tester linked | WAITING_FOR_BETA_REVIEW
+TESTFLIGHT tuckstill ERROR PATCH /betaAppReviewDetails/6839771233 -> 409 {
+  "errors" : [ {
+    "id" : "e888b67f-0a75-458f-a1b1-d4b0728a5ae4",
+    "status" : "409",
+    "code" : "ENTITY_ERROR.ATTRIBUTE.REQUIRED",
+    "title" : "The provided entity is missing a required attribute",
+    "detail" : "You must provide a value for 
+TESTFLIGHT braise ERROR POST /betaAppReviewSubmissions -> 422 {
+  "errors" : [ {
+    "id" : "2846e300-e391-4b9b-b377-1b92beddc19e",
+    "status" : "422",
+    "code" : "ENTITY_UNPROCESSABLE.CLOSED_VERSION",
+    "title" : "Cannot accept new beta review submission.",
+    "detail" : "This version and prior versions are closed 
+TESTFLIGHT vanvoyage ERROR POST /betaAppReviewSubmissions -> 422 {
+  "errors" : [ {
+    "id" : "6971aca5-ccf8-477e-b7bd-dfdbb00adf7e",
+    "status" : "422",
+    "code" : "ENTITY_UNPROCESSABLE.CLOSED_VERSION",
+    "title" : "Cannot accept new beta review submission.",
+    "detail" : "This version and prior versions are closed 
+TESTFLIGHT tossbistro build 1023 | tester linked | IN_BETA_TESTING
+TESTFLIGHT pulsepost build 1022 | tester linked | IN_BETA_TESTING
+TESTFLIGHT lanternhold build 1017 | tester linked | IN_BETA_TESTING
+TESTFLIGHT jamline build 1023 | tester linked | IN_BETA_TESTING
+TESTFLIGHT crumblecrew build 1017 | tester linked | IN_BETA_TESTING
+TESTFLIGHT clockpawsquad build 1012 | tester linked | IN_BETA_TESTING
+TESTFLIGHT circuitcaper build 1017 | tester linked | IN_BETA_TESTING
