@@ -1,19 +1,2 @@
 testflight
-escarpot:1050
-solitaire
-sudokuzen
-motsmeles
-compteurpoints
-logimages
-kunaigaiden
 tuckstill
-braise
-vanvoyage
-tossbistro
-pulsepost
-lanternhold
-jamline
-crumblecrew
-clockpawsquad
-circuitcaper
-# relance 18:33
