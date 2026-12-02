@@ -458,6 +458,53 @@ if __name__ == '__main__':
             st = call('GET', f"/appStoreReviewAttachments/{r['id']}")['data']['attributes'].get('assetDeliveryState')
             print('ATTACH', g, name, len(data) // 1024, 'KB', st)
         sys.exit(0)
+    if os.environ.get('TESTFLIGHT'):
+        # Zack 02/12 (typed in the Developer session): publybordeaux@gmail.com (his 2nd phone) tests EVERY game, through an
+        # external group « Zack externe » (his ASC user only sees 5 apps). Arg « game:build » picks a build (e.g. escarpot:1050, test ads).
+        EMAIL = 'publybordeaux@gmail.com'
+        for arg in sys.argv[1:]:
+            g, _, pref = arg.partition(':')
+            try:
+                app = find_app(g); aid = app['id']; log = []
+                grp = call('GET', f'/apps/{aid}/betaGroups?limit=50')['data']
+                gr = next((x for x in grp if not x['attributes'].get('isInternalGroup') and x['attributes']['name'] == 'Zack externe'), None)
+                if not gr:
+                    ver = call('GET', f'/apps/{aid}/appStoreVersions?limit=1&include=appStoreReviewDetail')
+                    rd = next((x for x in ver.get('included', []) if x['type'] == 'appStoreReviewDetails'), None); c = rd['attributes'] if rd else {}
+                    bard = call('GET', f'/apps/{aid}/betaAppReviewDetail', ok=(200, 404)).get('data')
+                    if bard:
+                        call('PATCH', f"/betaAppReviewDetails/{bard['id']}", {'data': {'type': 'betaAppReviewDetails', 'id': bard['id'], 'attributes': {
+                            'contactFirstName': c.get('contactFirstName'), 'contactLastName': c.get('contactLastName'), 'contactPhone': c.get('contactPhone'),
+                            'contactEmail': c.get('contactEmail'), 'demoAccountRequired': False, 'notes': 'Game tested by the developer on a second phone. No account needed.'}}})
+                    locs = [x['attributes']['locale'] for x in call('GET', f'/apps/{aid}/betaAppLocalizations')['data']]
+                    for loc, d in (('fr-FR', 'Version de test du jeu. Merci de signaler tout problème.'), ('en-US', 'Test build of the game. Please report any issue.')):
+                        if loc not in locs:
+                            call('POST', '/betaAppLocalizations', {'data': {'type': 'betaAppLocalizations', 'attributes': {'locale': loc, 'description': d, 'feedbackEmail': c.get('contactEmail') or 'zvisionclub@gmail.com'},
+                                 'relationships': {'app': {'data': {'type': 'apps', 'id': aid}}}}})
+                    gr = call('POST', '/betaGroups', {'data': {'type': 'betaGroups', 'attributes': {'name': 'Zack externe'}, 'relationships': {'app': {'data': {'type': 'apps', 'id': aid}}}}})['data']
+                    log.append('group created')
+                builds = call('GET', f'/builds?filter[app]={aid}&filter[processingState]=VALID&sort=-uploadedDate&limit=6')['data']
+                b = next((x for x in builds if pref and x['attributes']['version'] == pref), builds[0] if builds else None)
+                if not b: print('TESTFLIGHT', g, 'no valid build'); continue
+                call('POST', f"/betaGroups/{gr['id']}/relationships/builds", {'data': [{'type': 'builds', 'id': b['id']}]}, ok=(200, 201, 204, 409))
+                bl = [x['attributes']['locale'] for x in call('GET', f"/builds/{b['id']}/betaBuildLocalizations")['data']]
+                for loc in ('fr-FR', 'en-US'):
+                    if loc not in bl:
+                        call('POST', '/betaBuildLocalizations', {'data': {'type': 'betaBuildLocalizations', 'attributes': {'locale': loc, 'whatsNew': 'Dernière version du jeu.' if loc == 'fr-FR' else 'Latest version of the game.'},
+                             'relationships': {'build': {'data': {'type': 'builds', 'id': b['id']}}}}})
+                ex = call('GET', f"/betaTesters?filter[email]={EMAIL}&filter[apps]={aid}")['data']
+                if ex:
+                    call('POST', f"/betaGroups/{gr['id']}/relationships/betaTesters", {'data': [{'type': 'betaTesters', 'id': ex[0]['id']}]}, ok=(200, 201, 204, 409)); log.append('tester linked')
+                else:
+                    call('POST', '/betaTesters', {'data': {'type': 'betaTesters', 'attributes': {'email': EMAIL, 'firstName': 'Zack', 'lastName': 'Phone 2'},
+                         'relationships': {'betaGroups': {'data': [{'type': 'betaGroups', 'id': gr['id']}]}}}}, ok=(200, 201, 409)); log.append('tester invited')
+                st = call('GET', f"/builds/{b['id']}/buildBetaDetail")['data']['attributes'].get('externalBuildState')
+                if st == 'READY_FOR_BETA_SUBMISSION':
+                    call('POST', '/betaAppReviewSubmissions', {'data': {'type': 'betaAppReviewSubmissions', 'relationships': {'build': {'data': {'type': 'builds', 'id': b['id']}}}}}, ok=(200, 201, 409)); st = 'beta review submitted'
+                print('TESTFLIGHT', g, 'build', b['attributes']['version'], '|', ', '.join(log), '|', st)
+            except Exception as e:
+                print('TESTFLIGHT', g, 'ERROR', str(e)[:300])
+        sys.exit(0)
     if os.environ.get('REVIEW'):
         # App Review contact: same as Kunai Gaiden (Zack's OK, 22/11); never submits anything
         src = edit_version(find_app('kunaigaiden')['id'])
