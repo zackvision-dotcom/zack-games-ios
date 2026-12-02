@@ -471,6 +471,9 @@ if __name__ == '__main__':
                 if not gr:
                     ver = call('GET', f'/apps/{aid}/appStoreVersions?limit=1&include=appStoreReviewDetail')
                     rd = next((x for x in ver.get('included', []) if x['type'] == 'appStoreReviewDetails'), None); c = rd['attributes'] if rd else {}
+                    if not all(c.get(k) for k in ('contactFirstName', 'contactLastName', 'contactPhone', 'contactEmail')):   # no contact on this version: Kunai's (same as REVIEW mode)
+                        kv_ = edit_version(find_app('kunaigaiden')['id']) if False else call('GET', f"/apps/{find_app('kunaigaiden')['id']}/appStoreVersions?limit=1&include=appStoreReviewDetail")
+                        c = next((x['attributes'] for x in kv_.get('included', []) if x['type'] == 'appStoreReviewDetails'), c)
                     bard = call('GET', f'/apps/{aid}/betaAppReviewDetail', ok=(200, 404)).get('data')
                     if bard:
                         call('PATCH', f"/betaAppReviewDetails/{bard['id']}", {'data': {'type': 'betaAppReviewDetails', 'id': bard['id'], 'attributes': {
