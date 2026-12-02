@@ -1,14 +1,17 @@
 # Google Play production 30/11: 13 IAP games, real AdMob Android units + Play Billing products (play_iap.py)
-gullstreet ADS_TEST=0
-silkhop ADS_TEST=0
-clockpawsquad ADS_TEST=0
-dungeondash ADS_TEST=0
-vanvoyage ADS_TEST=0
-circuitcaper ADS_TEST=0
-crumblecrew ADS_TEST=0
-pulsepost ADS_TEST=0
-coralstack ADS_TEST=0
-lanternhold ADS_TEST=0
-tossbistro ADS_TEST=0
-nimbuscatch ADS_TEST=0
-jamline ADS_TEST=0
+# gullstreet ADS_TEST=0
+# silkhop ADS_TEST=0
+# clockpawsquad ADS_TEST=0
+# dungeondash ADS_TEST=0
+# vanvoyage ADS_TEST=0
+# circuitcaper ADS_TEST=0
+# crumblecrew ADS_TEST=0
+# pulsepost ADS_TEST=0
+# coralstack ADS_TEST=0
+# lanternhold ADS_TEST=0
+# tossbistro ADS_TEST=0
+# nimbuscatch ADS_TEST=0
+# jamline ADS_TEST=0
+# 02/12: Play flagged fragment 1.1.0 on Braise 1014 and Word Search 1013 (old builds): rebuild with the current shell (fragment-ktx 1.8.6)
+braise ADS_TEST=0
+motsmeles ADS_TEST=0
