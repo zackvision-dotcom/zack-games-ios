@@ -202,5 +202,19 @@
    "promotionalText": "Escarpot, the little snail with a flowerpot shell, helps you bring Grandma Rose’s overgrown garden back to life. Merge, deliver, restore!",
    "description": "Grandma Rose’s garden is overrun with brambles. With Escarpot, the little snail whose shell is a terracotta pot, bring it back to life, one plot at a time!\n\n• Merge two identical items into something better: a seed becomes a sprout, then a bud, a daisy, a rose and a bouquet\n• Three families to grow: flowers, gardening tools and water, from a single drop to a watering can\n• Deliver Grandma Rose’s orders to earn petals\n• Spend petals to restore the path, the bench, the vegetable beds, the arbour and the pond, and watch the garden bloom again\n• Cut the brambles by merging next to them: surprise baskets are hidden underneath\n• A one-of-a-kind risograph print look, soft and colourful\n\nA calm game at your own pace, offline and with no account. Energy refills by itself; an optional video can top it up.\n\nAvailable in 10 languages."
   }
+ },
+ "girouette": {
+  "fr-FR": {
+   "subtitle": "La tour qui tourne",
+   "keywords": "plateforme,action,roguelite,rotation,tour,boss,combo,dash,puzzle,aventure,épée,carte,cartographe,3D",
+   "promotionalText": "Fais pivoter une tour-girouette géante pour aligner les chemins lointains, enchaîne les combos et affronte le Coq de fer au sommet !",
+   "description": "Lina, jeune cartographe, escalade une tour-girouette géante qui tourne au vent. Son talent : d’un geste, elle fait PIVOTER LA TOUR de 90°. Ce qui était loin en profondeur vient alors s’aligner devant elle et ouvre de nouveaux chemins.\n\n• Une mécanique unique de rotation : chaque étage est un puzzle de navigation en 3D\n• De l’action nerveuse : dash, combo de 3 coups, rebond en l’air, gel à l’impact\n• Des ennemis tout droit sortis d’une carte ancienne : serpents d’encre, plumes-lames dont on renvoie les tirs, coffres-crapauds à contourner par une rotation\n• Un boss en 3 phases au sommet : le Coq de fer, qui fait lui-même tourner la tour\n• Une partie rapide et rejouable : score, combo, record, 3 défis par partie et des faveurs du vent entre les étages\n• L’Atelier : des améliorations permanentes à débloquer avec tes éclats d’encre\n• Une direction artistique unique de gravure ancienne, à l’encre sépia rehaussée d’aquarelle\n\nJouable hors ligne, sans compte, en paysage comme en portrait. 10 langues."
+  },
+  "en-US": {
+   "subtitle": "The tower that turns",
+   "keywords": "platformer,action,roguelite,rotation,tower,boss,combo,dash,puzzle,adventure,sword,map,cartographer",
+   "promotionalText": "Rotate a giant weathervane tower to line up distant paths, chain combos and face the Iron Rooster at the summit!",
+   "description": "Lina, a young cartographer, climbs a giant weathervane tower that turns in the wind. Her gift: with one gesture, she ROTATES THE TOWER by 90°. What was far away in depth lines up in front of her and opens new paths.\n\n• A unique rotation mechanic: every floor is a 3D navigation puzzle\n• Snappy action: dash, 3-hit combo, air bounce, hit-stop on impact\n• Enemies straight out of an old map: ink serpents, feather-blades whose shots you send back, shielded chest-toads you outflank with a rotation\n• A 3-phase boss at the top: the Iron Rooster, which rotates the tower itself\n• Quick, replayable runs: score, combo, record, 3 challenges per run and wind favours between floors\n• The Workshop: permanent upgrades unlocked with your ink shards\n• A unique art direction of antique engravings, sepia ink and watercolour\n\nPlay offline, no account, in landscape or portrait. 10 languages."
+  }
  }
 }
