@@ -313,10 +313,10 @@ function update(dt) {
     if (hit) { FX.freeze = killed ? .11 : .05; shakeK(killed ? 8 : 4, killed ? .2 : .1); sfx(killed ? 'kill' : 'tchok'); chal(); }
     if (pogo) { P.vy = 11; P.cut = true; P.airDash = UP.airDash; } } }
   if (P.atk > 0) P.atk -= dt; if (P.inv > 0) P.inv -= dt;
-  if (P.on && P.dash <= 0) { const qb = P.on; if (!P.safe || P.safe.t < 0) P.safe = {}; Object.assign(P.safe, { x: P.x, z: P.z, y: qb.y1 + .05, v: view, t: 1 }); }
+  if (P.on && P.dash <= 0) { const qb = P.on, uu = Math.max(qb.u0 + .5, Math.min(qb.u1 - .5, toU(P.x, P.z, view))), sp = fromUD(uu, toD(P.x, P.z, view), view); if (!P.safe) P.safe = {}; Object.assign(P.safe, { x: sp[0], z: sp[1], y: qb.y1 + .05, v: view, t: 1 }); }   /* Jarvis 03/12: the safe point is kept INSIDE the block (an edge overhang respawned Lina half over the gap) */
   if (P.y < -12) { if (floor === 0 && P.safe) { P.x = P.safe.x; P.z = P.safe.z; P.y = P.safe.y; P.vu = P.vy = 0; P.on = null; if (view !== P.safe.v) setView(P.safe.v); FX.fade = .25; P.inv = .6; sfx('gust'); } else { hurt(1); if (state === 'play') respawn(); } }
   /* aggressive enemies (Expert 6) */
-  for (const e of ents) { if (e.tut) { e.ph += dt * 2.4; continue; } if (e.fallT > 0) { e.fallT -= dt; e.fvy -= 30 * dt; e.fy -= e.fvy * dt; } if (e.hp <= 0) continue; e.ph += dt * 2.4; if (e.hurt > 0) e.hurt -= dt;
+  for (const e of ents) { if (e.fallT > 0) { e.fallT -= dt; e.fvy -= 30 * dt; e.fy -= e.fvy * dt; } if (e.hp <= 0) continue; if (e.tut) { e.ph += dt * 2.4; continue; } e.ph += dt * 2.4; if (e.hurt > 0) e.hurt -= dt;
     const ax = e.axis === 'x' ? c : s;
     if (e.kbv) { e.t += e.kbv * dt; e.kbv *= Math.pow(.01, dt); if (Math.abs(e.kbv) < .3) e.kbv = 0; }
     let ep = entPos(e), eu = toU(ep.x, ep.z, view); const dist = Math.abs(eu - u);
@@ -348,7 +348,7 @@ function update(dt) {
 }
 function dropAfterRotation() { const u = toU(P.x, P.z, view), d = toD(P.x, P.z, view); let n = 0;
   const myB = P.on ? boxes.indexOf(P.on.b) : -1;
-  for (const e of ents) { if (e.hp <= 0 || e.type !== 'mite' || e.bi === myB) continue; const ep = entPos(e), du = toU(ep.x, ep.z, view) - u, dd = toD(ep.x, ep.z, view) - d;
+  for (const e of ents) { if (e.hp <= 0 || e.type !== 'mite' || e.bi === myB || e.tut) continue; const ep = entPos(e), du = toU(ep.x, ep.z, view) - u, dd = toD(ep.x, ep.z, view) - d;
     if (Math.abs(du) < 3.2 && Math.abs(dd) > 1.4 && Math.abs(ep.y - P.y) < 2.5) { e.hp = 0; e.fallT = 1; e.fy = 0; e.fvy = 4; n++; kill(e, ep); for (let i = 0; i < 8; i++) spawn(ep.x, ep.z, ep.y + .5, 'gold'); } }
   if (n) { toast(n > 1 ? tr('fallN', n) : tr('fall'), 1100); sfx('kill'); shakeK(7, .2); FX.freeze = .09; } }
 const PROJ = []; let BOSS = null;
