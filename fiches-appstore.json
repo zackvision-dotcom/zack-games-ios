@@ -274,5 +274,77 @@
    "description": "Lina, młoda kartografka, wspina się na gigantyczną wieżę-wiatrowskaz, która obraca się na wietrze. Jej dar: jednym gestem OBRACA WIEŻĘ o 90°. To, co było daleko w głębi, ustawia się przed nią i otwiera nowe drogi.\n\n• Wyjątkowa mechanika obrotu: każde piętro to łamigłówka nawigacyjna w 3D\n• Dynamiczna akcja: zryw, 3-ciosowe kombo, odbicie w powietrzu, zamrożenie przy trafieniu\n• Wrogowie prosto ze starej mapy: atramentowe węże, pióra-ostrza, których pociski odbijasz, opancerzone ropuchy-skrzynie do obejścia obrotem\n• 3-fazowy boss na szczycie: Żelazny Kogut, który sam obraca wieżę\n• Szybkie partie, do których chce się wracać: wynik, kombo, rekord, 3 wyzwania na partię i łaski wiatru między piętrami\n• Warsztat: trwałe ulepszenia odblokowywane odłamkami atramentu\n• Wyjątkowa oprawa w stylu dawnych rycin, sepiowego atramentu i akwareli\n\nGraj offline, bez konta, poziomo lub pionowo. 10 języków.",
    "name": "Girouette: Obrotowa wieża"
   }
+ },
+ "shelfsort": {
+  "fr-FR": {
+   "name": "Shelf Sort : l'épicerie",
+   "subtitle": "Range 3 produits, ils filent !",
+   "keywords": "tri,trier,épicerie,étagère,puzzle,match 3,rangement,objets,cerveau,casse-tête,chrono,détente",
+   "promotionalText": "Glisse les produits d'une vieille épicerie sur les étagères : 3 identiques côte à côte, et ils disparaissent !",
+   "description": "Bienvenue dans la petite épicerie de quartier ! Les étagères débordent de conserves, de bocaux et de sachets aux étiquettes d'autrefois. À toi de remettre de l'ordre.\n\n• Glisse un produit d'une étagère à l'autre : 3 produits identiques sur la même rangée disparaissent\n• Derrière chaque rangée, une 2e rangée attend : vide l'avant pour la faire avancer\n• Un chronomètre par niveau : range vite pour gagner 3 étoiles\n• 300 niveaux de plus en plus malins, tous vérifiés faisables\n• Des coups de pouce quand ça coince : annuler 3 coups, mélanger, ajouter une étagère\n• Un style unique d'étiquettes chromolithographiées des années 1930 : sardines, cornichons, café, confitures…\n\nUn niveau dure 1 à 2 minutes : parfait pour une pause. Jouable hors ligne, sans compte. 10 langues."
+  },
+  "en-US": {
+   "name": "Shelf Sort: Grocery Match",
+   "subtitle": "Sort 3 alike and watch them go",
+   "keywords": "sort,sorting,grocery,shelf,puzzle,match 3,organize,goods,brain,tidy,timer,relaxing",
+   "promotionalText": "Slide the goods of an old corner grocery onto the shelves: put 3 alike side by side and they vanish!",
+   "description": "Welcome to the little corner grocery! The shelves are packed with tins, jars and packets with old-time labels. Time to tidy up.\n\n• Drag a product from one shelf to another: 3 identical products on the same row disappear\n• Behind every row another row is waiting: clear the front to bring it forward\n• A timer on every level: sort fast to earn 3 stars\n• 300 ever smarter levels, every one checked solvable\n• Helping hands when you're stuck: undo 3 moves, shuffle, add a shelf\n• A unique 1930s chromolithograph label style: sardines, pickles, coffee, jams…\n\nA level takes 1 to 2 minutes: perfect for a break. Plays offline, no account. 10 languages."
+  },
+  "es-ES": {
+   "name": "Shelf Sort: el colmado",
+   "subtitle": "Junta 3 iguales y desaparecen",
+   "keywords": "ordenar,clasificar,tienda,estante,puzle,match 3,objetos,cerebro,orden,cronómetro,relajante",
+   "promotionalText": "¡Desliza los productos de un viejo colmado por los estantes: 3 iguales juntos y desaparecen!",
+   "description": "¡Bienvenido al pequeño colmado del barrio! Los estantes rebosan de latas, tarros y paquetes con etiquetas de antaño. Te toca poner orden.\n\n• Arrastra un producto de un estante a otro: 3 productos iguales en la misma fila desaparecen\n• Detrás de cada fila espera otra: vacía la de delante para que avance\n• Un cronómetro en cada nivel: ordena rápido para ganar 3 estrellas\n• 300 niveles cada vez más ingeniosos, todos comprobados\n• Ayudas cuando te atascas: deshacer 3 movimientos, mezclar, añadir un estante\n• Un estilo único de etiquetas cromolitográficas de los años 30\n\nUn nivel dura 1 o 2 minutos. Sin conexión y sin cuenta. 10 idiomas."
+  },
+  "pt-BR": {
+   "name": "Shelf Sort: a mercearia",
+   "subtitle": "Junte 3 iguais e eles somem",
+   "keywords": "organizar,ordenar,mercearia,prateleira,quebra-cabeça,match 3,objetos,cérebro,cronômetro,relaxante",
+   "promotionalText": "Deslize os produtos de uma velha mercearia pelas prateleiras: 3 iguais lado a lado e eles somem!",
+   "description": "Bem-vindo à pequena mercearia do bairro! As prateleiras estão cheias de latas, potes e pacotes com rótulos antigos. Hora de arrumar.\n\n• Arraste um produto de uma prateleira para outra: 3 produtos iguais na mesma fileira desaparecem\n• Atrás de cada fileira, outra espera: esvazie a da frente para ela avançar\n• Um cronômetro em cada nível: seja rápido para ganhar 3 estrelas\n• 300 níveis cada vez mais espertos, todos verificados\n• Ajudas quando travar: desfazer 3 jogadas, embaralhar, adicionar uma prateleira\n• Um estilo único de rótulos cromolitográficos dos anos 1930\n\nUm nível dura 1 a 2 minutos. Offline, sem conta. 10 idiomas."
+  },
+  "de-DE": {
+   "name": "Shelf Sort: Krämerladen",
+   "subtitle": "3 Gleiche ins Regal – weg!",
+   "keywords": "sortieren,laden,regal,puzzle,match 3,ordnen,waren,gehirn,denkspiel,timer,entspannen",
+   "promotionalText": "Schieb die Waren eines alten Krämerladens in die Regale: 3 gleiche nebeneinander verschwinden!",
+   "description": "Willkommen im kleinen Krämerladen um die Ecke! Die Regale sind voller Dosen, Gläser und Tüten mit alten Etiketten. Zeit zum Aufräumen.\n\n• Zieh ein Produkt von einem Regal ins andere: 3 gleiche Produkte in derselben Reihe verschwinden\n• Hinter jeder Reihe wartet eine zweite: leere die vordere, damit sie nachrückt\n• Ein Timer in jedem Level: sortiere schnell für 3 Sterne\n• 300 immer kniffligere Level, alle auf Lösbarkeit geprüft\n• Hilfen, wenn es klemmt: 3 Züge zurück, mischen, ein Regal dazu\n• Ein einzigartiger Stil mit Chromolithografie-Etiketten der 1930er\n\nEin Level dauert 1 bis 2 Minuten. Offline spielbar, ohne Konto. 10 Sprachen."
+  },
+  "it": {
+   "name": "Shelf Sort: la drogheria",
+   "subtitle": "Metti 3 uguali e spariscono",
+   "keywords": "ordinare,smistare,drogheria,scaffale,puzzle,match 3,oggetti,cervello,rompicapo,timer,relax",
+   "promotionalText": "Trascina i prodotti di una vecchia drogheria sugli scaffali: 3 uguali vicini e spariscono!",
+   "description": "Benvenuto nella piccola drogheria di quartiere! Gli scaffali traboccano di scatole, barattoli e pacchetti con etichette d'altri tempi. Tocca a te rimettere ordine.\n\n• Trascina un prodotto da uno scaffale all'altro: 3 prodotti uguali nella stessa fila spariscono\n• Dietro ogni fila ne aspetta un'altra: svuota quella davanti per farla avanzare\n• Un cronometro per livello: sii veloce per 3 stelle\n• 300 livelli sempre più astuti, tutti verificati\n• Aiuti quando ti blocchi: annulla 3 mosse, mescola, aggiungi uno scaffale\n• Uno stile unico di etichette cromolitografiche anni '30\n\nUn livello dura 1-2 minuti. Offline, senza account. 10 lingue."
+  },
+  "ja": {
+   "name": "Shelf Sort：レトロ雑貨店",
+   "subtitle": "同じ3つで消える棚整理パズル",
+   "keywords": "整理,仕分け,棚,パズル,3マッチ,雑貨,脳トレ,片付け,タイマー,癒し",
+   "promotionalText": "昔ながらの食料品店の商品を棚に並べよう。同じ商品が3つそろうと消える！",
+   "description": "街角の小さな食料品店へようこそ！棚にはレトロなラベルの缶詰、瓶、袋がぎっしり。きれいに片付けよう。\n\n• 商品を別の棚へドラッグ：同じ列に同じ商品が3つそろうと消える\n• 各列の奥にはもう1列：手前を空にすると前に出てくる\n• レベルごとのタイマー：素早く片付けて星3つ\n• だんだん手ごわくなる300レベル、すべて解けることを確認済み\n• 困ったときの助け：3手戻す、シャッフル、棚を追加\n• 1930年代のクロモリトグラフ風ラベルのユニークなデザイン\n\n1レベル1〜2分。オフラインでプレイ可能、アカウント不要。10言語対応。"
+  },
+  "ko": {
+   "name": "Shelf Sort: 레트로 식료품점",
+   "subtitle": "같은 3개를 모으면 사라져요",
+   "keywords": "정리,분류,선반,퍼즐,매치3,식료품,두뇌,정돈,타이머,힐링",
+   "promotionalText": "오래된 동네 식료품점의 물건을 선반에 옮겨요. 같은 물건 3개가 나란히 모이면 사라져요!",
+   "description": "작은 동네 식료품점에 오신 것을 환영해요! 선반에는 옛날 라벨의 통조림, 병, 봉지가 가득해요. 깔끔하게 정리해 보세요.\n\n• 물건을 다른 선반으로 끌어 옮기기: 같은 줄에 같은 물건 3개가 모이면 사라져요\n• 각 줄 뒤에는 또 한 줄: 앞줄을 비우면 앞으로 나와요\n• 레벨마다 타이머: 빨리 정리해서 별 3개\n• 점점 똑똑해지는 300개 레벨, 모두 풀 수 있음을 확인\n• 막힐 때 도움: 3수 되돌리기, 섞기, 선반 추가\n• 1930년대 크로모리소그래프 라벨의 독특한 스타일\n\n한 레벨 1~2분. 오프라인, 계정 불필요. 10개 언어."
+  },
+  "tr": {
+   "name": "Shelf Sort: Bakkal",
+   "subtitle": "Aynı 3 ürünü yan yana koy",
+   "keywords": "sıralama,düzenleme,bakkal,raf,bulmaca,3 eşleştir,eşya,beyin,zeka,zamanlayıcı,rahatlatıcı",
+   "promotionalText": "Eski bir mahalle bakkalının ürünlerini raflara kaydır: aynı 3 ürün yan yana gelince kaybolur!",
+   "description": "Küçük mahalle bakkalına hoş geldin! Raflar eski etiketli konserve, kavanoz ve paketlerle dolu. Düzen sende.\n\n• Bir ürünü raftan rafa sürükle: aynı sırada aynı 3 ürün kaybolur\n• Her sıranın arkasında başka bir sıra bekler: öndekini boşalt, öne gelsin\n• Her seviyede süre: hızlı ol, 3 yıldız kazan\n• Giderek zekileşen 300 seviye, hepsi çözülebilir\n• Takılınca yardım: 3 hamle geri, karıştır, raf ekle\n• 1930'ların kromolitografi etiketlerinden eşsiz bir tarz\n\nBir seviye 1-2 dakika. Çevrimdışı, hesapsız. 10 dil."
+  },
+  "pl": {
+   "name": "Shelf Sort: Sklepik",
+   "subtitle": "Ułóż 3 takie same – znikną!",
+   "keywords": "sortowanie,układanie,sklep,półka,puzzle,match 3,przedmioty,łamigłówka,mózg,czas,relaks",
+   "promotionalText": "Przesuwaj towary ze starego sklepiku na półki: 3 takie same obok siebie znikają!",
+   "description": "Witaj w małym osiedlowym sklepiku! Półki uginają się od puszek, słoików i paczek z dawnymi etykietami. Czas zrobić porządek.\n\n• Przeciągnij produkt z półki na półkę: 3 takie same w tym samym rzędzie znikają\n• Za każdym rzędem czeka drugi: opróżnij przedni, a wysunie się do przodu\n• Czas na każdym poziomie: układaj szybko, by zdobyć 3 gwiazdki\n• 300 coraz sprytniejszych poziomów, każdy sprawdzony\n• Pomoc, gdy utkniesz: cofnij 3 ruchy, wymieszaj, dodaj półkę\n• Wyjątkowy styl chromolitograficznych etykiet z lat 30.\n\nPoziom trwa 1–2 minuty. Offline, bez konta. 10 języków."
+  }
  }
 }
