@@ -29,8 +29,9 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 .card b{display:block;font-size:30px}
 .toast{position:fixed;left:50%;top:22%;transform:translateX(-50%);background:#1d1626cc;padding:10px 16px;border-radius:12px;font-weight:800;max-width:80vw;text-align:center;pointer-events:none;transition:opacity .3s}
 @keyframes spin{to{transform:rotate(360deg)}}
-#sh{white-space:nowrap}#fl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;max-width:calc(100vw - 420px)}
-@media (max-width:600px){#fl{display:none}}
+#sh{white-space:nowrap}#fl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;max-width:calc(100vw - 598px - env(safe-area-inset-left) - env(safe-area-inset-right))}
+@media (max-width:1000px){#fl{font-size:15px!important}}
+@media (max-width:779px){#fl{display:none}}
 /* v2 « carte gravée » skin */
 :root{--sepia:#3a2614;--parch-c:#ead9b4;--brass:#c9973a;--prusse:#2c4a63;--verm:#b8432f}
 body{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif}
@@ -129,7 +130,7 @@ const SVL = (() => { try { return (JSON.parse(localStorage.getItem('girouette.v1
 const LG = QL && I18N[QL] ? QL : SVL && I18N[SVL] ? SVL : I18N[NAVL] ? NAVL : 'en'; document.documentElement.lang = LG;
 function tr(k, ...a) { let v = (I18N[LG] && I18N[LG][k] != null ? I18N[LG] : I18N.en)[k]; if (v == null) v = k; return a.length ? v.replace(/\{(\d)\}/g, (m, i) => a[+i]) : v; }
 function dirL(v) { const d = tr('dirs'); return d.length === 4 ? d[v] : (d.match(/[A-Z][a-z]?/g) || ['N', 'E', 'S', 'W'])[v]; }
-const BUILD = 'v1204-0700';
+const BUILD = 'v1204-0745';
 const cv = document.getElementById('cv'), g = cv.getContext('2d');
 let W = 0, H = 0, DPR = 1, S = 40;
 let GEN = 0;
@@ -560,11 +561,11 @@ function shadeMix(a, b, k) { const p = h => [1, 3, 5].map(i => parseInt(h.substr
 
 /* ---------------- sound (tiny synth) ---------------- */
 let AC = null, HZ = null, NZ = null, SFXB = null, MUSB = null;
-function applyVol() { if (!AC) return; const v = SAVE.vol || {}; SFXB.gain.value = SAVE.mute ? 0 : (v.sfx != null ? v.sfx : .9); MUSB.gain.value = SAVE.mute ? 0 : (v.mus != null ? v.mus : .55) * .5; }
+function applyVol() { if (!AC) return; const v = SAVE.vol || {}; SFXB.gain.value = SAVE.mute ? 0 : (v.sfx != null ? v.sfx : .9); MUSB.gain.value = SAVE.mute ? 0 : (v.mus != null ? v.mus : 1) * .62; }
 /* iOS 04/12: Safari only unlocks Web Audio on touchend/click (not pointerdown) and the silent switch mutes it unless audioSession = playback */
 /* tester 03/12: the first sfx created the AudioContext mid-game (550 ms freeze) -> created on the first tap / key, with one shared noise buffer */
 addEventListener('pointerdown', adsInit, { capture: true, once: true });
-function initAudio() { try { if (navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback'; if (!AC) { AC = new (window.AudioContext || window.webkitAudioContext)(); SFXB = AC.createGain(); MUSB = AC.createGain(); SFXB.connect(AC.destination); MUSB.connect(AC.destination); applyVol(); const n = AC.sampleRate; NZ = AC.createBuffer(1, n, n); const d = NZ.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; HZ = AC.createBuffer(1, n >> 2, n); const hz = HZ.getChannelData(0); for (let i = 1; i < hz.length; i++) hz[i] = (d[i] - d[i - 1]) * .5; const o = AC.createOscillator(), gq = AC.createGain(); gq.gain.value = 0; o.connect(gq); gq.connect(AC.destination); o.start(); o.stop(AC.currentTime + .05); } if (AC.state !== 'running' && AC.state !== 'closed' && !ADS.busy) AC.resume(); } catch (e) {} }
+function initAudio() { try { if (navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback'; if (!AC) { AC = new (window.AudioContext || window.webkitAudioContext)(); SFXB = AC.createGain(); MUSB = AC.createGain(); const CMP = AC.createDynamicsCompressor(); CMP.threshold.value = -22; CMP.knee.value = 8; CMP.ratio.value = 5; CMP.attack.value = .003; CMP.release.value = .18; const MG = AC.createGain(); MG.gain.value = 1.8; SFXB.connect(CMP); MUSB.connect(CMP); CMP.connect(MG); MG.connect(AC.destination); applyVol(); const n = AC.sampleRate; NZ = AC.createBuffer(1, n, n); const d = NZ.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; HZ = AC.createBuffer(1, n >> 2, n); const hz = HZ.getChannelData(0); for (let i = 1; i < hz.length; i++) hz[i] = (d[i] - d[i - 1]) * .5; const o = AC.createOscillator(), gq = AC.createGain(); gq.gain.value = 0; o.connect(gq); gq.connect(AC.destination); o.start(); o.stop(AC.currentTime + .05); } if (AC.state !== 'running' && AC.state !== 'closed' && !ADS.busy) { const sb = AC.createBufferSource(); sb.buffer = AC.createBuffer(1, 1, 22050); sb.connect(AC.destination); sb.start(0); AC.resume(); } if (!MUS.tr) music(state === 'play' ? 'f' + floor : 'menu'); } catch (e) {} }
 addEventListener('pointerdown', initAudio, { capture: true }); addEventListener('keydown', initAudio, { capture: true }); for (const ev of ['touchend', 'pointerup', 'click']) addEventListener(ev, initAudio, { capture: true, passive: true }); document.addEventListener('visibilitychange', () => { if (!document.hidden && AC && AC.state !== 'running' && !ADS.busy) AC.resume(); });
 addEventListener('pointerdown', () => { if (AC && !MUS.tr) music(state === 'play' ? 'f' + floor : 'menu'); });
 function noise(dur, f0, f1, vol) { if (!NZ) return; const b = NZ;
@@ -572,21 +573,31 @@ function noise(dur, f0, f1, vol) { if (!NZ) return; const b = NZ;
   gg.gain.setValueAtTime(vol, t0); gg.gain.exponentialRampToValueAtTime(.001, t0 + dur); src.connect(bp); bp.connect(gg); gg.connect(SFXB || AC.destination); src.start(t0, Math.random() * .2); src.stop(t0 + dur + .02); }
 /* ---------------- music (procedural, low cost: a few oscillators scheduled 0.2 s ahead) ---------------- */
 const TRACKS = {
-  menu: { bpm: 84, root: 50, sc: [0, 2, 3, 5, 7, 9, 10], prog: [0, 3, 4, 0], mel: [0, -1, 2, -1, 4, -1, 2, 1, 0, -1, -1, 4, 5, 4, 2, -1], bass: 1, pad: 1 },
-  f0: { bpm: 96, root: 50, sc: [0, 2, 3, 5, 7, 9, 10], prog: [0, 0, 3, 4], mel: [4, -1, 2, 4, 5, -1, 4, 2, 0, -1, 2, -1, 1, -1, -1, -1], bass: 1, pad: 1 },
-  f1: { bpm: 108, root: 45, sc: [0, 2, 3, 5, 7, 8, 10], prog: [0, 5, 3, 4], mel: [0, 2, 4, -1, 7, -1, 4, 2, 3, -1, 2, 0, -1, 4, -1, -1], bass: 2, pad: 1 },
-  f2: { bpm: 122, root: 52, sc: [0, 1, 3, 5, 7, 8, 10], prog: [0, 1, 0, 5], mel: [7, -1, 5, 4, -1, 5, 4, 1, 0, -1, 1, -1, 4, 5, 4, -1], bass: 2, pad: 0, drums: 1 },
-  boss: { bpm: 138, root: 48, sc: [0, 2, 3, 5, 7, 8, 11], prog: [0, 0, 5, 4], mel: [0, 0, 7, 0, 6, 0, 5, 4, 0, 0, 7, 0, 8, 7, 5, 4], bass: 3, pad: 0, drums: 2 } };
+  menu: { bpm: 88, root: 50, sc: [0, 2, 3, 5, 7, 9, 10], prog: [0, 3, 4, 0, 5, 3, 4, 4], mel: [0, -1, 2, 4, 5, -1, 4, 2, 4, -1, 2, 1, 0, -1, -1, -1], mel2: [7, -1, 5, 4, 5, -1, 4, 2, 1, -1, 2, 4, 2, -1, -1, -1], bass: 1, pad: 1, arp: 1, drums: 1 },
+  f0: { bpm: 100, root: 50, sc: [0, 2, 3, 5, 7, 9, 10], prog: [0, 0, 3, 4, 0, 5, 3, 4], mel: [4, -1, 2, 4, 5, -1, 4, 2, 0, -1, 2, -1, 1, -1, -1, -1], mel2: [4, 5, 7, -1, 8, -1, 7, 5, 4, -1, 2, -1, 4, -1, -1, -1], bass: 2, pad: 1, arp: 2, drums: 2 },
+  f1: { bpm: 112, root: 45, sc: [0, 2, 3, 5, 7, 8, 10], prog: [0, 5, 3, 4, 0, 5, 6, 4], mel: [0, 2, 4, -1, 7, -1, 4, 2, 3, -1, 2, 0, -1, 4, -1, -1], mel2: [7, -1, 9, 7, 5, -1, 4, 2, 4, -1, 5, 4, 2, -1, -1, -1], bass: 2, pad: 1, arp: 2, drums: 2 },
+  f2: { bpm: 124, root: 52, sc: [0, 1, 3, 5, 7, 8, 10], prog: [0, 1, 0, 5, 0, 1, 3, 4], mel: [7, -1, 5, 4, -1, 5, 4, 1, 0, -1, 1, -1, 4, 5, 4, -1], mel2: [7, 8, 7, 5, -1, 4, 5, -1, 8, -1, 7, -1, 5, 4, 1, -1], bass: 3, pad: 0, arp: 2, drums: 3 },
+  boss: { bpm: 140, root: 48, sc: [0, 2, 3, 5, 7, 8, 11], prog: [0, 0, 5, 4, 0, 0, 5, 6], mel: [0, 0, 7, 0, 6, 0, 5, 4, 0, 0, 7, 0, 8, 7, 5, 4], mel2: [7, -1, 8, 7, 6, -1, 7, -1, 4, -1, 5, 4, 3, 2, 1, -1], bass: 3, pad: 0, arp: 2, drums: 3 } };
 const MUS = { tr: null, step: 0, next: 0, timer: 0 };
-function music(name) { if (!AC || !TRACKS[name]) return; if (MUS.tr === TRACKS[name]) return; MUS.tr = TRACKS[name]; MUS.step = 0; MUS.next = AC.currentTime + .08; if (!MUS.timer) MUS.timer = setInterval(musTick, 110); }
+let LEADF = null, PLKF = null, BASSF = null;
+function musBuses() { if (LEADF || !AC) return; LEADF = AC.createBiquadFilter(); LEADF.type = 'lowpass'; LEADF.frequency.value = 2600; LEADF.connect(MUSB); PLKF = AC.createBiquadFilter(); PLKF.type = 'lowpass'; PLKF.frequency.value = 3200; PLKF.Q.value = 2; PLKF.connect(MUSB); BASSF = AC.createBiquadFilter(); BASSF.type = 'lowpass'; BASSF.frequency.value = 820; BASSF.connect(MUSB); }
+function music(name) { if (!AC || !TRACKS[name]) return; if (MUS.tr === TRACKS[name]) return; musBuses(); MUS.tr = TRACKS[name]; MUS.step = 0; MUS.next = AC.currentTime + .08; if (!MUS.timer) MUS.timer = setInterval(musTick, 110); }
 function noteOf(tr, deg, oct) { const sc = tr.sc, n = sc.length, o = Math.floor(deg / n), i = ((deg % n) + n) % n; return MID(tr.root + 12 * (oct + o) + sc[i]); }
 function musTick() { const tr = MUS.tr; if (!AC || !tr || AC.state !== 'running' || !MUSB) return; const sp = 60 / tr.bpm / 4;
-  while (MUS.next < AC.currentTime + .3) { const st = MUS.step % 16, bar = Math.floor(MUS.step / 16) % tr.prog.length, ch = tr.prog[bar], t = MUS.next, pv = state === 'pause' ? .35 : 1;
-    const m = tr.mel[st]; if (m >= 0 && (Math.floor(MUS.step / 64) % 2 === 0 || st % 2 === 0)) tone(noteOf(tr, m + ch, 1), t, sp * 1.8, .05 * pv, 'triangle', MUSB);
-    if (tr.bass && (st % (tr.bass === 3 ? 2 : 4) === 0)) tone(noteOf(tr, ch + (tr.bass === 2 && st % 8 === 4 ? 4 : 0), -1), t, sp * (tr.bass === 3 ? 1.6 : 3.4), .08 * pv, tr.bass === 3 ? 'sawtooth' : 'sine', MUSB);
-    if (tr.pad && st === 0) [0, 2, 4].forEach(k => tone(noteOf(tr, ch + k, 0), t, sp * 15, .018 * pv, 'sine', MUSB));
-    if (tr.drums && NZ) { if (st % 4 === 0) tone(60, t, .18, .12 * pv, 'sine', MUSB); if (tr.drums === 2 && st % 2 === 1 || tr.drums === 1 && st % 4 === 2) hat(t, .03 * pv); }
+  if (MUS.next < AC.currentTime - .05) MUS.next = AC.currentTime + .05;
+  while (MUS.next < AC.currentTime + .3) { const st = MUS.step % 16, bi = Math.floor(MUS.step / 16), bar = bi % tr.prog.length, ch = tr.prog[bar], t = MUS.next, pv = state === 'pause' ? .35 : 1, ph = Math.floor(bi / 2) % 2;
+    const m = (ph ? tr.mel2 : tr.mel)[st]; if (m >= 0) { tone(noteOf(tr, m + ch, 1), t, sp * 2.2, .085 * pv, 'square', LEADF); tone(noteOf(tr, m + ch, 2), t, sp * 1.2, .03 * pv, 'triangle', MUSB); }
+    if (tr.arp && st % 2 === 0) { const ar = [0, 2, 4, 7, 4, 2, 0, 4][(st >> 1) % 8]; tone(noteOf(tr, ch + ar, tr.arp === 2 ? 1 : 0), t, .16, .05 * pv, 'sawtooth', PLKF); }
+    const bs = tr.bass === 3 ? st % 2 === 0 : tr.bass === 2 ? st % 4 === 0 || st === 14 : st % 8 === 0 || st === 6;
+    if (bs) { const oc = tr.bass >= 2 && st % 8 === 4 ? 1 : 0; tone(noteOf(tr, ch, oc - 1), t, sp * (tr.bass === 3 ? 1.7 : 3.2), .16 * pv, 'sawtooth', BASSF); }
+    if (tr.pad && st === 0) [0, 2, 4].forEach(k => tone(noteOf(tr, ch + k, 0), t, sp * 15, .03 * pv, 'triangle', MUSB));
+    if (tr.drums && NZ) { const d = tr.drums;
+      if (st % (d === 1 ? 8 : 4) === 0 || d === 3 && st === 10) kick(t, (d === 1 ? .32 : .42) * pv);
+      if (d >= 2 && (st === 4 || st === 12) || d === 1 && st === 12) snare(t, (d === 1 ? .1 : .16) * pv);
+      if (d === 3 ? st % 2 === 1 : st % 4 === 2) hat(t, (d === 1 ? .05 : .07) * pv); }
     MUS.next += sp; MUS.step++; } }
+function kick(t, v) { const o = AC.createOscillator(), g2 = AC.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(48, t + .12); g2.gain.setValueAtTime(v, t); g2.gain.exponentialRampToValueAtTime(.001, t + .22); o.connect(g2); g2.connect(MUSB); o.start(t); o.stop(t + .24); }
+function snare(t, v) { const src = AC.createBufferSource(), bp = AC.createBiquadFilter(), g2 = AC.createGain(); src.buffer = NZ; bp.type = 'bandpass'; bp.frequency.value = 1900; bp.Q.value = .8; g2.gain.setValueAtTime(v, t); g2.gain.exponentialRampToValueAtTime(.001, t + .14); src.connect(bp); bp.connect(g2); g2.connect(MUSB); src.start(t, Math.random() * .5); src.stop(t + .16); }
 function hat(t, v) { const src = AC.createBufferSource(), g2 = AC.createGain(); src.buffer = HZ || NZ; g2.gain.setValueAtTime(v, t); g2.gain.exponentialRampToValueAtTime(.0005, t + .05); src.connect(g2); g2.connect(MUSB); src.start(t, Math.random() * .15); src.stop(t + .06); }
 /* ---------------- native bridge: AdMob (interstitial + rewarded) and haptics, iOS shell only ---------------- */
 const NH = n => window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers[n];
@@ -641,7 +652,7 @@ $('rwd').onclick = () => { if (ADS.busy || !run || run.rwd) return; rewarded().t
 $('adch').onclick = () => natif('ads', { op: 'consentForm' });
 const LNAMES = { fr: 'Français', en: 'English', es: 'Español', pt: 'Português', de: 'Deutsch', it: 'Italiano', ja: '日本語', ko: '한국어', tr: 'Türkçe', pl: 'Polski' };
 function muteLbl() { $('mute').textContent = SAVE.mute ? tr('unmute') : tr('mute'); }
-function openSettings(from) { const v = SAVE.vol || {}; $('sMus').value = Math.round((v.mus != null ? v.mus : .55) * 100); $('sSfx').value = Math.round((v.sfx != null ? v.sfx : .9) * 100); $('sVib').checked = SAVE.vib !== false;
+function openSettings(from) { const v = SAVE.vol || {}; $('sMus').value = Math.round((v.mus != null ? v.mus : 1) * 100); $('sSfx').value = Math.round((v.sfx != null ? v.sfx : .9) * 100); $('sVib').checked = SAVE.vib !== false;
   const sel = $('sLang'); if (!sel.options.length) for (const k of LANGS) { const o = document.createElement('option'); o.value = k; o.textContent = LNAMES[k] || k; sel.appendChild(o); } sel.value = LG; $('settings').dataset.from = from; $('settings').hidden = false; }
 $('sMus').oninput = () => { SAVE.vol = Object.assign(SAVE.vol || {}, { mus: $('sMus').value / 100 }); applyVol(); save(); };
 $('sSfx').oninput = () => { SAVE.vol = Object.assign(SAVE.vol || {}, { sfx: $('sSfx').value / 100 }); applyVol(); save(); sfx('coin'); };
