@@ -170,5 +170,13 @@
   "label": "Tuck Still",
   "landscape": false,
   "consumables": []
+ },
+ {
+  "flavor": "girouette",
+  "web": "Girouette",
+  "label": "Girouette",
+  "landscape": true,
+  "orientation": "fullSensor",
+  "consumables": []
  }
 ]

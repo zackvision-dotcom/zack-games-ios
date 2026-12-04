@@ -40,7 +40,7 @@ android {
                 dimension = "game"
                 applicationId = "com.zvisionclub.$f"
                 resValue("string", "app_name", g["label"] as String)
-                manifestPlaceholders["orientation"] = if (g["landscape"] == true) "sensorLandscape" else "sensorPortrait"
+                manifestPlaceholders["orientation"] = (g["orientation"] as String?) ?: (if (g["landscape"] == true) "sensorLandscape" else "sensorPortrait")
                 manifestPlaceholders["admobAppId"] = if (ids != null) ids["app"]!! else "ca-app-pub-3940256099942544~3347511713"
                 buildConfigField("String", "GAME", "\"$f\"")
                 buildConfigField("String", "CONSUMABLES", "\"" + (g["consumables"] as List<*>).joinToString(",") + "\"")

@@ -13,5 +13,7 @@
 # nimbuscatch ADS_TEST=0
 # jamline ADS_TEST=0
 # 02/12: Play flagged fragment 1.1.0 on Braise 1014 and Word Search 1013 (old builds): rebuild with the current shell (fragment-ktx 1.8.6)
-braise ADS_TEST=0
-motsmeles ADS_TEST=0
+# braise ADS_TEST=0
+# motsmeles ADS_TEST=0
+# 04/12: Girouette (all orientations, ads only, no IAP); test AdMob ids until the Android AdMob app exists
+girouette
