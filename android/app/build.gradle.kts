@@ -9,7 +9,7 @@ plugins {
 // served from the APK assets by WebViewAssetLoader; the bridges imitate WKWebView's window.webkit.messageHandlers.
 @Suppress("UNCHECKED_CAST")
 val games = JsonSlurper().parse(rootProject.file("games.json")) as List<Map<String, Any>>
-// Real AdMob ids per game (android/admob.json: {flavor: {app, interstitial, rewarded}}); missing -> Google's test ids.
+// Real AdMob ids per game (android/admob.json: {flavor: {app, interstitial, rewarded, banner?}}); missing -> Google's test ids (no banner unit -> no banner).
 @Suppress("UNCHECKED_CAST")
 val admob = rootProject.file("admob.json").let { if (it.exists()) JsonSlurper().parse(it) as Map<String, Map<String, String>> else emptyMap() }
 val adsTest = (project.findProperty("ADS_TEST") ?: "1").toString() != "0"
@@ -48,6 +48,7 @@ android {
                 buildConfigField("boolean", "ADS_ON", (g["ads"] != false).toString())
                 buildConfigField("String", "AD_INTERSTITIAL", "\"" + (if (real) ids!!["interstitial"] else "ca-app-pub-3940256099942544/1033173712") + "\"")
                 buildConfigField("String", "AD_REWARDED", "\"" + (if (real) ids!!["rewarded"] else "ca-app-pub-3940256099942544/5224354917") + "\"")
+                buildConfigField("String", "AD_BANNER", "\"" + (if (real) (ids!!["banner"] ?: "") else "ca-app-pub-3940256099942544/9214589741") + "\"")
             }
             sourceSets.getByName(f) {
                 assets.srcDirs(rootProject.file("../ios/${g["web"]}/Web"))

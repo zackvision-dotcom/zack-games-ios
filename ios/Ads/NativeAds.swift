@@ -13,6 +13,7 @@ import WebKit
 ///   {op:'interstitial'} -> true if an interstitial was shown (resolves when it is closed), false if none was ready
 ///   {op:'rewarded'}     -> true ONLY if the player earned the reward (watched to the end), false otherwise
 ///   {op:'consentForm'}  -> reopens Google's privacy options form ("Ad choices" in the settings); true if a form was shown
+///   {op:'banner', show} -> shows/hides an anchored adaptive banner at the bottom (menus only); returns its height in points
 ///   {op:'status'}       -> {test, started, canRequestAds, interstitialReady, rewardedReady, privacyOptions, att}
 ///
 /// Ad units: Info.plist key GADUseTestAds = $(ADS_TEST) (project.yml). ADS_TEST=1 (default) → Google's public TEST units,
@@ -21,11 +22,14 @@ import WebKit
 final class NativeAds: NSObject, WKScriptMessageHandlerWithReply, FullScreenContentDelegate {
     static let testInterstitial = "ca-app-pub-3940256099942544/4411468910"
     static let testRewarded = "ca-app-pub-3940256099942544/1712485313"
+    static let testBanner = "ca-app-pub-3940256099942544/2435281174"
 
     weak var webView: WKWebView?
     let testMode: Bool
     private let interstitialUnit: String
     private let rewardedUnit: String
+    private let bannerUnit: String
+    private var banner: BannerView?
 
     private var startTask: Task<Bool, Never>?
     private var started = false
@@ -47,6 +51,7 @@ final class NativeAds: NSObject, WKScriptMessageHandlerWithReply, FullScreenCont
         testMode = debug || flag != "0"
         interstitialUnit = testMode ? Self.testInterstitial : (info["GADInterstitialUnit"] as? String ?? "")
         rewardedUnit = testMode ? Self.testRewarded : (info["GADRewardedUnit"] as? String ?? "")
+        bannerUnit = testMode ? Self.testBanner : (info["GADBannerUnit"] as? String ?? "")
         super.init()
         // App Review 03/12 (Escarpot, 2.1): the ATT prompt must show at launch, not at the first ad (some games only ask
         // for ads after minutes of play). So the whole startup (UMP form if required, then ATT) runs as soon as the app is active.
@@ -66,7 +71,13 @@ final class NativeAds: NSObject, WKScriptMessageHandlerWithReply, FullScreenCont
 
     func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage,
                                replyHandler: @escaping (Any?, String?) -> Void) {
-        let op = (message.body as? [String: Any])?["op"] as? String ?? ""
+        let body = message.body as? [String: Any] ?? [:]
+        let op = body["op"] as? String ?? ""
+        if op == "banner" {   // {op:'banner', show:true|false} -> banner height in points (0 = hidden / none)
+            let show = body["show"] as? Bool ?? false
+            Task { @MainActor in replyHandler(await self.setBanner(show), nil) }
+            return
+        }
         Task { @MainActor in replyHandler(await self.run(op), nil) }
     }
 
@@ -111,6 +122,27 @@ final class NativeAds: NSObject, WKScriptMessageHandlerWithReply, FullScreenCont
         loadInterstitial()
         loadRewarded()
         return true
+    }
+
+    // MARK: - banner (menus only: the page shows it on its title / shop / end screens and hides it during play)
+
+    @MainActor private func setBanner(_ show: Bool) async -> Double {
+        guard show else { banner?.isHidden = true; return 0 }
+        guard !bannerUnit.isEmpty, await start(), let web = webView, let vc = topController() else { return 0 }
+        if banner == nil {
+            let width = web.bounds.width - web.safeAreaInsets.left - web.safeAreaInsets.right
+            let b = BannerView(adSize: currentOrientationAnchoredAdaptiveBanner(width: max(320, width)))
+            b.adUnitID = bannerUnit
+            b.rootViewController = vc
+            b.translatesAutoresizingMaskIntoConstraints = false
+            web.addSubview(b)
+            NSLayoutConstraint.activate([b.centerXAnchor.constraint(equalTo: web.centerXAnchor),
+                                         b.bottomAnchor.constraint(equalTo: web.safeAreaLayoutGuide.bottomAnchor)])
+            b.load(Request())
+            banner = b
+        }
+        banner?.isHidden = false
+        return Double(banner?.adSize.size.height ?? 0)
     }
 
     // MARK: - interstitial

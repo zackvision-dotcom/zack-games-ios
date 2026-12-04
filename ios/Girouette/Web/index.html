@@ -86,7 +86,7 @@ body{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times N
 #bossbar{position:fixed;left:50%;top:calc(104px + env(safe-area-inset-top));transform:translateX(-50%);width:min(420px,70vw);text-align:center;pointer-events:none;color:#f6ead0;font:italic 700 21px Georgia,serif;-webkit-text-stroke:2px #2a1a0a;paint-order:stroke fill;text-shadow:0 2px 3px #0008}
 #bossbar i{display:block;position:relative;height:10px;margin-top:4px;border:2px solid #4a321c;outline:1px solid #c9973a;border-radius:6px;background:#2a1a0acc;overflow:hidden}#bossbar i::before,#bossbar i::after{content:'';position:absolute;top:0;bottom:0;width:2px;background:#f1d98f;z-index:1}#bossbar i::before{left:70%}#bossbar i::after{left:35%}#bossfill{display:block;height:100%;width:100%;background:linear-gradient(#e8c46c,#b8432f);transition:width .2s}
 @media (orientation:portrait){#bgl{width:100vw;background-size:auto 100%}}
-#rwd,.ov button.vid{font-size:16px!important;padding:9px 18px!important;background:linear-gradient(#f4e8cc,#e2cfa6)!important}#contY{font-size:19px!important}
+#title,#end,#shop{padding-bottom:calc(20px + var(--ban,0px))!important}#rwd,.ov button.vid{font-size:16px!important;padding:9px 18px!important;background:linear-gradient(#f4e8cc,#e2cfa6)!important}#contY{font-size:19px!important}
 #playLbl{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;border-radius:46%;background:radial-gradient(ellipse at center,#efdcb2cc 40%,#efdcb200 75%);color:#3a2410;font:italic 700 20px Georgia,serif;white-space:nowrap;pointer-events:none;z-index:1;text-shadow:0 1px 0 #fff8}
 .ov{overflow-y:auto}
 .ov{justify-content:safe center}
@@ -131,7 +131,7 @@ const SVL = (() => { try { return (JSON.parse(localStorage.getItem('girouette.v1
 const LG = QL && I18N[QL] ? QL : SVL && I18N[SVL] ? SVL : I18N[NAVL] ? NAVL : 'en'; document.documentElement.lang = LG;
 function tr(k, ...a) { let v = (I18N[LG] && I18N[LG][k] != null ? I18N[LG] : I18N.en)[k]; if (v == null) v = k; return a.length ? v.replace(/\{(\d)\}/g, (m, i) => a[+i]) : v; }
 function dirL(v) { const d = tr('dirs'); return d.length === 4 ? d[v] : (d.match(/[A-Z][a-z]?/g) || ['N', 'E', 'S', 'W'])[v]; }
-const BUILD = 'v1204-0900';
+const BUILD = 'v1204-0915';
 const cv = document.getElementById('cv'), g = cv.getContext('2d');
 let W = 0, H = 0, DPR = 1, S = 40;
 let GEN = 0;
@@ -425,7 +425,7 @@ function endRun(won) { state = 'end'; run.won = won; chal(); const secs = Math.r
   const el = $('endL'); el.innerHTML = ''; rows.forEach((r, i) => { const a = document.createElement('span'), b = document.createElement('b'); a.textContent = r[0]; b.textContent = ''; if (i === rows.length - 1) { a.className = b.className = 'tot'; } el.appendChild(a); el.appendChild(b);
     setTimeout(() => { if (typeof r[1] === 'number') { const t0 = performance.now(), v = r[1]; (function up() { const k = Math.min(1, (performance.now() - t0) / 450); b.textContent = Math.round(v * k); if (k < 1) requestAnimationFrame(up); })(); } else b.textContent = r[1]; sfx(i === rows.length - 1 ? 'kill' : 'tick'); }, 180 + i * 170); });
   const nx = nextUpg(); setTimeout(() => { $('endN').innerHTML = (rec ? '<span class="rec">' + tr('newRec') + '</span><br>' : (prev > 0 ? tr('moreRec', prev - run.score + 1, prev) + '<br>' : '')) + tr('gain', gain, SAVE.bank) + (nx ? '<br>' + (nx.c <= SAVE.bank ? tr('canBuy', nx.n) : tr('needMore', nx.c - SAVE.bank, nx.n)) : ''); if (rec) jingle('record'); }, 180 + rows.length * 170);
-  $('endN').innerHTML = ''; $('end').hidden = false; music('menu'); run.gain = gain; $('rwd').hidden = !(ADS.ok && gain > 0); $('rwd').textContent = tr('rwdBtn', gain); }
+  $('endN').innerHTML = ''; $('end').hidden = false; banner(true); music('menu'); run.gain = gain; $('rwd').hidden = !(ADS.ok && gain > 0); $('rwd').textContent = tr('rwdBtn', gain); }
 function die() { endRun(false); }
 function offerCont() { if (!ADS.ok || run.cont) { endRun(false); return; } state = 'cont'; $('contT').textContent = tr('contT'); $('contY').textContent = tr('contBtn'); $('contN').textContent = tr('contNo'); $('cont').hidden = false; fitTitle($('contT')); }
 $('contY').onclick = () => { if (ADS.busy || state !== 'cont') return; rewarded().then(ok => { $('cont').hidden = true; if (ok) { run.cont = 1; respawn(); P.hp = P.max; P.inv = 1.5; FX.dieT = 0; state = 'play'; last = performance.now(); sfx('win'); } else endRun(false); }); };
@@ -455,7 +455,7 @@ function cost(u, l) { return (u.c || COST)[l]; }
 const COST = [30, 80, 180];
 function lvl(k) { return SAVE.upg[k] || 0; }
 function nextUpg() { let best = null; for (const u of UPG) { const l = lvl(u.k); if (l < u.m) { const c = cost(u, l); if (!best || c < best.c) best = { n: u.n, c }; } } return best; }
-function openShop(from) { $('shop').dataset.from = from; renderShop(); bonusBtn(); $('shop').hidden = false; }
+function openShop(from) { $('shop').dataset.from = from; renderShop(); bonusBtn(); $('shop').hidden = false; banner(true); }
 function renderShop() { $('bankP').textContent = tr('bank', SAVE.bank, SAVE.best); const box = $('shopC'); box.innerHTML = '';
   for (const u of UPG) { const l = lvl(u.k), full = l >= u.m, c = cost(u, l), d = document.createElement('div'); d.className = 'card' + (full || c > SAVE.bank ? ' off' : '');
     d.innerHTML = `<b>${'◆'.repeat(l)}${'◇'.repeat(u.m - l)}</b>${u.n}<small>${u.d}</small><span class="lv">${full ? tr('max') : tr('shards', c)}</span>`;
@@ -465,7 +465,7 @@ function newRun() { Object.assign(UP, { dj: false, dmg: 1, speed: 8.5, maxJ: 1, 
   P.max = 5 + lvl('hp'); P.hp = P.max; P.inv = 0; P.airDash = UP.airDash; floor = 0; combo.n = 0; combo.t = 0; combo.best = 0; HUDK = '';
   const ch = CHAL.slice().sort(() => Math.random() - .5).slice(0, 3).map(c => Object.assign({ done: false }, c));
   run = { shards: 0, kills: 0, score: 0, bonus: 0, t0: performance.now(), chal: ch, floorHit: false, nd1: false, won: false };
-  for (const p of PARTS) p.on = false; loadFloor(0); state = 'play'; $('title').hidden = $('end').hidden = $('pick').hidden = $('shop').hidden = true; last = performance.now();
+  for (const p of PARTS) p.on = false; loadFloor(0); state = 'play'; banner(false); $('title').hidden = $('end').hidden = $('pick').hidden = $('shop').hidden = true; last = performance.now();
   toast(tr('chalList', ch.map(c => c.t).join(' · ')), 2000);
   if (lvl('fav')) showPick(() => {}); }
 let HUDK = '';
@@ -612,12 +612,16 @@ function hat(t, v) { const src = AC.createBufferSource(), g2 = AC.createGain(); 
 const NH = n => window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers[n];
 function natif(n, m) { const h = NH(n); return h ? Promise.resolve(h.postMessage(m)).catch(() => false) : Promise.resolve(null); }
 const ADS = { ok: false, busy: false, status: null };
-function adsInit() { if (!NH('ads') || ADS.started) return; ADS.started = true; natif('ads', { op: 'init' }).then(r => { ADS.ok = !!r; return natif('ads', { op: 'status' }); }).then(st => { ADS.status = st || null; if (st && st.privacyOptions) $('adch').hidden = false; }); }
+function adsInit() { if (!NH('ads') || ADS.started) return; ADS.started = true; natif('ads', { op: 'init' }).then(r => { ADS.ok = !!r; if (ADS.ok) menuBanner(); return natif('ads', { op: 'status' }); }).then(st => { ADS.status = st || null; if (st && st.privacyOptions) $('adch').hidden = false; }); }
 function adPause(on) { if (on) { ADS.busy = true; if (AC && AC.state === 'running') AC.suspend(); } else { ADS.busy = false; if (AC) AC.resume(); last = performance.now(); } }
 /* Ads (Zack 04/12 « plus agressif », cadence validated by the Expert, jarvis-kb/modele-pubs-jeux.md). The 3 knobs come from a small JSON on our GitHub Pages (no update needed), cached; defaults below. */
 const ADC = Object.assign({ gap: 75, first: 2, between: true, minPlay: 180, bonus: 30, bonusEvery: 600, bonusDay: 5 }, (() => { try { return JSON.parse(localStorage.getItem('girouette.adc') || '{}'); } catch (e) { return {}; } })());
 try { fetch('https://zackvision-dotcom.github.io/zack-games-ios/ads/girouette.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => { if (j && typeof j === 'object') { const k = {}; for (const n of ['gap', 'first', 'minPlay', 'bonus', 'bonusEvery', 'bonusDay']) if (typeof j[n] === 'number' && j[n] >= 0) k[n] = j[n]; if (typeof j.between === 'boolean') k.between = j.between; Object.assign(ADC, k); try { localStorage.setItem('girouette.adc', JSON.stringify(k)); } catch (e) {} } }).catch(() => {}); } catch (e) {}
 ADS.last = 0;
+/* Banner (menus only: title, Atelier, end screen; never during play). The native shell answers its height; old shells answer false. */
+let BAN = false; function banner(show) { show = show && innerHeight >= 600; if (!NH('ads') || BAN === show) return; BAN = show; natif('ads', { op: 'banner', show }).then(h => { document.documentElement.style.setProperty('--ban', (show && typeof h === 'number' && h > 0 ? h : 0) + 'px'); }); }
+function menuBanner() { banner(state !== 'play' && (!$('shop').hidden || !$('title').hidden || !$('end').hidden)); }
+addEventListener('resize', () => { if (ADS.ok) menuBanner(); });   /* landscape phones (< 600 px tall): no banner, it would cover the buttons */
 function canInter(kind) { const t = SAVE.tut || {}; if (!ADS.ok || !(t.atk && t.dash && t.rot) || (SAVE.pt || 0) < ADC.minPlay || Date.now() - ADS.last < ADC.gap * 1000) return false;
   if (kind === 'floor') return ADC.between && SAVE.runs >= ADC.first - 1; return SAVE.runs >= ADC.first && !(run && (run.rec || run.won)); }
 function interstitial(kind) { if (!canInter(kind || 'end')) return Promise.resolve(false); adPause(true); return natif('ads', { op: 'interstitial' }).then(r => { adPause(false); if (r) ADS.last = Date.now(); return r; }); }
@@ -677,7 +681,7 @@ $('setX').onclick = () => { $('settings').hidden = true; }; $('credB').onclick =
 $('setTB').onclick = e => { e.stopPropagation(); openSettings('title'); }; $('setPB').onclick = () => openSettings('pause');
 $('mute').onclick = () => { SAVE.mute = !SAVE.mute; save(); applyVol(); muteLbl(); }; muteLbl();
 (function () { const set = (id, k) => { const e = $(id); if (e) e.textContent = tr(k); }; set('setT', 'settings'); set('lMus', 'music'); set('lSfx', 'sfxL'); set('lVib', 'vibration'); set('lLang', 'language'); set('credB', 'credits'); set('setX', 'back'); set('credT', 'credits'); set('credX', 'back'); set('setPB', 'settings'); $('credP').textContent = tr('creditsText'); $('setTB').setAttribute('aria-label', tr('settings')); fitTitle($('setT')); })(); $('shop2').onclick = () => openShop('end'); $('shopT').onclick = e => { e.stopPropagation(); openShop('title'); };
-$('shopX').onclick = () => { $('shop').hidden = true; titleRec(); }; titleRec();
+$('shopX').onclick = () => { $('shop').hidden = true; titleRec(); menuBanner(); }; titleRec();
 addEventListener('keydown', e => { if ((state === 'end') && (e.code === 'Enter' || e.code === 'Space') && !$('end').hidden && $('shop').hidden && !ADS.busy) { e.preventDefault(); $('again').onclick(); } });
 window.GIR = { get score() { return run && run.score; }, ev: /[?&]dev(&|$)/.test(location.search) ? src => eval(src) : null, P, get view() { return view; }, tryRotate, newRun, get state() { return state; }, LEVELS, loadFloor: i => { floor = i; loadFloor(i); } };
 requestAnimationFrame(step);

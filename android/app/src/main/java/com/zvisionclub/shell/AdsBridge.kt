@@ -2,6 +2,11 @@ package com.zvisionclub.shell
 
 import com.google.android.gms.ads.AdError
 import com.google.android.gms.ads.AdRequest
+import com.google.android.gms.ads.AdSize
+import com.google.android.gms.ads.AdView
+import android.view.Gravity
+import android.view.View
+import android.widget.FrameLayout
 import com.google.android.gms.ads.FullScreenContentCallback
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.MobileAds
@@ -23,6 +28,7 @@ import kotlin.coroutines.resume
  *   {op:'init'} -> true when ads can be requested (first call: UMP update + form if required, then SDK start + preload)
  *   {op:'interstitial'} -> true if shown (resolves when closed) | {op:'rewarded'} -> true only if the reward was earned
  *   {op:'consentForm'} -> Google's privacy options form | {op:'status'} -> {test, started, canRequestAds, ...}
+ *   {op:'banner', show} -> anchored adaptive banner at the bottom (menus only), returns its height in dp (0 = hidden / none)
  * Units: BuildConfig (Google's test units unless the release was built with -PADS_TEST=0 and android/admob.json has the game).
  */
 class AdsBridge(private val act: MainActivity) {
@@ -34,12 +40,14 @@ class AdsBridge(private val act: MainActivity) {
     private var loadingI = false
     private var loadingR = false
     private var showing = false
+    private var banner: AdView? = null
 
     suspend fun run(b: JSONObject): Any? = when (b.optString("op")) {
         "init" -> start()
         "interstitial" -> showInterstitial()
         "rewarded" -> showRewarded()
         "consentForm" -> privacyOptions()
+        "banner" -> setBanner(b.optBoolean("show"))
         "status" -> JSONObject().put("test", BuildConfig.ADS_TEST).put("started", started).put("canRequestAds", consent.canRequestAds())
             .put("interstitialReady", interstitial != null).put("rewardedReady", rewarded != null)
             .put("privacyOptions", consent.privacyOptionsRequirementStatus == ConsentInformation.PrivacyOptionsRequirementStatus.REQUIRED)
@@ -113,6 +121,20 @@ class AdsBridge(private val act: MainActivity) {
         done.await(); showing = false
         loadRewarded()
         return earned
+    }
+
+    private suspend fun setBanner(show: Boolean): Int {
+        if (!show) { banner?.visibility = View.GONE; return 0 }
+        if (BuildConfig.AD_BANNER.isEmpty() || !start()) return 0
+        val dm = act.resources.displayMetrics
+        val size = AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(act, (dm.widthPixels / dm.density).toInt())
+        val v = banner ?: AdView(act).also {
+            it.adUnitId = BuildConfig.AD_BANNER; it.setAdSize(size)
+            act.addContentView(it, FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL))
+            it.loadAd(AdRequest.Builder().build()); banner = it
+        }
+        v.visibility = View.VISIBLE
+        return size.height
     }
 
     private suspend fun privacyOptions(): Boolean = suspendCancellableCoroutine { c ->
