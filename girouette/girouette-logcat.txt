@@ -1,0 +1,200 @@
+12-04 08:42:38.633  3072  3072 W ziparchive: Unable to open '/data/app/~~ainaNfbQuaTWK9O_bPYAUA==/com.zvisionclub.girouette-odeYMlXpEC58KjPN9PORMw==/base.dm': No such file or directory
+12-04 08:42:38.811   521   538 V WindowManager: Sent Transition #6 createdAt=12-04 08:42:38.178 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.zvisionclub.girouette/com.zvisionclub.shell.MainActivity } baseActivity=ComponentInfo{com.zvisionclub.girouette/com.zvisionclub.shell.MainActivity} topActivity=ComponentInfo{com.zvisionclub.girouette/com.zvisionclub.shell.MainActivity} origActivity=null realActivity=ComponentInfo{com.zvisionclub.girouette/com.zvisionclub.shell.MainActivity} numActivities=1 lastActiveTime=44847 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{6bb059d Task{10002b3 #8 type=standard A=10192:com.zvisionclub.girouette}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{dc56a12 com.zvisionclub.shell.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-04 08:42:38.811   521   538 V WindowManager:     info={id=6 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{6bb059d Task{10002b3 #8 type=standard A=10192:com.zvisionclub.girouette}}} m=OPEN f=NONE leash=Surface(name=Task=8)/@0x539bc47 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{f4bd5e3 Task{bf91524 #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x98febd0 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-04 08:42:39.018  3072  3072 D nativeloader: Configuring clns-6 for other apk /data/app/~~ainaNfbQuaTWK9O_bPYAUA==/com.zvisionclub.girouette-odeYMlXpEC58KjPN9PORMw==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~ainaNfbQuaTWK9O_bPYAUA==/com.zvisionclub.girouette-odeYMlXpEC58KjPN9PORMw==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.zvisionclub.girouette
+12-04 08:42:39.074  2989  2989 I AndroidRuntime: VM exiting with result code 0.
+12-04 08:42:39.283  3072  3072 V GraphicsEnvironment: ANGLE GameManagerService for com.zvisionclub.girouette: false
+12-04 08:42:39.283  3072  3072 V GraphicsEnvironment: com.zvisionclub.girouette is not listed in per-application setting
+12-04 08:42:39.442  3072  3072 W ActivityThread: getPackageInfo() called with an older ApplicationInfo than the cached version for package com.zvisionclub.girouette
+12-04 08:42:40.246  1051  1051 D CarrierSvcBindHelper: onPackageAdded: com.zvisionclub.girouette
+12-04 08:42:40.272   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{d1e02e4 com.android.cts.priv.ctsshim/10182} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{b00e34d com.google.android.youtube/10139} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{f306e02 com.android.internal.display.cutout.emulation.corner/10025} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{afa313 com.android.internal.display.cutout.emulation.double/10048} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{22a6950 com.google.android.googlequicksearchbox/10132} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{c056749 com.google.android.onetimeinitializer/10126} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{f3b684e com.google.android.ext.shared/10101} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{675d6f com.android.internal.systemui.navbar.gestural_wide_back/10007} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{d54ca7c com.android.virtualmachine.res/10177} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{ab42f05 com.google.android.federatedcompute/10187} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{7e9bb5a com.android.managedprovisioning.auto_generated_rro_product__/10024} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{736618b com.android.carrierconfig.auto_generated_rro_vendor__/10078} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{621268 com.android.systemui.emulation.pixel_3_xl/10034} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{fcdb681 com.android.systemui.emulation.pixel_4_xl/10059} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{f83326 com.android.systemui.emulation.pixel_fold/10009} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{ea78b67 com.android.simappdialog.auto_generated_rro_product__/10030} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{279ed14 com.android.htmlviewer/10115} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{59e39bd com.google.android.health.connect.backuprestore/10181} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{f245bb2 com.android.systemui.auto_generated_rro_product__/10031} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{4177703 com.google.android.soundpicker/10136} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{392c680 com.google.android.marvin.talkbackoverlay/10077} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{4f9b4b9 com.google.android.configupdater/10129} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{37880fe com.android.internal.emulation.pixel_3a_xl/10044} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{410805f com.android.internal.emulation.pixel_6_pro/10018} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{a9dcaac com.android.internal.emulation.pixel_7_pro/10004} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{5f7e375 com.android.internal.emulation.pixel_8_pro/10058} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{357af0a com.android.internal.emulation.pixel_3a/10053} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{f66c37b com.android.internal.emulation.pixel_4a/10011} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{a72e598 com.android.internal.emulation.pixel_6a/10023} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{7041f1 com.android.internal.emulation.pixel_7a/10033} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{549b1d6 com.google.android.overlay.googlewebview/10049} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{6141c57 com.google.android.hotspot2.osulogin/10175} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{97cc344 com.android.simappdialog/10111} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{8360c2d com.android.internal.display.cutout.emulation.hole/10073} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{e871562 com.android.internal.display.cutout.emulation.tall/10065} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{3d426f3 com.android.internal.systemui.navbar.threebutton/10068} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{824cfb0 com.android.camera2/10146} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{1143e29 com.android.systemui.auto_generated_rro_vendor__/10076} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{d4525ae com.google.android.deskclock/10152} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{a803f4f com.android.internal.systemui.navbar.twobutton/10020} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{1ff36dc com.google.android.as/10125} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{68993e5 com.google.android.gm/10143} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{bc1eeba com.android.internal.systemui.navbar.gestural_extra_wide_back/10045} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{62b816b com.android.systemui.emulation.pixel_3/10015} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{5b6e4c8 com.android.systemui.emulation.pixel_4/10037} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{3448961 com.android.systemui.emulation.pixel_5/10071} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{8103c86 com.android.systemui.emulation.pixel_6/10074} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{6fec947 com.android.systemui.emulation.pixel_7/10072} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{fb98574 com.android.systemui.emulation.pixel_8/10070} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{45f5a9d com.android.nfc.auto_generated_rro_product__/10027} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{ca39b12 com.android.printspooler/10104} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{cd4b2e3 com.android.emergency.auto_generated_rro_product__/10041} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{3a384e0 com.google.android.connectivity.resources.goldfish.overlay/10079} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{45c0399 com.android.dreams.basic/10103} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{59c565e com.google.android.networkstack.tethering.emulator/10022} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{959a3f com.android.providers.settings.auto_generated_rro_product__/10002} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{6c0f0c com.google.android.as.oss/10122} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{9e04055 com.android.traceur.auto_generated_rro_product__/10005} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{ed37a6a com.google.android.devicelockcontroller/10185} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{7539b5b com.android.internal.emulation.pixel_3/10046} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{b510ff8 com.android.internal.emulation.pixel_4/10060} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{6318cd1 com.android.internal.emulation.pixel_5/10012} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{6a6d336 com.android.internal.emulation.pixel_6/10038} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{b269237 com.android.internal.emulation.pixel_7/10067} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{d8333a4 com.android.internal.emulation.pixel_8/10039} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{f71250d com.google.android.captiveportallogin/10113} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{184ecc2 com.android.musicfx/10090} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{1c4ce53 com.google.android.apps.maps/10155} BLOCKED
+12-04 08:42:40.273   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{5c81ad3 com.google.android.modulemetadata/10147} BLOCKED
+12-04 08:42:40.274   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{91e610 com.google.android.markup/10135} BLOCKED
+12-04 08:42:40.274   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{2980509 com.android.providers.settings.auto_generated_rro_vendor__/10080} BLOCKED
+12-04 08:42:40.274   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{a39130e com.google.android.rkpdapp/10176} BLOCKED
+12-04 08:42:40.274   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{8ef912f com.google.android.contacts/10153} BLOCKED
+12-04 08:42:40.274   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{597533c com.android.server.telecom.auto_generated_rro_product__/10032} BLOCKED
+12-04 08:42:40.274   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{932e8c5 com.google.android.overlay.googleconfig/10055} BLOCKED
+12-04 08:42:40.274   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{af7521a com.android.bips.auto_generated_rro_product__/10035} BLOCKED
+12-04 08:42:40.274   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{6e114b com.google.android.apps.customization.pixel/10144} BLOCKED
+12-04 08:42:40.275   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{3246728 com.google.android.tag/10082} BLOCKED
+12-04 08:42:40.275   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{ede4c41 com.google.android.overlay.permissioncontroller/10003} BLOCKED
+12-04 08:42:40.275   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{b2875e6 com.google.android.partnersetup/10124} BLOCKED
+12-04 08:42:40.275   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{a0a7727 com.google.android.apps.wallpaper.nexus/10142} BLOCKED
+12-04 08:42:40.275   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{5eccdd4 com.google.android.apps.nexuslauncher/10169} BLOCKED
+12-04 08:42:40.275   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{2826b7d com.google.android.nearby.halfsheet/10191} BLOCKED
+12-04 08:42:40.275   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{df60a72 com.android.theme.font.notoserifsource/10066} BLOCKED
+12-04 08:42:40.275   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{f1d5ec3 com.google.android.safetycenter.resources/10170} BLOCKED
+12-04 08:42:40.275   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{32f340 com.android.internal.display.cutout.emulation.waterfall/10040} BLOCKED
+12-04 08:42:40.275   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{f4f4279 com.android.internal.systemui.navbar.transparent/10029} BLOCKED
+12-04 08:42:40.275   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{d965bbe com.google.android.connectivity.resources/10190} BLOCKED
+12-04 08:42:40.275   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{bed241f com.android.providers.contacts.auto_generated_rro_product__/10019} BLOCKED
+12-04 08:42:40.275   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{3f4036c com.google.android.feedback/10162} BLOCKED
+12-04 08:42:40.275   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{9788d35 com.google.android.printservice.recommendation/10110} BLOCKED
+12-04 08:42:40.275   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{f5875ca com.google.android.apps.photos/10140} BLOCKED
+12-04 08:42:40.275   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{c9e33b com.google.android.documentsui/10098} BLOCKED
+12-04 08:42:40.275   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{3d3ea58 com.android.systemui.emulation.pixel_3a_xl/10021} BLOCKED
+12-04 08:42:40.275   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{ab1c7b1 com.android.systemui.emulation.pixel_6_pro/10063} BLOCKED
+12-04 08:42:40.275   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{c702496 com.android.systemui.emulation.pixel_7_pro/10054} BLOCKED
+12-04 08:42:40.275   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{8e97817 com.android.systemui.emulation.pixel_8_pro/10001} BLOCKED
+12-04 08:42:40.275   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{6c95404 com.google.mainline.telemetry/10151} BLOCKED
+12-04 08:42:40.275   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{a6a2ded com.android.carrierconfig.auto_generated_rro_product__/10064} BLOCKED
+12-04 08:42:40.275   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{b81f422 com.android.providers.partnerbookmarks/10100} BLOCKED
+12-04 08:42:40.275   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{3037eb3 com.android.wallpaper.livepicker/10089} BLOCKED
+12-04 08:42:40.275   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{a89ac70 com.android.providers.telephony.auto_generated_rro_product__/10062} BLOCKED
+12-04 08:42:40.275   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{dc8bbe9 com.android.phone.auto_generated_rro_vendor__/10081} BLOCKED
+12-04 08:42:40.276   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{6ef306e com.google.mainline.adservices/10137} BLOCKED
+12-04 08:42:40.276   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{7ad530f com.android.imsserviceentitlement/10117} BLOCKED
+12-04 08:42:40.276   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{b51f9c com.google.android.healthconnect.controller/10180} BLOCKED
+12-04 08:42:40.276   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{b682da5 com.android.internal.emulation.pixel_2_xl/10016} BLOCKED
+12-04 08:42:40.276   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{be1e57a com.android.internal.emulation.pixel_3_xl/10056} BLOCKED
+12-04 08:42:40.276   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{976112b com.android.internal.emulation.pixel_4_xl/10047} BLOCKED
+12-04 08:42:40.276   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{2c29988 com.android.internal.emulation.pixel_fold/10006} BLOCKED
+12-04 08:42:40.276   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{ed2ff21 com.android.bookmarkprovider/10114} BLOCKED
+12-04 08:42:40.276   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{e18df46 com.google.android.overlay.pixelconfigcommon/10014} BLOCKED
+12-04 08:42:40.276   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{ac29507 com.android.systemui.accessibility.accessibilitymenu.auto_generated_rro_product__/10050} BLOCKED
+12-04 08:42:40.276   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{8abc634 com.android.systemui.emulation.pixel_3a/10013} BLOCKED
+12-04 08:42:40.276   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{7bf6c5d com.android.systemui.emulation.pixel_4a/10000} BLOCKED
+12-04 08:42:40.276   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{c73a9d2 com.android.systemui.emulation.pixel_6a/10042} BLOCKED
+12-04 08:42:40.276   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{5697aa3 com.android.systemui.emulation.pixel_7a/10017} BLOCKED
+12-04 08:42:40.276   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{e5911a0 com.google.android.settings.intelligence/10118} BLOCKED
+12-04 08:42:40.276   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{e0a1e16 com.google.android.projection.gearhead/10123} BLOCKED
+12-04 08:42:40.276   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{10b7159 com.google.android.uwb.resources/10189} BLOCKED
+12-04 08:42:40.276   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{a7db397 com.android.cts.ctsshim/10183} BLOCKED
+12-04 08:42:40.276   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{23e911e com.google.android.wifi.resources/10173} BLOCKED
+12-04 08:42:40.276   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{f1dff com.google.android.wifi.dialog/10174} BLOCKED
+12-04 08:42:40.276   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{3cda7cc com.google.android.apps.wallpaper/10161} BLOCKED
+12-04 08:42:40.276   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{b78ca15 com.google.android.odad/10121} BLOCKED
+12-04 08:42:40.276   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{13ea12a com.android.settings.auto_generated_rro_product__/10028} BLOCKED
+12-04 08:42:40.278   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{d419b1b com.android.internal.systemui.navbar.gestural/10051} BLOCKED
+12-04 08:42:40.278   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{41374b8 com.google.android.apps.youtube.music/10156} BLOCKED
+12-04 08:42:40.278   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{828f291 com.android.bluetoothmidiservice/10107} BLOCKED
+12-04 08:42:40.278   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{7da5f6 com.android.storagemanager.auto_generated_rro_product__/10026} BLOCKED
+12-04 08:42:40.278   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{54cdf7 com.google.android.cellbroadcastreceiver/10184} BLOCKED
+12-04 08:42:40.278   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{ee72464 com.android.phone.auto_generated_rro_product__/10061} BLOCKED
+12-04 08:42:40.278   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{ed926cd android.auto_generated_rro_product__/10069} BLOCKED
+12-04 08:42:40.278   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{bd62b82 com.android.internal.systemui.navbar.gestural_narrow_back/10052} BLOCKED
+12-04 08:42:40.278   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{3fe5293 com.google.android.inputmethod.latin/10141} BLOCKED
+12-04 08:42:40.278   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{12422d0 android.auto_generated_rro_vendor__/10075} BLOCKED
+12-04 08:42:40.278   521   534 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{bde62c9 com.google.android.apps.restore/10120} BLOCKED
+12-04 08:42:40.504  1051  1340 D ImsResolver: maybeAddedImsService, packageName: com.zvisionclub.girouette
+12-04 08:42:40.577  3072  3321 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.zvisionclub.girouette/app_webview/variations_seed_new"
+12-04 08:42:40.579  3072  3321 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.zvisionclub.girouette/app_webview/variations_seed"
+12-04 08:42:40.933   521  1111 D ConnectivityService: requestNetwork for uid/pid:10192/3072 activeRequest: null callbackRequest: 85 [NetworkRequest [ REQUEST id=86, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.girouette UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-04 08:42:41.092  1051  1051 D CarrierSvcBindHelper: onPackageModified: com.zvisionclub.girouette
+12-04 08:42:41.128   521   549 I ActivityManager: Start proc 3371:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.zvisionclub.girouette/org.chromium.content.app.SandboxedProcessService0:0}
+12-04 08:42:41.128   521   759 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=86, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.girouette UnderlyingNetworks: Null] ]
+12-04 08:42:41.128   521   759 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=86, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.girouette UnderlyingNetworks: Null] ]
+12-04 08:42:41.128   521   759 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=86, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.girouette UnderlyingNetworks: Null] ]
+12-04 08:42:41.128   521   759 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=86, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.zvisionclub.girouette UnderlyingNetworks: Null] ]
+12-04 08:42:41.192  1051  1340 D ImsResolver: maybeAddedImsService, packageName: com.zvisionclub.girouette
+12-04 08:42:41.301   521   549 I ActivityManager: Start proc 3429:com.google.android.webview:webview_apk/u0a134 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+12-04 08:42:41.524  3371  3371 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-04 08:42:41.745   521  2700 D CoreBackPreview: Window{8c4bcfb u0 com.zvisionclub.girouette/com.zvisionclub.shell.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@be73ee1, mPriority=0, mIsAnimationCallback=false}
+12-04 08:42:42.049   521   538 W ziparchive: Unable to open '/data/app/~~ainaNfbQuaTWK9O_bPYAUA==/com.zvisionclub.girouette-odeYMlXpEC58KjPN9PORMw==/base.dm': No such file or directory
+12-04 08:42:42.055   521   538 I ActivityTaskManager: Displayed com.zvisionclub.girouette/com.zvisionclub.shell.MainActivity for user 0: +3s874ms
+12-04 08:42:42.144   521  2700 D CoreBackPreview: Window{ab49691 u0 Splash Screen com.zvisionclub.girouette EXITING}: Setting back callback null
+12-04 08:42:42.144   521  2712 W InputManager-JNI: Input channel object 'ab49691 Splash Screen com.zvisionclub.girouette (client)' was disposed without first being removed with the input manager!
+12-04 08:42:42.279   521  2533 I ImeTracker: com.zvisionclub.girouette:8b623440: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-04 08:42:42.379   521  2533 I ImeTracker: com.zvisionclub.girouette:8b623440: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-04 08:42:42.452  1474  1474 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.zvisionclub.girouette fieldId=0 fieldName=null extras=null}, false)
+12-04 08:42:43.238  3429  3648 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:48)
+12-04 08:42:44.455  1583  1583 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.zvisionclub.girouette], userId:[0], reason:[package is added.].
+12-04 08:42:45.094  1583  1583 I AiAiEcho: AppFetcherImpl onPackageChanged com.zvisionclub.girouette.
+12-04 08:42:45.097  1583  2602 I AiAiEcho: AppIndexer Package:[com.zvisionclub.girouette] UserProfile:[0] Enabled:[true].
+12-04 08:42:45.098  1583  2602 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.zvisionclub.girouette], userId:[0], reason:[package is updated.].
+12-04 08:42:46.171   521   572 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{22a6950 com.google.android.googlequicksearchbox/10132} BLOCKED
+12-04 08:42:46.171   521   572 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{dc135c6 com.android.camera2/10146} BLOCKED
+12-04 08:42:46.178   521   572 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{5c040b4 com.google.android.gm/10143} BLOCKED
+12-04 08:42:46.178   521   572 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{5ca94dd com.google.android.contacts/10153} BLOCKED
+12-04 08:42:46.178   521   572 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{8ae852 com.google.android.apps.youtube.music/10156} BLOCKED
+12-04 08:42:46.942  1051  1051 D CarrierSvcBindHelper: onPackageModified: com.zvisionclub.girouette
+12-04 08:42:47.154  1051  1340 D ImsResolver: maybeAddedImsService, packageName: com.zvisionclub.girouette
+12-04 08:42:48.296  3072  3893 D ProfileInstaller: Installing profile for com.zvisionclub.girouette
+12-04 08:42:48.723   521  2718 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{65961c6 com.google.android.gm/10143} BLOCKED
+12-04 08:42:51.751  1583  1583 I AiAiEcho: AppFetcherImpl onPackageChanged com.zvisionclub.girouette.
+12-04 08:42:51.757  1583  3377 I AiAiEcho: AppIndexer Package:[com.zvisionclub.girouette] UserProfile:[0] Enabled:[true].
+12-04 08:42:51.757  1583  3377 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.zvisionclub.girouette], userId:[0], reason:[package is updated.].
+12-04 08:42:52.517   521   594 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{18a4b2c com.google.android.settings.intelligence/10118} BLOCKED
+12-04 08:42:52.527   521   594 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{ad199f5 com.google.android.settings.intelligence/10118} BLOCKED
+12-04 08:42:56.313   521   572 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{754e7e9 com.google.android.googlequicksearchbox/10132} BLOCKED
+12-04 08:42:56.313   521   572 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{505ec6e com.google.android.gm/10143} BLOCKED
+12-04 08:42:56.313   521   572 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{ca35f0f com.google.android.devicelockcontroller/10185} BLOCKED
+12-04 08:42:56.314   521   572 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{d203b9c com.google.android.rkpdapp/10176} BLOCKED
+12-04 08:42:56.314   521   572 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{170a8fb com.google.android.projection.gearhead/10123} BLOCKED
+12-04 08:42:59.484  1529  2743 I BlockstoreStorage: Clearing Blockstore Data for package com.zvisionclub.girouette [CONTEXT service_id=258 ]
+12-04 08:43:09.112   521   572 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{d0af385 com.google.android.youtube/10139} BLOCKED
+12-04 08:43:09.113   521   572 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{2433932 com.google.android.apps.maps/10155} BLOCKED
+12-04 08:43:16.229  4374  4808 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@960aa23
+12-04 08:43:19.768   521   572 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{865e327 com.google.android.as/10125} BLOCKED
+12-04 08:43:19.768   521   572 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{5c1c9d4 com.google.android.gm/10143} BLOCKED
+12-04 08:43:19.768   521   572 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{cf9b77d com.google.android.contacts/10153} BLOCKED
+12-04 08:43:20.818   521   572 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{a8d7e93 com.google.android.contacts/10153} BLOCKED
+12-04 08:43:24.550   521   572 I AppsFilter: interaction: PackageSetting{4ba1677 com.zvisionclub.girouette/10192} -> PackageSetting{7c35f73 com.google.android.googlequicksearchbox/10132} BLOCKED
