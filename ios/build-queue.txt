@@ -22,4 +22,6 @@
 # 04/12 Girouette 1.1 = game v1204-1030 (menu banner, tester OK 599c4ca)
 # (built) Girouette ADS_TEST=0 VERSION=1.1 (v1204-1030)
 # 04/12 Shelf Sort v0.1: first build (registers the bundle id, validates the target; test ads)
+# (built, upload failed: no ASC record) ShelfSort
+# 04/12 Shelf Sort ASC app 6842920333: TestFlight build (test ads) of v0.2
 ShelfSort

@@ -18,12 +18,12 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2c4a36;font-family:Ge
 #board{position:relative;z-index:1;flex:1;width:100%;max-width:560px;display:grid;grid-template-columns:repeat(var(--cols,2),1fr);align-content:center;gap:10px 10px;padding:4px 10px}
 .shelf{position:relative;height:var(--sh,108px);border-radius:8px;transition:background .15s}
 .shelf.hot{background:#fff4}
-.back,.front{position:absolute;left:6%;right:6%;display:flex;justify-content:space-around;align-items:flex-end}
+.back,.front{position:absolute;left:1%;right:1%;display:flex;justify-content:space-between;align-items:flex-end}
 .back{bottom:22%;height:52%;filter:grayscale(.85) brightness(.55);opacity:.9;transform:scale(.86);transform-origin:50% 100%}
 .front{bottom:14%;height:66%}
-.cell{width:31%;height:100%;display:flex;align-items:flex-end;justify-content:center}
+.cell{width:33%;height:100%;display:flex;align-items:flex-end;justify-content:center}
 .it{width:100%;height:100%;display:flex;align-items:flex-end;justify-content:center;border-radius:6px;font-size:12px;color:#fff;touch-action:none;cursor:grab}
-.it img{max-width:100%;max-height:100%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 3px 2px #0006)}
+.it img{max-width:118%;max-height:100%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 3px 2px #0006)}
 .it.drag{position:fixed;z-index:50;pointer-events:none;transform:scale(1.12);filter:drop-shadow(0 8px 6px #0007)}
 .more{position:absolute;right:-4%;top:-6%;background:#2b1a0e;color:#fbe9b7;border-radius:10px;padding:0 6px;font-size:12px;filter:none}
 .plank{position:absolute;left:0;right:0;bottom:0;height:24%;background:var(--plank,#6b2a14) center/100% 100% no-repeat;border-radius:4px}
@@ -44,7 +44,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2c4a36;font-family:Ge
 #title .btn{font-size:28px;padding:16px 56px;margin-bottom:calc(30px + env(safe-area-inset-bottom))}
 #titleTop{align-self:stretch;display:flex;justify-content:space-between;align-items:center}
 #titleTop .pill{font-size:16px}
-#endS{font-size:46px;color:var(--gold);letter-spacing:4px;text-shadow:0 2px 0 #7a5a10}#endS i{font-style:normal;color:#0003}
+#endS{display:flex;gap:6px;justify-content:center;min-height:0}#endS img{width:76px;height:76px;filter:drop-shadow(0 4px 4px #0005)}#endS img.mid{width:96px;height:96px;margin-top:-14px}
+#end{background:radial-gradient(ellipse at center,#f6ead0f2 0%,#e8d4a8f2 60%,#c9a86bf2 100%)}#end h1{font-size:44px}
 #endG{font-size:18px}
 #settings label{display:flex;justify-content:space-between;align-items:center;width:min(86vw,340px);font-size:18px}
 #settings select{font:16px Georgia,serif;padding:4px}
@@ -828,11 +829,11 @@ html.ban.tight #end h1{font-size:28px}html.ban.tight #endS{font-size:32px}
   }
   /* ---------- rendu ---------- */
   var board = $('board');
-  function cols() { return st.length > 8 ? 3 : 2; }
+  function cols() { return st.length > 10 ? 3 : 2; }
   function render() {
     board.innerHTML = ''; board.style.setProperty('--cols', cols());
     var land = innerWidth > innerHeight && innerHeight < 500, c = cols() + (land ? 1 : 0), rows = Math.ceil(st.length / c);
-    var hb = board.clientHeight || (innerHeight - 200), sh = Math.max(64, Math.min(150, (hb - 12 - (rows - 1) * 10) / rows, (Math.min(560, innerWidth) - 30) / c * .62));
+    var hb = board.clientHeight || (innerHeight - 200), sh = Math.max(64, Math.min(170, (hb - 12 - (rows - 1) * 10) / rows, (Math.min(560, innerWidth) - 30) / c * .8));
     board.style.setProperty('--sh', Math.round(sh) + 'px');
     st.forEach(function (sh, si) {
       var e = D.createElement('div'); e.className = 'shelf'; e.dataset.s = si;
@@ -935,7 +936,7 @@ html.ban.tight #end h1{font-size:28px}html.ban.tight #endS{font-size:32px}
   function lose() { state = 'end'; showEnd(false, 0, 0); }
   function showEnd(won, s, gain) {
     $('endT').textContent = won ? tr('win') : tr('lose');
-    $('endS').innerHTML = won ? '<span>' + '★'.repeat(s) + '</span><i>' + '☆'.repeat(3 - s) + '</i>' : '';
+    var U = (window.ART && ART.ui) || {}; $('endS').innerHTML = won ? [0, 1, 2].map(function (i) { return '<img class="' + (i === 1 ? 'mid' : '') + '" src="' + (i < s ? U.star : U.star0) + '" alt="">'; }).join('') : '';
     $('endG').textContent = won ? tr('gain', gain, SAVE.coins) : tr('tryAgain');
     $('endNext').textContent = won ? tr('next') : tr('retry');
     var dbl = $('endDbl'); dbl.hidden = !(won && ZVADS.ok()); dbl.textContent = tr('double', gain); dbl.dataset.g = gain;
