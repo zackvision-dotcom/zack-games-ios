@@ -1,1 +1,144 @@
-RELEASE shelfsort 1.0 WAITING_FOR_REVIEW -> auto-release after approval
+== ferryjam
+  version text fr-FR ok
+  version text en-US ok
+  version text es-ES ok
+  version text pt-BR ok
+  version text de-DE ok
+  version text it ok
+  version text ja ok
+  version text ko ok
+  version text tr ok
+  version text pl ok
+  app info fr-FR ok
+  app info en-US ok
+  app info es-ES ok
+  app info pt-BR ok
+  app info de-DE ok
+  app info it ok
+  app info ja ok
+  app info ko ok
+  app info tr ok
+  app info pl ok
+    ops 1 [(0, 400481)]
+    shot 01.jpg 391 KB
+    ops 1 [(0, 386361)]
+    shot 02.jpg 377 KB
+    ops 1 [(0, 390979)]
+    shot 03.jpg 381 KB
+    ops 1 [(0, 213836)]
+    shot 04.jpg 208 KB
+    ops 1 [(0, 309305)]
+    shot 05.jpg 302 KB
+  media fr-FR 5 screens, 0 previews
+    ops 1 [(0, 395595)]
+    shot 01.jpg 386 KB
+    ops 1 [(0, 384470)]
+    shot 02.jpg 375 KB
+    ops 1 [(0, 391433)]
+    shot 03.jpg 382 KB
+    ops 1 [(0, 202582)]
+    shot 04.jpg 197 KB
+    ops 1 [(0, 314585)]
+    shot 05.jpg 307 KB
+  media en-US 5 screens, 0 previews
+    ops 1 [(0, 399690)]
+    shot 01.jpg 390 KB
+    ops 1 [(0, 385781)]
+    shot 02.jpg 376 KB
+    ops 1 [(0, 399259)]
+    shot 03.jpg 389 KB
+    ops 1 [(0, 220522)]
+    shot 04.jpg 215 KB
+    ops 1 [(0, 310560)]
+    shot 05.jpg 303 KB
+  media es-ES 5 screens, 0 previews
+    ops 1 [(0, 396528)]
+    shot 01.jpg 387 KB
+    ops 1 [(0, 387822)]
+    shot 02.jpg 378 KB
+    ops 1 [(0, 398815)]
+    shot 03.jpg 389 KB
+    ops 1 [(0, 225200)]
+    shot 04.jpg 219 KB
+    ops 1 [(0, 324757)]
+    shot 05.jpg 317 KB
+  media pt-BR 5 screens, 0 previews
+    ops 1 [(0, 399459)]
+    shot 01.jpg 390 KB
+    ops 1 [(0, 391167)]
+    shot 02.jpg 381 KB
+    ops 1 [(0, 384928)]
+    shot 03.jpg 375 KB
+    ops 1 [(0, 219772)]
+    shot 04.jpg 214 KB
+    ops 1 [(0, 313518)]
+    shot 05.jpg 306 KB
+  media de-DE 5 screens, 0 previews
+    ops 1 [(0, 398065)]
+    shot 01.jpg 388 KB
+    ops 1 [(0, 388828)]
+    shot 02.jpg 379 KB
+    ops 1 [(0, 392768)]
+    shot 03.jpg 383 KB
+    ops 1 [(0, 213580)]
+    shot 04.jpg 208 KB
+    ops 1 [(0, 318929)]
+    shot 05.jpg 311 KB
+  media it 5 screens, 0 previews
+    ops 1 [(0, 395899)]
+    shot 01.jpg 386 KB
+    ops 1 [(0, 388143)]
+    shot 02.jpg 379 KB
+    ops 1 [(0, 378523)]
+    shot 03.jpg 369 KB
+    ops 1 [(0, 208207)]
+    shot 04.jpg 203 KB
+    ops 1 [(0, 311403)]
+    shot 05.jpg 304 KB
+  media ja 5 screens, 0 previews
+    ops 1 [(0, 394087)]
+    shot 01.jpg 384 KB
+    ops 1 [(0, 389319)]
+    shot 02.jpg 380 KB
+    ops 1 [(0, 375497)]
+    shot 03.jpg 366 KB
+    ops 1 [(0, 204923)]
+    shot 04.jpg 200 KB
+    ops 1 [(0, 309823)]
+    shot 05.jpg 302 KB
+  media ko 5 screens, 0 previews
+    ops 1 [(0, 405071)]
+    shot 01.jpg 395 KB
+    ops 1 [(0, 381584)]
+    shot 02.jpg 372 KB
+    ops 1 [(0, 389338)]
+    shot 03.jpg 380 KB
+    ops 1 [(0, 215419)]
+    shot 04.jpg 210 KB
+    ops 1 [(0, 313000)]
+    shot 05.jpg 305 KB
+  media tr 5 screens, 0 previews
+    ops 1 [(0, 399590)]
+    shot 01.jpg 390 KB
+    ops 1 [(0, 387695)]
+    shot 02.jpg 378 KB
+    ops 1 [(0, 400876)]
+    shot 03.jpg 391 KB
+    ops 1 [(0, 214907)]
+    shot 04.jpg 209 KB
+    ops 1 [(0, 305035)]
+    shot 05.jpg 297 KB
+  media pl 5 screens, 0 previews
+== previews ferryjam
+  no preview files
+CHECK ferryjam es-ES desc=528 kw=88 screens=['COMPLETE', 'COMPLETE', 'COMPLETE', 'COMPLETE', 'COMPLETE'] previews=[]
+CHECK ferryjam pl desc=441 kw=75 screens=['COMPLETE', 'COMPLETE', 'COMPLETE', 'COMPLETE', 'COMPLETE'] previews=[]
+CHECK ferryjam ja desc=201 kw=38 screens=['COMPLETE', 'COMPLETE', 'COMPLETE', 'COMPLETE', 'COMPLETE'] previews=[]
+CHECK ferryjam tr desc=415 kw=77 screens=['COMPLETE', 'COMPLETE', 'COMPLETE', 'COMPLETE', 'COMPLETE'] previews=[]
+CHECK ferryjam fr-FR desc=655 kw=98 screens=['COMPLETE', 'COMPLETE', 'COMPLETE', 'COMPLETE', 'COMPLETE'] previews=[]
+CHECK ferryjam en-US desc=569 kw=78 screens=['COMPLETE', 'COMPLETE', 'COMPLETE', 'COMPLETE', 'COMPLETE'] previews=[]
+CHECK ferryjam ko desc=226 kw=34 screens=['COMPLETE', 'COMPLETE', 'COMPLETE', 'COMPLETE', 'COMPLETE'] previews=[]
+CHECK ferryjam pt-BR desc=523 kw=97 screens=['COMPLETE', 'COMPLETE', 'COMPLETE', 'COMPLETE', 'COMPLETE'] previews=[]
+CHECK ferryjam de-DE desc=522 kw=80 screens=['COMPLETE', 'COMPLETE', 'COMPLETE', 'COMPLETE', 'COMPLETE'] previews=[]
+CHECK ferryjam it desc=505 kw=88 screens=['COMPLETE', 'COMPLETE', 'COMPLETE', 'COMPLETE', 'COMPLETE'] previews=[]
+done; failed: []
