@@ -6,4 +6,7 @@
 # 01/12 Escarpot 1.0 release build (real AdMob), Zack OK to submit (via Jarvis)
 # (built) Escarpot ADS_TEST=0
 # 03/12 Girouette first build: validates the target + registers the bundle id (test ads; the ASC app record needs Zack's Apple web login)
+# (failed: no ASC record yet) Girouette
+# 04/12 Girouette: ASC app 6842819185 created; TestFlight build (test ads) + 1.0 release build (real AdMob) of v1204-0750
 Girouette
+Girouette ADS_TEST=0
