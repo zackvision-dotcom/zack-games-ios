@@ -70,6 +70,7 @@ body{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times N
 #shopT{position:absolute;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:2;font-size:17px!important;padding:8px 18px!important}
 #titleRec{position:absolute;top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));z-index:2;background:#efe0bdd9;border:2px solid #8a6630;border-radius:10px;padding:5px 12px;color:#3a2614;font-style:italic;font-size:14px;display:none}
 #title.art #titleRec,#title.art #shopT{display:block!important}
+#titleRec{box-sizing:border-box;max-width:calc(100vw - 222px - env(safe-area-inset-left) - env(safe-area-inset-right));line-height:1.25}
 .card.gold{background:linear-gradient(#fbecc0,#e8c46c);border-color:#a87d2c;box-shadow:0 4px 0 #6b4a1c,0 0 14px #f1d98f}
 .card small{display:block;font-weight:600;font-size:12px;opacity:.8;margin-top:4px}
 .card.off{opacity:.45}.card .lv{display:block;color:#7e2c1f;font-size:12px}
@@ -127,7 +128,7 @@ const SVL = (() => { try { return (JSON.parse(localStorage.getItem('girouette.v1
 const LG = QL && I18N[QL] ? QL : SVL && I18N[SVL] ? SVL : I18N[NAVL] ? NAVL : 'en'; document.documentElement.lang = LG;
 function tr(k, ...a) { let v = (I18N[LG] && I18N[LG][k] != null ? I18N[LG] : I18N.en)[k]; if (v == null) v = k; return a.length ? v.replace(/\{(\d)\}/g, (m, i) => a[+i]) : v; }
 function dirL(v) { const d = tr('dirs'); return d.length === 4 ? d[v] : (d.match(/[A-Z][a-z]?/g) || ['N', 'E', 'S', 'W'])[v]; }
-const BUILD = 'v1204-0330';
+const BUILD = 'v1204-0420';
 const cv = document.getElementById('cv'), g = cv.getContext('2d');
 let W = 0, H = 0, DPR = 1, S = 40;
 let GEN = 0;
