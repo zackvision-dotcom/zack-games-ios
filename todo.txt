@@ -1,2 +1,2 @@
-setbuild 1062
-shelfsort
+testflight
+shelfsort:1062
