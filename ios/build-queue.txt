@@ -31,3 +31,4 @@
 # (built, superseded) ShelfSort ADS_TEST=0
 # 04/12 Shelf Sort 1.0 release v0.5: music + iOS audio unlock (Zack 15:17), shell AVAudioSession .ambient
 ShelfSort ADS_TEST=0
+# 04/12 relaunch v0.5 (run 64: no macOS runner acquired)
