@@ -26,4 +26,6 @@
 # 04/12 Shelf Sort ASC app 6842920333: TestFlight build (test ads) of v0.2
 # (built 1061) ShelfSort
 # 04/12 Shelf Sort 1.0 release (real ads) = v0.3 (bigger shelves, levels 116/229 fixed), style OK Zack 14:49
+# (built 1062) ShelfSort ADS_TEST=0
+# 04/12 Shelf Sort 1.0 release v0.4: products rest on the plank (Zack 15:07)
 ShelfSort ADS_TEST=0
