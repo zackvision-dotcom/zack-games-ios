@@ -18,4 +18,6 @@
 # 04/12 Girouette 1.0 release = game v1204-0900 (more ads, Zack + Expert) + ATT-at-launch shell
 # (built) Girouette ADS_TEST=0 (v0900)
 # 04/12 Girouette v1204-0915: + menu banner (shared banner bridge)
-Girouette ADS_TEST=0
+# (built 1058) Girouette ADS_TEST=0 (v0915)
+# 04/12 Girouette 1.1 = game v1204-1030 (menu banner, tester OK 599c4ca)
+Girouette ADS_TEST=0 VERSION=1.1

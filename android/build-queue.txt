@@ -22,4 +22,6 @@
 # 04/12 Girouette release = game v1204-0900 (more ads)
 # (built) girouette ADS_TEST=0 (v0900)
 # 04/12 Girouette v1204-0915: + menu banner (shared banner bridge)
-girouette ADS_TEST=0
+# (built 1026) girouette ADS_TEST=0 (v0915)
+# 04/12 Girouette 1.1 = game v1204-1030 (menu banner, tester OK 599c4ca)
+girouette ADS_TEST=0 VERSION=1.1
