@@ -326,6 +326,10 @@ if __name__ == '__main__':
             app = find_app(g); ver = edit_version(app['id'])
             if not app['attributes'].get('contentRightsDeclaration'):
                 call('PATCH', f"/apps/{app['id']}", {'data': {'type': 'apps', 'id': app['id'], 'attributes': {'contentRightsDeclaration': 'DOES_NOT_USE_THIRD_PARTY_CONTENT'}}}); print('SUBMIT', g, 'content rights: no third-party content')
+            for loc in call('GET', f"/appStoreVersions/{ver['id']}/appStoreVersionLocalizations?limit=50")['data']:   # Webmaster 04/12: AdMob app verification needs the developer site (app-ads.txt)
+                if (loc['attributes'].get('marketingUrl') or '') != 'https://zackvision.fr':
+                    call('PATCH', f"/appStoreVersionLocalizations/{loc['id']}", {'data': {'type': 'appStoreVersionLocalizations', 'id': loc['id'], 'attributes': {'marketingUrl': 'https://zackvision.fr'}}})
+            print('SUBMIT', g, 'marketingUrl https://zackvision.fr on every locale')
             if ver['attributes'].get('releaseType') != 'AFTER_APPROVAL':   # Zack 04/12 06:38 « postez directement sur Apple sans mon accord » : on sale as soon as Apple approves
                 call('PATCH', f"/appStoreVersions/{ver['id']}", {'data': {'type': 'appStoreVersions', 'id': ver['id'], 'attributes': {'releaseType': 'AFTER_APPROVAL'}}}); print('SUBMIT', g, 'release type AFTER_APPROVAL')
             subs = call('GET', f"/reviewSubmissions?filter[app]={app['id']}&filter[platform]=IOS&limit=10")['data']
