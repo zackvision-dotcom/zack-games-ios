@@ -1,1 +1,1 @@
-COPYRIGHT shelfsort ok
+TESTFLIGHT shelfsort build 1061 | group created, tester invited | beta review submitted
