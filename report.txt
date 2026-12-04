@@ -1,13 +1,1 @@
-== previews girouette
-  uploaded 1.mp4 10496 KB -> d3000019-7dd2-8271-810b-b855bd252e75
-  video d3000019-7dd2-8271-810b-b855bd252e75 PREPARE_FOR_SUBMISSION null spec a7adff12-330a-5fa5-97d4-c5c7953edb0c
-  placement it ACTIVE
-  placement fr-FR ACTIVE
-  placement pl ACTIVE
-  placement ja ACTIVE
-  placement es-ES ACTIVE
-  placement tr ACTIVE
-  placement ko ACTIVE
-  placement de-DE ACTIVE
-  placement en-US ACTIVE
-  placement pt-BR ACTIVE
+REVIEW girouette ok
