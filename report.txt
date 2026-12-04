@@ -1,5 +1,1 @@
-SUBMIT shelfsort content rights: no third-party content
-SUBMIT shelfsort release type MANUAL
-SUBMIT shelfsort version item added
-SUBMIT shelfsort submission WAITING_FOR_REVIEW
-SUBMIT shelfsort version 1.0 WAITING_FOR_REVIEW
+RELEASE shelfsort 1.0 WAITING_FOR_REVIEW -> auto-release after approval
