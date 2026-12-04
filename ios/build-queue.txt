@@ -37,3 +37,5 @@
 # 04/12 Shelf Sort 1.0 release v0.7 (soft slope 60-120, ShelfSort 9fefd5f)
 ShelfSort ADS_TEST=0
 # 04/12 relaunch v0.7 (run 67: no macOS runner acquired)
+# 04/12 Ferry Jam 1.0 release (real ads) = web v0.2 1bd405b, tester 17/20, Expert OK; AdMob iOS ~9856413836
+FerryJam ADS_TEST=0
