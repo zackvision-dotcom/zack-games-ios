@@ -14,4 +14,6 @@
 # 04/12 shell fix: ATT prompt at launch (Escarpot rejection 2.1, 03/12) -> Girouette 1.0 release rebuilt with it
 # (built, ATT fix) Girouette ADS_TEST=0
 # 04/12 Escarpot 1.0 rebuilt with the ATT-at-launch shell (App Review 2.1, 03/12), real ads, for TestFlight + resubmission
-Escarpot ADS_TEST=0
+# (built 1056, TestFlight) Escarpot ADS_TEST=0
+# 04/12 Girouette 1.0 release = game v1204-0900 (more ads, Zack + Expert) + ATT-at-launch shell
+Girouette ADS_TEST=0

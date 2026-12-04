@@ -18,4 +18,6 @@
 # 04/12: Girouette (all orientations, ads only, no IAP); test AdMob ids until the Android AdMob app exists
 # (built 28d4193) girouette
 # 04/12: Girouette 1.0 release (real AdMob ca-app-pub-3447270747554208~9541784727, Play app 4975413673634013145), game v1204-0750
+# (built 1024) girouette ADS_TEST=0
+# 04/12 Girouette release = game v1204-0900 (more ads)
 girouette ADS_TEST=0
