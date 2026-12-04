@@ -127,7 +127,7 @@ const SVL = (() => { try { return (JSON.parse(localStorage.getItem('girouette.v1
 const LG = QL && I18N[QL] ? QL : SVL && I18N[SVL] ? SVL : I18N[NAVL] ? NAVL : 'en'; document.documentElement.lang = LG;
 function tr(k, ...a) { let v = (I18N[LG] && I18N[LG][k] != null ? I18N[LG] : I18N.en)[k]; if (v == null) v = k; return a.length ? v.replace(/\{(\d)\}/g, (m, i) => a[+i]) : v; }
 function dirL(v) { const d = tr('dirs'); return d.length === 4 ? d[v] : (d.match(/[A-Z][a-z]?/g) || ['N', 'E', 'S', 'W'])[v]; }
-const BUILD = 'v1204-0235';
+const BUILD = 'v1204-0310';
 const cv = document.getElementById('cv'), g = cv.getContext('2d');
 let W = 0, H = 0, DPR = 1, S = 40;
 let GEN = 0;
@@ -247,7 +247,8 @@ function tryRotate(dir, forced) {
   if (rot || state !== 'play') return;
   const na = view + dir, rs = boxes.map(b => projBox(b, na)); let u = toU(P.x, P.z, na), q = hits(u, P.y + .02, na, rs);
   if (q) { const dn = toD(P.x, P.z, na); let fu = null;
-    for (let k = 1; k <= 30 && fu === null; k++) for (const sg of [1, -1]) { const u2 = u + sg * k * .1; if (!hits(u2, P.y + .02, na, rs)) { fu = u2; break; } }
+    const gnd = u2 => !P.on || rs.some(r => u2 + PW / 2 > r.u0 + .1 && u2 - PW / 2 < r.u1 - .1 && Math.abs(r.y1 - P.y) < .12);
+    for (const need of [true, false]) for (let k = 1; k <= 30 && fu === null; k++) for (const sg of [1, -1]) { const u2 = u + sg * k * .1; if (!hits(u2, P.y + .02, na, rs) && (!need || gnd(u2))) { fu = u2; break; } }
     if (fu === null) { shake = .25; if (!forced) toast(tr('blocked'), 1200); return; }
     [P.x, P.z] = fromUD(fu, dn, na); P.on = null; }
   if (HINT) { HINT = 0; $('toast').style.opacity = 0; } if (!forced) tutDone('rot'); rot = { from: view * 90, to: na * 90, t: 0, dur: forced ? .6 : .5, na }; P.inv = Math.max(P.inv, .5); PROJ.length = 0; sfx('rot'); jingle('rotate'); haptic('medium'); for (let i = 0; i < 14; i++) spawn(P.x, P.z, P.y + 1, 'gold');
