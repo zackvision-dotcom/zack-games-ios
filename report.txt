@@ -1,13 +1,5 @@
-SETBUILD girouette version 1.0 PREPARE_FOR_SUBMISSION -> build 1057 VALID
-  notes 2698 chars, UMP/ATT sentence: True | attachments ['gameplay-girouette.mp4']
-  appInfo PREPARE_FOR_SUBMISSION lootBox False advertising True
-  privacy pt-BR https://zackvision.fr/jeux/confidentialite/
-  privacy it https://zackvision.fr/jeux/confidentialite/
-  privacy ko https://zackvision.fr/jeux/confidentialite/
-  privacy pl https://zackvision.fr/jeux/confidentialite/
-  privacy ja https://zackvision.fr/jeux/confidentialite/
-  privacy de-DE https://zackvision.fr/jeux/confidentialite/
-  privacy en-US https://zackvision.fr/jeux/confidentialite/
-  privacy es-ES https://zackvision.fr/jeux/confidentialite/
-  privacy tr https://zackvision.fr/jeux/confidentialite/
-  privacy fr-FR https://zackvision.fr/jeux/confidentialite/
+SUBMIT girouette content rights: no third-party content
+SUBMIT girouette release type MANUAL
+SUBMIT girouette version item added
+SUBMIT girouette submission WAITING_FOR_REVIEW
+SUBMIT girouette version 1.0 WAITING_FOR_REVIEW
