@@ -1,1 +1,1 @@
-REVIEW girouette ok
+TESTFLIGHT escarpot build 1056 | tester linked | beta review submitted
