@@ -1,0 +1,9 @@
+{
+ "gap": 75,
+ "first": 2,
+ "between": true,
+ "minPlay": 180,
+ "bonus": 30,
+ "bonusEvery": 600,
+ "bonusDay": 5
+}
