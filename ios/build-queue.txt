@@ -35,11 +35,13 @@
 # 04/12 Shelf Sort 1.0 release v0.6 (tester fixes + Expert difficulty, 307d401)
 # (built, v0.6) ShelfSort ADS_TEST=0
 # 04/12 Shelf Sort 1.0 release v0.7 (soft slope 60-120, ShelfSort 9fefd5f)
-ShelfSort ADS_TEST=0
+# (built 1071, extra rebuild) ShelfSort ADS_TEST=0
 # 04/12 relaunch v0.7 (run 67: no macOS runner acquired)
 # 04/12 Ferry Jam 1.0 release (real ads) = web v0.2 1bd405b, tester 17/20, Expert OK; AdMob iOS ~9856413836
-FerryJam ADS_TEST=0
+# (built 1071, extra rebuild) FerryJam ADS_TEST=0
 # 04/12 Knot Loose 1.0 release (real ads) = web da2d2a0 (v0.3 + nbsp), Expert 11/20 + Zack OK; AdMob iOS ~1152761451
-KnotLoose ADS_TEST=0
+# (built 1071, extra rebuild) KnotLoose ADS_TEST=0
 # 04/12 Tidy Blocks first build: registers the bundle id com.zvisionclub.tidyblocks (ASC record needs Zack Apple web login), web cb4c2af, real AdMob ~7634022282
-TidyBlocks ADS_TEST=0
+# (build 71: bundle registered, upload failed: no ASC record yet) TidyBlocks ADS_TEST=0
+# 05/12 Bubble Garden first build: registers com.zvisionclub.bubblegarden (ASC record at 8h with Zack login), web b57d3a7, real AdMob ~3550647907
+BubbleGarden ADS_TEST=0
