@@ -41,3 +41,5 @@ ShelfSort ADS_TEST=0
 FerryJam ADS_TEST=0
 # 04/12 Knot Loose 1.0 release (real ads) = web da2d2a0 (v0.3 + nbsp), Expert 11/20 + Zack OK; AdMob iOS ~1152761451
 KnotLoose ADS_TEST=0
+# 04/12 Tidy Blocks first build: registers the bundle id com.zvisionclub.tidyblocks (ASC record needs Zack Apple web login), web cb4c2af, real AdMob ~7634022282
+TidyBlocks ADS_TEST=0
