@@ -39,3 +39,5 @@ ShelfSort ADS_TEST=0
 # 04/12 relaunch v0.7 (run 67: no macOS runner acquired)
 # 04/12 Ferry Jam 1.0 release (real ads) = web v0.2 1bd405b, tester 17/20, Expert OK; AdMob iOS ~9856413836
 FerryJam ADS_TEST=0
+# 04/12 Knot Loose 1.0 release (real ads) = web da2d2a0 (v0.3 + nbsp), Expert 11/20 + Zack OK; AdMob iOS ~1152761451
+KnotLoose ADS_TEST=0
