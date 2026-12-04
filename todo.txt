@@ -1,2 +1,2 @@
-setbuild 1070
-knotloose
+testflight
+knotloose:1070
