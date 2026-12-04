@@ -1,1 +1,1 @@
-COPYRIGHT ferryjam ok
+BUILD ferryjam v1069 VALID internal=READY_FOR_BETA_TESTING uploaded=2026-12-04T10:37
