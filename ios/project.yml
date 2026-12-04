@@ -1313,3 +1313,48 @@ targets:
         PRODUCT_NAME: Girouette
         OTHER_SWIFT_FLAGS: $(inherited) -DADS   # compiles the AdMob bridge in Shared/GameApp.swift
         TARGETED_DEVICE_FAMILY: "1"   # iPhone first; iPad layout comes later
+
+  ShelfSort:
+    type: application
+    platform: iOS
+    sources:
+      - path: Shared
+      - path: Ads          # NativeAds.swift + InfoPlist.strings (ATT prompt, FR/EN)
+      - path: ShelfSort/Assets.xcassets
+      - path: ShelfSort/Web
+        type: folder
+    dependencies:
+      - package: GoogleMobileAds
+      - package: GoogleUserMessagingPlatform
+    info:
+      path: ShelfSort/Info.plist
+      properties:
+        CFBundleDisplayName: Shelf Sort
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSRequiresIPhoneOS: true
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen: {}
+        UIRequiresFullScreen: true
+        UIStatusBarHidden: true
+        UIViewControllerBasedStatusBarAppearance: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        LSApplicationCategoryType: public.app-category.puzzle-games
+        GADApplicationIdentifier: ca-app-pub-3447270747554208~6076437571
+        GADUseTestAds: $(ADS_TEST)
+        GADInterstitialUnit: ca-app-pub-3447270747554208/5135550135
+        GADRewardedUnit: ca-app-pub-3447270747554208/3474324964
+        GADBannerUnit: ca-app-pub-3447270747554208/2217083613
+        NSUserTrackingUsageDescription: Your permission lets us show more relevant ads. The game stays fully playable without it.
+        SKAdNetworkItems: *skadnetworks
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.zvisionclub.shelfsort
+        PRODUCT_NAME: ShelfSort
+        OTHER_SWIFT_FLAGS: $(inherited) -DADS   # compiles the AdMob bridge in Shared/GameApp.swift
+        TARGETED_DEVICE_FAMILY: "1"   # iPhone first; iPad layout comes later

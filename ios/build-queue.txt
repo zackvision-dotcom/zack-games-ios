@@ -20,4 +20,6 @@
 # 04/12 Girouette v1204-0915: + menu banner (shared banner bridge)
 # (built 1058) Girouette ADS_TEST=0 (v0915)
 # 04/12 Girouette 1.1 = game v1204-1030 (menu banner, tester OK 599c4ca)
-Girouette ADS_TEST=0 VERSION=1.1
+# (built) Girouette ADS_TEST=0 VERSION=1.1 (v1204-1030)
+# 04/12 Shelf Sort v0.1: first build (registers the bundle id, validates the target; test ads)
+ShelfSort

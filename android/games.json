@@ -178,5 +178,12 @@
   "landscape": true,
   "orientation": "fullSensor",
   "consumables": []
+ },
+ {
+  "flavor": "shelfsort",
+  "web": "ShelfSort",
+  "label": "Shelf Sort",
+  "landscape": false,
+  "consumables": []
  }
 ]
