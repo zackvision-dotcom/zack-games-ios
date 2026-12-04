@@ -66,7 +66,7 @@ def main():
         print('commit', ok(s.post(f'{API}/{pkg}/edits/{e}:commit')).get('id'))
     elif cmd == 'promote':
         f, vc = sys.argv[2], sys.argv[3]; pkg = 'com.zvisionclub.' + f; e = edit(s, pkg)
-        ok(s.put(f'{API}/{pkg}/edits/{e}/tracks/production', json={'track': 'production', 'releases': [{'versionCodes': [str(vc)], 'status': 'completed'}]}))
+        ok(s.put(f'{API}/{pkg}/edits/{e}/tracks/production', json={'track': 'production', 'releases': [{'versionCodes': [str(vc)], 'status': (sys.argv[4] if len(sys.argv) > 4 else 'completed')}]}))
         print('production', vc, 'commit', ok(s.post(f'{API}/{pkg}/edits/{e}:commit')).get('id'))
     else:
         print(__doc__)
