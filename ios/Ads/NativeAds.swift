@@ -8,7 +8,7 @@ import WebKit
 /// Only the targets that show ads compile this file (ios/Ads, linked with the GoogleMobileAds + UMP packages, flag -DADS).
 ///
 /// The page calls `window.webkit.messageHandlers.ads.postMessage({op})`, which returns a Promise (never rejected):
-///   {op:'init'}         -> true when ads can be requested. First call: UMP consent (update + form if required),
+///   {op:'init'}         -> true when ads can be requested (the startup also runs by itself ~1 s after launch). First call: UMP consent (update + form if required),
 ///                          then the ATT prompt (only if UMP allows ads), then the SDK start, then one ad of each kind is preloaded.
 ///   {op:'interstitial'} -> true if an interstitial was shown (resolves when it is closed), false if none was ready
 ///   {op:'rewarded'}     -> true ONLY if the player earned the reward (watched to the end), false otherwise
@@ -48,6 +48,18 @@ final class NativeAds: NSObject, WKScriptMessageHandlerWithReply, FullScreenCont
         interstitialUnit = testMode ? Self.testInterstitial : (info["GADInterstitialUnit"] as? String ?? "")
         rewardedUnit = testMode ? Self.testRewarded : (info["GADRewardedUnit"] as? String ?? "")
         super.init()
+        // App Review 03/12 (Escarpot, 2.1): the ATT prompt must show at launch, not at the first ad (some games only ask
+        // for ads after minutes of play). So the whole startup (UMP form if required, then ATT) runs as soon as the app is active.
+        NotificationCenter.default.addObserver(self, selector: #selector(appActive), name: UIApplication.didBecomeActiveNotification, object: nil)
+        DispatchQueue.main.async { if UIApplication.shared.applicationState == .active { self.appActive() } }   // created after activation
+    }
+
+    @objc private func appActive() {
+        guard startTask == nil else { return }
+        Task { @MainActor in
+            try? await Task.sleep(nanoseconds: 900_000_000)   // let the window and the web view appear first
+            _ = await self.start()
+        }
     }
 
     // MARK: - bridge
@@ -87,6 +99,8 @@ final class NativeAds: NSObject, WKScriptMessageHandlerWithReply, FullScreenCont
             print("[ads] consent:", error.localizedDescription)   // offline, form error…: keep the previous consent
         }
         guard consent.canRequestAds else { return false }
+        // iOS answers .denied without showing anything when the app is not active (e.g. just after the UMP form): wait for it.
+        for _ in 0..<40 where UIApplication.shared.applicationState != .active { try? await Task.sleep(nanoseconds: 250_000_000) }
         if #available(iOS 14, *), ATTrackingManager.trackingAuthorizationStatus == .notDetermined {
             _ = await ATTrackingManager.requestTrackingAuthorization()
         }
