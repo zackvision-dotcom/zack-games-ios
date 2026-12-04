@@ -32,5 +32,7 @@
 # 04/12 Shelf Sort 1.0 release v0.4
 # (built, superseded) shelfsort ADS_TEST=0
 # 04/12 Shelf Sort 1.0 release v0.5 (music)
-shelfsort ADS_TEST=0
+# (failed emulator) shelfsort ADS_TEST=0
 # 04/12 relaunch v0.5 (run 31: emulator adb exit 255, empty screencap)
+# 04/12 Shelf Sort 1.0 release v0.6
+shelfsort ADS_TEST=0

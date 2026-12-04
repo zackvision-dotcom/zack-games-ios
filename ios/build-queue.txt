@@ -30,5 +30,7 @@
 # 04/12 Shelf Sort 1.0 release v0.4: products rest on the plank (Zack 15:07)
 # (built, superseded) ShelfSort ADS_TEST=0
 # 04/12 Shelf Sort 1.0 release v0.5: music + iOS audio unlock (Zack 15:17), shell AVAudioSession .ambient
-ShelfSort ADS_TEST=0
+# (built 1063, v0.5) ShelfSort ADS_TEST=0
 # 04/12 relaunch v0.5 (run 64: no macOS runner acquired)
+# 04/12 Shelf Sort 1.0 release v0.6 (tester fixes + Expert difficulty, 307d401)
+ShelfSort ADS_TEST=0
