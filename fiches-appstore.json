@@ -418,5 +418,77 @@
    "promotionalText": "Prom zaraz odpływa! Dotykaj aut we właściwej kolejności, opróżnij parking i zabierz wszystkich na pokład.",
    "description": "Parking w porcie jest zakorkowany, a prom czeka!\n\n• Każde auto ma strzałkę: dotknij, a pojedzie w tym kierunku… jeśli droga jest wolna\n• Znajdź właściwą kolejność, by opróżnić parking\n• Zablokowane auto uderza, a winowajca się trzęsie: od razu widać, co przeszkadza\n• Rosnące plansze (od 5×5 do 8×8) i stałe słupki\n• Utknąłeś? Dźwig zabierze dowolne auto\n• Setki sprawdzonych poziomów\n\nPoziom trwa 1–2 minuty. Offline, bez konta. 10 języków."
   }
+ },
+ "knotloose": {
+  "fr-FR": {
+   "name": "Knot Loose : démêle les fils",
+   "subtitle": "Glisse les boutons, démêle !",
+   "keywords": "démêler,noeud,fil,laine,croisement,puzzle,logique,détente,casse-tête,couture,cerveau,zen",
+   "promotionalText": "Des fils de laine tout emmêlés ! Glisse les boutons pour qu'aucun fil ne se croise.",
+   "description": "Les fils de laine se sont emmêlés sur la toile de lin !\n\n• Glisse les boutons pour déplacer les fils\n• Chaque croisement est marqué d'un point de croix rouge : fais-les tous disparaître\n• Des centaines de niveaux, du plus simple au vrai casse-tête\n• Coincé ? Un indice place un bouton pour toi, ou annule ton dernier coup\n• Un univers douillet de couture : lin, feutrine, boutons et pelotes\n\nUn niveau dure 1 à 2 minutes : parfait pour une pause. Jouable hors ligne, sans compte. 10 langues."
+  },
+  "en-US": {
+   "name": "Knot Loose: Yarn Untangle",
+   "subtitle": "Slide buttons, free the yarn",
+   "keywords": "untangle,knot,yarn,rope,wool,crossing,puzzle,logic,relaxing,brain,sewing,zen",
+   "promotionalText": "The yarn is all tangled up! Slide the buttons until no thread crosses another.",
+   "description": "The wool threads got tangled on the linen!\n\n• Slide the buttons to move the threads\n• Every crossing is marked with a red cross-stitch: make them all disappear\n• Hundreds of levels, from easy to real brain teasers\n• Stuck? A hint places a button for you, or undo your last move\n• A cosy sewing world: linen, felt, buttons and balls of yarn\n\nA level takes 1 to 2 minutes: perfect for a break. Plays offline, no account. 10 languages."
+  },
+  "es-ES": {
+   "name": "Knot Loose: desenreda hilos",
+   "subtitle": "Desliza botones y desenreda",
+   "keywords": "desenredar,nudo,hilo,lana,cuerda,cruce,puzle,lógica,relajante,mente,costura,zen",
+   "promotionalText": "¡La lana está toda enredada! Desliza los botones hasta que ningún hilo se cruce.",
+   "description": "¡Los hilos de lana se han enredado sobre el lino!\n\n• Desliza los botones para mover los hilos\n• Cada cruce lleva una puntada roja: haz que desaparezcan todas\n• Cientos de niveles, de fáciles a auténticos rompecabezas\n• ¿Atascado? Una pista coloca un botón por ti, o deshaz tu última jugada\n• Un mundo acogedor de costura: lino, fieltro, botones y ovillos\n\nCada nivel dura de 1 a 2 minutos. Sin conexión y sin cuenta. 10 idiomas."
+  },
+  "pt-BR": {
+   "name": "Knot Loose: desembaraçar",
+   "subtitle": "Deslize os botões e solte a lã",
+   "keywords": "desembaraçar,nó,fio,lã,corda,cruzamento,quebra-cabeça,lógica,relaxar,mente,costura",
+   "promotionalText": "A lã está toda embaraçada! Deslize os botões até nenhum fio se cruzar.",
+   "description": "Os fios de lã se embaraçaram no linho!\n\n• Deslize os botões para mover os fios\n• Cada cruzamento tem um ponto-cruz vermelho: faça todos sumirem\n• Centenas de níveis, dos fáceis aos verdadeiros desafios\n• Travou? Uma dica posiciona um botão para você, ou desfaça a última jogada\n• Um mundo aconchegante de costura: linho, feltro, botões e novelos\n\nCada nível dura de 1 a 2 minutos. Funciona offline, sem conta. 10 idiomas."
+  },
+  "de-DE": {
+   "name": "Knot Loose: Wolle entwirren",
+   "subtitle": "Knöpfe schieben, Fäden lösen",
+   "keywords": "entwirren,knoten,faden,wolle,seil,kreuzung,puzzle,logik,entspannung,denken,nähen",
+   "promotionalText": "Die Wolle ist völlig verheddert! Schiebe die Knöpfe, bis sich kein Faden mehr kreuzt.",
+   "description": "Die Wollfäden haben sich auf dem Leinen verheddert!\n\n• Schiebe die Knöpfe, um die Fäden zu bewegen\n• Jede Kreuzung ist mit einem roten Kreuzstich markiert: lass sie alle verschwinden\n• Hunderte Level, von leicht bis echt knifflig\n• Feststeckt? Ein Tipp setzt einen Knopf für dich, oder mach den letzten Zug rückgängig\n• Eine gemütliche Nähwelt: Leinen, Filz, Knöpfe und Wollknäuel\n\nEin Level dauert 1 bis 2 Minuten. Offline spielbar, ohne Konto. 10 Sprachen."
+  },
+  "it": {
+   "name": "Knot Loose: sciogli i fili",
+   "subtitle": "Sposta i bottoni, sciogli!",
+   "keywords": "sciogliere,nodo,filo,lana,corda,incrocio,puzzle,logica,relax,mente,cucito,zen",
+   "promotionalText": "La lana è tutta aggrovigliata! Sposta i bottoni finché nessun filo si incrocia.",
+   "description": "I fili di lana si sono aggrovigliati sul lino!\n\n• Sposta i bottoni per muovere i fili\n• Ogni incrocio ha un punto croce rosso: falli sparire tutti\n• Centinaia di livelli, dai facili ai veri rompicapi\n• Bloccato? Un indizio piazza un bottone per te, oppure annulla l'ultima mossa\n• Un mondo accogliente di cucito: lino, feltro, bottoni e gomitoli\n\nUn livello dura da 1 a 2 minuti. Si gioca offline, senza account. 10 lingue."
+  },
+  "ja": {
+   "name": "Knot Loose：毛糸ほどきパズル",
+   "subtitle": "ボタンを動かして糸をほどこう",
+   "keywords": "ほどく,結び目,毛糸,糸,ロープ,交差,パズル,ロジック,癒し,脳トレ,裁縫",
+   "promotionalText": "毛糸がからまっちゃった！ボタンを動かして、糸が1本も交差しないようにしよう。",
+   "description": "リネンの上で毛糸がからまっちゃった！\n\n• ボタンをドラッグして糸を動かそう\n• 交差しているところには赤いクロスステッチ：全部消そう\n• かんたんから本格パズルまで、数百のレベル\n• 困ったら？ヒントがボタンを1つ置いてくれるよ。1手戻すこともできる\n• リネン、フェルト、ボタン、毛糸玉のあたたかい裁縫の世界\n\n1レベル1〜2分。オフラインで遊べて、アカウント不要。10言語対応。"
+  },
+  "ko": {
+   "name": "Knot Loose: 실타래 풀기",
+   "subtitle": "단추를 밀어 실을 풀어요",
+   "keywords": "풀기,매듭,실,털실,로프,교차,퍼즐,논리,힐링,두뇌,바느질",
+   "promotionalText": "털실이 엉망으로 엉켰어요! 실이 하나도 교차하지 않도록 단추를 옮기세요.",
+   "description": "리넨 위에서 털실이 엉켜 버렸어요!\n\n• 단추를 밀어서 실을 움직여요\n• 교차한 곳마다 빨간 십자수 표시: 모두 없애 보세요\n• 쉬운 단계부터 진짜 두뇌 퍼즐까지 수백 개의 레벨\n• 막혔나요? 힌트가 단추 하나를 대신 놓아 주고, 마지막 수를 되돌릴 수도 있어요\n• 리넨, 펠트, 단추, 털실 뭉치가 있는 아늑한 바느질 세상\n\n한 레벨에 1~2분. 오프라인, 계정 없이 플레이. 10개 언어."
+  },
+  "tr": {
+   "name": "Knot Loose: İp Çözme",
+   "subtitle": "Düğmeleri kaydır, ipi çöz",
+   "keywords": "çözme,düğüm,ip,yün,halat,kesişme,bulmaca,mantık,rahatlatıcı,beyin,dikiş",
+   "promotionalText": "Yünler birbirine dolandı! Hiçbir ip kesişmeyene kadar düğmeleri kaydır.",
+   "description": "Yün ipler keten bezin üstünde birbirine dolandı!\n\n• İpleri hareket ettirmek için düğmeleri kaydır\n• Her kesişme kırmızı bir çarpı işiyle işaretli: hepsini yok et\n• Kolaydan gerçek zekâ bulmacalarına yüzlerce seviye\n• Takıldın mı? İpucu senin yerine bir düğme yerleştirir, ya da son hamleni geri al\n• Keten, keçe, düğme ve yün yumaklarıyla sıcacık bir dikiş dünyası\n\nBir seviye 1-2 dakika sürer. Çevrimdışı, hesapsız oynanır. 10 dil."
+  },
+  "pl": {
+   "name": "Knot Loose: rozplątywanie",
+   "subtitle": "Przesuń guziki i rozplątuj",
+   "keywords": "rozplątać,supeł,nić,włóczka,sznurek,skrzyżowanie,łamigłówka,logika,relaks,szycie",
+   "promotionalText": "Włóczka całkiem się splątała! Przesuwaj guziki, aż żadna nitka się nie skrzyżuje.",
+   "description": "Wełniane nitki splątały się na lnianym płótnie!\n\n• Przesuwaj guziki, by poruszać nitkami\n• Każde skrzyżowanie ma czerwony krzyżyk: niech wszystkie znikną\n• Setki poziomów, od łatwych po prawdziwe łamigłówki\n• Utknąłeś? Podpowiedź postawi guzik za ciebie, możesz też cofnąć ruch\n• Przytulny świat szycia: len, filc, guziki i kłębki włóczki\n\nPoziom trwa 1–2 minuty. Gra offline, bez konta. 10 języków."
+  }
  }
 }
