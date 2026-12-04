@@ -131,7 +131,7 @@ const SVL = (() => { try { return (JSON.parse(localStorage.getItem('girouette.v1
 const LG = QL && I18N[QL] ? QL : SVL && I18N[SVL] ? SVL : I18N[NAVL] ? NAVL : 'en'; document.documentElement.lang = LG;
 function tr(k, ...a) { let v = (I18N[LG] && I18N[LG][k] != null ? I18N[LG] : I18N.en)[k]; if (v == null) v = k; return a.length ? v.replace(/\{(\d)\}/g, (m, i) => a[+i]) : v; }
 function dirL(v) { const d = tr('dirs'); return d.length === 4 ? d[v] : (d.match(/[A-Z][a-z]?/g) || ['N', 'E', 'S', 'W'])[v]; }
-const BUILD = 'v1204-1000';
+const BUILD = 'v1204-1030';
 const cv = document.getElementById('cv'), g = cv.getContext('2d');
 let W = 0, H = 0, DPR = 1, S = 40;
 let GEN = 0;
@@ -428,7 +428,7 @@ function endRun(won) { state = 'end'; run.won = won; chal(); const secs = Math.r
   $('endN').innerHTML = ''; $('end').hidden = false; banner(true); music('menu'); run.gain = gain; $('rwd').hidden = !(ADS.ok && gain > 0); $('rwd').textContent = tr('rwdBtn', gain); }
 function die() { endRun(false); }
 function offerCont() { if (!ADS.ok || run.cont) { endRun(false); return; } state = 'cont'; $('contT').textContent = tr('contT'); $('contY').textContent = tr('contBtn'); $('contN').textContent = tr('contNo'); $('cont').hidden = false; fitTitle($('contT')); }
-$('contY').onclick = () => { if (ADS.busy || state !== 'cont') return; rewarded().then(ok => { $('cont').hidden = true; if (ok) { run.cont = 1; respawn(); P.hp = P.max; P.inv = 1.5; FX.dieT = 0; state = 'play'; last = performance.now(); sfx('win'); } else endRun(false); }); };
+$('contY').onclick = () => { if (ADS.busy || state !== 'cont') return; rewarded().then(ok => { $('cont').hidden = true; if (ok) { run.cont = 1; rot = null; respawn(); P.hp = P.max; P.inv = 3; FX.dieT = 0; state = 'play'; last = performance.now(); sfx('win'); } else endRun(false); }); };
 $('contN').onclick = () => { if (ADS.busy || state !== 'cont') return; run.cont = 1; $('cont').hidden = true; endRun(false); };
 function bonusOk() { const d = new Date().toDateString(), b = SAVE.bon && SAVE.bon.d === d ? SAVE.bon : { d, n: 0, t: 0 }; return ADS.ok && b.n < ADC.bonusDay && Date.now() - (b.t || 0) >= ADC.bonusEvery * 1000; }
 function bonusBtn() { const e = $('bonB'); e.hidden = !bonusOk(); e.textContent = tr('bonBtn', ADC.bonus); }
@@ -621,12 +621,12 @@ ADS.last = 0;
 /* Banner (menus only: title, Atelier, end screen; never during play). The native shell answers its height; old shells answer false. */
 /* The menus stop ABOVE the banner (html.ban: overlay bottom = banner height, 44 px margin); a menu that would need scrolling to reach its
    buttons gets a compact layout (html.tight), and if it still does not fit there is no banner at all (AdMob: no accidental clicks). */
-let BAN = false; const DE = document.documentElement;
+let BAN = false, BANH = 0; const DE = document.documentElement;
 function banFits() { const ov = ['end', 'title'].map($).find(e => !e.hidden); return !ov || ov.scrollHeight <= ov.clientHeight + 1; }
 function banLayout(h) { DE.style.setProperty('--ban', h + 'px'); DE.classList.toggle('ban', h > 0); DE.classList.remove('tight'); if (h > 0 && !banFits()) { DE.classList.add('tight'); if (!banFits()) { DE.classList.remove('ban', 'tight'); DE.style.setProperty('--ban', '0px'); return false; } } return true; }
-function banner(show) { show = show && innerHeight >= 600 && banLayout(innerWidth >= 728 ? 90 : 62); if (!show) banLayout(0); if (!NH('ads') || BAN === show) return; BAN = show;
+function banner(show) { show = show && innerHeight >= 600 && banLayout(BANH > 0 ? BANH : (innerWidth >= 728 ? 90 : 62)); if (!show) banLayout(0); if (!NH('ads') || BAN === show) return; BAN = show;
   const tk = (banner.tk = (banner.tk || 0) + 1); natif('ads', { op: 'banner', show }).then(h => { if (!show || !BAN || tk !== banner.tk) return; BANH = h; banCheck(); }); }
-let BANH = 0; function banCheck() { if (BAN && !(typeof BANH === 'number' && BANH > 0 && banLayout(BANH))) { banLayout(0); BAN = false; natif('ads', { op: 'banner', show: false }); } }
+function banCheck() { if (BAN && !(typeof BANH === 'number' && BANH > 0 && banLayout(BANH))) { banLayout(0); BAN = false; natif('ads', { op: 'banner', show: false }); } }
 function menuBanner() { banner(state !== 'play' && (!$('shop').hidden || !$('title').hidden || !$('end').hidden)); }
 addEventListener('resize', () => { if (ADS.ok) menuBanner(); });   /* landscape phones (< 600 px tall): no banner, it would cover the buttons */
 function canInter(kind) { const t = SAVE.tut || {}; if (!ADS.ok || !(t.atk && t.dash && t.rot) || (SAVE.pt || 0) < ADC.minPlay || Date.now() - ADS.last < ADC.gap * 1000) return false;
