@@ -12,4 +12,6 @@
 # test-ads build failed at upload in the same run (same build number): rebuilt alone for TestFlight
 # (built, old shell) Girouette
 # 04/12 shell fix: ATT prompt at launch (Escarpot rejection 2.1, 03/12) -> Girouette 1.0 release rebuilt with it
-Girouette ADS_TEST=0
+# (built, ATT fix) Girouette ADS_TEST=0
+# 04/12 Escarpot 1.0 rebuilt with the ATT-at-launch shell (App Review 2.1, 03/12), real ads, for TestFlight + resubmission
+Escarpot ADS_TEST=0
