@@ -86,7 +86,7 @@ body{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times N
 #bossbar{position:fixed;left:50%;top:calc(104px + env(safe-area-inset-top));transform:translateX(-50%);width:min(420px,70vw);text-align:center;pointer-events:none;color:#f6ead0;font:italic 700 21px Georgia,serif;-webkit-text-stroke:2px #2a1a0a;paint-order:stroke fill;text-shadow:0 2px 3px #0008}
 #bossbar i{display:block;position:relative;height:10px;margin-top:4px;border:2px solid #4a321c;outline:1px solid #c9973a;border-radius:6px;background:#2a1a0acc;overflow:hidden}#bossbar i::before,#bossbar i::after{content:'';position:absolute;top:0;bottom:0;width:2px;background:#f1d98f;z-index:1}#bossbar i::before{left:70%}#bossbar i::after{left:35%}#bossfill{display:block;height:100%;width:100%;background:linear-gradient(#e8c46c,#b8432f);transition:width .2s}
 @media (orientation:portrait){#bgl{width:100vw;background-size:auto 100%}}
-#title,#end,#shop{padding-bottom:calc(20px + var(--ban,0px))!important}#rwd,.ov button.vid{font-size:16px!important;padding:9px 18px!important;background:linear-gradient(#f4e8cc,#e2cfa6)!important}#contY{font-size:19px!important}
+html.ban #title,html.ban #end,html.ban #shop{bottom:var(--ban,0px)!important;padding-bottom:44px!important}html.ban.tight #end h1{font-size:28px!important;padding-top:2px!important;padding-bottom:4px!important}html.ban.tight #end{gap:4px}html.ban.tight #end .tally{font-size:14px;line-height:1.25}html.ban.tight #end #stars{display:none}#rwd,.ov button.vid{font-size:16px!important;padding:9px 18px!important;background:linear-gradient(#f4e8cc,#e2cfa6)!important}#contY{font-size:19px!important}
 #playLbl{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;border-radius:46%;background:radial-gradient(ellipse at center,#efdcb2cc 40%,#efdcb200 75%);color:#3a2410;font:italic 700 20px Georgia,serif;white-space:nowrap;pointer-events:none;z-index:1;text-shadow:0 1px 0 #fff8}
 .ov{overflow-y:auto}
 .ov{justify-content:safe center}
@@ -131,7 +131,7 @@ const SVL = (() => { try { return (JSON.parse(localStorage.getItem('girouette.v1
 const LG = QL && I18N[QL] ? QL : SVL && I18N[SVL] ? SVL : I18N[NAVL] ? NAVL : 'en'; document.documentElement.lang = LG;
 function tr(k, ...a) { let v = (I18N[LG] && I18N[LG][k] != null ? I18N[LG] : I18N.en)[k]; if (v == null) v = k; return a.length ? v.replace(/\{(\d)\}/g, (m, i) => a[+i]) : v; }
 function dirL(v) { const d = tr('dirs'); return d.length === 4 ? d[v] : (d.match(/[A-Z][a-z]?/g) || ['N', 'E', 'S', 'W'])[v]; }
-const BUILD = 'v1204-0915';
+const BUILD = 'v1204-1000';
 const cv = document.getElementById('cv'), g = cv.getContext('2d');
 let W = 0, H = 0, DPR = 1, S = 40;
 let GEN = 0;
@@ -424,7 +424,7 @@ function endRun(won) { state = 'end'; run.won = won; chal(); const secs = Math.r
   const rows = [[tr('rKills'), run.kills], [tr('rShards'), run.shards], [tr('rCombo'), combo.best ? 'x' + combo.best : '—'], [tr('rTime'), tr('sec', secs)]].concat(won ? [[tr('rTimeBonus'), tb]] : []).concat([[tr('rChal'), run.chal.filter(c => c.done).length + ' / ' + run.chal.length], [tr('rScore'), run.score]]);
   const el = $('endL'); el.innerHTML = ''; rows.forEach((r, i) => { const a = document.createElement('span'), b = document.createElement('b'); a.textContent = r[0]; b.textContent = ''; if (i === rows.length - 1) { a.className = b.className = 'tot'; } el.appendChild(a); el.appendChild(b);
     setTimeout(() => { if (typeof r[1] === 'number') { const t0 = performance.now(), v = r[1]; (function up() { const k = Math.min(1, (performance.now() - t0) / 450); b.textContent = Math.round(v * k); if (k < 1) requestAnimationFrame(up); })(); } else b.textContent = r[1]; sfx(i === rows.length - 1 ? 'kill' : 'tick'); }, 180 + i * 170); });
-  const nx = nextUpg(); setTimeout(() => { $('endN').innerHTML = (rec ? '<span class="rec">' + tr('newRec') + '</span><br>' : (prev > 0 ? tr('moreRec', prev - run.score + 1, prev) + '<br>' : '')) + tr('gain', gain, SAVE.bank) + (nx ? '<br>' + (nx.c <= SAVE.bank ? tr('canBuy', nx.n) : tr('needMore', nx.c - SAVE.bank, nx.n)) : ''); if (rec) jingle('record'); }, 180 + rows.length * 170);
+  const nx = nextUpg(); setTimeout(() => { $('endN').innerHTML = (rec ? '<span class="rec">' + tr('newRec') + '</span><br>' : (prev > 0 ? tr('moreRec', prev - run.score + 1, prev) + '<br>' : '')) + tr('gain', gain, SAVE.bank) + (nx ? '<br>' + (nx.c <= SAVE.bank ? tr('canBuy', nx.n) : tr('needMore', nx.c - SAVE.bank, nx.n)) : ''); if (rec) jingle('record'); banCheck(); }, 180 + rows.length * 170);
   $('endN').innerHTML = ''; $('end').hidden = false; banner(true); music('menu'); run.gain = gain; $('rwd').hidden = !(ADS.ok && gain > 0); $('rwd').textContent = tr('rwdBtn', gain); }
 function die() { endRun(false); }
 function offerCont() { if (!ADS.ok || run.cont) { endRun(false); return; } state = 'cont'; $('contT').textContent = tr('contT'); $('contY').textContent = tr('contBtn'); $('contN').textContent = tr('contNo'); $('cont').hidden = false; fitTitle($('contT')); }
@@ -432,7 +432,7 @@ $('contY').onclick = () => { if (ADS.busy || state !== 'cont') return; rewarded(
 $('contN').onclick = () => { if (ADS.busy || state !== 'cont') return; run.cont = 1; $('cont').hidden = true; endRun(false); };
 function bonusOk() { const d = new Date().toDateString(), b = SAVE.bon && SAVE.bon.d === d ? SAVE.bon : { d, n: 0, t: 0 }; return ADS.ok && b.n < ADC.bonusDay && Date.now() - (b.t || 0) >= ADC.bonusEvery * 1000; }
 function bonusBtn() { const e = $('bonB'); e.hidden = !bonusOk(); e.textContent = tr('bonBtn', ADC.bonus); }
-$('bonB').onclick = () => { if (ADS.busy || !bonusOk()) return; rewarded().then(ok => { if (!ok) return; const d = new Date().toDateString(), b = SAVE.bon && SAVE.bon.d === d ? SAVE.bon : { d, n: 0, t: 0 }; SAVE.bon = { d, n: b.n + 1, t: Date.now() }; SAVE.bank += ADC.bonus; save(); sfx('win'); toast(tr('rwdDone', ADC.bonus, SAVE.bank), 2200); renderShop(); titleRec(); }); };
+$('bonB').onclick = () => { if (ADS.busy || !bonusOk()) return; rewarded().then(ok => { if (!ok) return; const d = new Date().toDateString(), b = SAVE.bon && SAVE.bon.d === d ? SAVE.bon : { d, n: 0, t: 0 }; SAVE.bon = { d, n: b.n + 1, t: Date.now() }; SAVE.bank += ADC.bonus; save(); sfx('win'); toast(tr('rwdDone', ADC.bonus, SAVE.bank), 2200); renderShop(); bonusBtn(); titleRec(); }); };
 $('chBon').onclick = () => { if (ADS.busy || !run || run.chBon) return; rewarded().then(ok => { if (!ok) return; const left = CHAL.filter(c => !run.chal.some(x => x.id === c.id)); if (!left.length) return; const c = Object.assign({ done: false }, left[Math.random() * left.length | 0]); c.r *= 2; run.chal.push(c); run.chBon = 1; $('chBon').hidden = true; toast(tr('chBonOn', c.t, c.r), 2600); sfx('win'); }); };
 function nextFloor() {
   sfx('win'); if (!run.floorHit) { addScore(500); toast(tr('noDmg'), 1600); if (floor === 0) run.nd1 = true; } chal();
@@ -619,7 +619,14 @@ const ADC = Object.assign({ gap: 75, first: 2, between: true, minPlay: 180, bonu
 try { fetch('https://zackvision-dotcom.github.io/zack-games-ios/ads/girouette.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => { if (j && typeof j === 'object') { const k = {}; for (const n of ['gap', 'first', 'minPlay', 'bonus', 'bonusEvery', 'bonusDay']) if (typeof j[n] === 'number' && j[n] >= 0) k[n] = j[n]; if (typeof j.between === 'boolean') k.between = j.between; Object.assign(ADC, k); try { localStorage.setItem('girouette.adc', JSON.stringify(k)); } catch (e) {} } }).catch(() => {}); } catch (e) {}
 ADS.last = 0;
 /* Banner (menus only: title, Atelier, end screen; never during play). The native shell answers its height; old shells answer false. */
-let BAN = false; function banner(show) { show = show && innerHeight >= 600; if (!NH('ads') || BAN === show) return; BAN = show; natif('ads', { op: 'banner', show }).then(h => { document.documentElement.style.setProperty('--ban', (show && typeof h === 'number' && h > 0 ? h : 0) + 'px'); }); }
+/* The menus stop ABOVE the banner (html.ban: overlay bottom = banner height, 44 px margin); a menu that would need scrolling to reach its
+   buttons gets a compact layout (html.tight), and if it still does not fit there is no banner at all (AdMob: no accidental clicks). */
+let BAN = false; const DE = document.documentElement;
+function banFits() { const ov = ['end', 'title'].map($).find(e => !e.hidden); return !ov || ov.scrollHeight <= ov.clientHeight + 1; }
+function banLayout(h) { DE.style.setProperty('--ban', h + 'px'); DE.classList.toggle('ban', h > 0); DE.classList.remove('tight'); if (h > 0 && !banFits()) { DE.classList.add('tight'); if (!banFits()) { DE.classList.remove('ban', 'tight'); DE.style.setProperty('--ban', '0px'); return false; } } return true; }
+function banner(show) { show = show && innerHeight >= 600 && banLayout(innerWidth >= 728 ? 90 : 62); if (!show) banLayout(0); if (!NH('ads') || BAN === show) return; BAN = show;
+  const tk = (banner.tk = (banner.tk || 0) + 1); natif('ads', { op: 'banner', show }).then(h => { if (!show || !BAN || tk !== banner.tk) return; BANH = h; banCheck(); }); }
+let BANH = 0; function banCheck() { if (BAN && !(typeof BANH === 'number' && BANH > 0 && banLayout(BANH))) { banLayout(0); BAN = false; natif('ads', { op: 'banner', show: false }); } }
 function menuBanner() { banner(state !== 'play' && (!$('shop').hidden || !$('title').hidden || !$('end').hidden)); }
 addEventListener('resize', () => { if (ADS.ok) menuBanner(); });   /* landscape phones (< 600 px tall): no banner, it would cover the buttons */
 function canInter(kind) { const t = SAVE.tut || {}; if (!ADS.ok || !(t.atk && t.dash && t.rot) || (SAVE.pt || 0) < ADC.minPlay || Date.now() - ADS.last < ADC.gap * 1000) return false;
