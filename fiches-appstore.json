@@ -490,5 +490,77 @@
    "promotionalText": "Włóczka całkiem się splątała! Przesuwaj guziki, aż żadna nitka się nie skrzyżuje.",
    "description": "Wełniane nitki splątały się na lnianym płótnie!\n\n• Przesuwaj guziki, by poruszać nitkami\n• Każde skrzyżowanie ma czerwony krzyżyk: niech wszystkie znikną\n• Setki poziomów, od łatwych po prawdziwe łamigłówki\n• Utknąłeś? Podpowiedź postawi guzik za ciebie, możesz też cofnąć ruch\n• Przytulny świat szycia: len, filc, guziki i kłębki włóczki\n\nPoziom trwa 1–2 minuty. Gra offline, bez konta. 10 języków."
   }
+ },
+ "tidyblocks": {
+  "fr-FR": {
+   "name": "Tidy Blocks : Puzzle de blocs",
+   "subtitle": "Lignes, combos, sans wifi",
+   "keywords": "grille,ligne,colonne,combo,cerveau,logique,hors ligne,relax,classique,cube,carré,casse-tête,défi",
+   "promotionalText": "Place les blocs, remplis les lignes et enchaîne les combos. Sans wifi !",
+   "description": "Des blocs bonbon sur un plateau bleu nuit : place-les bien et fais le ménage !\n\n• Glisse les pièces sur la grille 8×8, trois à la fois\n• Remplis une ligne ou une colonne : elle s'efface et rapporte des points\n• Enchaîne les effacements pour faire monter le combo, avec de gros effets à la clé\n• Vide tout le plateau pour un bonus de 300 points\n• Un défi du jour : les mêmes pièces pour tout le monde, chaque jour\n• Bats ton record ; tes pièces gagnées offrent de nouvelles pièces quand tu es bloqué\n• Ta partie est sauvegardée, reprends-la quand tu veux\n\nPas de chrono : la partie s'arrête quand plus aucune pièce ne rentre. Jouable hors ligne, sans compte. 10 langues."
+  },
+  "en-US": {
+   "name": "Tidy Blocks: Block Puzzle 8x8",
+   "subtitle": "Clear lines, chain combos",
+   "keywords": "grid,line,column,clear,combo,brain,logic,offline,relax,classic,cube,square,fit,daily,challenge",
+   "promotionalText": "Place blocks, clear lines and chain big combos. Relaxing, no wifi needed!",
+   "description": "Candy-coloured blocks on a night-blue board: place them well and tidy up!\n\n• Drag the pieces onto the 8×8 grid, three at a time\n• Fill a row or a column: it clears and scores points\n• Clear again and again to raise the combo, with big effects to match\n• Empty the whole board for a 300-point bonus\n• A daily challenge: the same pieces for everyone, every day\n• Beat your best score; coins you earn buy new pieces when you are stuck\n• Your game is saved, pick it up any time\n\nNo timer: the game ends when no piece fits anymore. Plays offline, no account. 10 languages."
+  },
+  "es-ES": {
+   "name": "Tidy Blocks: Puzle de bloques",
+   "subtitle": "Líneas, combos, sin wifi",
+   "keywords": "cuadrícula,línea,columna,combo,cerebro,lógica,sin internet,relajante,clásico,cubo,rompecabezas",
+   "promotionalText": "Coloca bloques, completa líneas y encadena combos. ¡Sin wifi!",
+   "description": "Bloques de colores caramelo sobre un tablero azul noche: ¡colócalos bien y pon orden!\n\n• Arrastra las piezas a la cuadrícula de 8×8, de tres en tres\n• Completa una fila o una columna: se borra y suma puntos\n• Encadena borrados para subir el combo, con grandes efectos\n• Vacía todo el tablero para ganar 300 puntos extra\n• Un reto del día: las mismas piezas para todos, cada día\n• Supera tu récord; las monedas que ganas dan piezas nuevas cuando te atascas\n• Tu partida se guarda, retómala cuando quieras\n\nSin cronómetro: la partida termina cuando ya no cabe ninguna pieza. Sin conexión y sin cuenta. 10 idiomas."
+  },
+  "pt-BR": {
+   "name": "Tidy Blocks: Jogo de Blocos",
+   "subtitle": "Linhas, combos, sem wi-fi",
+   "keywords": "grade,linha,coluna,combo,cérebro,lógica,offline,relaxar,clássico,cubo,quebra-cabeça,desafio",
+   "promotionalText": "Encaixe blocos, complete linhas e faça combos. Sem wi-fi!",
+   "description": "Blocos cor de bala num tabuleiro azul-noite: encaixe bem e arrume tudo!\n\n• Arraste as peças para a grade 8×8, três de cada vez\n• Complete uma linha ou coluna: ela some e rende pontos\n• Encadeie limpezas para subir o combo, com grandes efeitos\n• Esvazie o tabuleiro inteiro para ganhar 300 pontos de bônus\n• Um desafio do dia: as mesmas peças para todos, todo dia\n• Bata seu recorde; as moedas ganhas trocam as peças quando você trava\n• Sua partida fica salva, continue quando quiser\n\nSem cronômetro: a partida acaba quando nenhuma peça cabe mais. Funciona offline, sem conta. 10 idiomas."
+  },
+  "de-DE": {
+   "name": "Tidy Blocks: Blockpuzzle 8x8",
+   "subtitle": "Reihen, Combos, offline",
+   "keywords": "raster,reihe,spalte,combo,gehirn,logik,offline,entspannen,klassisch,würfel,knobeln,denkspiel",
+   "promotionalText": "Blöcke legen, Reihen füllen, Combos auslösen. Entspannt und ohne WLAN!",
+   "description": "Bonbonbunte Blöcke auf einem nachtblauen Brett: leg sie geschickt und räum auf!\n\n• Zieh die Teile auf das 8×8-Raster, immer drei auf einmal\n• Füll eine Reihe oder Spalte: Sie verschwindet und bringt Punkte\n• Räum mehrmals hintereinander ab, damit die Combo steigt, mit großen Effekten\n• Leere das ganze Brett für 300 Bonuspunkte\n• Eine Tagesaufgabe: jeden Tag dieselben Teile für alle\n• Knack deinen Rekord; verdiente Münzen bringen neue Teile, wenn du feststeckst\n• Dein Spiel wird gespeichert, mach jederzeit weiter\n\nKein Zeitlimit: Das Spiel endet, wenn kein Teil mehr passt. Offline spielbar, ohne Konto. 10 Sprachen."
+  },
+  "it": {
+   "name": "Tidy Blocks: Puzzle a blocchi",
+   "subtitle": "Righe, combo, senza wifi",
+   "keywords": "griglia,riga,colonna,combo,cervello,logica,offline,relax,classico,cubo,rompicapo,quadrato",
+   "promotionalText": "Piazza i blocchi, completa le righe e concatena le combo. Senza wifi!",
+   "description": "Blocchi color caramella su una tavola blu notte: piazzali bene e fai ordine!\n\n• Trascina i pezzi sulla griglia 8×8, tre alla volta\n• Completa una riga o una colonna: sparisce e dà punti\n• Concatena le eliminazioni per far salire la combo, con grandi effetti\n• Svuota tutta la tavola per un bonus di 300 punti\n• Una sfida del giorno: gli stessi pezzi per tutti, ogni giorno\n• Batti il tuo record; le monete guadagnate danno nuovi pezzi quando sei bloccato\n• La partita viene salvata, riprendila quando vuoi\n\nNessun timer: la partita finisce quando nessun pezzo entra più. Si gioca offline, senza account. 10 lingue."
+  },
+  "ja": {
+   "name": "Tidy Blocks：ブロックパズル",
+   "subtitle": "ラインを消して連鎖コンボ",
+   "keywords": "脳トレ,ロジック,オフライン,リラックス,定番,キューブ,暇つぶし,無料",
+   "promotionalText": "ブロックを置いてラインを消そう。連鎖コンボで高得点！オフラインで遊べる。",
+   "description": "夜空色のボードにキャンディカラーのブロック。うまく置いて、すっきり片づけよう！\n\n• 8×8のマスに、3つずつ出るピースをドラッグして置こう\n• 横一列か縦一列がそろうと消えて得点に\n• 続けて消すとコンボがアップ、演出もどんどん派手に\n• ボードを全部消すと300点ボーナス\n• デイリーチャレンジ：毎日、みんな同じピースで勝負\n• 自己ベストを更新しよう。手に入れたコインで、困ったときにピースを入れ替え\n• ゲームは自動保存、いつでも続きから\n\n時間制限なし：置けるピースがなくなったら終了。オフラインで遊べて、アカウント不要。10言語対応。"
+  },
+  "ko": {
+   "name": "Tidy Blocks: 블록 퍼즐",
+   "subtitle": "줄 지우기 콤보, 오프라인",
+   "keywords": "두뇌,로직,오프라인,힐링,클래식,큐브,콤보,줄,무료,게임",
+   "promotionalText": "블록을 놓고 줄을 지우며 콤보를 이어가세요. 와이파이 없이도 OK!",
+   "description": "밤하늘색 보드 위의 사탕 빛깔 블록. 잘 놓아서 깔끔하게 정리하세요!\n\n• 8×8 칸에 조각을 끌어다 놓아요. 한 번에 세 개씩\n• 가로줄이나 세로줄을 채우면 사라지고 점수를 얻어요\n• 연달아 지우면 콤보가 올라가고 효과도 화려해져요\n• 보드를 모두 비우면 300점 보너스\n• 오늘의 도전: 매일 모두에게 같은 조각\n• 최고 기록에 도전하세요. 모은 코인으로 막혔을 때 새 조각을 받아요\n• 게임은 저장되어 언제든 이어서 할 수 있어요\n\n시간 제한 없음: 더 이상 놓을 조각이 없으면 게임이 끝나요. 오프라인, 계정 없이 플레이. 10개 언어."
+  },
+  "tr": {
+   "name": "Tidy Blocks: Blok Bulmaca",
+   "subtitle": "Satır, kombo, internetsiz",
+   "keywords": "ızgara,satır,sütun,kombo,beyin,mantık,çevrimdışı,rahatla,klasik,küp,zeka",
+   "promotionalText": "Blokları yerleştir, satırları temizle, kombo yap. İnternet gerekmez!",
+   "description": "Gece mavisi bir tahtada şeker renkli bloklar: iyi yerleştir, ortalığı topla!\n\n• Parçaları 8×8 ızgaraya sürükle, her seferinde üç parça\n• Bir satırı ya da sütunu doldur: silinir ve puan kazandırır\n• Art arda sil, kombo yükselsin, efektler büyüsün\n• Tahtanın tamamını boşalt, 300 puan bonus kazan\n• Günün görevi: her gün herkese aynı parçalar\n• Rekorunu kır; kazandığın jetonlar takıldığında yeni parçalar getirir\n• Oyunun kaydedilir, istediğin zaman devam et\n\nSüre yok: hiçbir parça sığmayınca oyun biter. Çevrimdışı, hesapsız oynanır. 10 dil."
+  },
+  "pl": {
+   "name": "Tidy Blocks: Puzzle z klocków",
+   "subtitle": "Linie, combo, bez wifi",
+   "keywords": "siatka,linia,kolumna,combo,mózg,logika,offline,relaks,klasyczna,kostka,łamigłówka",
+   "promotionalText": "Układaj klocki, czyść linie i łącz combo. Bez wifi!",
+   "description": "Cukierkowe klocki na granatowej planszy: układaj je sprytnie i rób porządek!\n\n• Przeciągaj klocki na siatkę 8×8, po trzy naraz\n• Wypełnij rząd lub kolumnę: znika i daje punkty\n• Czyść raz za razem, by podbić combo, z wielkimi efektami\n• Opróżnij całą planszę, by zdobyć 300 punktów bonusu\n• Wyzwanie dnia: codziennie te same klocki dla wszystkich\n• Pobij swój rekord; zdobyte monety dają nowe klocki, gdy utkniesz\n• Gra zapisuje się sama, wracaj kiedy chcesz\n\nBez limitu czasu: gra kończy się, gdy żaden klocek już się nie mieści. Gra offline, bez konta. 10 języków."
+  }
  }
 }
