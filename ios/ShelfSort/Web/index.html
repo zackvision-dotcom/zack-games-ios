@@ -57,6 +57,7 @@ html.ban #title,html.ban #end,html.ban #settings{bottom:var(--ban)!important;pad
 html.ban.tight #end h1{font-size:28px}html.ban.tight #endS{font-size:32px}
 @media (orientation:landscape) and (max-height:500px){#board{max-width:760px;grid-template-columns:repeat(calc(var(--cols,2) + 1),1fr)}#title{gap:6px;padding-top:calc(6px + env(safe-area-inset-top))}#title #logo{width:auto;max-width:46vw;max-height:42vh;margin-top:0}#title .btn{font-size:22px;padding:10px 40px;margin-bottom:calc(8px + env(safe-area-inset-bottom))}}
 @media (max-width:420px){#hud{gap:5px;padding-left:8px;padding-right:8px}.pill{font-size:15px;padding:2px 8px 2px 2px;gap:4px}.pill img{width:26px;height:26px}}
+html.android .front .it::after{background:#0000002e}html.android .it img{filter:none}html.android #game::before{filter:none;opacity:.35}
 </style></head><body>
 <div id="game">
  <div id="hud"><div class="pill" id="timeP"><img id="i_timer" alt=""><span id="time">0:00</span></div><div id="lvl"></div>
@@ -75,6 +76,7 @@ html.ban.tight #end h1{font-size:28px}html.ban.tight #endS{font-size:32px}
  <button class="btn sec" id="adch" data-t="adch" hidden></button><a href="https://zackvision.fr/jeux/confidentialite/" target="_blank" rel="noopener" data-t="privacy" style="color:var(--green)"></a>
  <button class="btn" id="setX" data-t="back"></button></div>
 <div id="toast"></div>
+<script>if(/Android/i.test(navigator.userAgent))document.documentElement.classList.add('android');</script>
 <script>/* zvkit.js : kit qualité commun à toutes les apps et jeux ZVision (Expert Stratégie, 30/11/2026).
  * Un seul fichier, sans dépendance, hors ligne. À inliner dans le jeu (build.py) ou à charger avant le code du jeu.
  *

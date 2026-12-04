@@ -37,4 +37,6 @@
 # 04/12 Shelf Sort 1.0 release v0.6
 # (v0.6, emulator failure) shelfsort ADS_TEST=0
 # 04/12 Shelf Sort 1.0 release v0.7
+# (v0.7, emulator failure) shelfsort ADS_TEST=0
+# 04/12 Shelf Sort 1.0 Android: v0.7 + no heavy CSS filters on Android (emulator smoke test fails since v0.4)
 shelfsort ADS_TEST=0
