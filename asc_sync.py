@@ -95,7 +95,7 @@ def app_info(app, fiche):
         if loc in locs:
             call('PATCH', f"/appInfoLocalizations/{locs[loc]['id']}", {'data': {'type': 'appInfoLocalizations', 'id': locs[loc]['id'], 'attributes': attrs}})
         else:
-            call('POST', '/appInfoLocalizations', {'data': {'type': 'appInfoLocalizations', 'attributes': dict(attrs, locale=loc, name=name),
+            call('POST', '/appInfoLocalizations', {'data': {'type': 'appInfoLocalizations', 'attributes': dict(attrs, locale=loc, name=(fiche.get(loc) or {}).get('name') or name),
                  'relationships': {'appInfo': {'data': {'type': 'appInfos', 'id': info['id']}}}}})
         print('  app info', loc, 'ok')
     for loc, l in locs.items():   # every other store language gets the same privacy URL
