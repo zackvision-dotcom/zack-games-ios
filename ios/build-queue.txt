@@ -16,4 +16,6 @@
 # 04/12 Escarpot 1.0 rebuilt with the ATT-at-launch shell (App Review 2.1, 03/12), real ads, for TestFlight + resubmission
 # (built 1056, TestFlight) Escarpot ADS_TEST=0
 # 04/12 Girouette 1.0 release = game v1204-0900 (more ads, Zack + Expert) + ATT-at-launch shell
+# (built) Girouette ADS_TEST=0 (v0900)
+# 04/12 Girouette v1204-0915: + menu banner (shared banner bridge)
 Girouette ADS_TEST=0

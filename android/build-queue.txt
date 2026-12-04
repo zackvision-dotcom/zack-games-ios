@@ -20,4 +20,6 @@
 # 04/12: Girouette 1.0 release (real AdMob ca-app-pub-3447270747554208~9541784727, Play app 4975413673634013145), game v1204-0750
 # (built 1024) girouette ADS_TEST=0
 # 04/12 Girouette release = game v1204-0900 (more ads)
+# (built) girouette ADS_TEST=0 (v0900)
+# 04/12 Girouette v1204-0915: + menu banner (shared banner bridge)
 girouette ADS_TEST=0
