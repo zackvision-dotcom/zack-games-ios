@@ -106,13 +106,14 @@ html.ban.tight #end h1{font-size:28px}html.ban.tight #endS{font-size:32px}
     return ctx;
   }
   function unlock() {   /* the context is created at idle after load (tester 01/12: creating it inside the 1st touch blocked 160-610 ms) ; the gesture only resumes it */
+    try { if (!W.webkit && navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback'; } catch (e) {}   /* Safari previews: audible even with the silent switch on; in the app the shell sets .ambient (Expert 04/12) */
     var c = audio(); if (!c || c.state === 'running') return;
     c.resume();
     var b = c.createBuffer(1, 1, 22050), s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); try { s.start(0); } catch (e) {}
   }
   (function () { var ric = W.requestIdleCallback || function (f) { return setTimeout(f, 200); }, go = function () { ric(function () { audio(); }); };
     if (D.readyState === 'complete') go(); else W.addEventListener('load', go); })();
-  ['pointerdown', 'touchstart', 'keydown'].forEach(function (ev) { D.addEventListener(ev, unlock, { capture: true, passive: true }); });
+  ['pointerdown', 'touchstart', 'touchend', 'pointerup', 'click', 'keydown'].forEach(function (ev) { D.addEventListener(ev, unlock, { capture: true, passive: true }); });   /* iOS Safari resumes Web Audio only on touchend/click */
   D.addEventListener('visibilitychange', function () { if (ctx && D.hidden) ctx.suspend(); else if (ctx && !D.hidden) ctx.resume(); });
 
   // --- petits outils DSP (tout est calculé une fois, puis mis en cache) ---
@@ -293,7 +294,42 @@ html.ban.tight #end h1{font-size:28px}html.ban.tight #endS{font-size:32px}
     var start = function () { D.removeEventListener('pointerdown', start, true); go(); };
     D.addEventListener('pointerdown', start, true);
   };
-  ZVK.sfx = sfx;
+  ZVK.sfx = sfx; ZVK.audio = audio; ZVK.bus = function () { audio(); return master; };
+  /* MUSIQUE (règle Zack 04/12 15:18 : musique + sons dans TOUS les jeux, audibles dès le 1er toucher sur iPhone).
+     ZVK.music.play({bpm, root, prog, vol})  ZVK.music.stop()  ; suit ZVK.sfx.mute ; démarre au 1er toucher si demandée avant. */
+  var MU = { on: false, o: null, g: null, timer: 0, next: 0, step: 0 };
+  var PROGS = { cosy: [[0, 4, 7], [9, 12, 16], [5, 9, 12], [7, 11, 14]], calm: [[0, 4, 7], [5, 9, 12], [9, 12, 16], [7, 11, 14]], minor: [[0, 3, 7], [8, 12, 15], [3, 7, 10], [10, 14, 17]] };
+  var PAT = [0, 1, 2, 1, 0, 2, 1, 2];
+  function mnote(c, t, f, d, v, type) {
+    var o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.value = f;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    o.connect(g); g.connect(MU.g); o.start(t); o.stop(t + d + 0.05);
+  }
+  function mtick() {
+    var c = ctx; if (!c || !MU.on || c.state !== 'running') return;
+    var o = MU.o, beat = 60 / o.bpm / 2, prog = PROGS[o.prog] || o.prog || PROGS.cosy;
+    if (MU.next < c.currentTime) MU.next = c.currentTime + 0.05;
+    while (MU.next < c.currentTime + 0.3) {
+      var st = MU.step, bar = Math.floor(st / 8) % prog.length, ch = prog[bar], k = st % 8, t = MU.next, hz = function (m) { return 440 * Math.pow(2, (o.root + m - 69) / 12); };
+      mnote(c, t, hz(ch[PAT[k]] + 12), beat * 2.2, 0.10, 'triangle');
+      if (k % 4 === 0) mnote(c, t, hz(ch[0] - 12), beat * 3.6, 0.13, 'sine');
+      if (k === 3 || k === 7) { var m = ch[(st * 7 + bar) % 3] + 24; mnote(c, t + beat * 0.5, hz(m), beat * 1.6, 0.045, 'sine'); }
+      MU.next += beat; MU.step++;
+    }
+  }
+  ZVK.music = {
+    play: function (o) {
+      MU.o = { bpm: 92, root: 60, prog: 'cosy', vol: 0.5 }; for (var k in (o || {})) MU.o[k] = o[k];
+      MU.on = true; var c = audio(); if (!c) return;
+      if (!MU.g) { MU.g = c.createGain(); MU.g.connect(master); }
+      MU.g.gain.value = muted ? 0 : MU.o.vol;
+      if (!MU.timer) MU.timer = setInterval(mtick, 60);
+    },
+    stop: function () { MU.on = false; },
+    playing: function () { return MU.on; }
+  };
+  var _mute = sfx.mute; sfx.mute = function (v) { _mute(v); if (MU.g) MU.g.gain.value = muted ? 0 : (MU.o ? MU.o.vol : 0.5); };
+
 
   /* ================================================================== VIBRATION ===== */
   var hapOn = store.get('haptic') !== '0', lastHap = 0;
@@ -967,6 +1003,7 @@ html.ban.tight #end h1{font-size:28px}html.ban.tight #endS{font-size:32px}
     showOver('settings');
   }
   $('sMus').onchange = function () { ZVK.sfx.mute(!this.checked); };
+  ZVK.music.play({ bpm: 96, root: 62, prog: 'cosy', vol: 0.8 });   /* règle Zack 04/12 : musique dans tous les jeux */
   $('sVib').onchange = function () { SAVE.vib = this.checked ? 1 : 0; save(); };
   $('sLang').onchange = function () { SAVE.lang = this.value; save(); location.reload(); };
   $('adch').onclick = function () { ZVADS.choix(); };

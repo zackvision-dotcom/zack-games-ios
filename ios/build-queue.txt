@@ -28,4 +28,6 @@
 # 04/12 Shelf Sort 1.0 release (real ads) = v0.3 (bigger shelves, levels 116/229 fixed), style OK Zack 14:49
 # (built 1062) ShelfSort ADS_TEST=0
 # 04/12 Shelf Sort 1.0 release v0.4: products rest on the plank (Zack 15:07)
+# (built, superseded) ShelfSort ADS_TEST=0
+# 04/12 Shelf Sort 1.0 release v0.5: music + iOS audio unlock (Zack 15:17), shell AVAudioSession .ambient
 ShelfSort ADS_TEST=0

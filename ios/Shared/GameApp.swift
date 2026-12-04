@@ -1,5 +1,6 @@
 import SwiftUI
 import WebKit
+import AVFoundation
 
 /// One full-screen web view that runs the game bundled in Web/index.html (offline, no server).
 @main
@@ -17,6 +18,10 @@ struct GameApp: App {
 
 struct GameWebView: UIViewRepresentable {
     func makeUIView(context: Context) -> WKWebView {
+        // Expert 04/12: game sound plays as soon as the page asks (Web Audio unlocked by zvkit on the 1st touch),
+        // mixes with the player's music and follows the silent switch (.ambient).
+        try? AVAudioSession.sharedInstance().setCategory(.ambient, mode: .default, options: [.mixWithOthers])
+        try? AVAudioSession.sharedInstance().setActive(true)
         let config = WKWebViewConfiguration()
         config.allowsInlineMediaPlayback = true
         config.mediaTypesRequiringUserActionForPlayback = []
