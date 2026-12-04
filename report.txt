@@ -1,13 +1,2 @@
-SETBUILD shelfsort version 1.0 PREPARE_FOR_SUBMISSION -> build 1063 VALID
-  notes 2203 chars, UMP/ATT sentence: True | attachments ['gameplay-shelfsort.mp4']
-  appInfo PREPARE_FOR_SUBMISSION lootBox False advertising True
-  privacy tr https://zackvision.fr/jeux/confidentialite/
-  privacy it https://zackvision.fr/jeux/confidentialite/
-  privacy ko https://zackvision.fr/jeux/confidentialite/
-  privacy de-DE https://zackvision.fr/jeux/confidentialite/
-  privacy pt-BR https://zackvision.fr/jeux/confidentialite/
-  privacy fr-FR https://zackvision.fr/jeux/confidentialite/
-  privacy es-ES https://zackvision.fr/jeux/confidentialite/
-  privacy en-US https://zackvision.fr/jeux/confidentialite/
-  privacy ja https://zackvision.fr/jeux/confidentialite/
-  privacy pl https://zackvision.fr/jeux/confidentialite/
+BUILD shelfsort v1068 VALID internal=READY_FOR_BETA_TESTING uploaded=2026-12-04T09:01
+BUILD shelfsort v1066 VALID internal=READY_FOR_BETA_TESTING uploaded=2026-12-04T08:21
