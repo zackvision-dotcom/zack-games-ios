@@ -8,5 +8,6 @@
 # 03/12 Girouette first build: validates the target + registers the bundle id (test ads; the ASC app record needs Zack's Apple web login)
 # (failed: no ASC record yet) Girouette
 # 04/12 Girouette: ASC app 6842819185 created; TestFlight build (test ads) + 1.0 release build (real AdMob) of v1204-0750
+# (built 1053 = release, real ads) Girouette ADS_TEST=0
+# test-ads build failed at upload in the same run (same build number): rebuilt alone for TestFlight
 Girouette
-Girouette ADS_TEST=0
