@@ -86,6 +86,8 @@ body{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times N
 #rwd{font-size:16px!important;padding:9px 18px!important;background:linear-gradient(#f4e8cc,#e2cfa6)!important}
 #playLbl{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;border-radius:46%;background:radial-gradient(ellipse at center,#efdcb2cc 40%,#efdcb200 75%);color:#3a2410;font:italic 700 20px Georgia,serif;white-space:nowrap;pointer-events:none;z-index:1;text-shadow:0 1px 0 #fff8}
 .ov{overflow-y:auto}
+.ov{justify-content:safe center}
+@media (max-height:560px) and (orientation:landscape){#pause{flex-flow:row wrap;align-content:safe center;justify-content:center;gap:6px 12px;padding:10px 4vw}#pause>h1,#pause>p,#pause>#pauseC,#pause>small{flex-basis:100%;margin:0}#pause>h1{font-size:28px!important}#pause>p{font-size:14px}#pause>#pauseC{font-size:13px;line-height:1.25;text-align:center}#pause>button{flex:0 0 42%;padding:8px 10px;font-size:15px!important}}
 @media (max-height:520px){#shop{justify-content:flex-start;gap:6px;padding-top:max(8px,env(safe-area-inset-top))}#shop .card{width:128px;padding:7px 8px}#shop .card b{font-size:18px}#shop .card small{font-size:11px;margin-top:2px}#shop h1{padding-top:6px!important;padding-bottom:8px!important}#shopX{padding:8px 22px!important;font-size:16px!important;margin-bottom:max(8px,env(safe-area-inset-bottom))}#pick{gap:8px}#pick .card{padding:8px}}
 #stars{font-size:40px;letter-spacing:6px;line-height:1}#stars span{color:#e8b33a;text-shadow:0 2px 0 #6b4a1c}#stars i{color:#b9a27a;font-style:normal}
 .setg{display:grid;gap:12px;min-width:min(340px,82vw);color:#3a2614;font-size:17px;text-align:left}.setg label{display:grid;grid-template-columns:1fr 1.3fr;align-items:center;gap:10px}.setg label.chk{grid-template-columns:auto 1fr}
@@ -125,7 +127,7 @@ const SVL = (() => { try { return (JSON.parse(localStorage.getItem('girouette.v1
 const LG = QL && I18N[QL] ? QL : SVL && I18N[SVL] ? SVL : I18N[NAVL] ? NAVL : 'en'; document.documentElement.lang = LG;
 function tr(k, ...a) { let v = (I18N[LG] && I18N[LG][k] != null ? I18N[LG] : I18N.en)[k]; if (v == null) v = k; return a.length ? v.replace(/\{(\d)\}/g, (m, i) => a[+i]) : v; }
 function dirL(v) { const d = tr('dirs'); return d.length === 4 ? d[v] : (d.match(/[A-Z][a-z]?/g) || ['N', 'E', 'S', 'W'])[v]; }
-const BUILD = 'v1204-0050';
+const BUILD = 'v1204-0235';
 const cv = document.getElementById('cv'), g = cv.getContext('2d');
 let W = 0, H = 0, DPR = 1, S = 40;
 let GEN = 0;
@@ -432,7 +434,7 @@ function showPick(after) { state = 'pick'; const pool = FAV.slice().sort(() => M
   if (Math.random() < .25) pool[2] = Object.assign({ gold: true }, RARE[Math.random() * RARE.length | 0]);
   const box = $('cards'); box.innerHTML = '';
   pool.forEach(o => { const d = document.createElement('div'); d.className = 'card' + (o.gold ? ' gold' : ''); d.innerHTML = `<b>${o.i}</b>${o.t}${o.gold ? '<small>' + tr('rare') + '</small>' : ''}`; d.onclick = () => { o.f(); $('pick').hidden = true; state = 'play'; last = performance.now(); after(); }; box.appendChild(d); });
-  $('pick').hidden = false; }
+  $('pick').hidden = false; fitTitle(document.querySelector('#pick h1')); }
 /* Atelier (Expert 14) */
 const UPG = [{ k: 'hp', n: tr('up_hp_n'), d: tr('up_hp_d'), m: 3 }, { k: 'dash', n: tr('up_dash_n'), d: tr('up_dash_d'), m: 2 }, { k: 'fin', n: tr('up_fin_n'), d: tr('up_fin_d'), m: 3 },
   { k: 'mag', n: tr('up_mag_n'), d: tr('up_mag_d'), m: 3 }, { k: 'fav', n: tr('up_fav_n'), d: tr('up_fav_d'), m: 1, c: [60] }, { k: 'cos', n: tr('up_cos_n'), d: tr('up_cos_d'), m: 2, c: [40, 80] }];
@@ -554,11 +556,11 @@ function draw(t) {
 function shadeMix(a, b, k) { const p = h => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16)), A = p(a), B = p(b); return 'rgb(' + A.map((v, i) => Math.round(v + (B[i] - v) * k)).join(',') + ')'; }
 
 /* ---------------- sound (tiny synth) ---------------- */
-let AC = null, NZ = null, SFXB = null, MUSB = null;
+let AC = null, HZ = null, NZ = null, SFXB = null, MUSB = null;
 function applyVol() { if (!AC) return; const v = SAVE.vol || {}; SFXB.gain.value = SAVE.mute ? 0 : (v.sfx != null ? v.sfx : .9); MUSB.gain.value = SAVE.mute ? 0 : (v.mus != null ? v.mus : .55) * .5; }
 /* tester 03/12: the first sfx created the AudioContext mid-game (550 ms freeze) -> created on the first tap / key, with one shared noise buffer */
 addEventListener('pointerdown', adsInit, { capture: true, once: true });
-function initAudio() { try { if (!AC) { AC = new (window.AudioContext || window.webkitAudioContext)(); SFXB = AC.createGain(); MUSB = AC.createGain(); SFXB.connect(AC.destination); MUSB.connect(AC.destination); applyVol(); const n = AC.sampleRate; NZ = AC.createBuffer(1, n, n); const d = NZ.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; const o = AC.createOscillator(), gq = AC.createGain(); gq.gain.value = 0; o.connect(gq); gq.connect(AC.destination); o.start(); o.stop(AC.currentTime + .05); } if (AC.state === 'suspended') AC.resume(); } catch (e) {} }
+function initAudio() { try { if (!AC) { AC = new (window.AudioContext || window.webkitAudioContext)(); SFXB = AC.createGain(); MUSB = AC.createGain(); SFXB.connect(AC.destination); MUSB.connect(AC.destination); applyVol(); const n = AC.sampleRate; NZ = AC.createBuffer(1, n, n); const d = NZ.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; HZ = AC.createBuffer(1, n >> 2, n); const hz = HZ.getChannelData(0); for (let i = 1; i < hz.length; i++) hz[i] = (d[i] - d[i - 1]) * .5; const o = AC.createOscillator(), gq = AC.createGain(); gq.gain.value = 0; o.connect(gq); gq.connect(AC.destination); o.start(); o.stop(AC.currentTime + .05); } if (AC.state === 'suspended') AC.resume(); } catch (e) {} }
 addEventListener('pointerdown', initAudio, { capture: true }); addEventListener('keydown', initAudio, { capture: true });
 addEventListener('pointerdown', () => { if (AC && !MUS.tr) music(state === 'play' ? 'f' + floor : 'menu'); });
 function noise(dur, f0, f1, vol) { if (!NZ) return; const b = NZ;
@@ -572,16 +574,16 @@ const TRACKS = {
   f2: { bpm: 122, root: 52, sc: [0, 1, 3, 5, 7, 8, 10], prog: [0, 1, 0, 5], mel: [7, -1, 5, 4, -1, 5, 4, 1, 0, -1, 1, -1, 4, 5, 4, -1], bass: 2, pad: 0, drums: 1 },
   boss: { bpm: 138, root: 48, sc: [0, 2, 3, 5, 7, 8, 11], prog: [0, 0, 5, 4], mel: [0, 0, 7, 0, 6, 0, 5, 4, 0, 0, 7, 0, 8, 7, 5, 4], bass: 3, pad: 0, drums: 2 } };
 const MUS = { tr: null, step: 0, next: 0, timer: 0 };
-function music(name) { if (!AC || !TRACKS[name]) return; if (MUS.tr === TRACKS[name]) return; MUS.tr = TRACKS[name]; MUS.step = 0; MUS.next = AC.currentTime + .08; if (!MUS.timer) MUS.timer = setInterval(musTick, 60); }
+function music(name) { if (!AC || !TRACKS[name]) return; if (MUS.tr === TRACKS[name]) return; MUS.tr = TRACKS[name]; MUS.step = 0; MUS.next = AC.currentTime + .08; if (!MUS.timer) MUS.timer = setInterval(musTick, 110); }
 function noteOf(tr, deg, oct) { const sc = tr.sc, n = sc.length, o = Math.floor(deg / n), i = ((deg % n) + n) % n; return MID(tr.root + 12 * (oct + o) + sc[i]); }
 function musTick() { const tr = MUS.tr; if (!AC || !tr || AC.state !== 'running' || !MUSB) return; const sp = 60 / tr.bpm / 4;
-  while (MUS.next < AC.currentTime + .2) { const st = MUS.step % 16, bar = Math.floor(MUS.step / 16) % tr.prog.length, ch = tr.prog[bar], t = MUS.next, pv = state === 'pause' ? .35 : 1;
+  while (MUS.next < AC.currentTime + .3) { const st = MUS.step % 16, bar = Math.floor(MUS.step / 16) % tr.prog.length, ch = tr.prog[bar], t = MUS.next, pv = state === 'pause' ? .35 : 1;
     const m = tr.mel[st]; if (m >= 0 && (Math.floor(MUS.step / 64) % 2 === 0 || st % 2 === 0)) tone(noteOf(tr, m + ch, 1), t, sp * 1.8, .05 * pv, 'triangle', MUSB);
     if (tr.bass && (st % (tr.bass === 3 ? 2 : 4) === 0)) tone(noteOf(tr, ch + (tr.bass === 2 && st % 8 === 4 ? 4 : 0), -1), t, sp * (tr.bass === 3 ? 1.6 : 3.4), .08 * pv, tr.bass === 3 ? 'sawtooth' : 'sine', MUSB);
     if (tr.pad && st === 0) [0, 2, 4].forEach(k => tone(noteOf(tr, ch + k, 0), t, sp * 15, .018 * pv, 'sine', MUSB));
     if (tr.drums && NZ) { if (st % 4 === 0) tone(60, t, .18, .12 * pv, 'sine', MUSB); if (tr.drums === 2 && st % 2 === 1 || tr.drums === 1 && st % 4 === 2) hat(t, .03 * pv); }
     MUS.next += sp; MUS.step++; } }
-function hat(t, v) { const src = AC.createBufferSource(), hp = AC.createBiquadFilter(), g2 = AC.createGain(); src.buffer = NZ; hp.type = 'highpass'; hp.frequency.value = 6000; g2.gain.setValueAtTime(v, t); g2.gain.exponentialRampToValueAtTime(.0005, t + .05); src.connect(hp); hp.connect(g2); g2.connect(MUSB); src.start(t, Math.random() * .5); src.stop(t + .06); }
+function hat(t, v) { const src = AC.createBufferSource(), g2 = AC.createGain(); src.buffer = HZ || NZ; g2.gain.setValueAtTime(v, t); g2.gain.exponentialRampToValueAtTime(.0005, t + .05); src.connect(g2); g2.connect(MUSB); src.start(t, Math.random() * .15); src.stop(t + .06); }
 /* ---------------- native bridge: AdMob (interstitial + rewarded) and haptics, iOS shell only ---------------- */
 const NH = n => window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers[n];
 function natif(n, m) { const h = NH(n); return h ? Promise.resolve(h.postMessage(m)).catch(() => false) : Promise.resolve(null); }
