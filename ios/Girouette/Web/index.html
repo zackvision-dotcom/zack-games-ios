@@ -127,7 +127,7 @@ const SVL = (() => { try { return (JSON.parse(localStorage.getItem('girouette.v1
 const LG = QL && I18N[QL] ? QL : SVL && I18N[SVL] ? SVL : I18N[NAVL] ? NAVL : 'en'; document.documentElement.lang = LG;
 function tr(k, ...a) { let v = (I18N[LG] && I18N[LG][k] != null ? I18N[LG] : I18N.en)[k]; if (v == null) v = k; return a.length ? v.replace(/\{(\d)\}/g, (m, i) => a[+i]) : v; }
 function dirL(v) { const d = tr('dirs'); return d.length === 4 ? d[v] : (d.match(/[A-Z][a-z]?/g) || ['N', 'E', 'S', 'W'])[v]; }
-const BUILD = 'v1204-0310';
+const BUILD = 'v1204-0330';
 const cv = document.getElementById('cv'), g = cv.getContext('2d');
 let W = 0, H = 0, DPR = 1, S = 40;
 let GEN = 0;
@@ -313,11 +313,11 @@ function update(dt) {
   if (keys.atk) { keys.atk = false; P.abuf = .2; } if (P.abuf > 0) P.abuf -= dt;
   if (P.abuf > 0) { if (P.atk <= 0 && P.dash <= 0) { P.abuf = 0;
     const n = P.chain % UP.chainLen, fin = n === UP.chainLen - 1; P.chain = n + 1; P.chainT = .51; P.atk = .16; P.atkN = n; sfx('slash');
-    const lu = u + P.face * .3; if (!hits(lu, P.y, view)) { u = lu; [P.x, P.z] = fromUD(u, d, view); }
-    const range = fin ? 2.4 : 1.9; let hit = 0, killed = 0, pogo = false;
+    const lu = u + P.face * .3; if (!hits(lu, P.y, view) && (!P.on || (lu > P.on.u0 + .1 && lu < P.on.u1 - .1))) { u = lu; [P.x, P.z] = fromUD(u, d, view); }
+    const range = fin ? 2.4 : 1.9; let hit = 0, killed = 0, pogo = false; const myBi = P.on ? boxes.indexOf(P.on.b) : -1;
     for (const e of ents) { if (e.hp <= 0) continue; const ep = entPos(e), eu = toU(ep.x, ep.z, view), du = eu - u, ax = e.axis === 'x' ? c : s;
-      const inFront = UP.spin ? Math.abs(du) < range : du * P.face > -.3 && Math.abs(du) < range;
-      if (!inFront || Math.abs(toD(ep.x, ep.z, view) - d) > 1.8 || !(ep.y < P.y + PH + .6 && ep.y + 1 > P.y - .6)) continue;
+      const inFront = UP.spin ? Math.abs(du) < range : (du * P.face > -.3 || (e.bi === myBi && Math.abs(du) < .9)) && Math.abs(du) < range;
+      if (!inFront || (e.bi !== myBi && Math.abs(toD(ep.x, ep.z, view) - d) > 1.8) || !(ep.y < P.y + PH + .6 && ep.y + 1 > P.y - .6)) continue;
       if (e.type === 'toad' && Math.abs(ax) > .5 && Math.sign(du || 1) === -Math.sign(e.dir * ax) && !(e.stun > 0)) { sfx('clang'); for (let i = 0; i < 6; i++) spawn(ep.x, ep.z, ep.y + .6, 'gold', -P.face); P.vu = -P.face * 6; hit++; continue; }
       e.hp -= UP.dmg * (fin ? 2 + UP.fin : 1); e.hurt = .08; hit++; if (e.type === 'toad') e.stun = .6; if (e.tut) { e.tut = false; tutDone('atk'); }
       if (Math.abs(ax) > .5 && e.type !== 'toad') e.kbv = Math.sign(du || P.face) * (fin ? 9 : 2) / ax;
