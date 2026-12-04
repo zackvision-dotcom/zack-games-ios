@@ -67,7 +67,7 @@ def edit_version(app_id):
 def version_locs(ver_id, fiche):
     locs = {l['attributes']['locale']: l for l in call('GET', f'/appStoreVersions/{ver_id}/appStoreVersionLocalizations?limit=50')['data']}
     out = {}
-    for loc in LOCALES:
+    for loc in (list(fiche) or LOCALES):
         f = fiche.get(loc)
         attrs = {'supportUrl': SUPPORT}
         if f:
@@ -88,7 +88,7 @@ def app_info(app, fiche):
     info = next((i for i in infos if i['attributes'].get('appStoreState') not in ('READY_FOR_SALE', 'READY_FOR_DISTRIBUTION')), infos[0])
     locs = {l['attributes']['locale']: l for l in call('GET', f"/appInfos/{info['id']}/appInfoLocalizations?limit=50")['data']}
     name = next(iter(locs.values()))['attributes']['name'] if locs else app['attributes']['name']
-    for loc in LOCALES:
+    for loc in (list(fiche) or LOCALES):
         attrs = {'privacyPolicyUrl': PRIVACY}
         if fiche.get(loc):
             attrs['subtitle'] = fiche[loc]['subtitle']
@@ -99,7 +99,7 @@ def app_info(app, fiche):
                  'relationships': {'appInfo': {'data': {'type': 'appInfos', 'id': info['id']}}}}})
         print('  app info', loc, 'ok')
     for loc, l in locs.items():   # every other store language gets the same privacy URL
-        if loc not in LOCALES:
+        if loc not in (list(fiche) or LOCALES):
             call('PATCH', f"/appInfoLocalizations/{l['id']}", {'data': {'type': 'appInfoLocalizations', 'id': l['id'], 'attributes': {'privacyPolicyUrl': PRIVACY}}})
 
 
