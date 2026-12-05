@@ -1578,3 +1578,223 @@ targets:
         PRODUCT_NAME: MarbleJars
         OTHER_SWIFT_FLAGS: $(inherited) -DADS   # compiles the AdMob bridge in Shared/GameApp.swift
         TARGETED_DEVICE_FAMILY: "1"   # iPhone first; iPad layout comes later
+  BloomLink:
+    type: application
+    platform: iOS
+    sources:
+      - path: Shared
+      - path: Ads          # NativeAds.swift + InfoPlist.strings (ATT prompt, FR/EN)
+      - path: BloomLink/Assets.xcassets
+      - path: BloomLink/Web
+        type: folder
+    dependencies:
+      - package: GoogleMobileAds
+      - package: GoogleUserMessagingPlatform
+    info:
+      path: BloomLink/Info.plist
+      properties:
+        CFBundleDisplayName: Bloom Link
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSRequiresIPhoneOS: true
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen: {}
+        UIRequiresFullScreen: true
+        UIStatusBarHidden: true
+        UIViewControllerBasedStatusBarAppearance: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        LSApplicationCategoryType: public.app-category.puzzle-games
+        GADApplicationIdentifier: ca-app-pub-3447270747554208~8816076162
+        GADUseTestAds: $(ADS_TEST)
+        GADInterstitialUnit: ca-app-pub-3447270747554208/1216787741
+        GADRewardedUnit: ca-app-pub-3447270747554208/6361303215
+        GADBannerUnit: ca-app-pub-3447270747554208/4558488146
+        NSUserTrackingUsageDescription: Your permission lets us show more relevant ads. The game stays fully playable without it.
+        SKAdNetworkItems: *skadnetworks
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.zvisionclub.bloomlink
+        PRODUCT_NAME: BloomLink
+        OTHER_SWIFT_FLAGS: $(inherited) -DADS   # compiles the AdMob bridge in Shared/GameApp.swift
+        TARGETED_DEVICE_FAMILY: "1"   # iPhone first; iPad layout comes later
+  TileDrop:
+    type: application
+    platform: iOS
+    sources:
+      - path: Shared
+      - path: Ads          # NativeAds.swift + InfoPlist.strings (ATT prompt, FR/EN)
+      - path: TileDrop/Assets.xcassets
+      - path: TileDrop/Web
+        type: folder
+    dependencies:
+      - package: GoogleMobileAds
+      - package: GoogleUserMessagingPlatform
+    info:
+      path: TileDrop/Info.plist
+      properties:
+        CFBundleDisplayName: Tile Drop
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSRequiresIPhoneOS: true
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen: {}
+        UIRequiresFullScreen: true
+        UIStatusBarHidden: true
+        UIViewControllerBasedStatusBarAppearance: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        LSApplicationCategoryType: public.app-category.puzzle-games
+        GADApplicationIdentifier: ca-app-pub-3447270747554208~2263497294
+        GADUseTestAds: $(ADS_TEST)
+        GADInterstitialUnit: ca-app-pub-3447270747554208/9950415620
+        GADRewardedUnit: ca-app-pub-3447270747554208/6011170612
+        GADBannerUnit: ca-app-pub-3447270747554208/4698088946
+        NSUserTrackingUsageDescription: Your permission lets us show more relevant ads. The game stays fully playable without it.
+        SKAdNetworkItems: *skadnetworks
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.zvisionclub.tiledrop
+        PRODUCT_NAME: TileDrop
+        OTHER_SWIFT_FLAGS: $(inherited) -DADS   # compiles the AdMob bridge in Shared/GameApp.swift
+        TARGETED_DEVICE_FAMILY: "1"   # iPhone first; iPad layout comes later
+  HiveSort:
+    type: application
+    platform: iOS
+    sources:
+      - path: Shared
+      - path: Ads          # NativeAds.swift + InfoPlist.strings (ATT prompt, FR/EN)
+      - path: HiveSort/Assets.xcassets
+      - path: HiveSort/Web
+        type: folder
+    dependencies:
+      - package: GoogleMobileAds
+      - package: GoogleUserMessagingPlatform
+    info:
+      path: HiveSort/Info.plist
+      properties:
+        CFBundleDisplayName: Hive Sort
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSRequiresIPhoneOS: true
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen: {}
+        UIRequiresFullScreen: true
+        UIStatusBarHidden: true
+        UIViewControllerBasedStatusBarAppearance: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        LSApplicationCategoryType: public.app-category.puzzle-games
+        GADApplicationIdentifier: ca-app-pub-3447270747554208~1108976539
+        GADUseTestAds: $(ADS_TEST)
+        GADInterstitialUnit: ca-app-pub-3447270747554208/7399052711
+        GADRewardedUnit: ca-app-pub-3447270747554208/8795894867
+        GADBannerUnit: ca-app-pub-3447270747554208/5552005611
+        NSUserTrackingUsageDescription: Your permission lets us show more relevant ads. The game stays fully playable without it.
+        SKAdNetworkItems: *skadnetworks
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.zvisionclub.hivesort
+        PRODUCT_NAME: HiveSort
+        OTHER_SWIFT_FLAGS: $(inherited) -DADS   # compiles the AdMob bridge in Shared/GameApp.swift
+        TARGETED_DEVICE_FAMILY: "1"   # iPhone first; iPad layout comes later
+  WordBloom:
+    type: application
+    platform: iOS
+    sources:
+      - path: Shared
+      - path: Ads          # NativeAds.swift + InfoPlist.strings (ATT prompt, FR/EN)
+      - path: WordBloom/Assets.xcassets
+      - path: WordBloom/Web
+        type: folder
+    dependencies:
+      - package: GoogleMobileAds
+      - package: GoogleUserMessagingPlatform
+    info:
+      path: WordBloom/Info.plist
+      properties:
+        CFBundleDisplayName: Word Bloom
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSRequiresIPhoneOS: true
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen: {}
+        UIRequiresFullScreen: true
+        UIStatusBarHidden: true
+        UIViewControllerBasedStatusBarAppearance: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        LSApplicationCategoryType: public.app-category.puzzle-games
+        GADApplicationIdentifier: ca-app-pub-3447270747554208~1740753113
+        GADUseTestAds: $(ADS_TEST)
+        GADInterstitialUnit: ca-app-pub-3447270747554208/8114589773
+        GADRewardedUnit: ca-app-pub-3447270747554208/6801508106
+        GADBannerUnit: ca-app-pub-3447270747554208/5488426433
+        NSUserTrackingUsageDescription: Your permission lets us show more relevant ads. The game stays fully playable without it.
+        SKAdNetworkItems: *skadnetworks
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.zvisionclub.wordbloom
+        PRODUCT_NAME: WordBloom
+        OTHER_SWIFT_FLAGS: $(inherited) -DADS   # compiles the AdMob bridge in Shared/GameApp.swift
+        TARGETED_DEVICE_FAMILY: "1"   # iPhone first; iPad layout comes later
+  PipeSpring:
+    type: application
+    platform: iOS
+    sources:
+      - path: Shared
+      - path: Ads          # NativeAds.swift + InfoPlist.strings (ATT prompt, FR/EN)
+      - path: PipeSpring/Assets.xcassets
+      - path: PipeSpring/Web
+        type: folder
+    dependencies:
+      - package: GoogleMobileAds
+      - package: GoogleUserMessagingPlatform
+    info:
+      path: PipeSpring/Info.plist
+      properties:
+        CFBundleDisplayName: Pipe Spring
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSRequiresIPhoneOS: true
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen: {}
+        UIRequiresFullScreen: true
+        UIStatusBarHidden: true
+        UIViewControllerBasedStatusBarAppearance: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        LSApplicationCategoryType: public.app-category.puzzle-games
+        GADApplicationIdentifier: ca-app-pub-3447270747554208~9746014459
+        GADUseTestAds: $(ADS_TEST)
+        GADInterstitialUnit: ca-app-pub-3447270747554208/4175344763
+        GADRewardedUnit: ca-app-pub-3447270747554208/1549181425
+        GADBannerUnit: ca-app-pub-3447270747554208/8540084851
+        NSUserTrackingUsageDescription: Your permission lets us show more relevant ads. The game stays fully playable without it.
+        SKAdNetworkItems: *skadnetworks
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.zvisionclub.pipespring
+        PRODUCT_NAME: PipeSpring
+        OTHER_SWIFT_FLAGS: $(inherited) -DADS   # compiles the AdMob bridge in Shared/GameApp.swift
+        TARGETED_DEVICE_FAMILY: "1"   # iPhone first; iPad layout comes later
