@@ -62,4 +62,4 @@
 # 05/12 Brick Breeze first build: registers com.zvisionclub.brickbreeze (web = pre-pass-3 build, refreshed before release), real AdMob ~4327388008
 # (build 1081 run 81 OK: uploaded, ASC record exists; web pre-pass-3, rebuild before release) BrickBreeze ADS_TEST=0
 # 05/12 Pebble Pets first build: registers com.zvisionclub.pebblepets (web c96e6a3-era, refreshed before release), real AdMob ~8389534906
-PebblePets ADS_TEST=0
+# (build 1082 run 82 OK: uploaded, ASC record exists; web pre-vie-pass, rebuild before release) PebblePets ADS_TEST=0
