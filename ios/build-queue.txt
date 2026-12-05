@@ -54,4 +54,6 @@
 # 05/12 Tile Drop first build: registers com.zvisionclub.tiledrop, web f3b5ba1, real AdMob ~2263497294
 # (build 76: bundle registered, upload failed: no ASC record yet) TileDrop ADS_TEST=0
 # 05/12 Hive Sort first build: registers com.zvisionclub.hivesort, web 8a9a3b1, real AdMob ~1108976539
-HiveSort ADS_TEST=0
+# (build 77: bundle registered, upload failed: no ASC record yet) HiveSort ADS_TEST=0
+# 05/12 Word Bloom first build: registers com.zvisionclub.wordbloom, web b870382, real AdMob ~1740753113
+WordBloom ADS_TEST=0
