@@ -56,4 +56,6 @@
 # 05/12 Hive Sort first build: registers com.zvisionclub.hivesort, web 8a9a3b1, real AdMob ~1108976539
 # (build 77: bundle registered, upload failed: no ASC record yet) HiveSort ADS_TEST=0
 # 05/12 Word Bloom first build: registers com.zvisionclub.wordbloom, web b870382, real AdMob ~1740753113
-WordBloom ADS_TEST=0
+# (build 1078 run 78 OK: uploaded, ASC record exists) WordBloom ADS_TEST=0
+# 05/12 Pipe Spring first build: registers com.zvisionclub.pipespring, web 4134e8b, real AdMob ~9746014459
+PipeSpring ADS_TEST=0
