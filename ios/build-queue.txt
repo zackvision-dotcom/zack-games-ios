@@ -50,4 +50,6 @@
 # 05/12 Marble Jars first build: registers com.zvisionclub.marblejars (ASC record at 8h), web 426aa83, real AdMob ~7031387054
 # (build 74: bundle registered, upload failed: no ASC record yet) MarbleJars ADS_TEST=0
 # 05/12 Bloom Link first build: registers com.zvisionclub.bloomlink (ASC record at 8h), web f471881, real AdMob ~8816076162
-BloomLink ADS_TEST=0
+# (build 1075 run 75 OK: uploaded, ASC record exists) BloomLink ADS_TEST=0
+# 05/12 Tile Drop first build: registers com.zvisionclub.tiledrop, web f3b5ba1, real AdMob ~2263497294
+TileDrop ADS_TEST=0
