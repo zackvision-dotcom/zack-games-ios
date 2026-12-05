@@ -59,3 +59,5 @@
 # (build 1078 run 78 OK: uploaded, ASC record exists) WordBloom ADS_TEST=0
 # 05/12 Pipe Spring first build: registers com.zvisionclub.pipespring, web 4134e8b, real AdMob ~9746014459
 # (build 79: bundle registered, upload failed: no ASC record yet) PipeSpring ADS_TEST=0
+# 05/12 Brick Breeze first build: registers com.zvisionclub.brickbreeze (web = pre-pass-3 build, refreshed before release), real AdMob ~4327388008
+BrickBreeze ADS_TEST=0
