@@ -46,4 +46,6 @@
 # 05/12 Bubble Garden first build: registers com.zvisionclub.bubblegarden (ASC record at 8h with Zack login), web b57d3a7, real AdMob ~3550647907
 # (build 72: bundle registered, upload failed: no ASC record yet) BubbleGarden ADS_TEST=0
 # 05/12 Knot Loose 1.2 release (real ads) = web 662b5cb: Expert 15/20, tester 60 fps; submit only after Zack OK (via Jarvis)
-KnotLoose ADS_TEST=0
+# (built 1073, run 73 OK) KnotLoose ADS_TEST=0
+# 05/12 Marble Jars first build: registers com.zvisionclub.marblejars (ASC record at 8h), web 426aa83, real AdMob ~7031387054
+MarbleJars ADS_TEST=0
