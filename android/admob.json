@@ -62,7 +62,7 @@
  "jamline": {
   "app": "ca-app-pub-3447270747554208~4869822215",
   "interstitial": "ca-app-pub-3447270747554208/5175401986",
-  "rewarded": "ca-app-pub-3447270747554208/5304936488"
+  "rewarded": "ca-app-pub-3447270747554208/5304936488", "banner": "ca-app-pub-3447270747554208/3974435725"
  },
  "lanternhold": {
   "app": "ca-app-pub-3447270747554208~8888958276",
@@ -77,7 +77,7 @@
  "pulsepost": {
   "app": "ca-app-pub-3447270747554208~2114124379",
   "interstitial": "ca-app-pub-3447270747554208/5642305849",
-  "rewarded": "ca-app-pub-3447270747554208/9032428505"
+  "rewarded": "ca-app-pub-3447270747554208/9032428505", "banner": "ca-app-pub-3447270747554208/9750661533"
  },
  "silkhop": {
   "app": "ca-app-pub-3447270747554208~9992614392",

@@ -769,6 +769,7 @@ targets:
         GADUseTestAds: $(ADS_TEST)
         GADInterstitialUnit: ca-app-pub-3447270747554208/7122188294
         GADRewardedUnit: ca-app-pub-3447270747554208/8564804468
+        GADBannerUnit: ca-app-pub-3447270747554208/6740199864
         NSUserTrackingUsageDescription: Your permission lets us show more relevant ads. The game stays fully playable without it.
         SKAdNetworkItems: *skadnetworks
     postBuildScripts:
@@ -993,6 +994,7 @@ targets:
         GADUseTestAds: $(ADS_TEST)
         GADInterstitialUnit: ca-app-pub-3447270747554208/9587659404
         GADRewardedUnit: ca-app-pub-3447270747554208/5574381879
+        GADBannerUnit: ca-app-pub-3447270747554208/6600599060
         NSUserTrackingUsageDescription: Your permission lets us show more relevant ads. The game stays fully playable without it.
         SKAdNetworkItems: *skadnetworks
     postBuildScripts:
