@@ -1,1 +1,13 @@
-COPYRIGHT tidyblocks ok
+SETBUILD tidyblocks version 1.0 PREPARE_FOR_SUBMISSION -> build 1086 VALID
+  notes 2618 chars, UMP/ATT sentence: True | attachments ['gameplay-tidyblocks.mp4']
+  appInfo PREPARE_FOR_SUBMISSION lootBox False advertising True
+  privacy tr https://zackvision.fr/jeux/confidentialite/
+  privacy pl https://zackvision.fr/jeux/confidentialite/
+  privacy en-US https://zackvision.fr/jeux/confidentialite/
+  privacy it https://zackvision.fr/jeux/confidentialite/
+  privacy pt-BR https://zackvision.fr/jeux/confidentialite/
+  privacy de-DE https://zackvision.fr/jeux/confidentialite/
+  privacy es-ES https://zackvision.fr/jeux/confidentialite/
+  privacy ko https://zackvision.fr/jeux/confidentialite/
+  privacy fr-FR https://zackvision.fr/jeux/confidentialite/
+  privacy ja https://zackvision.fr/jeux/confidentialite/
