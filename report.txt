@@ -1,10 +1,1 @@
-SUBMIT jamline marketingUrl https://zackvision.fr on every locale
-SUBMIT jamline release type AFTER_APPROVAL
-SUBMIT jamline version item added
-SUBMIT jamline iap miel_100 APPROVED skipped
-SUBMIT jamline iap atelier_libre APPROVED skipped
-SUBMIT jamline iap starter APPROVED skipped
-SUBMIT jamline iap pass_saison_2026 APPROVED skipped
-SUBMIT jamline iap noads APPROVED skipped
-SUBMIT jamline submission WAITING_FOR_REVIEW
-SUBMIT jamline version 1.1 WAITING_FOR_REVIEW
+TESTFLIGHT jamline build 1091 | tester linked | beta review submitted
