@@ -1,2 +1,2 @@
-setbuild 1089
+submit
 pulsepost
