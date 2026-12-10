@@ -65,4 +65,6 @@
 # (build 1082 run 82 OK: uploaded, ASC record exists; web pre-vie-pass, rebuild before release) PebblePets ADS_TEST=0
 # 10/12 Tidy Blocks 1.0 release (ASC record 6845697934 created 10/12), real AdMob ~7634022282
 # (runs 84 and 85 cancelled: no macos-26 runner, GitHub capacity) retry 3
-TidyBlocks ADS_TEST=0
+# TidyBlocks ADS_TEST=0   (built run 86 = 1086)
+# 10/12 Marble Jars 1.0 release (ASC 6845697812), real AdMob ~7031387054
+MarbleJars ADS_TEST=0
