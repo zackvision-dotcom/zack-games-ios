@@ -2,5 +2,13 @@
  "_default": {
   "fr-FR": "Nouveau : l'écran « Nos autres jeux » dans les réglages pour découvrir les autres jeux du studio, un bouton pour partager le jeu, et des corrections de stabilité.",
   "en-US": "New: an \"Our other games\" screen in Settings to discover the studio's other games, a button to share the game, and stability fixes."
+ },
+ "pulsepost": {
+  "fr-FR": "Nouveau : des timbres gratuits à gagner en regardant une courte vidéo (jusqu'à 5 fois par jour), un bouton « Choix publicitaires » dans les réglages, et des corrections.",
+  "en-US": "New: earn free stamps by watching a short video (up to 5 times a day), an \"Ad choices\" button in Settings, and fixes."
+ },
+ "jamline": {
+  "fr-FR": "Nouveau : double tes pièces pendant 5 minutes en regardant une courte vidéo (3 fois par jour), un bouton « Choix publicitaires » dans les réglages, et des corrections.",
+  "en-US": "New: double your coins for 5 minutes by watching a short video (3 times a day), an \"Ad choices\" button in Settings, and fixes."
  }
 }
