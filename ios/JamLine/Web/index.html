@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#4A90C2">
 <title>Jam Line</title>
 <style>
-:root{--red:#E63946;--cream:#FFF3E0;--wood:#C98B4B;--woodd:#9C6532;--green:#6BAA5C;--blue:#4A90C2;--ink:#2A2233;--gold:#F4C430;--orange:#F7931E}
+:root{--red:#E63946;--cream:#FFF3E0;--wood:#C98B4B;--woodd:#9C6532;--green:#6BAA5C;--blue:#4A90C2;--ink:#2A2233;--gold:#F4C430;--orange:#F7931E;--ban:0px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--woodd);font-family:ui-rounded,"SF Pro Rounded","Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);user-select:none;-webkit-user-select:none;touch-action:manipulation}
 #cv{position:fixed;inset:0;display:block;touch-action:none}
@@ -123,6 +123,12 @@ body.tuto #tskip{display:block}body.tuto #hgold{visibility:hidden}
 #title{position:fixed;inset:0;z-index:10;display:none;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 30px) 24px calc(env(safe-area-inset-bottom) + 40px);background:var(--blue)}
 #title.on{display:flex}#title .logo img{width:min(88vw,430px)}#title .tbg{width:min(70vw,40vh);animation:gbob 2.4s ease-in-out infinite}
 #title p{font-weight:900;margin:4px 0;font-size:17px;color:var(--cream);text-align:center;text-shadow:0 2px 0 var(--ink)}#title .b1{max-width:320px}
+/* the ad banner (games-kit/zvads.js): the menus stop above it with a 44 px margin; html.tight = compact layout; no room = no banner */
+html.ban #home,html.ban #title,html.ban #modal{bottom:0!important;padding-bottom:calc(var(--ban) + 44px)!important}
+html.ban #hfoot{padding-bottom:10px}html.ban .card{max-height:100%}html.ban #lulu.home{bottom:calc(var(--ban) + 44px + 86px)}
+html.ban.tight #hmid .logo{display:none}html.ban.tight #title{padding-top:calc(env(safe-area-inset-top) + 10px)}html.ban.tight #title .logo img{width:min(70vw,300px)}html.ban.tight #title .tbg{width:min(50vw,24vh)}
+html.ban.tight #modal{padding-top:6px}html.ban.tight .card{padding:10px}
+.gain .bx{font-size:16px;background:var(--gold);border:2px solid var(--ink);border-radius:8px;padding:0 5px;vertical-align:middle}.buy:disabled{opacity:.45}
 </style>
 </head>
 <body>
@@ -382,6 +388,91 @@ body.tuto #tskip{display:block}body.tuto #hgold{visibility:hidden}
   B.stop = () => { if (!B.running) return; B.running = false; B.ev('fin', { fps: B.fps, erreurs: B.errors.length }); if (finger) finger.classList.remove('on'); };
   B.api = api; B.step = step; B.capture = CAPTURE;
 })();
+</script>
+<script>/* zvads.js : module de pubs commun aux jeux ZVision (04/12/2026), repris de Girouette v1204-1030 (validé testeur + Expert).
+ * Modèle : jarvis-kb/modele-pubs-jeux.md. Pont natif : window.webkit.messageHandlers.ads (iOS NativeAds.swift, Android AdsBridge.kt).
+ *
+ *   ZVADS.setup({ jeu:'shelfsort', defauts:{...}, pause:on=>{}, menus:['title','end'], estNouveau:()=>bool, enJeu:()=>bool })
+ *   ZVADS.inter(raison)        -> Promise<bool> interstitielle si les règles l'autorisent (sinon false, sans attendre)
+ *   ZVADS.video()              -> Promise<bool> vidéo récompensée, true seulement si la récompense est gagnée
+ *   ZVADS.ok()                 -> le SDK est prêt (sinon cacher les boutons vidéo)
+ *   ZVADS.banniere()           -> à appeler à chaque changement d'écran : bannière sur les menus seulement, zone sûre, jamais en jeu
+ *   ZVADS.choix()              -> formulaire « choix publicitaires » (réglages)
+ *   ZVADS.jouer(dt)            -> compteur de temps de jeu (protection du nouveau joueur)
+ * Règles (Expert 04/12) : interstitielle seulement si le tutoriel est fini, 3 min de jeu cumulées, partie/niveau >= premier,
+ * 75 s entre deux pubs (remis à zéro par une vidéo), jamais pendant le jeu. Réglages à distance : docs/ads/<jeu>.json.
+ * La bannière : les menus s'arrêtent au-dessus (html.ban + --ban), marge 44 px, compacte (html.tight) puis rien si ça ne tient pas. */
+(function (W) {
+  'use strict';
+  var D = W.document, DE = D.documentElement;
+  var Z = W.ZVADS = { prets: false, occupe: false, dernier: 0 };
+  var C = { jeu: 'jeu', defauts: {}, pause: function () {}, menus: [], estNouveau: function () { return false; }, enJeu: function () { return false; } };
+  var ADC = {}, CLE = '', PT = 0, BAN = false, BANH = 0, tk = 0;
+  function NH(n) { return W.webkit && W.webkit.messageHandlers && W.webkit.messageHandlers[n]; }
+  function natif(n, m) { var h = NH(n); return h ? Promise.resolve(h.postMessage(m)).catch(function () { return false; }) : Promise.resolve(null); }
+  Z.natif = natif; Z.NH = NH;
+  Z.setup = function (cfg) {
+    for (var k in cfg) C[k] = cfg[k];
+    CLE = 'zvads.' + C.jeu;
+    ADC = Object.assign({ gap: 75, premier: 4, minPlay: 180, between: true }, C.defauts);
+    try { Object.assign(ADC, JSON.parse(localStorage.getItem(CLE + '.adc') || '{}')); PT = +localStorage.getItem(CLE + '.pt') || 0; } catch (e) {}
+    try {
+      fetch('https://zackvision-dotcom.github.io/zack-games-ios/ads/' + C.jeu + '.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+        if (!j || typeof j !== 'object') return; var k2 = {};
+        for (var n in j) if (typeof j[n] === 'number' || typeof j[n] === 'boolean') k2[n] = j[n];
+        Object.assign(ADC, k2); try { localStorage.setItem(CLE + '.adc', JSON.stringify(k2)); } catch (e) {}
+      }).catch(function () {});
+    } catch (e) {}
+    var go = function () { if (!NH('ads') || Z.lance) return; Z.lance = true;
+      natif('ads', { op: 'init' }).then(function (r) { Z.prets = !!r; if (Z.prets) Z.banniere(); return natif('ads', { op: 'status' }); })
+        .then(function (st) { Z.statut = st || null; if (C.statut) C.statut(st); }); };
+    W.addEventListener('pointerdown', go, { capture: true, once: true });
+    setTimeout(go, 1200);   // the shell also starts UMP + ATT at launch (iOS 7cac684)
+    W.addEventListener('resize', function () { if (Z.prets) Z.banniere(); });
+    return ADC;
+  };
+  Z.reglages = function () { return ADC; };
+  Z.ok = function () { return Z.prets; };
+  Z.jouer = function (dt) { PT += dt; if (Math.random() < 0.02) try { localStorage.setItem(CLE + '.pt', String(Math.round(PT))); } catch (e) {} };
+  function pause(on) {   /* tester 04/12: the game music must stop during the ad (it mixed with the ad sound) */
+    Z.occupe = on; try { C.pause(on); } catch (e) {}
+    try { var c = W.ZVK && W.ZVK.audio && W.ZVK.audio(); if (c) { if (on) c.suspend(); else c.resume(); } } catch (e) {}
+  }
+  Z.peutInter = function (n) {   // n = numéro de partie / niveau atteint
+    if (!Z.prets || C.estNouveau() || PT < ADC.minPlay || Date.now() - Z.dernier < ADC.gap * 1000) return false;
+    return (n || 0) >= ADC.premier;
+  };
+  Z.inter = function (n) {
+    if (!Z.peutInter(n)) return Promise.resolve(false);
+    pause(true);
+    return natif('ads', { op: 'interstitial' }).then(function (r) { pause(false); if (r) Z.dernier = Date.now(); return r; });
+  };
+  Z.video = function () {
+    if (!Z.prets || Z.occupe) return Promise.resolve(false);
+    pause(true);
+    return natif('ads', { op: 'rewarded' }).then(function (r) { pause(false); if (r === true) Z.dernier = Date.now(); return r === true; });
+  };
+  Z.choix = function () { return natif('ads', { op: 'consentForm' }); };
+  /* banner : the visible menu overlay must still fit above it, else no banner */
+  function menuVisible() { for (var i = 0; i < C.menus.length; i++) { var e = D.getElementById(C.menus[i]); if (e && !e.hidden) return e; } return null; }
+  function fits() { var m = menuVisible(); return !m || m.scrollHeight <= m.clientHeight + 1; }
+  function layout(h) {
+    DE.style.setProperty('--ban', h + 'px'); DE.classList.toggle('ban', h > 0); DE.classList.remove('tight');
+    if (h > 0 && !fits()) { DE.classList.add('tight'); if (!fits()) { DE.classList.remove('ban', 'tight'); DE.style.setProperty('--ban', '0px'); return false; } }
+    return true;
+  }
+  function check() { if (BAN && !(BANH > 0 && layout(BANH))) { layout(0); BAN = false; natif('ads', { op: 'banner', show: false }); } }
+  Z.banniere = function () {
+    if (!NH('ads') || !Z.prets) { if (DE.classList.contains('ban')) layout(0); return; }   // no SDK (web) or not ready yet: no reserved space
+    var show = !C.enJeu() && !!menuVisible() && W.innerHeight >= 600;
+    show = show && layout(BANH > 0 ? BANH : (W.innerWidth >= 728 ? 90 : 62));
+    if (!show) layout(0);
+    if (BAN === show) { if (BAN && show) check(); return; }
+    BAN = show; var t = ++tk;
+    natif('ads', { op: 'banner', show: show }).then(function (h) { if (!show || !BAN || t !== tk) return; BANH = h; check(); });
+  };
+  Z.recheck = check;
+})(window);
 </script>
 <script>// Jam Line — the rules: a fixed 8 × 12 workshop, hatches (trappes) that drop fruit, conveyor belts drawn cell by cell, round wooden
 // machines (washer, chopper, pot, jarring, labeller, oven), crates that fill the orders. Fixed 1/60 s step, seeded and deterministic;
@@ -896,7 +987,9 @@ body.tuto #tskip{display:block}body.tuto #hgold{visibility:hidden}
     ],
     starterGold: 500,
     hintFree: 1,                                           // free hints per workshop (then a video)
-    ads: { interFromLevel: 6, gapSec: 180 },
+    // ads (games-kit/zvads.js, jarvis-kb/modele-pubs-jeux.md): interstitial at most every 75 s, from the 2nd workshop delivered, after the tutorial
+    // and 3 min of play; boost = the "coins x2 for 5 min" video, 3 a day. Remote overrides: docs/ads/jamline.json
+    ads: { gap: 75, premier: 2, minPlay: 180, between: false, boostMin: 5, boostDay: 3 },
   };
   root.JLE = E; if (typeof module !== 'undefined') module.exports = E;
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -1007,6 +1100,18 @@ window.I18N = (() => {
     close: ['Fermer', 'Close'], cancel: ['Annuler', 'Cancel'], ok: ['OK', 'OK'],
     consentTitle: ['Publicités', 'Ads'], consentText: ['Le jeu est gratuit grâce à la publicité. Acceptes-tu des pubs personnalisées ? Tu peux changer d’avis dans les réglages.', 'The game is free thanks to ads. Do you accept personalised ads? You can change your mind in the settings.'],
     refuse: ['Non merci', 'No thanks'], accept: ['Accepter', 'Accept'],
+    // the rewarded "coins ×2" bonus (ads 06/12): written in the studio's 10 languages, order fr en es pt de it ja ko tr pl (t() reads fr / en today)
+    boostT: ['Pièces ×2', 'Coins ×2', 'Monedas ×2', 'Moedas ×2', 'Münzen ×2', 'Monete ×2', 'コイン×2', '코인 ×2', 'Altın ×2', 'Monety ×2'],
+    boostSub: ['Une vidéo : tes ateliers rapportent double pendant {n} min (encore {k} aujourd’hui)', 'One video: your workshops pay double for {n} min ({k} left today)',
+      'Un vídeo: tus talleres pagan el doble durante {n} min (quedan {k} hoy)', 'Um vídeo: as tuas oficinas rendem o dobro durante {n} min (restam {k} hoje)',
+      'Ein Video: deine Werkstätten zahlen {n} Min. lang doppelt (heute noch {k})', 'Un video: i tuoi laboratori rendono il doppio per {n} min (ancora {k} oggi)',
+      '動画1本で{n}分間、工房の稼ぎが2倍（今日はあと{k}回）', '영상 하나로 {n}분 동안 작업장 수입 2배 (오늘 {k}회 남음)',
+      'Bir video: atölyelerin {n} dk boyunca iki kat kazandırır (bugün {k} kaldı)', 'Jeden film: twoje warsztaty płacą podwójnie przez {n} min (dziś jeszcze {k})'],
+    boostOn: ['Actif ! Encore {s}', 'On! {s} left', '¡Activo! Quedan {s}', 'Ativo! Restam {s}', 'Aktiv! Noch {s}', 'Attivo! Ancora {s}', '発動中！残り{s}', '적용 중! {s} 남음', 'Aktif! {s} kaldı', 'Aktywne! Jeszcze {s}'],
+    boostDone: ['Reviens demain pour d’autres bonus !', 'Come back tomorrow for more boosts!', '¡Vuelve mañana para más bonus!', 'Volta amanhã para mais bónus!', 'Komm morgen für neue Boni wieder!',
+      'Torna domani per altri bonus!', '明日また来てボーナスをもらおう！', '내일 다시 와서 보너스를 받아요!', 'Daha fazla bonus için yarın gel!', 'Wróć jutro po kolejne bonusy!'],
+    boostGo: ['Pièces ×2 pendant {n} min !', 'Coins ×2 for {n} min!', '¡Monedas ×2 durante {n} min!', 'Moedas ×2 durante {n} min!', 'Münzen ×2 für {n} Min.!', 'Monete ×2 per {n} min!',
+      '{n}分間コイン×2！', '{n}분 동안 코인 ×2!', '{n} dk boyunca altın ×2!', 'Monety ×2 przez {n} min!'],
   };
   let lang = 'fr'; const idx = () => Math.max(0, L.indexOf(lang));
   const t = (k, v) => { const e = T[k]; let s = e ? (e[idx()] || e[1] || e[0]) : k; if (v) for (const n in v) s = s.split('{' + n + '}').join(v[n]); return s; };
@@ -1294,12 +1399,12 @@ const KEY = 'jamline.save.v1';
 function fresh() {
   return { v: 1, lang: I.detect(), sound: true, music: true, vib: true, consent: null, tut: 0, gold: 0, honey: 0, xp: 0, plv: 1, unl: 0, best: {}, cur: null,
     owned: {}, decos: {}, outfit: 'none', outfits: { none: 1 }, book: {}, plots: [null, null, null], fruits: {}, login: { last: '', streak: 0, pending: false },
-    plays: 0, lastAdAt: 0, said: {}, tv: 1, totals: { delivered: 0, golden: 0, levels: 0, stars: 0, bonus: 0 } };
+    plays: 0, said: {}, tv: 1, boost: { until: 0, day: '', n: 0 }, totals: { delivered: 0, golden: 0, levels: 0, stars: 0, bonus: 0 } };
 }
 let S;
 let S0 = null; try { S0 = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
 try { S = Object.assign(fresh(), S0 || {}); } catch (e) { S = fresh(); }
-for (const k of ['totals', 'login']) S[k] = Object.assign(fresh()[k], S[k]);
+for (const k of ['totals', 'login', 'boost']) S[k] = Object.assign(fresh()[k], S[k]);
 // saves from before the skippable tutorial (no `tv`): a player who already played has seen it
 if (S0 && !S0.tv && S.plays > 0) S.tut = 1;
 I.set(S.lang);
@@ -1391,9 +1496,8 @@ const buzz = ms => { if (S.vib && navigator.vibrate) try { navigator.vibrate(ms)
 
 // ---------- ads & purchases ----------
 // iOS shell: AdMob through the `ads` message handler (ios/Ads/NativeAds.swift; test units unless the build sets ADS_TEST=0).
-// Its promises never reject; on the web there is no handler and the labelled test advert stands in.
+// Its promises never reject; on the web there is no handler and the labelled test advert stands in for the rewarded videos.
 const NADS = () => window.webkit?.messageHandlers?.ads;
-const nads = op => NADS() ? NADS().postMessage({ op }).catch(() => false) : Promise.resolve(false);
 
 // ---------- studio kit (ios/Shared/NativeKit.swift): rating after a moment of joy, share, our other games, house ad ----------
 const ZVK = () => window.ZV && ZV.available ? ZV : null;
@@ -1404,12 +1508,21 @@ const zvButtons = () => ZVK() ? `${ZVK().others ? `<button class="b2" data-zvmor
 const zvBind = root => { const m = root && root.querySelector('[data-zvmore]'), s = root && root.querySelector('[data-zvshare]');
   if (m) m.onclick = () => ZVK().moreGames(zvLang()).then(ok => { if (!ok) { m.textContent = zvEn() ? 'Coming soon!' : 'Bientôt !'; m.disabled = true; } });
   if (s) s.onclick = () => ZVK().share((zvEn() ? 'I’m playing ' : 'Je joue à ') + 'Jam Line'); };
+// The rules live in games-kit/zvads.js (ZVADS, set up at the bottom): interstitials only at the natural pauses (end of a workshop,
+// leaving one from the pause menu, between two home menus), at most every 75 s, from the 2nd workshop delivered, never before the
+// tutorial is done and 3 min of play, never while a workshop runs, never with "No ads". The banner: menus only (ZVADS.banniere()).
 const Ads = {
-  async init() { if (NADS()) await nads('init'); },   // first time: Google consent form (if required) → Apple ATT → SDK
-  async rewarded(kind) { track('ad_rewarded', { kind }); if (NADS()) return (await nads('rewarded')) === true; return testAd(); },   // true only if the reward was earned
-  // between two workshops only (never during one), from the 6th, at most every 3 minutes, never with "No ads"
-  async interstitial() { if (S.owned.noads || S.totals.levels < E.ads.interFromLevel) return; const now = Date.now(); if (now - S.lastAdAt < E.ads.gapSec * 1000) return; S.lastAdAt = now; save(); track('ad_interstitial'); if (NADS()) { if (!(await nads('interstitial')) && ZVK()) await ZVK().houseAd(zvLang()); return; } await testAd(); }
+  // true only if the reward was earned; on the web (no handler) the labelled test advert stands in
+  async rewarded(kind) { if (ZVADS.occupe) return false; track('ad_rewarded', { kind }); return NADS() ? ZVADS.video() : testAd(); },
+  async interstitial(why) { if (S.owned.noads || ZVADS.occupe || S.totals.levels <= (G.adAtLv == null ? -1 : G.adAtLv)) return false; const r = await ZVADS.inter(S.totals.levels); if (r) { G.adAtLv = S.totals.levels; track('ad_interstitial', { why }); } return r; },
+  // between two home menus: same rules, plus the remote switch `between`
+  menu(why) { if (ZVADS.reglages().between && G.mode === 'home') Ads.interstitial(why); }
 };
+const ADC = () => Object.assign({}, E.ads, ZVADS.reglages());
+// rewarded bonus: the jam works run at double pay, coins ×2 in the workshops for 5 min, a few times a day
+const boostOn = () => Date.now() < (S.boost.until || 0);
+const boostLeft = () => Math.max(0, ADC().boostDay - (S.boost.day === today() ? S.boost.n : 0));
+const canVideo = () => !NADS() || ZVADS.ok();
 function testAd() { return new Promise(res => { const el = div('adov', `<div class="adbox"><div class="adtag">${t('testAd')}</div><div class="adart"><img src="${src('lulu_1')}" alt=""></div><div class="adcount">3</div></div>`); document.body.appendChild(el); let n = 3; const iv = setInterval(() => { n--; el.querySelector('.adcount').textContent = n > 0 ? n : '✓'; if (n <= 0) { clearInterval(iv); setTimeout(() => { el.remove(); res(true); }, 300); } }, 1000); }); }
 // Real purchases go through Apple (StoreKit 2) via the iOS shell's `store` message handler (ios/Shared/NativeStore.swift);
 // on the web there is no handler and a test box stands in (nothing is charged).
@@ -1485,9 +1598,9 @@ function startLevel(i, resume, o) {
   G.R = null;
   if (resume && S.cur && S.cur.id === L.id) { try { G.R = C.unpack(S.cur.R); G.hints = S.cur.hints || 0; } catch (e) { G.R = null; } }
   if (!G.R) { G.R = C.newLevel(L, { seed: (Date.now() % 1e9) | 0 }); G.hints = 0; S.plays++; track('level_start', { id: L.id }); }
-  G.mode = 'level'; G.paused = false;
+  G.mode = 'level'; G.paused = false; G.boosted = boostOn();
   $('#home').classList.remove('on'); $('#title').classList.remove('on'); $('#hud').classList.add('on'); luluHide(); knockHide();
-  $('#tools').classList.toggle('on', !G.guide); buildHud(); buildTools(); resize(); save(); tutUi();
+  $('#tools').classList.toggle('on', !G.guide); buildHud(); buildTools(); resize(); save(); tutUi(); adScreen();
   const R = G.R;
   if (G.guide) { if (R.tut > 0) { G.guide = false; tutUi(); } else if (R.t > 1) { say('l_help', 2, 0, true); G.ghost = tutGhost(); } }
   else if (L.mamie && !resume && !S.said['mamie' + L.mamie]) { S.said['mamie' + L.mamie] = 1; mamieModal(L.mamie); }
@@ -1644,7 +1757,8 @@ function finishLevel() {
   const rec = { cells: R.cellsWin < b.cells && b.cells < 99, time: R.doneT < b.time && b.time < 999 };
   G.lastStars = { st, n, rec, prev: b.s.slice(), gold: R.gold };
   S.best[L.id] = { s: b.s.map((x, i) => x || st[i]), cells: Math.min(b.cells, R.cellsWin), time: Math.min(b.time, Math.round(R.doneT * 10) / 10) };
-  S.gold += R.gold; S.totals.levels++; S.totals.stars = Object.values(S.best).reduce((a, x) => a + x.s.filter(Boolean).length, 0);
+  const mul = G.boosted || boostOn() ? 2 : 1; G.lastStars.mul = mul; G.lastStars.gain = R.gold * mul;
+  S.gold += G.lastStars.gain; S.totals.levels++; S.totals.stars = Object.values(S.best).reduce((a, x) => a + x.s.filter(Boolean).length, 0);
   const i = G.li; const wasUnl = S.unl; if (typeof i === 'number') S.unl = Math.max(S.unl, Math.min(LV.length - 1, i + 1)); G.lastStars.newUnl = S.unl > wasUnl ? S.unl : -1;
   if (L.tut) S.tut = 1;
   const xp0 = S.xp / E.xpLevel(S.plv), lv0 = S.plv; addXp(E.xpWork(n)); G.lastStars.xp = [xp0, S.plv > lv0 ? 1 : S.xp / E.xpLevel(S.plv), lv0, S.plv]; S.cur = null; save(); track('level_end', { id: L.id, stars: n, cells: R.cellsWin, time: Math.round(R.doneT) }); if (n === 3 && L.id > 3) zvJoy('stars3');
@@ -1657,7 +1771,7 @@ function endModal() {
   openModal(`<h2>${t('delivered')}</h2><div class="sub">${t('cl_' + L.orders[0].cl)} · ${t('lvName', { n: L.chef ? t('chefShort') : L.id })}</div>
     <div class="stars">${[0, 1, 2].map(i => `<div class="st" data-st="${i}"><img src="${src('star')}" alt=""><span>${lab[i]}</span><small>${sub[i]}</small></div>`).join('')}</div>
     ${ls.rec.cells ? `<div class="near">🏆 ${t('recCells', { n: R.cellsWin })}</div>` : ''}${near ? `<div class="near">${near}</div>` : ''}
-    <div class="gain"><i class="gd"></i> <span data-g>+0</span></div>
+    <div class="gain"><i class="gd"></i> <span data-g>+0</span>${ls.mul > 1 ? ' <small class="bx">×2</small>' : ''}</div>
     <div class="xpl"><span data-lvl>${t('level')} ${ls.xp[2]}</span><div class="pbar"><i data-xp style="width:${ls.xp[0] * 100}%"></i></div><span>+${E.xpWork(ls.n)} XP</span></div>
     ${R.gold > 0 ? `<button class="b1 bad adbtn" data-x2>▶ ${t('x2')}</button>` : ''}
     ${again ? `<button class="b1 huge" data-again>↺ ${t('againFor', { s: lab[miss] })}</button>${nextI >= 0 ? `<button class="b2" data-next>${t('next')} ▶</button>` : ''}`
@@ -1666,11 +1780,13 @@ function endModal() {
   modal.querySelectorAll('[data-st]').forEach((el, i) => setTimeout(() => { if (ls.st[i]) { el.classList.add('on'); SFX.star(i); buzz(18); G.shake = 0.15; } else el.classList.add('miss'); }, 350 + i * 420));
   setTimeout(() => { const xi = modal.querySelector('[data-xp]'); if (xi) xi.style.width = ls.xp[1] * 100 + '%'; }, 500);
   if (ls.xp[3] > ls.xp[2]) setTimeout(() => { const l = modal.querySelector('[data-lvl]'); if (l) { l.textContent = t('level') + ' ' + ls.xp[3]; JUICE.pop(l); SFX.chime(); } }, 1800);
-  const el = modal.querySelector('[data-g]'), t0 = performance.now(); (function roll() { const k = Math.min(1, (performance.now() - t0) / 1300); el.textContent = '+' + Math.round(R.gold * k * (2 - k)); if (k < 1 && el.isConnected) { if (Math.random() < 0.4) SFX.coin(Math.floor(k * 12)); requestAnimationFrame(roll); } })();
-  const x2 = modal.querySelector('[data-x2]'); if (x2) x2.onclick = async () => { if (G.x2used) return; if (await Ads.rewarded('x2')) { G.x2used = true; S.gold += R.gold; save(); x2.remove(); el.textContent = '+' + R.gold * 2; SFX.coins(); JUICE.confetti(40); } };
-  const nx = modal.querySelector('[data-next]'); if (nx) nx.onclick = async () => { closeModal(); await Ads.interstitial(); startLevel(nextI, false); };
-  modal.querySelector('[data-again]').onclick = async () => { closeModal(); await Ads.interstitial(); startLevel(G.li, false); };
-  modal.querySelector('[data-home]').onclick = async () => { closeModal(); await Ads.interstitial(); showHome(true); };
+  const el = modal.querySelector('[data-g]'), t0 = performance.now(); (function roll() { const k = Math.min(1, (performance.now() - t0) / 1300); el.textContent = '+' + Math.round(ls.gain * k * (2 - k)); if (k < 1 && el.isConnected) { if (Math.random() < 0.4) SFX.coin(Math.floor(k * 12)); requestAnimationFrame(roll); } })();
+  const x2 = modal.querySelector('[data-x2]'); if (x2) x2.onclick = async () => { if (G.x2used) return; if (await Ads.rewarded('x2')) { G.x2used = true; S.gold += ls.gain; save(); x2.remove(); el.textContent = '+' + ls.gain * 2; SFX.coins(); JUICE.confetti(40); } };
+  // the interstitial waits for the player to leave the result screen, and never right after a new record
+  const after = async go => { if (ZVADS.occupe) return; closeModal(); if (!ls.rec.cells && !ls.rec.time) await Ads.interstitial('end'); go(); };
+  const nx = modal.querySelector('[data-next]'); if (nx) nx.onclick = () => after(() => startLevel(nextI, false));
+  modal.querySelector('[data-again]').onclick = () => after(() => startLevel(G.li, false));
+  modal.querySelector('[data-home]').onclick = () => after(() => showHome(true));
   const still = () => !!modal.querySelector('.stars');   // the end screen is still up
   if (ls.rec.cells || ls.rec.time) setTimeout(() => { if (!still()) return; SFX.fanfare(); JUICE.confetti(80); banner(t('newRecord'), 'y s'); }, 1700);
   if (ls.newUnl > 0) setTimeout(() => { if (!still()) return; banner(t('unlocked', { n: LV[ls.newUnl].chef ? t('chefShort') : LV[ls.newUnl].id }), 'y s'); SFX.chime(); }, 1700);
@@ -1698,8 +1814,17 @@ async function useHint() {
 
 // ---------- overlays ----------
 const modal = $('#modal');
-function openModal(html, cls = '') { modal.innerHTML = `<div class="card ${cls}">${html}</div>`; modal.classList.add('on'); }
-function closeModal() { modal.classList.remove('on'); modal.innerHTML = ''; }
+function openModal(html, cls = '') { modal.innerHTML = `<div class="card ${cls}">${html}</div>`; modal.classList.add('on'); adScreen(); }
+function closeModal() { modal.classList.remove('on'); modal.innerHTML = ''; adScreen(); }
+// the banner (ZVADS): only on the title, Lulu's shop (and its menus) and the result screen, never in a running workshop nor on the pause
+const MENUS = [];
+function adScreen() {
+  const m = modal.classList.contains('on'); MENUS.length = 0;
+  if (G.mode === 'title' && $('#title').classList.contains('on')) MENUS.push(m ? 'modal' : 'title');
+  else if (G.mode === 'home') MENUS.push(m ? 'modal' : 'home');
+  else if (G.mode === 'level' && m && G.R && G.R.done && modal.querySelector('.stars')) MENUS.push('modal');
+  if (window.ZVADS) ZVADS.banniere();
+}
 function confirmBox(html) { return new Promise(res => { const el = div('confirm', `<div class="card"><p>${html}</p><div class="row2"><button class="b2" data-v="0">${t('cancel')}</button><button class="b1" data-v="1">${t('ok')}</button></div></div>`); el.onclick = e => { const v = e.target.closest('[data-v]'); if (v) { el.remove(); res(v.dataset.v === '1'); } }; document.body.appendChild(el); }); }
 const TQ = []; let tBusy = false;
 function toast(s) { if (TQ.length > 4) TQ.shift(); TQ.push(s); if (!tBusy) nextToast(); }
@@ -1737,7 +1862,7 @@ function renderHud() {
   const key = R.orders.map(o => o.got).join(',') + '|' + R.gold;
   if (key !== G.hudKey) { G.hudKey = key;
     $('#orders').innerHTML = L.sand ? `<div class="ord"><img src="${src('ui_libre')}" alt="">${t('libre')}</div>` : R.orders.map(o => `<div class="ord ${o.got >= o.n ? 'done' : ''}"><img class="cl" src="${src('cl_' + o.cl)}" alt=""><img src="${src(prodKey(o))}" alt=""><span>${o.got}/${o.n}</span></div>`).join('');
-    const g = $('#hgold b'); if (g) { g.textContent = R.gold; } }
+    const g = $('#hgold b'); if (g) { g.textContent = R.gold + (G.boosted ? ' ×2' : ''); } }
   const hc = $('#hcells'), ht = $('#htime');
   if (hc) { const n = R.done ? R.cellsWin : C.cells(R), s = `🧱 ${n}/${L.stars.cells}`; if (hc.textContent !== s) hc.textContent = s; hc.classList.toggle('over', n > L.stars.cells); }
   if (ht) { const tt = R.done ? R.doneT : R.t, s = `⏱ ${fmt(tt)}/${fmt(L.stars.time)}`; if (ht.textContent !== s) ht.textContent = s; ht.classList.toggle('over', tt > L.stars.time); }
@@ -1760,7 +1885,7 @@ function pauseModal() {
   if (!G.R || G.R.done) return; G.paused = true; SFX.click();
   openModal(`<h2>${t('pause')}</h2><button class="b1 big" data-c>${t('cont')}</button><button class="b2" data-q>${t('quit')}<br><small>${t('quitSub')}</small></button><button class="b2" data-s>${t('settings')}</button>`);
   modal.querySelector('[data-c]').onclick = () => { closeModal(); G.paused = false; };
-  modal.querySelector('[data-q]').onclick = () => { save(); closeModal(); G.paused = false; showHome(); };
+  modal.querySelector('[data-q]').onclick = async () => { if (ZVADS.occupe) return; save(); closeModal(); await Ads.interstitial('quit'); G.paused = false; showHome(); };
   modal.querySelector('[data-s]').onclick = () => settingsModal(pauseModal);
 }
 
@@ -1776,7 +1901,7 @@ function giftModal() {
   const row = E.login.map((g, i) => `<div class="lg ${i < k - (S.login.pending ? 1 : 0) ? 'got' : ''} ${i === k - 1 && S.login.pending ? 'now' : ''}"><small>${t('dayK')}${i + 1}</small><i class="gd"></i><b>${g * mul}</b>${i === 6 ? `<i class="gm"></i><b>${E.loginHoney}</b>` : ''}</div>`).join('');
   openModal(`<div class="big-ico s"><img src="${src('ui_gift')}" alt=""></div><h2>${t('gift')}</h2><div class="login">${row}</div>${S.login.pending ? `<button class="b1 big" data-claim>${t('claim')}</button>` : `<p class="sub">${t('comeBack')}</p>`}<button class="b2" data-close>${t('close')}</button>`);
   const b = modal.querySelector('[data-claim]'); if (b) b.onclick = () => { const v = E.login[k - 1] * mul; S.login.pending = false; S.gold += v; if (k === 7) S.honey += E.loginHoney; SFX.coins(); JUICE.confetti(60); save(); renderHome(); giftModal(); };
-  modal.querySelector('[data-close]').onclick = () => { closeModal(); renderHome(); };
+  modal.querySelector('[data-close]').onclick = () => { closeModal(); renderHome(); Ads.menu('gift'); };
 }
 // the orchard: trees grow in real time (30 min to 6 h), then give coins and their fruit
 const treeOf = id => E.trees.find(x => x.id === id);
@@ -1789,11 +1914,11 @@ function vergerModal() {
       ${left > 0 ? `<div class="row2" style="margin-top:4px"><button class="buy ad adbtn" data-fad="${i}">▶ ${t('finish')}</button><button class="buy gm" data-fgm="${i}">${E.finishHoney(left / 60000)} <i class="gm"></i></button></div>` : `<button class="b1 bad" data-harv="${i}">${t('harvest')}</button>`}</div></div>`; }).join('');
   openModal(`<h2>${t('verger')}</h2><p class="note">${t('vergerNote')}</p>${rows}<button class="b2 big" data-close>${t('close')}</button>`, 'wide');
   modal.querySelectorAll('[data-plant]').forEach(b => b.onclick = () => plantModal(+b.dataset.plant));
-  modal.querySelectorAll('[data-fad]').forEach(b => b.onclick = async () => { if (await Ads.rewarded('tree')) { S.plots[+b.dataset.fad].end = Date.now(); save(); vergerModal(); } });
+  modal.querySelectorAll('[data-fad]').forEach(b => b.onclick = async () => { if (await Ads.rewarded('tree') && S.plots[+b.dataset.fad]) { S.plots[+b.dataset.fad].end = Date.now(); save(); vergerModal(); } });
   modal.querySelectorAll('[data-fgm]').forEach(b => b.onclick = () => { const p = S.plots[+b.dataset.fgm], n = E.finishHoney(Math.max(0, p.end - Date.now()) / 60000); if (S.honey < n) { SFX.miss(); return toast(t('notEnough')); } S.honey -= n; p.end = Date.now(); SFX.coins(); save(); renderHomeHead(); vergerModal(); });
   modal.querySelectorAll('[data-harv]').forEach(b => b.onclick = () => { const i = +b.dataset.harv, p = S.plots[i], tr = treeOf(p.id); S.plots[i] = null; S.gold += tr.coins; const first = !S.fruits[tr.fruit]; S.fruits[tr.fruit] = 1;
     SFX.fanfare(); JUICE.confetti(60); addXp(30); save(); renderHomeHead(); vergerModal(); toast(`+${tr.coins} <i class="gd"></i>` + (first ? ' · ' + t('newFruit', { f: t('f_' + tr.fruit) }) : '')); });
-  modal.querySelector('[data-close]').onclick = () => { closeModal(); renderHome(); };
+  modal.querySelector('[data-close]').onclick = () => { closeModal(); renderHome(); Ads.menu('verger'); };
 }
 function plantModal(i) {
   openModal(`<h2>${t('plant')}</h2>${E.trees.map(tr => `<div class="it"><div class="ico"><img src="${src('tree_' + tr.id)}" alt=""></div><div class="tx"><b>${t('tr_' + tr.id)}</b><small>${t('treeSub', { s: fmtTime(tr.min * 60), n: tr.coins, f: t('f_' + tr.fruit) })}</small></div><button class="buy ${S.gold < tr.gold ? 'off' : ''}" data-tree="${tr.id}">${tr.gold} <i class="gd"></i></button></div>`).join('')}<button class="b2 big" data-close>${t('close')}</button>`, 'wide');
@@ -1804,7 +1929,7 @@ function bookModal() {
   const n = C.RECIPES.filter(k => S.book[k]).length;
   openModal(`<h2>${t('book')}</h2><p class="note">${t('bookNote', { n, m: C.RECIPES.length })}</p><div class="grid3">${C.RECIPES.map(k => { const [kk, f] = k.split(':'), own = !!S.book[k];
     return `<div class="gi rec ${own ? '' : 'lock'}"><img src="${src(prodKey({ k: kk, f }))}" alt="">${own ? prodName({ k: kk, f }) : '?'}</div>`; }).join('')}</div><button class="b2 big" data-close>${t('close')}</button>`, 'wide');
-  modal.querySelector('[data-close]').onclick = () => { closeModal(); renderHome(); };
+  modal.querySelector('[data-close]').onclick = () => { closeModal(); renderHome(); Ads.menu('book'); };
 }
 function decoModal() {
   const decos = E.decos.concat([{ id: E.passDeco, how: 'pass' }]).map(d => { const own = !!S.decos[d.id];
@@ -1823,7 +1948,7 @@ function decoModal() {
     if (S.honey < o.honey) { SFX.miss(); return toast(t('notEnough')); }
     if (!await confirmBox(`<img src="${src('tenue_' + o.id)}" style="width:80px" alt=""><br><b>${t('o_' + o.id)}</b> · ${o.honey} <i class="gm"></i>`)) return;
     S.honey -= o.honey; S.outfits[o.id] = 1; S.outfit = o.id; SFX.fanfare(); JUICE.confetti(50); save(); renderHomeHead(); decoModal(); });
-  modal.querySelector('[data-close]').onclick = () => { closeModal(); renderHome(); };
+  modal.querySelector('[data-close]').onclick = () => { closeModal(); renderHome(); Ads.menu('deco'); };
 }
 function shopModal() {
   openModal(`<h2 data-shop>${t('shop')}</h2><div class="note">${IAP ? '' : t('webNote')}</div>${E.store.map(it => `<div class="it"><div class="ico"><img src="${storeIcon(it)}" alt=""></div><div class="tx"><b>${storeName(it)}</b><small>${storeSub(it)}</small></div>${it.once && S.owned[it.id] ? `<span class="own">${t('owned')}</span>` : `<button class="buy price" data-buy="${it.id}">${Store.price(it)}</button>`}</div>`).join('')}
@@ -1836,11 +1961,11 @@ function settingsModal(back) {
   const sw = (k, l) => `<label class="sw"><span>${l}</span><input type="checkbox" data-k="${k}" ${S[k] ? 'checked' : ''}></label>`;
   openModal(`<h2>${t('settings')}</h2>${sw('sound', t('sound'))}${sw('music', t('music'))}${sw('vib', t('vibration'))}
     <label class="sw"><span>${t('language')}</span><select data-lang>${I.langs.map(l => `<option value="${l}" ${l === S.lang ? 'selected' : ''}>${I.names[l]}</option>`).join('')}</select></label>
-    <button class="b2" data-tut>${t('tutAgain')}</button><button class="b2" data-restore>${t('restore')}</button><button class="b2" data-consent>${t('adChoices')}</button>${zvButtons()}<button class="b2" data-privacy>${t('privacy')}</button><button class="b3" data-reset>${t('reset')}</button><button class="b2 big" data-close>${t('close')}</button><div class="ver">Jam Line ${window.JL_VERSION || ''}</div>`);
+    <button class="b2" data-tut>${t('tutAgain')}</button><button class="b2" data-restore>${t('restore')}</button>${NADS() && !(ZVADS.statut && ZVADS.statut.privacyOptions) ? '' : `<button class="b2" data-consent>${t('adChoices')}</button>`}${zvButtons()}<button class="b2" data-privacy>${t('privacy')}</button><button class="b3" data-reset>${t('reset')}</button><button class="b2 big" data-close>${t('close')}</button><div class="ver">Jam Line ${window.JL_VERSION || ''}</div>`);
   modal.querySelectorAll('[data-k]').forEach(c => c.onchange = () => { S[c.dataset.k] = c.checked; save(); });
   modal.querySelector('[data-lang]').onchange = e => { S.lang = e.target.value; I.set(S.lang); save(); if (G.mode === 'home') buildHome(); else if (G.mode === 'level') { buildHud(); buildTools(); } settingsModal(back); };
   modal.querySelector('[data-restore]').onclick = () => Store.restore();
-  modal.querySelector('[data-consent]').onclick = () => consentModal(true);
+  const ac = modal.querySelector('[data-consent]'); if (ac) ac.onclick = () => consentModal(true);
   modal.querySelector('[data-tut]').onclick = async () => { if (G.mode === 'level' && G.R && !G.R.done && !await confirmBox(t('tutSure'))) return; audioInit(); S.cur = null; startLevel(0, false, { tut: true }); };
   modal.querySelector('[data-privacy]').onclick = () => { openModal(`<div class="legal">${window.JL_PRIVACY || ''}</div><button class="b2 big" data-close>${t('close')}</button>`, 'wide'); modal.querySelector('[data-close]').onclick = () => settingsModal(back); };
   zvBind(modal);
@@ -1848,7 +1973,7 @@ function settingsModal(back) {
   modal.querySelector('[data-close]').onclick = () => { closeModal(); if (back) back(); };
 }
 function consentModal(fromSettings) {
-  if (NADS() && fromSettings) return nads('consentForm');   // iOS: "Ad choices" reopens Google's consent form
+  if (NADS() && fromSettings) return ZVADS.choix();   // iOS: "Ad choices" reopens Google's consent form
   openModal(`<div class="big-ico s"><img src="${src('lulu_0')}" alt=""></div><h2>${t('consentTitle')}</h2><p>${t('consentText')}</p><div class="row2"><button class="b2" data-c="0">${t('refuse')}</button><button class="b1" data-c="1">${t('accept')}</button></div>`);
   modal.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { S.consent = b.dataset.c === '1'; save(); fromSettings ? settingsModal() : (closeModal(), afterConsent()); });
   if (NADS()) modal.querySelector('[data-c="1"]').onclick();   // iOS: no in-game box, the shell asks (Google form if required, then ATT)
@@ -1882,17 +2007,22 @@ function renderHome() {
     ${cur !== -1 ? `<button class="b1 huge" data-resume>${t('resume', { n: cur === 'libre' ? t('libre') : LV[cur].chef ? t('chefShort') : LV[cur].id })}</button>` : `<button class="b1 huge" data-play>${t('playLv', { n: LV[nextI].chef ? t('chefShort') : LV[nextI].id })}</button>`}
     <div class="map"><h3>${t('quarter', { n: 1 })} · ${t('q1')}</h3><div class="lvls">${q(1).map(([L, i]) => tile(L, i)).join('')}</div>
       <h3 style="margin-top:8px">${t('quarter', { n: 2 })} · ${t('q2')}</h3><div class="lvls">${q(2).map(([L, i]) => tile(L, i)).join('')}</div></div>
-    <div class="hcard"><img src="${src('ui_libre')}" alt=""><div class="tx"><b>${t('libre')}</b>${S.owned.atelier_libre ? t('libreSub') : t('libreLock')}</div><button class="buy ${S.owned.atelier_libre ? '' : 'gm'}" data-libre>${S.owned.atelier_libre ? t('open') : '🔒'}</button></div>`;
+    <div class="hcard"><img src="${src('ui_libre')}" alt=""><div class="tx"><b>${t('libre')}</b>${S.owned.atelier_libre ? t('libreSub') : t('libreLock')}</div><button class="buy ${S.owned.atelier_libre ? '' : 'gm'}" data-libre>${S.owned.atelier_libre ? t('open') : '🔒'}</button></div>
+    ${canVideo() && S.tut ? `<div class="hcard adbtn"><img src="${src('coin')}" alt=""><div class="tx"><b>${t('boostT')}</b><span id="boostTx">${boostText()}</span></div><button class="buy ad" data-boost ${boostOn() || !boostLeft() ? 'disabled' : ''}>▶</button></div>` : ''}`;
   G.newDeco = null;
   const r = $('#hmid [data-resume]'); if (r) r.onclick = () => { audioInit(); startLevel(cur, true); };
   const p = $('#hmid [data-play]'); if (p) p.onclick = () => { audioInit(); startLevel(nextI, false); };
   $('#hmid').querySelectorAll('[data-lv]').forEach(b => b.onclick = async () => { const i = +b.dataset.lv; if (i > S.unl) { SFX.miss(); return toast(t('lockedLv')); } audioInit(); if (S.cur && S.cur.id !== LV[i].id && !await confirmBox(t('dropCur'))) return; startLevel(i, S.cur && S.cur.id === LV[i].id); });
+  const bo = $('#hmid [data-boost]'); if (bo) bo.onclick = async () => { SFX.click(); if (boostOn() || !boostLeft()) return; if (!await Ads.rewarded('boost')) return;
+    if (S.boost.day !== today()) { S.boost.day = today(); S.boost.n = 0; } S.boost.n++; S.boost.until = Date.now() + ADC().boostMin * 60000; save(); track('boost'); SFX.boost(); JUICE.confetti(40); toast(t('boostGo', { n: ADC().boostMin })); renderHome(); };
   $('#hmid [data-libre]').onclick = () => { SFX.click(); if (!S.owned.atelier_libre) return shopModal(); audioInit(); startLevel('libre', !!(S.cur && S.cur.id === 'libre')); };
 }
+function boostText() { return boostOn() ? t('boostOn', { s: fmt((S.boost.until - Date.now()) / 1000) }) : boostLeft() ? t('boostSub', { n: ADC().boostMin, k: boostLeft() }) : t('boostDone'); }
+function boostTick() { const el = $('#boostTx'); if (!el) return; const s = boostText(); if (el.textContent !== s) el.textContent = s; const b = $('#hmid [data-boost]'); if (b && b.disabled !== (boostOn() || !boostLeft())) renderHome(); }
 function showHome(fromLevel) {
   G.mode = 'home'; G.R = null; G.ptr = null; tutUi(); $('#hud').classList.remove('on'); $('#tools').classList.remove('on'); $('#title').classList.remove('on'); luluHide(); knockHide();
-  $('#home').classList.add('on'); G.lastWin = fromLevel && G.lastStars; G.goldShown = fromLevel && G.lastStars ? S.gold - G.lastStars.gold * (G.x2used ? 2 : 1) : null;
-  ensureLogin(); buildHome(); save();
+  $('#home').classList.add('on'); G.lastWin = fromLevel && G.lastStars; G.goldShown = fromLevel && G.lastStars ? S.gold - (G.lastStars.gain || 0) * (G.x2used ? 2 : 1) : null;
+  ensureLogin(); buildHome(); save(); adScreen();
   if (fromLevel && G.lastStars) say('l_home', 1, 3000);
   else if (S.login.pending && S.tut) setTimeout(giftModal, 450);
   else if (S.plots.some(p => p && Date.now() >= p.end)) say('l_verger', 1, 3000);
@@ -1901,10 +2031,10 @@ function showHome(fromLevel) {
 function titleScreen() {
   G.mode = 'title'; const el = $('#title');
   el.innerHTML = `<div class="logo"><img src="${src('logo')}" alt="Jam Line"><p>${t('subtitle')}</p></div><img class="tbg" src="${src('lulu_1')}" alt=""><button class="b1 huge" data-play>${S.tut ? t('cont') : t('play')}</button>`;
-  el.classList.add('on');
+  el.classList.add('on'); adScreen();
   el.querySelector('[data-play]').onclick = () => { audioInit(); SFX.chime(); el.classList.remove('on'); S.consent == null ? consentModal(false) : afterConsent(); };
 }
-function afterConsent() { Ads.init(); Store.init(); if (!S.tut) startLevel(0, !!(S.cur && S.cur.id === LV[0].id)); else showHome(); }
+function afterConsent() { Store.init(); if (!S.tut) startLevel(0, !!(S.cur && S.cur.id === LV[0].id)); else showHome(); }
 
 // ---------- drawing the workshop ----------
 function drawFloor() {
@@ -2042,7 +2172,8 @@ function frame(now) {
   const rdt = Math.min(0.05, Math.max(0, (now - last) / 1000)); last = now; G.time += rdt;
   const R = G.R;
   if (G.hold > 0) G.hold -= rdt;   // hit-stop: the workshop freezes for a blink on the big moments
-  else if (G.mode === 'level' && R && !G.paused && !modalOpen()) {
+  else if (G.mode === 'level' && R && !G.paused && !modalOpen() && !ZVADS.occupe) {
+    if (!R.done && !document.hidden) ZVADS.jouer(rdt);
     acc += rdt; let n = 0; while (acc >= C.DT && n < 5) { C.step(R, C.DT); events(); acc -= C.DT; n++; } if (n >= 5) acc = 0;
     // no delivery for 90 s: Lulu offers a hint (never in the free workshop)
     if (!R.done && !G.L.sand && !G.L.tut && R.t - R.lastDel > 90 && !G.hintPulse && !G.said.hint90) { G.said.hint90 = 1; G.hintPulse = true; buildTools(); say('l_hintOffer', 2, 3600); }
@@ -2056,6 +2187,7 @@ function frame(now) {
   G.parts = G.parts.filter(p => p.t < p.life); if (G.parts.length > 400) G.parts.splice(0, G.parts.length - 400);
   for (const f of G.floats) f.t += rdt; G.floats = G.floats.filter(f => f.t < f.d);
   if (G.mode === 'home' && G.goldShown != null) { G.goldShown += Math.max(1, (S.gold - G.goldShown) * rdt * 2.2); if (G.goldShown >= S.gold) G.goldShown = null; const el = $('#mgold'); if (el) { el.textContent = G.goldShown == null ? S.gold : Math.round(G.goldShown); if (Math.random() < 0.3 && G.goldShown != null) SFX.coin(Math.floor(G.time * 10)); } }
+  if (G.mode === 'home' && Math.floor(G.time) !== Math.floor(G.time - rdt)) boostTick();
   musicTick(); draw(); if (G.mode === 'level' && (Math.floor(G.time * 4) !== Math.floor((G.time - rdt) * 4))) renderHud();
   if ((saveT += rdt) > 3) { saveT = 0; if (G.mode === 'level') save(); if (G.mode === 'home' && S.plots.some(Boolean) && modal.querySelector('.pbar')) vergerModal(); }
   requestAnimationFrame(frame);
@@ -2064,6 +2196,11 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { sav
 addEventListener('pagehide', save);
 addEventListener('resize', resize);
 window.JL = { S: () => S, resetSave: () => { S = fresh(); I.set(S.lang); }, say, G, C, E, R: () => G.R, L: () => G.L, toScreen, cellCenter, cellAt, startLevel, showHome, SFX, save, src, events, view: () => ({ CS, OX, OY, W, H }), endModal, useHint, buildTools, recipeCard };
+// pause: the game sound is cut while an advert plays (its music used to mix with the advert's)
+ZVADS.setup({ jeu: 'jamline', defauts: { gap: E.ads.gap, premier: E.ads.premier, minPlay: E.ads.minPlay, between: E.ads.between, boostMin: E.ads.boostMin, boostDay: E.ads.boostDay },
+  pause: on => { try { if (AU.ctx) { if (on) AU.ctx.suspend(); else AU.ctx.resume(); } } catch (e) {} },
+  menus: MENUS, estNouveau: () => !S.tut, enJeu: () => !MENUS.length,
+  statut: () => { if (G.mode === 'home' && !modalOpen()) renderHome(); } });
 resize(); titleScreen(); requestAnimationFrame(frame);
 })();
 </script>

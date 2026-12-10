@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#2F5DA8">
 <title>Pulse Post</title>
 <style>
-:root{--blue:#2F5DA8;--yellow:#FFC93C;--red:#E0453A;--cream:#FBF3E0;--green:#7CC36A;--ink:#22223B}
+:root{--blue:#2F5DA8;--yellow:#FFC93C;--red:#E0453A;--cream:#FBF3E0;--green:#7CC36A;--ink:#22223B;--ban:0px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--blue);font-family:ui-rounded,"SF Pro Rounded","Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);user-select:none;-webkit-user-select:none;touch-action:manipulation}
 #cv{position:fixed;inset:0;display:block;touch-action:none}
@@ -129,6 +129,12 @@ body.tuto #tskip{display:block}body.tuto #hcombo,body.tuto #hscore{visibility:hi
 #title{position:fixed;inset:0;z-index:10;display:none;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 30px) 24px calc(env(safe-area-inset-bottom) + 40px);background:var(--blue) center/cover no-repeat}
 #title.on{display:flex}#title .logo img{width:min(84vw,400px)}#title .tbg{width:min(78vw,44vh);animation:pbob 2.4s ease-in-out infinite}
 #title p{font-weight:900;margin:4px 0;font-size:16px;color:var(--cream);text-align:center;text-shadow:0 2px 0 var(--ink)}#title .b1{max-width:320px}
+/* AdMob banner (games-kit/zvads.js): the menus stop above it with 44 px to spare, compact (html.tight) if they don't fit, else no banner */
+html.ban #home,html.ban #title,html.ban #modal{padding-bottom:calc(var(--ban) + 44px)}
+html.ban #hfoot{padding-bottom:10px}html.ban .card{max-height:100%}html.ban #mt:not(.top){bottom:calc(var(--ban) + 56px)}
+html.ban.tight #title .tbg{width:min(60vw,28vh)}html.ban.tight .card{padding:10px}html.ban.tight .card h2{font-size:20px;margin-bottom:4px}
+html.ban.tight .stars img{width:44px;height:44px}html.ban.tight .grade{font-size:46px}html.ban.tight .stat{padding:1px 4px;font-size:14px}
+html.ban.tight .b1,html.ban.tight .b2,html.ban.tight .b3{margin-top:6px;padding:8px 14px;font-size:16px}html.ban.tight .big{padding:10px}html.ban.tight .b1.again{font-size:21px;padding:11px 14px}
 </style>
 </head>
 <body>
@@ -139,6 +145,91 @@ body.tuto #tskip{display:block}body.tuto #hcombo,body.tuto #hscore{visibility:hi
 <div id="calib"></div>
 <div id="modal"></div><div id="toasts"></div><div id="title"></div>
 <script>window.PP_VERSION="1.0";window.PP_SPR={"bg_street": "assets/bg_street.png", "costume_0": "assets/costume_0.png", "costume_1": "assets/costume_1.png", "costume_2": "assets/costume_2.png", "costume_3": "assets/costume_3.png", "costume_4": "assets/costume_4.png", "costume_5": "assets/costume_5.png", "facade": "assets/facade.png", "firework": "assets/firework.png", "letter": "assets/letter.png", "letter_wings": "assets/letter_wings.png", "logo": "assets/logo.png", "mailbox": "assets/mailbox.png", "note": "assets/note.png", "parcel": "assets/parcel.png", "pip_0": "assets/pip_0.png", "pip_1": "assets/pip_1.png", "pip_2": "assets/pip_2.png", "pip_3": "assets/pip_3.png", "res_0": "assets/res_0.png", "res_1": "assets/res_1.png", "res_2": "assets/res_2.png", "res_3": "assets/res_3.png", "res_4": "assets/res_4.png", "res_5": "assets/res_5.png", "stamp_blank": "assets/stamp_blank.png", "stamp_oops": "assets/stamp_oops.png", "stamp_perfect": "assets/stamp_perfect.png", "stamp_star": "assets/stamp_star.png", "tampon_0": "assets/tampon_0.png", "tampon_1": "assets/tampon_1.png", "tampon_2": "assets/tampon_2.png", "tampon_3": "assets/tampon_3.png", "title_bg": "assets/title_bg.png", "ui_album": "assets/ui_album.png", "ui_gift": "assets/ui_gift.png", "ui_settings": "assets/ui_settings.png", "ui_shop": "assets/ui_shop.png", "window_dark": "assets/window_dark.png", "window_lit": "assets/window_lit.png"};window.PP_PRIVACY="<h4>Politique de confidentialité — Pulse Post</h4>\n<p><b>En bref :</b> aucun compte, aucune inscription. Ta progression reste sur ton appareil, les achats passent par l’App Store ou Google Play, et le jeu affiche des publicités Google AdMob que tu peux refuser.</p>\n<h4>Ta sauvegarde reste sur ton appareil</h4>\n<p>Niveaux, objets et réglages sont enregistrés uniquement sur ton appareil. Nous ne les recevons jamais. Supprimer le jeu efface la sauvegarde.</p>\n<h4>Achats intégrés</h4>\n<p>Les paiements sont gérés par Apple (App Store) ou Google (Google Play). Nous ne recevons ni coordonnées bancaires ni identité, seulement la liste des produits que tu possèdes. « Restaurer les achats » te permet de les récupérer sur un autre appareil. Aucun achat ne donne d’objet tiré au hasard, et il n’y a aucun abonnement.</p>\n<h4>Publicité (Google AdMob)</h4>\n<p>Des publicités plein écran apparaissent entre deux parties, et des vidéos bonus sont proposées si tu le veux. L’achat « Sans pub » retire les publicités plein écran. Le SDK Google Mobile Ads peut collecter l’identifiant publicitaire de l’appareil (sur iPhone l’IDFA, seulement si tu l’autorises dans la demande d’Apple « Autoriser le suivi » ; sur Android l’identifiant publicitaire, que tu peux réinitialiser ou supprimer dans les réglages Android), ainsi que des données techniques et d’interaction avec les annonces. Dans l’EEE, au Royaume-Uni et en Suisse, un écran de consentement de Google (UMP) te permet d’accepter, de refuser ou de gérer tes choix. Si tu refuses, seules des publicités non personnalisées s’affichent. Tu peux changer d’avis à tout moment dans Réglages → Choix publicitaires. Comment Google utilise ces données : <a href=\"https://policies.google.com/technologies/ads\" target=\"_blank\" rel=\"noopener\">https://policies.google.com/technologies/ads</a></p>\n<h4>Mesure d’audience et plantages (Google Firebase)</h4>\n<p>Le jeu utilise Google Firebase Analytics et Firebase Crashlytics pour savoir comment il est joué (niveaux, durée des parties, écrans ouverts) et corriger les plantages. Ils collectent un identifiant d’installation aléatoire (pas l’identifiant publicitaire), le modèle d’appareil, la version du système, la langue, le pays déduit de l’adresse IP, des événements de jeu et, en cas de plantage, un rapport technique. Ces données ne servent pas à la publicité et ne sont pas reliées à ton identité : <a href=\"https://firebase.google.com/support/privacy\" target=\"_blank\" rel=\"noopener\">https://firebase.google.com/support/privacy</a></p>\n<h4>Ce que nous ne faisons pas</h4>\n<p>Aucun autre outil tiers que Google AdMob et Google Firebase, aucun profil, aucune vente de données, aucun accès aux contacts, photos, micro, caméra ou position GPS.</p>\n<h4>Enfants</h4>\n<p>Pulse Post s’adresse à un public général. Nous ne collectons sciemment aucune donnée d’enfant, et les publicités excluent les contenus sensibles.</p>\n<h4>Tes droits et contact</h4>\n<p>Nous ne détenons aucune donnée qui t’identifie : il n’y a donc rien à consulter ni à supprimer chez nous. Tu peux effacer ta partie dans les Réglages. Les données publicitaires se gèrent avec Réglages → Choix publicitaires ou les outils de Google. Pour toute question : <a href=\"mailto:contact@zackvision.fr\" target=\"_blank\">contact@zackvision.fr</a>. Politique complète : <a href=\"https://zackvision.fr/jeux/confidentialite/\" target=\"_blank\" rel=\"noopener\">https://zackvision.fr/jeux/confidentialite/</a></p>\n<hr>\n<h4>Privacy policy — Pulse Post</h4>\n<p><b>In short:</b> no account, no sign-up. Your progress stays on your device, purchases go through the App Store or Google Play, and the game shows Google AdMob ads that you can decline.</p>\n<p><b>Your save stays on your device:</b> levels, items and settings are kept only on your device. We never receive them. Deleting the game erases the save.</p>\n<p><b>In-app purchases:</b> payments are handled by Apple (App Store) or Google (Google Play). We receive no payment or identity details, only which products you own. Restore purchases lets you get them back on another device. No purchase gives a random item, and there is no subscription.</p>\n<p><b>Advertising (Google AdMob):</b> full-screen ads appear between games, and bonus videos are offered if you want them. The “No ads” purchase removes full-screen ads. The Google Mobile Ads SDK may collect your device’s advertising identifier (on iPhone the IDFA, only if you allow it in Apple’s prompt “Allow tracking”; on Android the advertising ID, which you can reset or delete in Android settings), as well as technical data and ad interaction data. In the EEA, the UK and Switzerland, Google’s consent screen (UMP) lets you accept, decline or manage your choices. If you decline, only non-personalised ads are shown. Change your mind any time in Settings → Ad choices. How Google uses this data: <a href=\"https://policies.google.com/technologies/ads\" target=\"_blank\" rel=\"noopener\">https://policies.google.com/technologies/ads</a></p>\n<p><b>Analytics and crash reports (Google Firebase):</b> the game uses Google Firebase Analytics and Firebase Crashlytics to understand how it is played (levels, session length, screens opened) and to fix crashes. They collect a random installation identifier (not the advertising identifier), device model, system version, language, the country inferred from the IP address, game events and, if the game crashes, a technical report. This data is not used for advertising and is not linked to your identity: <a href=\"https://firebase.google.com/support/privacy\" target=\"_blank\" rel=\"noopener\">https://firebase.google.com/support/privacy</a></p>\n<p><b>What we don’t do:</b> no third-party tools other than Google AdMob and Google Firebase, no profiles, no data sales, no access to contacts, photos, microphone, camera or GPS location.</p>\n<p><b>Children:</b> Pulse Post is meant for a general audience. We do not knowingly collect children’s data, and ads exclude sensitive content.</p>\n<p><b>Your rights and contact:</b> we hold no data that identifies you, so there is nothing to access or delete on our side. You can erase your progress in Settings. Ad data is managed with Settings → Ad choices or Google’s tools. Questions: <a href=\"mailto:contact@zackvision.fr\" target=\"_blank\">contact@zackvision.fr</a>. Full policy: <a href=\"https://zackvision.fr/jeux/confidentialite/\" target=\"_blank\" rel=\"noopener\">https://zackvision.fr/jeux/confidentialite/</a></p>\n";</script>
+<script>/* zvads.js : module de pubs commun aux jeux ZVision (04/12/2026), repris de Girouette v1204-1030 (validé testeur + Expert).
+ * Modèle : jarvis-kb/modele-pubs-jeux.md. Pont natif : window.webkit.messageHandlers.ads (iOS NativeAds.swift, Android AdsBridge.kt).
+ *
+ *   ZVADS.setup({ jeu:'shelfsort', defauts:{...}, pause:on=>{}, menus:['title','end'], estNouveau:()=>bool, enJeu:()=>bool })
+ *   ZVADS.inter(raison)        -> Promise<bool> interstitielle si les règles l'autorisent (sinon false, sans attendre)
+ *   ZVADS.video()              -> Promise<bool> vidéo récompensée, true seulement si la récompense est gagnée
+ *   ZVADS.ok()                 -> le SDK est prêt (sinon cacher les boutons vidéo)
+ *   ZVADS.banniere()           -> à appeler à chaque changement d'écran : bannière sur les menus seulement, zone sûre, jamais en jeu
+ *   ZVADS.choix()              -> formulaire « choix publicitaires » (réglages)
+ *   ZVADS.jouer(dt)            -> compteur de temps de jeu (protection du nouveau joueur)
+ * Règles (Expert 04/12) : interstitielle seulement si le tutoriel est fini, 3 min de jeu cumulées, partie/niveau >= premier,
+ * 75 s entre deux pubs (remis à zéro par une vidéo), jamais pendant le jeu. Réglages à distance : docs/ads/<jeu>.json.
+ * La bannière : les menus s'arrêtent au-dessus (html.ban + --ban), marge 44 px, compacte (html.tight) puis rien si ça ne tient pas. */
+(function (W) {
+  'use strict';
+  var D = W.document, DE = D.documentElement;
+  var Z = W.ZVADS = { prets: false, occupe: false, dernier: 0 };
+  var C = { jeu: 'jeu', defauts: {}, pause: function () {}, menus: [], estNouveau: function () { return false; }, enJeu: function () { return false; } };
+  var ADC = {}, CLE = '', PT = 0, BAN = false, BANH = 0, tk = 0;
+  function NH(n) { return W.webkit && W.webkit.messageHandlers && W.webkit.messageHandlers[n]; }
+  function natif(n, m) { var h = NH(n); return h ? Promise.resolve(h.postMessage(m)).catch(function () { return false; }) : Promise.resolve(null); }
+  Z.natif = natif; Z.NH = NH;
+  Z.setup = function (cfg) {
+    for (var k in cfg) C[k] = cfg[k];
+    CLE = 'zvads.' + C.jeu;
+    ADC = Object.assign({ gap: 75, premier: 4, minPlay: 180, between: true }, C.defauts);
+    try { Object.assign(ADC, JSON.parse(localStorage.getItem(CLE + '.adc') || '{}')); PT = +localStorage.getItem(CLE + '.pt') || 0; } catch (e) {}
+    try {
+      fetch('https://zackvision-dotcom.github.io/zack-games-ios/ads/' + C.jeu + '.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+        if (!j || typeof j !== 'object') return; var k2 = {};
+        for (var n in j) if (typeof j[n] === 'number' || typeof j[n] === 'boolean') k2[n] = j[n];
+        Object.assign(ADC, k2); try { localStorage.setItem(CLE + '.adc', JSON.stringify(k2)); } catch (e) {}
+      }).catch(function () {});
+    } catch (e) {}
+    var go = function () { if (!NH('ads') || Z.lance) return; Z.lance = true;
+      natif('ads', { op: 'init' }).then(function (r) { Z.prets = !!r; if (Z.prets) Z.banniere(); return natif('ads', { op: 'status' }); })
+        .then(function (st) { Z.statut = st || null; if (C.statut) C.statut(st); }); };
+    W.addEventListener('pointerdown', go, { capture: true, once: true });
+    setTimeout(go, 1200);   // the shell also starts UMP + ATT at launch (iOS 7cac684)
+    W.addEventListener('resize', function () { if (Z.prets) Z.banniere(); });
+    return ADC;
+  };
+  Z.reglages = function () { return ADC; };
+  Z.ok = function () { return Z.prets; };
+  Z.jouer = function (dt) { PT += dt; if (Math.random() < 0.02) try { localStorage.setItem(CLE + '.pt', String(Math.round(PT))); } catch (e) {} };
+  function pause(on) {   /* tester 04/12: the game music must stop during the ad (it mixed with the ad sound) */
+    Z.occupe = on; try { C.pause(on); } catch (e) {}
+    try { var c = W.ZVK && W.ZVK.audio && W.ZVK.audio(); if (c) { if (on) c.suspend(); else c.resume(); } } catch (e) {}
+  }
+  Z.peutInter = function (n) {   // n = numéro de partie / niveau atteint
+    if (!Z.prets || C.estNouveau() || PT < ADC.minPlay || Date.now() - Z.dernier < ADC.gap * 1000) return false;
+    return (n || 0) >= ADC.premier;
+  };
+  Z.inter = function (n) {
+    if (!Z.peutInter(n)) return Promise.resolve(false);
+    pause(true);
+    return natif('ads', { op: 'interstitial' }).then(function (r) { pause(false); if (r) Z.dernier = Date.now(); return r; });
+  };
+  Z.video = function () {
+    if (!Z.prets || Z.occupe) return Promise.resolve(false);
+    pause(true);
+    return natif('ads', { op: 'rewarded' }).then(function (r) { pause(false); if (r === true) Z.dernier = Date.now(); return r === true; });
+  };
+  Z.choix = function () { return natif('ads', { op: 'consentForm' }); };
+  /* banner : the visible menu overlay must still fit above it, else no banner */
+  function menuVisible() { for (var i = 0; i < C.menus.length; i++) { var e = D.getElementById(C.menus[i]); if (e && !e.hidden) return e; } return null; }
+  function fits() { var m = menuVisible(); return !m || m.scrollHeight <= m.clientHeight + 1; }
+  function layout(h) {
+    DE.style.setProperty('--ban', h + 'px'); DE.classList.toggle('ban', h > 0); DE.classList.remove('tight');
+    if (h > 0 && !fits()) { DE.classList.add('tight'); if (!fits()) { DE.classList.remove('ban', 'tight'); DE.style.setProperty('--ban', '0px'); return false; } }
+    return true;
+  }
+  function check() { if (BAN && !(BANH > 0 && layout(BANH))) { layout(0); BAN = false; natif('ads', { op: 'banner', show: false }); } }
+  Z.banniere = function () {
+    if (!NH('ads') || !Z.prets) { if (DE.classList.contains('ban')) layout(0); return; }   // no SDK (web) or not ready yet: no reserved space
+    var show = !C.enJeu() && !!menuVisible() && W.innerHeight >= 600;
+    show = show && layout(BANH > 0 ? BANH : (W.innerWidth >= 728 ? 90 : 62));
+    if (!show) layout(0);
+    if (BAN === show) { if (BAN && show) check(); return; }
+    BAN = show; var t = ++tk;
+    natif('ads', { op: 'banner', show: show }).then(function (h) { if (!show || !BAN || t !== tk) return; BANH = h; check(); });
+  };
+  Z.recheck = check;
+})(window);
+</script>
 <script>// BETA IA — a simulated player inside the game, for tests and in-game video capture (spec: ZVisionAI/partage/spec-mode-beta-ia.md).
 // Shared by every game: copy this file into <game>/src/beta.js, load it BEFORE the game scripts, and register the game's
 // scenes after them with BETA.game({...}) (see <game>/src/beta-game.js).
@@ -600,7 +691,9 @@ body.tuto #tskip{display:block}body.tuto #hcombo,body.tuto #hscore{visibility:hi
       { id: 'pass_hiver_2026', price: '2,99 €', once: true },
     ],
     starterTimbres: 300,
-    ads: { interFromPlay: 3, gapSec: 180 },
+    // ads: the interstitial and banner rules live in games-kit/zvads.js (set up in game.js, remote docs/ads/pulsepost.json);
+    // here only the free stamps video of the shop: +30, one every 10 min, 5 a day at most
+    ads: { bonusTimbres: 30, bonusEverySec: 600, bonusPerDay: 5 },
   };
   root.PPE = E; if (typeof module !== 'undefined') module.exports = E;
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -651,7 +744,8 @@ window.I18N = (() => {
     tr_0: ['Tri éclair', 'Quick sort'], tr_1: ['Tri d’une heure', 'One-hour sort'], tr_2: ['Grand tri', 'Big sort'], tr_3: ['Tri de nuit', 'Night sort'],
     how_song: ['Finis ce morceau', 'Clear this song'], how_ms: ['Un exploit en jouant', 'A feat while playing'], how_tri: ['Au bureau de tri', 'At the sorting office'],
     // shop
-    s_noads: ['Sans pub', 'No ads'], s_noadsSub: ['Plus aucune publicité entre les morceaux', 'No more ads between songs'],
+    s_noads: ['Sans pub', 'No ads'], s_noadsSub: ['Plus de pub entre les morceaux, plus de bannière', 'No more ads between songs, no more banner'],
+    bonusT: ['Timbres gratuits', 'Free stamps'], bonusSub: ['Regarde une vidéo : +{n} timbres', 'Watch a video: +{n} stamps'], bonusDone: ['Reviens demain pour d’autres timbres', 'Come back tomorrow for more stamps'],
     s_starter: ['Pack de démarrage', 'Starter pack'], s_starterSub: ['Pip facteur de nuit (costume) et 300 timbres', 'Night postman Pip (costume) and 300 stamps'],
     s_album: ['Album Nuit Électro', 'Electro Night album'], s_albumSub: ['5 morceaux en plus, la nuit, à vie', '5 more songs, at night, for life'],
     s_plumes: ['100 plumes d’or', '100 golden feathers'], s_plumesSub: ['Pour des costumes à prix fixe ou finir un tri', 'For fixed-price costumes or finishing a sorting'],
@@ -1147,7 +1241,7 @@ const KEY = 'pulsepost.save.v1';
 function fresh() {
   return { v: 1, lang: I.detect(), sound: true, music: true, vib: true, consent: null, tut: 0, lat: null, timbres: 0, plumes: 0, xp: 0, plv: 1,
     best: {}, album: {}, newAlbum: [], owned: {}, costume: -1, costumes: {}, tri: null, login: { last: '', streak: 0, pending: false },
-    plays: 0, lastAdAt: 0, said: {}, train: false, letters: 0, theme: '', tv: 1 };
+    plays: 0, lastAdAt: 0, bonus: { day: '', n: 0, at: 0 }, said: {}, train: false, letters: 0, theme: '', tv: 1 };
 }
 let S;
 let S0 = null; try { S0 = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
@@ -1162,11 +1256,12 @@ const buzz = ms => { if (S.vib && navigator.vibrate) try { navigator.vibrate(ms)
 // the latency the judge removes from a touch: the measured one, or the phone's own output latency until calibrated (0 for the robot)
 const latS = () => BETA_ON ? 0 : S.lat != null ? S.lat / 1000 : CLK.outLat();
 
-// ---------- ads & purchases (AdMob + StoreKit through the iOS shell, test overlays on the web) ----------
-// iOS shell: AdMob through the `ads` message handler (ios/Ads/NativeAds.swift; test units unless the build sets ADS_TEST=0).
-// Its promises never reject; on the web there is no handler and the labelled test advert stands in.
+// ---------- ads & purchases (AdMob + StoreKit through the native shell, test overlays on the web) ----------
+// Ads: games-kit/zvads.js (ZVADS, rules of jarvis-kb/modele-pubs-jeux.md) over the shell's `ads` message handler
+// (test units unless the build sets ADS_TEST=0); remote settings in docs/ads/pulsepost.json. On the web there is no
+// handler: no interstitial, no banner, and the labelled test advert stands in for the rewarded videos.
 const NADS = () => window.webkit?.messageHandlers?.ads;
-const nads = op => NADS() ? NADS().postMessage({ op }).catch(() => false) : Promise.resolve(false);
+const adOk = () => !NADS() || ZVADS.ok();   /* a rewarded button only when a video can really play */
 
 // ---------- studio kit (ios/Shared/NativeKit.swift): rating after a moment of joy, share, our other games, house ad ----------
 const ZVK = () => window.ZV && ZV.available ? ZV : null;
@@ -1178,11 +1273,19 @@ const zvBind = root => { const m = root && root.querySelector('[data-zvmore]'), 
   if (m) m.onclick = () => ZVK().moreGames(zvLang()).then(ok => { if (!ok) { m.textContent = zvEn() ? 'Coming soon!' : 'Bientôt !'; m.disabled = true; } });
   if (s) s.onclick = () => ZVK().share((zvEn() ? 'I’m playing ' : 'Je joue à ') + 'Pulse Post'); };
 const Ads = {
-  async init() { if (NADS()) await nads('init'); },   // first time: Google consent form (if required) → Apple ATT → SDK
-  async rewarded(kind) { if (G.mode === 'song') return false; track('ad_rewarded', { kind }); if (NADS()) return (await nads('rewarded')) === true; return testAd(); },
-  // between two songs only (never during one), from the 3rd song played, at most every 3 minutes, never with "No ads"
-  async interstitial() { if (G.mode === 'song' || S.owned.noads || S.plays < E.ads.interFromPlay) return; const now = Date.now(); if (now - S.lastAdAt < E.ads.gapSec * 1000) return; S.lastAdAt = now; save(); track('ad_interstitial'); if (NADS()) { if (!(await nads('interstitial')) && ZVK()) await ZVK().houseAd(zvLang()); return; } await testAd(); },
+  async rewarded(kind) { if (G.mode === 'song') return false; track('ad_rewarded', { kind }); if (NADS()) return ZVADS.video(); return testAd(); },
+  // interstitial: never during a song, never with "No ads"; ZVADS adds the rest (tutorial done + 3 min played, from the 2nd song, 75 s apart)
+  async interstitial(why) {
+    if (G.mode === 'song' || S.owned.noads || !ZVADS.peutInter(S.plays) || (G.joues || 0) <= (G.adAtPlays == null ? -1 : G.adAtPlays)) return false;
+    track('ad_interstitial', { why }); const r = await ZVADS.inter(S.plays); G.adAtPlays = G.joues || 0;
+    if (!r && ZVK()) { ZVADS.dernier = Date.now(); await ZVK().houseAd(zvLang()); }   /* no AdMob fill: our own house ad, same spacing */
+    return r;
+  },
+  // between two menu screens (closing a district screen back to the street), if the remote settings keep it on
+  between(why) { return ZVADS.reglages().between ? this.interstitial(why) : Promise.resolve(false); },   /* Expert 10/12: remote switch (off online), and interstitial() needs >= 1 song since the last ad */
 };
+// the banner follows the screens: menus and results only, never in a song, the calibration or with "No ads" (see ZVADS.setup)
+function adScreen() { for (const id of ['title', 'home']) { const e = document.getElementById(id); e.hidden = !e.classList.contains('on'); } ZVADS.banniere(); }
 function testAd() { return new Promise(res => { const el = div('adov', `<div class="adbox"><div class="adtag">${t('testAd')}</div><div class="adart"><img src="${src('pip_3')}" alt=""></div><div class="adcount">3</div></div>`); document.body.appendChild(el); let n = 3; const iv = setInterval(() => { n--; el.querySelector('.adcount').textContent = n > 0 ? n : '✓'; if (n <= 0) { clearInterval(iv); setTimeout(() => { el.remove(); res(true); }, 300); } }, 1000); }); }
 // Real purchases go through Apple (StoreKit 2) via the iOS shell's `store` message handler (ios/Shared/NativeStore.swift);
 // on the web there is no handler and a test box stands in (nothing is charged).
@@ -1218,6 +1321,7 @@ function grant(it, loud = true) {
     if (it.id === 'starter') { S.costumes[0] = 1; S.timbres += E.starterTimbres; }
     if (it.id === 'pass_hiver_2026') { S.costumes[2] = 1; S.theme = 'winter'; } }
   save(); if (loud) { SFX.fanfare(); JUICE.confetti(70); } renderHomeHead(); if (G.mode === 'home') renderHome();
+  if (it.id === 'noads') adScreen();
 }
 
 // ---------- images: painted sprites (src/sprites, window.PP_SPR) when present, drawn stand-ins (art.js) otherwise ----------
@@ -1258,13 +1362,13 @@ const songs = hood => R.SONGS.filter(s => s.hood === hood);
 const unlocked = s => { if (s.pack) return !!S.owned.album_nuit_electro; const list = songs('market'), i = list.indexOf(s); return i <= 0 || !!(S.best[list[i - 1].id] && S.best[list[i - 1].id].stars > 0); };
 
 // ---------- a song ----------
-async function startSong(id, o = {}) {
+async function startSong(id, o = {}) { G.joues = (G.joues || 0) + 1;
   closeModal(); A.init(); const song = R.song(id); if (!song) return showHome();
   G.song = song; G.tab = R.table(song); G.res = new Array(G.tab.notes.length).fill(null); G.errs = []; G.from = 0; G.combo = 0; G.best = 0; G.score = 0; G.bag = 1;
   G.tut = !!song.tut && (!S.tut || !!o.tut); G.guide = G.tut; G.step = 1; G.handN = -1; G.train = !!(o.train ?? S.train) && !G.tut; G.paused = false; G.ended = false; G.failed = false; G.lights = 0; G.lastBeat = -99; G.fx = []; G.parts = []; G.floats = [];
   G.firstHit = false; G.cpUsed = false; G.fw = 0; G.downs = []; G.saidCombo = 0; G.rings = []; G.tier = 0; G.hitstop = 0; G.cad = false; G.jf = null;
   G.twoAt = (G.tab.pats.find(p => p.p === 'p2') || { b0: -1 }).b0;   // the tutorial: the beat where Lola switches to "1, 2!"
-  G.mode = 'song'; $('#home').classList.remove('on'); $('#title').classList.remove('on'); buildHud(); $('#hud').classList.add('on'); resize(); guideUi();
+  G.mode = 'song'; $('#home').classList.remove('on'); $('#title').classList.remove('on'); buildHud(); $('#hud').classList.add('on'); resize(); guideUi(); adScreen();
   S.plays++; save(); track('song_start', { id });
   // Madame Tampon introduces the habitant (the tutorial waits a little longer before the count-in)
   const intro = G.tut ? 'mt_hello' : song.boss ? 'mt_boss' : song.feat >= 0 ? 'mt_' + R.HAB[song.feat].key : null;
@@ -1352,10 +1456,10 @@ function fail() {
   setTimeout(() => {
     if (G.mode !== 'song') return; say('mt_fail', 2, 3000, 'top');
     openModal(`<div class="big-ico s"><img src="${src('stamp_oops')}" alt=""></div><h2>${t('lost')}</h2>
-      ${!G.cpUsed && cp > 0 ? `<button class="b1 bad adbtn" data-cp>▶ ${t('resumeAd')}</button>` : ''}<button class="b1 big" data-retry>${t('retry')}</button><button class="b2" data-home>${t('quit')}</button>`);
+      ${!G.cpUsed && cp > 0 && adOk() ? `<button class="b1 bad adbtn" data-cp>▶ ${t('resumeAd')}</button>` : ''}<button class="b1 big" data-retry>${t('retry')}</button><button class="b2" data-home>${t('quit')}</button>`);
     const b = modal.querySelector('[data-cp]'); if (b) b.onclick = async () => { closeModal(); G.mode = 'menu'; const ok = await Ads.rewarded('resume'); G.mode = 'song'; if (ok) { G.cpUsed = true; G.bag = 0.6; resumeAt(cp); } else fail(); };
-    modal.querySelector('[data-retry]').onclick = () => startSong(G.song.id);
-    modal.querySelector('[data-home]').onclick = () => { closeModal(); showHome(); };
+    modal.querySelector('[data-retry]').onclick = () => afterGame('fail', () => startSong(G.song.id));
+    modal.querySelector('[data-home]').onclick = () => afterGame('fail', () => showHome());
   }, 900);
 }
 function pause() {
@@ -1365,8 +1469,10 @@ function pause() {
   openModal(`<h2>${t('pause')}</h2><button class="b1 big" data-c>${t('resume')}</button><button class="b2" data-r>${t('restart')}</button><button class="b2" data-q>${t('quit')}</button>`);
   modal.querySelector('[data-c]').onclick = () => { closeModal(); resumeAt(rb); };
   modal.querySelector('[data-r]').onclick = () => startSong(G.song.id);
-  modal.querySelector('[data-q]').onclick = () => { closeModal(); A.stop(); showHome(); };
+  modal.querySelector('[data-q]').onclick = () => { A.stop(); afterGame('quit', () => showHome()); };
 }
+// a song is over (results left, failure declined, quit): the interstitial may pass here, then the next screen
+async function afterGame(why, f, sansPub) { closeModal(); G.mode = 'menu'; if (!sansPub) await Ads.interstitial(why); f(); }
 // per frame while a song runs: the letters nobody caught, the strong beats, the district lights, the end
 function songFrame() {
   if (G.paused || G.failed) return;
@@ -1459,7 +1565,7 @@ function results(sc, timbres, xp, news, rec) {
     <div class="stat"><span>${t('perfect')}</span><b data-n="${sc.P}">0</b></div><div class="stat"><span>${t('good')}</span><b data-n="${sc.B}">0</b></div><div class="stat"><span>${t('miss')}</span><b data-n="${sc.M}">0</b></div>
     <div class="stat"><span>${t('accuracy')}</span><b data-n="${Math.round(sc.acc * 100)}" data-u=" %">0 %</b></div><div class="stat"><span>${t('bestCombo')}</span><b data-n="${sc.best}">0</b></div><div class="stat"><span>${t('score')}</span><b data-n="${G.score}">0</b></div>
     ${timbres ? `<div class="gain">+${timbres} <i class="ti"></i></div>` : ''}${news.length ? `<div class="sub" data-newstamp>📮 ${t('newStamp')}</div>` : ''}
-    ${timbres && !G.train ? `<button class="b1 bad adbtn" data-x2>▶ ${t('x2')} (+${timbres})</button>` : ''}
+    ${timbres && !G.train && adOk() ? `<button class="b1 bad adbtn" data-x2>▶ ${t('x2')} (+${timbres})</button>` : ''}
     <button class="b1 big again" data-again>↻ ${t('again')}</button>${canNext ? `<button class="b1" data-next>${t('next')}</button>` : ''}<button class="b2" data-home>${t('home')}</button>`);
   countUp(modal, 0.25, 0.9);
   [1, 2, 3].forEach(i => { if (sc.stars >= i) setTimeout(() => { SFX.stamp(); buzz(20); }, 300 + i * 350); });
@@ -1468,7 +1574,7 @@ function results(sc, timbres, xp, news, rec) {
   if (song.boss && sc.stars) setTimeout(() => say('mt_bosswin', 0, 3200), 2200);
   addXp(xp); if (sc.stars >= 2) setTimeout(() => JUICE.confetti(60), 1300);
   const x2 = modal.querySelector('[data-x2]'); if (x2) x2.onclick = async () => { if (await Ads.rewarded('x2')) { S.timbres += timbres; save(); x2.remove(); SFX.coins(); JUICE.confetti(40); } };
-  const go = async f => { closeModal(); G.mode = 'menu'; await Ads.interstitial(); f(); };
+  const go = f => afterGame('end', f, rec);
   const nb = modal.querySelector('[data-next]'); if (nb) nb.onclick = () => go(() => startSong(nx.id));
   modal.querySelector('[data-again]').onclick = () => go(() => startSong(song.id));
   modal.querySelector('[data-home]').onclick = () => go(() => showHome(news.length ? 'album' : ''));
@@ -1506,8 +1612,10 @@ function mtHide() { $('#mt').classList.remove('on'); }
 
 // ---------- modals, toasts, banners ----------
 const modal = $('#modal');
-function openModal(html, cls = '') { modal.innerHTML = `<div class="card ${cls}">${html}</div>`; modal.classList.add('on'); }
-function closeModal() { modal.classList.remove('on'); modal.innerHTML = ''; }
+function openModal(html, cls = '') { modal.innerHTML = `<div class="card ${cls}" id="mcard">${html}</div>`; modal.classList.add('on'); adScreen(); }
+function closeModal() { modal.classList.remove('on'); modal.innerHTML = ''; adScreen(); }
+// leaving a district screen for the street: the "between" interstitial
+const closeToHome = why => { closeModal(); renderHome(); Ads.between(why); };
 function confirmBox(html) { return new Promise(res => { const el = div('confirm', `<div class="card"><p>${html}</p><div class="row2"><button class="b2" data-v="0">${t('cancel')}</button><button class="b1" data-v="1">${t('ok')}</button></div></div>`); el.onclick = e => { const v = e.target.closest('[data-v]'); if (v) { el.remove(); res(v.dataset.v === '1'); } }; document.body.appendChild(el); }); }
 const TQ = []; let tBusy = false;
 function toast(s) { if (TQ.length > 3) TQ.shift(); TQ.push(s); if (!tBusy) nextToast(); }
@@ -1554,7 +1662,7 @@ function triHtml() {
   if (!S.tri) return `<div class="hcard" data-tricard><img src="${src('ui_tri')}" alt=""><div class="tx"><b>${t('triTitle')}</b>${t('triIdle')}</div></div>`;
   const left = Math.max(0, S.tri.end - Date.now()) / 1000, tot = E.tri[S.tri.i].min * 60, k = 1 - left / tot;
   return `<div class="hcard"><img src="${src('ui_tri')}" alt=""><div class="tx"><b>${t('triTitle')}</b><div class="pbar"><i style="width:${k * 100}%"></i></div>${left > 0 ? t('triRun', { s: fmtTime(left) }) : t('triReady')}
-    ${left > 0 ? `<div class="row2" style="margin-top:4px"><button class="buy ad adbtn" data-tad>▶ ${t('finish')}</button><button class="buy pl" data-tpl>${t('finishP', { n: E.finishPlumes(left / 60) })} <i class="pl"></i></button></div>` : `<button class="b1 bad" data-tcol>${t('collect')}</button>`}</div></div>`;
+    ${left > 0 ? `<div class="row2" style="margin-top:4px">${adOk() ? `<button class="buy ad adbtn" data-tad>▶ ${t('finish')}</button>` : ''}<button class="buy pl" data-tpl>${t('finishP', { n: E.finishPlumes(left / 60) })} <i class="pl"></i></button></div>` : `<button class="b1 bad" data-tcol>${t('collect')}</button>`}</div></div>`;
 }
 function bindTri(root, again) {
   const a = root.querySelector('[data-tad]'); if (a) a.onclick = async () => { if (await Ads.rewarded('tri')) { S.tri.end = Date.now(); save(); again(); } };
@@ -1579,7 +1687,7 @@ function renderHome() {
 function showHome(open) {
   G.mode = 'home'; G.song = null; A.stop(); guideUi(); $('#hud').classList.remove('on'); $('#title').classList.remove('on'); mtHide();
   $('#home').style.backgroundImage = `linear-gradient(rgba(47,93,168,.55),rgba(47,93,168,.55)),url(${src('bg_street')})`; $('#home').classList.add('on');
-  ensureLogin(); buildHome(); save();
+  ensureLogin(); buildHome(); save(); adScreen();
   if (open === 'album') setTimeout(albumModal, 300);
   else if (S.login.pending && S.tut) setTimeout(giftModal, 450);
   else if (!S.tri && !S.said.mt_tri && S.tut) { say('mt_tri', 0, 3600); S.said.mt_tri = 1; save(); }
@@ -1591,7 +1699,7 @@ function giftModal() {
   const row = E.login.map((g, i) => `<div class="lg ${i < k - (S.login.pending ? 1 : 0) ? 'got' : ''} ${i === k - 1 && S.login.pending ? 'now' : ''}"><small>${t('dayK')}${i + 1}</small><i class="ti"></i><b>${g * mul}</b>${i === 6 ? `<i class="pl"></i><b>${E.loginPlumes}</b>` : ''}</div>`).join('');
   openModal(`<div class="big-ico s"><img src="${src('ui_gift')}" alt=""></div><h2>${t('login')}</h2><div class="login">${row}</div>${S.login.pending ? `<button class="b1 big" data-claim>${t('claim')}</button>` : `<p class="sub">${t('comeBack')}</p>`}<button class="b2" data-close>${t('close')}</button>`);
   const b = modal.querySelector('[data-claim]'); if (b) b.onclick = () => { const v = E.login[k - 1] * mul; S.login.pending = false; S.timbres += v; if (k === 7) S.plumes += E.loginPlumes; SFX.coins(); JUICE.confetti(60); save(); renderHome(); giftModal(); if (!S.said.mt_gift) { say('mt_gift', 0, 3000); S.said.mt_gift = 1; } };
-  modal.querySelector('[data-close]').onclick = () => { closeModal(); renderHome(); };
+  modal.querySelector('[data-close]').onclick = () => closeToHome('gift');
 }
 const stampIcon = id => id.startsWith('st_') ? (id === 'st_boss' ? 'firework' : 'res_' + (+id.slice(4) - 1)) : id.startsWith('tr_') ? 'ui_tri' : { ms_combo50: 'note', ms_s: 'stamp_star', ms_calib: 'stamp_perfect', ms_300: 'letter' }[id];
 function albumModal() {
@@ -1602,7 +1710,7 @@ function albumModal() {
       return `<div class="stp c${i % 4} ${on ? '' : 'off'} ${fresh.includes(id) ? 'new' : ''}" data-stp="${id}" style="animation-delay:${0.2 + fresh.indexOf(id) * 0.4}s;background-image:url(${src('stamp_blank')})" title="${t(how)}"><i class="bgc"></i><img src="${src(stampIcon(id))}" alt=""><span>${t(id)}</span></div>`; }).join('')}</div>
     <button class="b2 big" data-close>${t('close')}</button>`, 'wide');
   fresh.forEach((id, i) => setTimeout(() => { SFX.glue(); buzz(15); }, 200 + i * 400));
-  modal.querySelector('[data-close]').onclick = () => { closeModal(); renderHome(); };
+  modal.querySelector('[data-close]').onclick = () => closeToHome('album');
 }
 function triModal() {
   const rows = E.tri.map((T, i) => `<div class="it"><div class="ico"><img src="${src(S.album['tr_' + i] ? 'ui_tri' : 'parcel')}" alt=""></div><div class="tx"><b>${fmtTime(T.min * 60)}</b><small>+${T.timbres} ${t('timbres')}${S.album['tr_' + i] ? '' : ' · 📮 ' + t('tr_' + i)}</small></div>
@@ -1610,7 +1718,7 @@ function triModal() {
   openModal(`<h2>${t('triTitle')}</h2>${triHtml()}<div style="height:6px"></div>${rows}<button class="b2 big" data-close>${t('close')}</button>`, 'wide');
   bindTri(modal, triModal);
   modal.querySelectorAll('[data-tri]').forEach(b => b.onclick = () => { if (S.tri) { SFX.miss(); return toast(t('busy')); } const i = +b.dataset.tri; S.tri = { i, end: Date.now() + E.tri[i].min * 60000 }; SFX.whoosh(); SFX.chime(); save(); renderHome(); triModal(); });
-  modal.querySelector('[data-close]').onclick = () => { closeModal(); renderHome(); };
+  modal.querySelector('[data-close]').onclick = () => closeToHome('tri');
 }
 const COSFIT = [{ y: 0.15, w: 0.56 }, { y: 0.17, w: 0.5 }, { y: 0.47, w: 0.62 }, { y: 0.1, w: 0.46 }, { y: 0.28, w: 0.5 }, { y: 0.04, w: 0.4 }];   // stand-in accessories only
 const wearHtml = id => { const o = COSFIT[id]; if (id < 0) return `<span class="wear"><img class="pb" src="${src('pip_0')}" alt=""></span>`; if (SPR['costume_' + id]) return `<span class="wear"><img class="pb" src="${src('costume_' + id)}" alt=""></span>`; return `<span class="wear"><img class="pb" src="${src('pip_0')}" alt=""><img style="left:${50 - o.w * 50}%;width:${o.w * 100}%;top:${o.y * 100 - 12}%;height:${o.w * 90}%" src="${src('costume_' + id)}" alt=""></span>`; };
@@ -1625,13 +1733,21 @@ function costumesModal() {
     if (S[cur] < price) { SFX.miss(); return toast(t('notEnough')); }
     if (!await confirmBox(`<span class="co" style="display:inline-flex;border:0">${wearHtml(c.id)}</span><br><b>${t('co_' + c.id)}</b> · ${price} <i class="${cur === 'plumes' ? 'pl' : 'ti'}"></i>`)) return;
     S[cur] -= price; S.costumes[c.id] = 1; S.costume = c.id; SFX.fanfare(); JUICE.confetti(50); save(); buildHome(); costumesModal(); });
-  modal.querySelector('[data-close]').onclick = () => { closeModal(); renderHome(); };
+  modal.querySelector('[data-close]').onclick = () => closeToHome('costumes');
+}
+// free stamps for a video (by choice): one every 10 min, 5 a day (econ.js), so the costume prices keep their meaning
+const bonusWait = () => { const b = S.bonus; if (b.day !== today()) { b.day = today(); b.n = 0; } return b.n >= E.ads.bonusPerDay ? -1 : Math.max(0, b.at + E.ads.bonusEverySec * 1000 - Date.now()) / 1000; };
+function bonusHtml() {
+  if (!adOk()) return ''; const w = bonusWait();
+  return `<div class="it"><div class="ico"><img src="${src('ico_timbre')}" alt=""></div><div class="tx"><b>${t('bonusT')}</b><small>${w < 0 ? t('bonusDone') : t('bonusSub', { n: E.ads.bonusTimbres })}</small></div><button class="buy ad adbtn ${w ? 'off' : ''}" data-bonus>${w < 0 ? '✓' : w > 0 ? fmtTime(w) : '▶ +' + E.ads.bonusTimbres}</button></div>`;
 }
 function shopModal() {
-  openModal(`<h2 data-shop>${t('shop')}</h2><div class="note">${t('webNote')}</div>${E.store.map(it => `<div class="it"><div class="ico"><img src="${storeIcon(it)}" alt=""></div><div class="tx"><b>${storeName(it)}</b><small>${storeSub(it)}</small></div>${it.once && S.owned[it.id] ? `<span class="own">${t('owned')}</span>` : `<button class="buy price" data-buy="${it.id}">${Store.price(it)}</button>`}</div>`).join('')}
+  openModal(`<h2 data-shop>${t('shop')}</h2><div class="note">${t('webNote')}</div>${bonusHtml()}${E.store.map(it => `<div class="it"><div class="ico"><img src="${storeIcon(it)}" alt=""></div><div class="tx"><b>${storeName(it)}</b><small>${storeSub(it)}</small></div>${it.once && S.owned[it.id] ? `<span class="own">${t('owned')}</span>` : `<button class="buy price" data-buy="${it.id}">${Store.price(it)}</button>`}</div>`).join('')}
     <button class="b2" data-restore>${t('restore')}</button><button class="b2 big" data-close>${t('close')}</button>`, 'wide');
   modal.querySelectorAll('[data-buy]').forEach(b => b.onclick = async () => { SFX.click(); if (await Store.buy(E.store.find(x => x.id === b.dataset.buy))) shopModal(); });
   modal.querySelector('[data-restore]').onclick = () => Store.restore();
+  const bn = modal.querySelector('[data-bonus]'); if (bn) bn.onclick = async () => { if (bonusWait() !== 0) { SFX.miss(); return; }
+    if (await Ads.rewarded('bonus')) { S.bonus.n++; S.bonus.at = Date.now(); S.timbres += E.ads.bonusTimbres; save(); SFX.coins(); JUICE.confetti(40); renderHomeHead(); } if (modal.querySelector('[data-shop]')) shopModal(); };
   modal.querySelector('[data-close]').onclick = () => { closeModal(); renderHome(); };
 }
 function settingsModal() {
@@ -1652,7 +1768,7 @@ function settingsModal() {
   modal.querySelector('[data-close]').onclick = () => { closeModal(); if (G.mode === 'home') renderHome(); };
 }
 function consentModal(fromSettings) {
-  if (NADS() && fromSettings) return nads('consentForm');   // iOS: "Ad choices" reopens Google's consent form
+  if (NADS() && fromSettings) return ZVADS.choix();   /* native: "Ad choices" reopens Google’s consent form */
   openModal(`<div class="big-ico s"><img src="${src('tampon_0')}" alt=""></div><h2>${t('consentTitle')}</h2><p>${t('consentText')}</p><div class="row2"><button class="b2" data-c="0">${t('refuse')}</button><button class="b1" data-c="1">${t('accept')}</button></div>`);
   modal.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { S.consent = b.dataset.c === '1'; save(); fromSettings ? settingsModal() : (closeModal(), afterConsent()); });
   if (NADS()) modal.querySelector('[data-c="1"]').onclick();   // iOS: no in-game box, the shell asks (Google form if required, then ATT)
@@ -1661,7 +1777,7 @@ function consentModal(fromSettings) {
 // ---------- latency: tap on 8 beeps, keep the average offset ----------
 const CAL = { n: 8, lead: 2, gap: 0.6 };
 function calibrate() {
-  A.init(); G.mode = 'calib'; const el = $('#calib'); el.classList.add('on');
+  A.init(); G.mode = 'calib'; const el = $('#calib'); el.classList.add('on'); adScreen();
   el.innerHTML = `<img src="${src('tampon_0')}" style="width:90px" alt=""><p>${t('mt_calib')}</p><div class="ring">♪</div><div class="dots">${'<i></i>'.repeat(CAL.n)}</div><button class="b1 big" data-cs>${t('calStart')}</button><button class="b2" data-cc>${t('cancel')}</button>`;
   el.querySelector('[data-cc]').onclick = e => { e.stopPropagation(); endCalib(); };
   el.querySelector('[data-cs]').onclick = e => { e.stopPropagation(); A.init(); setTimeout(runCalib, 120); };
@@ -1697,10 +1813,10 @@ function titleScreen() {
   G.mode = 'title'; const el = $('#title');
   el.style.backgroundImage = `linear-gradient(rgba(47,93,168,.5),rgba(47,93,168,.5)),url(${src('bg_street')})`;
   el.innerHTML = `<div class="logo"><img src="${src('logo')}" alt="Pulse Post"><p>${t('subtitle')}</p></div><img class="tbg" src="${src('title_bg')}" alt=""><button class="b1 big" data-play>${S.tut ? t('cont') : t('play')}</button>`;
-  el.classList.add('on');
+  el.classList.add('on'); adScreen();
   el.querySelector('[data-play]').onclick = () => { A.init(); SFX.chime(); el.classList.remove('on'); S.consent == null ? consentModal(false) : afterConsent(); };
 }
-function afterConsent() { Ads.init(); Store.init(); if (!S.tut) startSong('m1'); else showHome(); }
+function afterConsent() { Store.init(); if (!S.tut) startSong('m1'); else showHome(); }
 
 // ---------- drawing ----------
 const HOUSES = 8;
@@ -1831,6 +1947,7 @@ function draw() {
 let last = performance.now(), saveT = 0, homeT = 0;
 function frame(now) {
   const dt = Math.min(0.05, Math.max(0, (now - last) / 1000)); last = now; G.time += dt; CLK.sync();
+  if (G.mode === 'song' && !G.paused && !G.failed && !G.ended && !document.hidden) ZVADS.jouer(dt);   /* the new-player protection counts real play only */
   if (G.mode === 'song' || G.mode === 'results') { if (G.mode === 'song') songFrame(); if (!G.paused && !G.failed) G.frozenT = visT(); renderHud(); }
   handFrame(G.song ? visT() : 0);
   if (G.mode === 'calib') calibFrame();
@@ -1855,6 +1972,10 @@ addEventListener('pagehide', save);
 addEventListener('resize', resize);
 window.PP = { S: () => S, G, R, E, A, SFX, CLK, startSong, resumeAt, showHome, save, src, unlocked, unlockStamp, albumModal, latS,
   noteClock: n => G.S0 + n.t + latS(), cal: () => CAL, tapPoint: () => [PIP.x, Math.min(H - 40, PIP.y + PIP.s * 0.2)], view: () => ({ W, H, FA, PIP, SKY }), winXY };
+// ads: interstitial from the 2nd song, 75 s apart, after the tutorial and 3 min played; banner on the menus and results only
+ZVADS.setup({ jeu: 'pulsepost', defauts: { gap: 75, premier: 2, minPlay: 180 , between: false }, menus: ['mcard', 'title', 'home'],
+  pause: on => { const c = A.AU.ctx; if (c) (on ? c.suspend() : c.resume()).catch(() => {}); },   /* no game sound under an ad */
+  estNouveau: () => !S.tut, enJeu: () => G.mode === 'song' || G.mode === 'calib' || !!S.owned.noads });
 resize(); titleScreen(); requestAnimationFrame(frame);
 })();
 </script>
