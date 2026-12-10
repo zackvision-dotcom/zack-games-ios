@@ -10,5 +10,13 @@
  "jamline": {
   "fr-FR": "Nouveau : double tes pièces pendant 5 minutes en regardant une courte vidéo (3 fois par jour), un bouton « Choix publicitaires » dans les réglages, et des corrections.",
   "en-US": "New: double your coins for 5 minutes by watching a short video (3 times a day), an \"Ad choices\" button in Settings, and fixes."
+ },
+ "dungeondash": {
+  "fr-FR": "Nouveau : de l'or gratuit dans la boutique en regardant une courte vidéo (jusqu'à 5 fois par jour), un bouton « Choix publicitaires » dans les réglages, et des corrections.",
+  "en-US": "New: free gold in the shop by watching a short video (up to 5 times a day), an \"Ad choices\" button in Settings, and fixes."
+ },
+ "coralstack": {
+  "fr-FR": "Nouveau : des coquillages gratuits dans la boutique en regardant une courte vidéo (jusqu'à 5 fois par jour), un bouton « Choix publicitaires » dans les réglages, et des corrections.",
+  "en-US": "New: free shells in the shop by watching a short video (up to 5 times a day), an \"Ad choices\" button in Settings, and fixes."
  }
 }
