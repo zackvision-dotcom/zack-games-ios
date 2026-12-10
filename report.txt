@@ -1,2 +1,1 @@
-ATTACH knotloose replaced the previous gameplay-knotloose.mp4
-ATTACH knotloose gameplay-knotloose.mp4 18900 KB {'errors': [], 'warnings': None, 'state': 'UPLOAD_COMPLETE'}
+COPYRIGHT knotloose ok
