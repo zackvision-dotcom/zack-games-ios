@@ -42,7 +42,8 @@
  "coralstack": {
   "app": "ca-app-pub-3447270747554208~8567852083",
   "interstitial": "ca-app-pub-3447270747554208/7993137013",
-  "rewarded": "ca-app-pub-3447270747554208/7910918524"
+  "rewarded": "ca-app-pub-3447270747554208/7910918524",
+  "banner": "ca-app-pub-3447270747554208/9208015299"
  },
  "crumblecrew": {
   "app": "ca-app-pub-3447270747554208~5061393907",
@@ -52,7 +53,8 @@
  "dungeondash": {
   "app": "ca-app-pub-3447270747554208~2689226480",
   "interstitial": "ca-app-pub-3447270747554208/6217020916",
-  "rewarded": "ca-app-pub-3447270747554208/3590857573"
+  "rewarded": "ca-app-pub-3447270747554208/3590857573",
+  "banner": "ca-app-pub-3447270747554208/4310911838"
  },
  "gullstreet": {
   "app": "ca-app-pub-3447270747554208~9401974491",
