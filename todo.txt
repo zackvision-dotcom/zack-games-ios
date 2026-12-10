@@ -1,2 +1,2 @@
-testflight
-pulsepost:1089
+setbuild 1089
+pulsepost
