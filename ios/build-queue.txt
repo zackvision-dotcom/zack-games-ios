@@ -69,3 +69,5 @@
 # 10/12 Marble Jars 1.0 release (ASC 6845697812), real AdMob ~7031387054
 # (run 87 cancelled: no macos-26 runner) retry
 # (built 1088, run 88 OK) MarbleJars ADS_TEST=0
+# 10/12 Pulse Post 1.1 aggressive ads (Expert GO, web deef864)
+PulsePost ADS_TEST=0 VERSION=1.1
