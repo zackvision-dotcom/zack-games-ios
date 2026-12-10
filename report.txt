@@ -1,8 +1,9 @@
-SETBUILD pulsepost version 1.1 PREPARE_FOR_SUBMISSION -> build 1089 VALID
-  notes 1265 chars, UMP/ATT sentence: True | attachments []
-  appInfo READY_FOR_SALE lootBox False advertising True
-  privacy fr-FR https://zackvision.fr/jeux/confidentialite/
-  privacy en-US https://zackvision.fr/jeux/confidentialite/
-  appInfo PREPARE_FOR_SUBMISSION lootBox False advertising True
-  privacy fr-FR https://zackvision.fr/jeux/confidentialite/
-  privacy en-US https://zackvision.fr/jeux/confidentialite/
+SUBMIT pulsepost marketingUrl https://zackvision.fr on every locale
+SUBMIT pulsepost version item added
+SUBMIT pulsepost iap plumes APPROVED skipped
+SUBMIT pulsepost iap album_nuit_electro APPROVED skipped
+SUBMIT pulsepost iap starter APPROVED skipped
+SUBMIT pulsepost iap pass_hiver_2026 APPROVED skipped
+SUBMIT pulsepost iap noads APPROVED skipped
+SUBMIT pulsepost submission WAITING_FOR_REVIEW
+SUBMIT pulsepost version 1.1 WAITING_FOR_REVIEW
