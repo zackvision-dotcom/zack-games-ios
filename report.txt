@@ -1,9 +1,1 @@
-SUBMIT pulsepost marketingUrl https://zackvision.fr on every locale
-SUBMIT pulsepost version item added
-SUBMIT pulsepost iap plumes APPROVED skipped
-SUBMIT pulsepost iap album_nuit_electro APPROVED skipped
-SUBMIT pulsepost iap starter APPROVED skipped
-SUBMIT pulsepost iap pass_hiver_2026 APPROVED skipped
-SUBMIT pulsepost iap noads APPROVED skipped
-SUBMIT pulsepost submission WAITING_FOR_REVIEW
-SUBMIT pulsepost version 1.1 WAITING_FOR_REVIEW
+TESTFLIGHT pulsepost build 1089 | tester linked | beta review submitted
