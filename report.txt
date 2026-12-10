@@ -1,3 +1,1 @@
-SUBMIT pulsepost marketingUrl https://zackvision.fr on every locale
-SUBMIT pulsepost release type AFTER_APPROVAL
-SUBMIT pulsepost ITEM ERR STATE_ERROR.ENTITY_STATE_INVALID | appStoreVersions with id '6286421d-4f85-4cdc-bb31-4f7a5281f1aa' is not in valid state. | This resource cannot be reviewed, please check associated errors to see why. | ENTITY_ERROR.RELATIONSHIP.INVALID | The provided entity includes a relationship with an invalid value | The build associated with appStoreVersions 6286421d-4f85-4cdc-bb31-4f7a5281f1aa was not found.
+TESTFLIGHT pulsepost build 1022 | tester linked | IN_BETA_TESTING
