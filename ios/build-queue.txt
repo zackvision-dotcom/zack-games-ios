@@ -70,4 +70,6 @@
 # (run 87 cancelled: no macos-26 runner) retry
 # (built 1088, run 88 OK) MarbleJars ADS_TEST=0
 # 10/12 Pulse Post 1.1 aggressive ads (Expert GO, web deef864)
-PulsePost ADS_TEST=0 VERSION=1.1
+# (built 1089, run 89 OK) PulsePost ADS_TEST=0 VERSION=1.1
+# 10/12 Jam Line 1.1 aggressive ads (Expert + tester GO, web 4cb7734)
+JamLine ADS_TEST=0 VERSION=1.1
