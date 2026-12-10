@@ -1,5 +1,1 @@
-SUBMIT tidyblocks content rights: no third-party content
-SUBMIT tidyblocks marketingUrl https://zackvision.fr on every locale
-SUBMIT tidyblocks version item added
-SUBMIT tidyblocks submission WAITING_FOR_REVIEW
-SUBMIT tidyblocks version 1.0 WAITING_FOR_REVIEW
+STATUS knotloose 1.0 PREPARE_FOR_SUBMISSION release AFTER_APPROVAL created 2026-12-04
