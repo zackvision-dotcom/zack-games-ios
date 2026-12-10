@@ -74,3 +74,5 @@
 # 10/12 Jam Line 1.1 aggressive ads (Expert + tester GO, web 4cb7734)
 # (run 90 cancelled: no macos-26 runner) retry
 # (built 1091, run 91 OK) JamLine ADS_TEST=0 VERSION=1.1
+# 11/12 Pocket Dungeon Dash 1.1 aggressive ads (Expert GO, web ce27ff7)
+DungeonDash ADS_TEST=0 VERSION=1.1

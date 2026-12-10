@@ -41,5 +41,8 @@
 # 04/12 Shelf Sort 1.0 Android: v0.7 + no heavy CSS filters on Android (emulator smoke test fails since v0.4)
 # shelfsort ADS_TEST=0
 # 10/12 aggressive ads update 1.1 (Expert GO): Pulse Post deef864, Jam Line 4cb7734
-pulsepost ADS_TEST=0 VERSION=1.1
-jamline ADS_TEST=0 VERSION=1.1
+# pulsepost ADS_TEST=0 VERSION=1.1
+# jamline ADS_TEST=0 VERSION=1.1
+# 11/12 aggressive ads 1.1 (Expert GO): Dungeon Dash ce27ff7, Coral Stack 2eb2d22
+dungeondash ADS_TEST=0 VERSION=1.1
+coralstack ADS_TEST=0 VERSION=1.1

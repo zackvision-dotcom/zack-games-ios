@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#3B2E5A">
 <title>Pocket Dungeon Dash</title>
 <style>
-:root{--violet:#3B2E5A;--stone:#8C8FA6;--orange:#FFB347;--green:#7ED957;--red:#E84A5F;--cream:#FFF5E1;--deep:#2a2042}
+:root{--violet:#3B2E5A;--stone:#8C8FA6;--orange:#FFB347;--green:#7ED957;--red:#E84A5F;--cream:#FFF5E1;--deep:#2a2042;--ban:0px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--deep);font-family:ui-rounded,"SF Pro Rounded","Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--violet);user-select:none;-webkit-user-select:none;touch-action:manipulation}
 #cv{position:fixed;inset:0;display:block;touch-action:none}
@@ -155,6 +155,14 @@ body.tuto #tskip{display:block}body.tuto #hgold{visibility:hidden}
 #title{position:fixed;inset:0;z-index:10;display:none;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 30px) 24px calc(env(safe-area-inset-bottom) + 40px);background:var(--violet) center/cover no-repeat}
 #title.on{display:flex}#title .logo img{width:min(88vw,430px)}#title .tbg{width:min(76vw,44vh);border-radius:32px;border:4px solid var(--cream);box-shadow:6px 6px 0 rgba(0,0,0,.4);animation:gbob 2.4s ease-in-out infinite}
 #title p{font-weight:900;margin:4px 0;font-size:17px;color:var(--cream);text-align:center}#title .b1{max-width:320px}
+/* AdMob banner (games-kit/zvads.js): the menus stop above it with 44 px to spare, compact (html.tight) if they don't fit, else no banner
+   (#title scrolls under the banner so that its overflow into the reserved space counts in zvads' fit test) */
+html.ban #home,html.ban #title,html.ban #modal{padding-bottom:calc(var(--ban) + 44px)}
+html.ban #title{overflow-y:auto}html.ban #hfoot{padding-bottom:10px}html.ban .card{max-height:100%}html.ban #gus.home{bottom:calc(var(--ban) + 44px + 86px)}
+html.ban.tight #title .tbg{width:min(60vw,28vh)}html.ban.tight .card{padding:10px}html.ban.tight .card h2{font-size:20px;margin-bottom:4px}
+html.ban.tight .big-ico img{width:80px;height:80px}html.ban.tight .big-ico.s img{width:60px;height:60px}html.ban.tight .gain{font-size:24px;margin:2px 0}
+html.ban.tight .near{margin:4px 0;padding:4px 8px;font-size:12.5px}html.ban.tight .card p{margin:4px 0 6px}
+html.ban.tight .b1,html.ban.tight .b2,html.ban.tight .b3{margin-top:6px;padding:8px 14px;font-size:16px}html.ban.tight .big{padding:10px}html.ban.tight .b1.huge{font-size:24px;padding:12px 14px;margin-top:8px}
 </style>
 </head>
 <body>
@@ -165,6 +173,91 @@ body.tuto #tskip{display:block}body.tuto #hgold{visibility:hidden}
 <div id="home"><div id="hhead"></div><div id="hmid"></div><div id="hfoot"></div></div>
 <div id="modal"></div><div id="toasts"></div><div id="title"></div>
 <script>window.DD_VERSION="1.0";window.DD_SPR={"bg_room": "assets/bg_room.png", "card": "assets/card.png", "chest": "assets/chest.png", "coin": "assets/coin.png", "e_bat": "assets/e_bat.png", "e_bigslime": "assets/e_bigslime.png", "e_boss_shroom": "assets/e_boss_shroom.png", "e_ghost": "assets/e_ghost.png", "e_pop": "assets/e_pop.png", "e_shroom": "assets/e_shroom.png", "e_skel": "assets/e_skel.png", "e_slime": "assets/e_slime.png", "fountain": "assets/fountain.png", "gem": "assets/gem.png", "gus_0": "assets/gus_0.png", "gus_1": "assets/gus_1.png", "gus_2": "assets/gus_2.png", "gus_3": "assets/gus_3.png", "h_archer": "assets/h_archer.png", "h_cook": "assets/h_cook.png", "h_knight": "assets/h_knight.png", "h_mage": "assets/h_mage.png", "h_rogue": "assets/h_rogue.png", "heart": "assets/heart.png", "logo": "assets/logo.png", "outfit_0": "assets/outfit_0.png", "outfit_1": "assets/outfit_1.png", "outfit_2": "assets/outfit_2.png", "outfit_3": "assets/outfit_3.png", "p_arrow": "assets/p_arrow.png", "p_enemy": "assets/p_enemy.png", "p_fire": "assets/p_fire.png", "p_star": "assets/p_star.png", "potion": "assets/potion.png", "shield": "assets/shield.png", "tavern_bar": "assets/tavern_bar.png", "tavern_wall": "assets/tavern_wall.png", "title_bg": "assets/title_bg.png", "trophy": "assets/trophy.png", "ui_gift": "assets/ui_gift.png", "ui_settings": "assets/ui_settings.png", "ui_shop": "assets/ui_shop.png"};window.DD_PRIVACY="<h4>Politique de confidentialité — Pocket Dungeon Dash</h4>\n<p><b>En bref :</b> aucun compte, aucune inscription. Ta progression reste sur ton appareil, les achats passent par l’App Store ou Google Play, et le jeu affiche des publicités Google AdMob que tu peux refuser.</p>\n<h4>Ta sauvegarde reste sur ton appareil</h4>\n<p>Niveaux, objets et réglages sont enregistrés uniquement sur ton appareil. Nous ne les recevons jamais. Supprimer le jeu efface la sauvegarde.</p>\n<h4>Achats intégrés</h4>\n<p>Les paiements sont gérés par Apple (App Store) ou Google (Google Play). Nous ne recevons ni coordonnées bancaires ni identité, seulement la liste des produits que tu possèdes. « Restaurer les achats » te permet de les récupérer sur un autre appareil. Aucun achat ne donne d’objet tiré au hasard, et il n’y a aucun abonnement.</p>\n<h4>Publicité (Google AdMob)</h4>\n<p>Des publicités plein écran apparaissent entre deux parties, et des vidéos bonus sont proposées si tu le veux. L’achat « Sans pub » retire les publicités plein écran. Le SDK Google Mobile Ads peut collecter l’identifiant publicitaire de l’appareil (sur iPhone l’IDFA, seulement si tu l’autorises dans la demande d’Apple « Autoriser le suivi » ; sur Android l’identifiant publicitaire, que tu peux réinitialiser ou supprimer dans les réglages Android), ainsi que des données techniques et d’interaction avec les annonces. Dans l’EEE, au Royaume-Uni et en Suisse, un écran de consentement de Google (UMP) te permet d’accepter, de refuser ou de gérer tes choix. Si tu refuses, seules des publicités non personnalisées s’affichent. Tu peux changer d’avis à tout moment dans Réglages → Choix publicitaires. Comment Google utilise ces données : <a href=\"https://policies.google.com/technologies/ads\" target=\"_blank\" rel=\"noopener\">https://policies.google.com/technologies/ads</a></p>\n<h4>Mesure d’audience et plantages (Google Firebase)</h4>\n<p>Le jeu utilise Google Firebase Analytics et Firebase Crashlytics pour savoir comment il est joué (niveaux, durée des parties, écrans ouverts) et corriger les plantages. Ils collectent un identifiant d’installation aléatoire (pas l’identifiant publicitaire), le modèle d’appareil, la version du système, la langue, le pays déduit de l’adresse IP, des événements de jeu et, en cas de plantage, un rapport technique. Ces données ne servent pas à la publicité et ne sont pas reliées à ton identité : <a href=\"https://firebase.google.com/support/privacy\" target=\"_blank\" rel=\"noopener\">https://firebase.google.com/support/privacy</a></p>\n<h4>Ce que nous ne faisons pas</h4>\n<p>Aucun autre outil tiers que Google AdMob et Google Firebase, aucun profil, aucune vente de données, aucun accès aux contacts, photos, micro, caméra ou position GPS.</p>\n<h4>Enfants</h4>\n<p>Pocket Dungeon Dash s’adresse à un public général. Nous ne collectons sciemment aucune donnée d’enfant, et les publicités excluent les contenus sensibles.</p>\n<h4>Tes droits et contact</h4>\n<p>Nous ne détenons aucune donnée qui t’identifie : il n’y a donc rien à consulter ni à supprimer chez nous. Tu peux effacer ta partie dans les Réglages. Les données publicitaires se gèrent avec Réglages → Choix publicitaires ou les outils de Google. Pour toute question : <a href=\"mailto:contact@zackvision.fr\" target=\"_blank\">contact@zackvision.fr</a>. Politique complète : <a href=\"https://zackvision.fr/jeux/confidentialite/\" target=\"_blank\" rel=\"noopener\">https://zackvision.fr/jeux/confidentialite/</a></p>\n<hr>\n<h4>Privacy policy — Pocket Dungeon Dash</h4>\n<p><b>In short:</b> no account, no sign-up. Your progress stays on your device, purchases go through the App Store or Google Play, and the game shows Google AdMob ads that you can decline.</p>\n<p><b>Your save stays on your device:</b> levels, items and settings are kept only on your device. We never receive them. Deleting the game erases the save.</p>\n<p><b>In-app purchases:</b> payments are handled by Apple (App Store) or Google (Google Play). We receive no payment or identity details, only which products you own. Restore purchases lets you get them back on another device. No purchase gives a random item, and there is no subscription.</p>\n<p><b>Advertising (Google AdMob):</b> full-screen ads appear between games, and bonus videos are offered if you want them. The “No ads” purchase removes full-screen ads. The Google Mobile Ads SDK may collect your device’s advertising identifier (on iPhone the IDFA, only if you allow it in Apple’s prompt “Allow tracking”; on Android the advertising ID, which you can reset or delete in Android settings), as well as technical data and ad interaction data. In the EEA, the UK and Switzerland, Google’s consent screen (UMP) lets you accept, decline or manage your choices. If you decline, only non-personalised ads are shown. Change your mind any time in Settings → Ad choices. How Google uses this data: <a href=\"https://policies.google.com/technologies/ads\" target=\"_blank\" rel=\"noopener\">https://policies.google.com/technologies/ads</a></p>\n<p><b>Analytics and crash reports (Google Firebase):</b> the game uses Google Firebase Analytics and Firebase Crashlytics to understand how it is played (levels, session length, screens opened) and to fix crashes. They collect a random installation identifier (not the advertising identifier), device model, system version, language, the country inferred from the IP address, game events and, if the game crashes, a technical report. This data is not used for advertising and is not linked to your identity: <a href=\"https://firebase.google.com/support/privacy\" target=\"_blank\" rel=\"noopener\">https://firebase.google.com/support/privacy</a></p>\n<p><b>What we don’t do:</b> no third-party tools other than Google AdMob and Google Firebase, no profiles, no data sales, no access to contacts, photos, microphone, camera or GPS location.</p>\n<p><b>Children:</b> Pocket Dungeon Dash is meant for a general audience. We do not knowingly collect children’s data, and ads exclude sensitive content.</p>\n<p><b>Your rights and contact:</b> we hold no data that identifies you, so there is nothing to access or delete on our side. You can erase your progress in Settings. Ad data is managed with Settings → Ad choices or Google’s tools. Questions: <a href=\"mailto:contact@zackvision.fr\" target=\"_blank\">contact@zackvision.fr</a>. Full policy: <a href=\"https://zackvision.fr/jeux/confidentialite/\" target=\"_blank\" rel=\"noopener\">https://zackvision.fr/jeux/confidentialite/</a></p>\n";</script>
+<script>/* zvads.js : module de pubs commun aux jeux ZVision (04/12/2026), repris de Girouette v1204-1030 (validé testeur + Expert).
+ * Modèle : jarvis-kb/modele-pubs-jeux.md. Pont natif : window.webkit.messageHandlers.ads (iOS NativeAds.swift, Android AdsBridge.kt).
+ *
+ *   ZVADS.setup({ jeu:'shelfsort', defauts:{...}, pause:on=>{}, menus:['title','end'], estNouveau:()=>bool, enJeu:()=>bool })
+ *   ZVADS.inter(raison)        -> Promise<bool> interstitielle si les règles l'autorisent (sinon false, sans attendre)
+ *   ZVADS.video()              -> Promise<bool> vidéo récompensée, true seulement si la récompense est gagnée
+ *   ZVADS.ok()                 -> le SDK est prêt (sinon cacher les boutons vidéo)
+ *   ZVADS.banniere()           -> à appeler à chaque changement d'écran : bannière sur les menus seulement, zone sûre, jamais en jeu
+ *   ZVADS.choix()              -> formulaire « choix publicitaires » (réglages)
+ *   ZVADS.jouer(dt)            -> compteur de temps de jeu (protection du nouveau joueur)
+ * Règles (Expert 04/12) : interstitielle seulement si le tutoriel est fini, 3 min de jeu cumulées, partie/niveau >= premier,
+ * 75 s entre deux pubs (remis à zéro par une vidéo), jamais pendant le jeu. Réglages à distance : docs/ads/<jeu>.json.
+ * La bannière : les menus s'arrêtent au-dessus (html.ban + --ban), marge 44 px, compacte (html.tight) puis rien si ça ne tient pas. */
+(function (W) {
+  'use strict';
+  var D = W.document, DE = D.documentElement;
+  var Z = W.ZVADS = { prets: false, occupe: false, dernier: 0 };
+  var C = { jeu: 'jeu', defauts: {}, pause: function () {}, menus: [], estNouveau: function () { return false; }, enJeu: function () { return false; } };
+  var ADC = {}, CLE = '', PT = 0, BAN = false, BANH = 0, tk = 0;
+  function NH(n) { return W.webkit && W.webkit.messageHandlers && W.webkit.messageHandlers[n]; }
+  function natif(n, m) { var h = NH(n); return h ? Promise.resolve(h.postMessage(m)).catch(function () { return false; }) : Promise.resolve(null); }
+  Z.natif = natif; Z.NH = NH;
+  Z.setup = function (cfg) {
+    for (var k in cfg) C[k] = cfg[k];
+    CLE = 'zvads.' + C.jeu;
+    ADC = Object.assign({ gap: 75, premier: 4, minPlay: 180, between: true }, C.defauts);
+    try { Object.assign(ADC, JSON.parse(localStorage.getItem(CLE + '.adc') || '{}')); PT = +localStorage.getItem(CLE + '.pt') || 0; } catch (e) {}
+    try {
+      fetch('https://zackvision-dotcom.github.io/zack-games-ios/ads/' + C.jeu + '.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+        if (!j || typeof j !== 'object') return; var k2 = {};
+        for (var n in j) if (typeof j[n] === 'number' || typeof j[n] === 'boolean') k2[n] = j[n];
+        Object.assign(ADC, k2); try { localStorage.setItem(CLE + '.adc', JSON.stringify(k2)); } catch (e) {}
+      }).catch(function () {});
+    } catch (e) {}
+    var go = function () { if (!NH('ads') || Z.lance) return; Z.lance = true;
+      natif('ads', { op: 'init' }).then(function (r) { Z.prets = !!r; if (Z.prets) Z.banniere(); return natif('ads', { op: 'status' }); })
+        .then(function (st) { Z.statut = st || null; if (C.statut) C.statut(st); }); };
+    W.addEventListener('pointerdown', go, { capture: true, once: true });
+    setTimeout(go, 1200);   // the shell also starts UMP + ATT at launch (iOS 7cac684)
+    W.addEventListener('resize', function () { if (Z.prets) Z.banniere(); });
+    return ADC;
+  };
+  Z.reglages = function () { return ADC; };
+  Z.ok = function () { return Z.prets; };
+  Z.jouer = function (dt) { PT += dt; if (Math.random() < 0.02) try { localStorage.setItem(CLE + '.pt', String(Math.round(PT))); } catch (e) {} };
+  function pause(on) {   /* tester 04/12: the game music must stop during the ad (it mixed with the ad sound) */
+    Z.occupe = on; try { C.pause(on); } catch (e) {}
+    try { var c = W.ZVK && W.ZVK.audio && W.ZVK.audio(); if (c) { if (on) c.suspend(); else c.resume(); } } catch (e) {}
+  }
+  Z.peutInter = function (n) {   // n = numéro de partie / niveau atteint
+    if (!Z.prets || C.estNouveau() || PT < ADC.minPlay || Date.now() - Z.dernier < ADC.gap * 1000) return false;
+    return (n || 0) >= ADC.premier;
+  };
+  Z.inter = function (n) {
+    if (!Z.peutInter(n)) return Promise.resolve(false);
+    pause(true);
+    return natif('ads', { op: 'interstitial' }).then(function (r) { pause(false); if (r) Z.dernier = Date.now(); return r; });
+  };
+  Z.video = function () {
+    if (!Z.prets || Z.occupe) return Promise.resolve(false);
+    pause(true);
+    return natif('ads', { op: 'rewarded' }).then(function (r) { pause(false); if (r === true) Z.dernier = Date.now(); return r === true; });
+  };
+  Z.choix = function () { return natif('ads', { op: 'consentForm' }); };
+  /* banner : the visible menu overlay must still fit above it, else no banner */
+  function menuVisible() { for (var i = 0; i < C.menus.length; i++) { var e = D.getElementById(C.menus[i]); if (e && !e.hidden) return e; } return null; }
+  function fits() { var m = menuVisible(); return !m || m.scrollHeight <= m.clientHeight + 1; }
+  function layout(h) {
+    DE.style.setProperty('--ban', h + 'px'); DE.classList.toggle('ban', h > 0); DE.classList.remove('tight');
+    if (h > 0 && !fits()) { DE.classList.add('tight'); if (!fits()) { DE.classList.remove('ban', 'tight'); DE.style.setProperty('--ban', '0px'); return false; } }
+    return true;
+  }
+  function check() { if (BAN && !(BANH > 0 && layout(BANH))) { layout(0); BAN = false; natif('ads', { op: 'banner', show: false }); } }
+  Z.banniere = function () {
+    if (!NH('ads') || !Z.prets) { if (DE.classList.contains('ban')) layout(0); return; }   // no SDK (web) or not ready yet: no reserved space
+    var show = !C.enJeu() && !!menuVisible() && W.innerHeight >= 600;
+    show = show && layout(BANH > 0 ? BANH : (W.innerWidth >= 728 ? 90 : 62));
+    if (!show) layout(0);
+    if (BAN === show) { if (BAN && show) check(); return; }
+    BAN = show; var t = ++tk;
+    natif('ads', { op: 'banner', show: show }).then(function (h) { if (!show || !BAN || t !== tk) return; BANH = h; check(); });
+  };
+  Z.recheck = check;
+})(window);
+</script>
 <script>// BETA IA — a simulated player inside the game, for tests and in-game video capture (spec: ZVisionAI/partage/spec-mode-beta-ia.md).
 // Shared by every game: copy this file into <game>/src/beta.js, load it BEFORE the game scripts, and register the game's
 // scenes after them with BETA.game({...}) (see <game>/src/beta-game.js).
@@ -1025,7 +1118,10 @@ body.tuto #tskip{display:block}body.tuto #hgold{visibility:hidden}
       { id: 'pass_hiver_2026', price: '2,99 €', once: true },
     ],
     // the starter pack gives NO gold: gold opens the merchant's (random) chest, so it is never sold, even indirectly
-    ads: { interFromPlay: 3, gapSec: 180 },
+    // ads: the interstitial and banner rules live in games-kit/zvads.js (set up in game.js, remote ads/dungeondash.json);
+    // here only the free gold video of the shop: +100 gold (about one room of a run), one every 10 min, 5 a day at most
+    // (500 a day at most: less than one run, so playing stays the way to fill the forge and the chest)
+    ads: { bonusGold: 100, bonusEverySec: 600, bonusPerDay: 5 },
   };
   root.DDE = E; if (typeof module !== 'undefined') module.exports = E;
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -1112,7 +1208,8 @@ window.I18N = (() => {
     tr_cite: ['Trophée : Cité Engloutie', 'Trophy: Sunken City'], tr_nohit: ['Trophée : 10 salles parfaites', 'Trophy: 10 flawless rooms'], tr_gold5k: ['Trophée : 5 000 or', 'Trophy: 5,000 gold'],
     dayK: ['J', 'D'], claim: ['Récupérer', 'Claim'], comeBack: ['Reviens demain pour le prochain cadeau !', 'Come back tomorrow for the next gift!'],
     // shop
-    s_noads: ['Sans pub', 'No ads'], s_noadsSub: ['Plus aucune publicité entre les parties. Les bonus par vidéo restent au choix.', 'No more ads between runs. Video bonuses stay optional.'],
+    s_noads: ['Sans pub', 'No ads'], s_noadsSub: ['Plus de pub entre les parties, plus de bannière. Les bonus par vidéo restent au choix.', 'No more ads between runs, no more banner. Video bonuses stay optional.'],
+    bonusT: ['Or gratuit', 'Free gold'], bonusSub: ['Regarde une vidéo : +{n} or', 'Watch a video: +{n} gold'], bonusDone: ['Reviens demain pour plus d’or', 'Come back tomorrow for more gold'],
     s_starter: ['Pack de démarrage', 'Starter pack'], s_starterSub: ['Le pyjama étoilé, une tenue exclusive', 'The starry pyjamas, an exclusive outfit'],
     s_cite_engloutie: ['Donjon bonus : la Cité Engloutie', 'Bonus dungeon: the Sunken City'], s_cite_engloutieSub: ['Un 4e donjon, tout de suite (gratuit après ta 1re victoire)', 'A 4th dungeon, right now (free after your 1st win)'],
     s_gems: ['100 gemmes', '100 gems'], s_gemsSub: ['Pour les tenues à prix fixe et finir une forge', 'For fixed-price outfits and finishing a forge'],
@@ -1360,13 +1457,13 @@ const KEY = 'dungeondash.save.v1';
 function fresh() {
   return { v: 1, lang: I.detect(), sound: true, music: true, vib: true, consent: null, tut: 0, gold: 0, gems: 0, xp: 0, plv: 1,
     perm: { hp: 0, power: 0, speed: 0, gold: 0, roll: 0, crit: 0, potion: 0, magnet: 0 }, forge: null, owned: {}, heroes: { knight: 1 }, hero: 'knight', dungeon: 'caves',
-    outfit: 'none', outfits: { none: 1 }, dye: '', dyes: {}, token: null, run: null, login: { last: '', streak: 0, pending: false }, plays: 0, lastAdAt: 0, said: {},
+    outfit: 'none', outfits: { none: 1 }, dye: '', dyes: {}, token: null, run: null, login: { last: '', streak: 0, pending: false }, plays: 0, lastAdAt: 0, bonus: { day: '', n: 0, at: 0 }, said: {},
     quests: { day: '', list: [] }, tv: 1, trophies: {}, totals: { runs: 0, wins: 0, kills: 0, rooms: 0, combos: 0, gold: 0, noHit: 0, bosses: {}, heroWins: {}, cite: 0, best: 0, bestP: 0 } };
 }
 let S;
 let S0 = null; try { S0 = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
 try { S = Object.assign(fresh(), S0 || {}); } catch (e) { S = fresh(); }
-for (const k of ['totals', 'login', 'perm', 'quests']) S[k] = Object.assign(fresh()[k], S[k]);
+for (const k of ['totals', 'login', 'perm', 'quests', 'bonus']) S[k] = Object.assign(fresh()[k], S[k]);
 // saves from before the guided tutorial (no `tv`): a player who already played has seen it
 if (S0 && !S0.tv && S.plays > 0) S.tut = 1;
 I.set(S.lang);
@@ -1441,11 +1538,12 @@ function musicTick() {
 }
 const buzz = ms => { if (S.vib && navigator.vibrate) try { navigator.vibrate(ms); } catch (e) {} };
 
-// ---------- ads & purchases (AdMob + StoreKit through the iOS shell, test overlays on the web) ----------
-// iOS shell: AdMob through the `ads` message handler (ios/Ads/NativeAds.swift; test units unless the build sets ADS_TEST=0).
-// Its promises never reject; on the web there is no handler and the labelled test advert stands in.
+// ---------- ads & purchases (AdMob + StoreKit through the native shell, test overlays on the web) ----------
+// Ads: games-kit/zvads.js (ZVADS, rules of jarvis-kb/modele-pubs-jeux.md) over the shell's `ads` message handler
+// (test units unless the build sets ADS_TEST=0); remote settings in ads/dungeondash.json. On the web there is no
+// handler: no interstitial, no banner, and the labelled test advert stands in for the rewarded videos.
 const NADS = () => window.webkit?.messageHandlers?.ads;
-const nads = op => NADS() ? NADS().postMessage({ op }).catch(() => false) : Promise.resolve(false);
+const adOk = () => !NADS() || ZVADS.ok();   /* a rewarded button only when a video can really play */
 
 // ---------- studio kit (ios/Shared/NativeKit.swift): rating after a moment of joy, share, our other games, house ad ----------
 const ZVK = () => window.ZV && ZV.available ? ZV : null;
@@ -1456,12 +1554,25 @@ const zvButtons = () => ZVK() ? `${ZVK().others ? `<button class="b2" data-zvmor
 const zvBind = root => { const m = root && root.querySelector('[data-zvmore]'), s = root && root.querySelector('[data-zvshare]');
   if (m) m.onclick = () => ZVK().moreGames(zvLang()).then(ok => { if (!ok) { m.textContent = zvEn() ? 'Coming soon!' : 'Bientôt !'; m.disabled = true; } });
   if (s) s.onclick = () => ZVK().share((zvEn() ? 'I’m playing ' : 'Je joue à ') + 'Pocket Dungeon Dash'); };
+const inRun = () => G.mode === 'run' && !G.ended;   /* a run going on (rooms, cards, chest, pause, hot chocolate): no banner, no interstitial */
 const Ads = {
-  async init() { if (NADS()) await nads('init'); },   // first time: Google consent form (if required) → Apple ATT → SDK
-  async rewarded(kind) { track('ad_rewarded', { kind }); if (NADS()) return (await nads('rewarded')) === true; return testAd(); },
-  // between two runs only (never in a room), from the 3rd run, at most every 3 minutes, never with "No ads"
-  async interstitial() { if (S.owned.noads || S.plays < E.ads.interFromPlay) return; const now = Date.now(); if (now - S.lastAdAt < E.ads.gapSec * 1000) return; S.lastAdAt = now; save(); track('ad_interstitial'); if (NADS()) { if (!(await nads('interstitial')) && ZVK()) await ZVK().houseAd(zvLang()); return; } await testAd(); }
+  // rewarded videos stay where the player asks for them (4th card, revive, x2, forge, free gold); on the web the test advert
+  async rewarded(kind) { track('ad_rewarded', { kind }); if (NADS()) return ZVADS.video(); return testAd(); },
+  // interstitial: only at the end of a run (results left, quit from the pause), never in a run, never with "No ads",
+  // at least one run started since the last ad (Expert 10/12); ZVADS adds the rest (tutorial done + 3 min played, from the 2nd run, 75 s apart)
+  async interstitial(why) {
+    if (inRun() || S.owned.noads || !ZVADS.peutInter(S.plays) || (G.joues || 0) <= (G.adAtPlays == null ? -1 : G.adAtPlays)) return false;
+    track('ad_interstitial', { why }); const r = await ZVADS.inter(S.plays); G.adAtPlays = G.joues || 0;
+    if (!r && ZVK()) { ZVADS.dernier = Date.now(); await ZVK().houseAd(zvLang()); }   /* no AdMob fill: our own house ad, same spacing */
+    return r;
+  },
+  // closing a tavern screen back to the tavern: only if the remote settings turn it on (off by default and online)
+  between(why) { return ZVADS.reglages().between ? this.interstitial(why) : Promise.resolve(false); },
 };
+// the banner follows the screens: title, tavern and results only, never in a run or with "No ads" (see ZVADS.setup)
+function adScreen() { for (const id of ['title', 'home']) { const e = document.getElementById(id); e.hidden = !e.classList.contains('on'); } ZVADS.banniere(); }
+// a run is over (results left, quit from the pause): the interstitial may pass here (not right after a new record), then the next screen
+async function afterGame(why, f, sansPub) { closeModal(); G.mode = 'menu'; if (!sansPub) await Ads.interstitial(why); f(); }
 function testAd() { return new Promise(res => { const el = div('adov', `<div class="adbox"><div class="adtag">${t('testAd')}</div><div class="adart"><img src="${src('gus_1')}" alt=""></div><div class="adcount">3</div></div>`); document.body.appendChild(el); let n = 3; const iv = setInterval(() => { n--; el.querySelector('.adcount').textContent = n > 0 ? n : '✓'; if (n <= 0) { clearInterval(iv); setTimeout(() => { el.remove(); res(true); }, 300); } }, 1000); }); }
 // Real purchases go through Apple (StoreKit 2) via the iOS shell's `store` message handler (ios/Shared/NativeStore.swift);
 // on the web there is no handler and a test box stands in (nothing is charged).
@@ -1497,6 +1608,7 @@ function grant(it, loud = true) {
     if (it.id === 'starter') { S.outfits.outfit_2 = 1; }
     if (it.id === 'pass_hiver_2026') S.outfits.outfit_3 = 1; }
   save(); if (loud) { SFX.fanfare(); JUICE.confetti(70); } renderHomeHead();
+  if (it.id === 'noads') adScreen();
 }
 const citeOpen = () => !!(S.owned.cite_engloutie || S.totals.wins > 0);
 
@@ -1535,7 +1647,7 @@ const G = { mode: 'title', R: null, stick: null, parts: [], floats: [], bolts: [
 function hitStop(ms, key, gap) { if (key && !ok('hs_' + key, gap || 200)) return; G.stop = Math.max(G.stop, ms / 1000); }
 
 function startRun(resume, o) {
-  o = o || {}; closeModal(); hideCards(); G.ended = false; G.parts = []; G.floats = []; G.bolts = []; G.rings = []; G.said = {}; G.x2used = false; G.stick = null; G.slow = 0; G.stop = 0; G.doorT = 0; G.clearT = 0;
+  o = o || {}; G.joues = (G.joues || 0) + 1; closeModal(); hideCards(); G.ended = false; G.parts = []; G.floats = []; G.bolts = []; G.rings = []; G.said = {}; G.x2used = false; G.stick = null; G.slow = 0; G.stop = 0; G.doorT = 0; G.clearT = 0;
   G.bestBefore = bestP();
   if (resume && S.run) { try { G.R = C.unpack(S.run); } catch (e) { G.R = null; } }
   if (!G.R || !resume) {
@@ -1546,7 +1658,7 @@ function startRun(resume, o) {
   }
   G.mode = 'run'; G.fade = 1; G.gold0 = G.R.gold;
   $('#home').classList.remove('on'); $('#title').classList.remove('on'); $('#hud').classList.add('on'); gusHide();
-  buildHud(); resize(); save(); tutUi();
+  buildHud(); resize(); save(); tutUi(); adScreen();
   const R = G.R;
   if (R.tut >= 0) { say('g_hello', 1, 2400); setTimeout(() => { if (G.R && G.R.tut === 0) say('g_move', 2, 0, true); }, 2500); }
   else if (resume && (R.phase === 'room' || R.phase === 'clear')) { G.paused = true; openModal(`<div class="big-ico s"><img src="${src('gus_2')}" alt=""></div><h2>${t('resumeTitle')}</h2><p>${t('floorRoom', { f: R.floor, r: R.room })}</p><button class="b1 big" data-go>${t('cont')}</button>`); modal.querySelector('[data-go]').onclick = () => { closeModal(); G.paused = false; audioInit(); }; }
@@ -1674,7 +1786,7 @@ function showCards() {
   el.innerHTML = `<h2>${t('cardsTitle')}</h2><div class="sub">${t('floorRoom', { f: R.floor, r: R.room })}</div><div class="crow ${four ? 'four' : ''}">${R.choices.map((id, i) => {
     const lv = C.lv(R, id), c = comboWith(R, id), rr = C.rarity(id);
     return `<button class="cd cat-${CAT[id]} r${rr} ${c ? 'cmb' : ''}" data-card="${id}" style="animation-delay:${i * 0.09}s"><div class="in"><div class="fr">${c ? `<div class="cb">★ ${t('c_' + c)}</div>` : ''}${rr ? `<div class="rt r${rr}">${t('rar' + rr)}</div>` : ''}<img src="${src('ic_' + id)}" alt=""><b>${t('u_' + id)}</b><small>${t('ud_' + id)}</small><div class="lv">${Array.from({ length: C.UP[id].max }, (_, i) => `<i class="${i < lv ? 'on' : ''}"></i>`).join('')}</div></div><div class="bk"></div></div></button>`; }).join('')}</div>
-    ${!four && !R.more[R.floor] ? `<button class="b1 bad adbtn" data-more style="max-width:300px">▶ ${t('moreCard')}</button>` : ''}`;
+    ${!four && !R.more[R.floor] && adOk() ? `<button class="b1 bad adbtn" data-more style="max-width:300px">▶ ${t('moreCard')}</button>` : ''}`;
   el.classList.add('on');
   const cards = [...el.querySelectorAll('.cd')]; let armed = false; const timers = [];
   const later = (ms, f) => timers.push(setTimeout(f, ms));
@@ -1708,7 +1820,7 @@ function onDead() { SFX.lose(); buzz(80); G.shake = 0.7; G.slow = 0.8; G.stick =
 function deadModal() {
   const R = G.R; if (!R || R.phase !== 'dead') return;
   openModal(`<div class="big-ico"><img src="${src('gus_3')}" alt=""></div><h2>${t('dead')}</h2><p>${t(S.totals.runs <= 1 || !S.said.choco ? 'g_choco' : 'g_choco2')}</p><p class="sub">💡 ${t(G.lastHurt === 'shot' ? 'tip_shot' : G.lastHurt === 'slam' ? 'tip_slam' : 'tip_touch')}</p>
-    ${R.revived ? '' : `<button class="b1 bad adbtn big" data-rev>▶ ${t('revive')}<br><small>${t('reviveSub')}</small></button>`}<button class="b2" data-give>${t('toTavern')}</button>`);
+    ${R.revived || !adOk() ? '' : `<button class="b1 bad adbtn big" data-rev>▶ ${t('revive')}<br><small>${t('reviveSub')}</small></button>`}<button class="b2" data-give>${t('toTavern')}</button>`);
   S.said.choco = 1; SFX.gus();
   const r = modal.querySelector('[data-rev]'); if (r) r.onclick = async () => { if (await Ads.rewarded('revive') && C.revive(R)) { closeModal(); events(); save(); } };
   modal.querySelector('[data-give]').onclick = () => { closeModal(); finishRun(false); endModal(false); };
@@ -1755,13 +1867,13 @@ function endModal(won) {
     <div class="gain"><i class="gd"></i> <span data-g>+0</span></div>
     ${near}
     <button class="b1 huge" data-again>${t('again')}</button>
-    <div class="row2">${R.gold > 0 ? `<button class="b1 bad adbtn" data-x2>▶ ${t('x2')}</button>` : ''}<button class="b2" data-home>${t('toTavern')}</button></div>
+    <div class="row2">${R.gold > 0 && adOk() ? `<button class="b1 bad adbtn" data-x2>▶ ${t('x2')}</button>` : ''}<button class="b2" data-home>${t('toTavern')}</button></div>
     <p class="sub" style="margin-top:8px">${t('kills')} ${R.stats.kills} · ${t('rollsN')} ${R.stats.rolls} · ${t('combosN')} ${R.combos.length} · ${t('goldKept')}</p>`);
   if (rec) { setTimeout(() => { if (!modal.querySelector('.rec')) return; SFX.record(); JUICE.confetti(90); buzz([30, 50, 30]); }, 450); }
   const el = modal.querySelector('[data-g]'), t0 = performance.now(); (function roll() { const k = Math.min(1, (performance.now() - t0) / 1200); el.textContent = '+' + Math.round(R.gold * k * (2 - k)); if (k < 1 && el.isConnected) { if (Math.random() < 0.4) SFX.coin(Math.floor(k * 12)); requestAnimationFrame(roll); } })();
   const x2 = modal.querySelector('[data-x2]'); if (x2) x2.onclick = async () => { if (G.x2used) return; if (await Ads.rewarded('x2')) { G.x2used = true; S.gold += R.gold; S.totals.gold += R.gold; save(); x2.remove(); el.textContent = '+' + R.gold * 2; SFX.coins(); JUICE.confetti(40); } };
-  modal.querySelector('[data-home]').onclick = async () => { closeModal(); await Ads.interstitial(); showHome(true); };
-  modal.querySelector('[data-again]').onclick = async () => { closeModal(); await Ads.interstitial(); startRun(false); };
+  modal.querySelector('[data-home]').onclick = () => afterGame('end', () => showHome(true), rec);   /* no interstitial right after a new record (Expert 10/12) */
+  modal.querySelector('[data-again]').onclick = () => afterGame('end', () => startRun(false), rec);
 }
 
 // ---------- the tavern's meta: XP, quests, trophies, forge, gift, heroes, chest, wardrobe ----------
@@ -1790,13 +1902,13 @@ function giftModal() {
   const row = E.login.map((g, i) => `<div class="lg ${i < k - (S.login.pending ? 1 : 0) ? 'got' : ''} ${i === k - 1 && S.login.pending ? 'now' : ''}"><small>${t('dayK')}${i + 1}</small><i class="gd"></i><b>${g * mul}</b>${i === 6 ? `<i class="gm"></i><b>${E.loginGems}</b>` : ''}</div>`).join('');
   openModal(`<div class="big-ico s"><img src="${src('ui_gift')}" alt=""></div><h2>${t('gift')}</h2><div class="login">${row}</div>${S.login.pending ? `<button class="b1 big" data-claim>${t('claim')}</button>` : `<p class="sub">${t('comeBack')}</p>`}<button class="b2" data-close>${t('close')}</button>`);
   const b = modal.querySelector('[data-claim]'); if (b) b.onclick = () => { const v = E.login[k - 1] * mul; S.login.pending = false; S.gold += v; if (k === 7) S.gems += E.loginGems; SFX.coins(); JUICE.confetti(60); save(); renderHome(); giftModal(); };
-  modal.querySelector('[data-close]').onclick = () => { closeModal(); renderHome(); };
+  modal.querySelector('[data-close]').onclick = () => closeToHome('gift');
 }
 function forgeHtml() {
   if (!S.forge) return `<div class="hcard"><img src="${src('ic_forge')}" alt=""><div class="tx"><b>${t('forge')}</b>${t('forgeIdle')}</div><button class="buy" data-fopen>${t('open')}</button></div>`;
   const left = Math.max(0, S.forge.end - Date.now()) / 1000, tot = E.forgeMin(S.forge.lv - 1) * 60, k = 1 - left / tot;
   return `<div class="hcard"><img src="${src(E.permIcon[S.forge.id])}" alt=""><div class="tx"><b>${t('p_' + S.forge.id)} ${t('lvl', { n: S.forge.lv })}</b><div class="pbar"><i style="width:${k * 100}%"></i></div>${left > 0 ? t('forging', { s: fmtTime(left) }) : t('ready')}
-    ${left > 0 ? `<div class="row2" style="margin-top:4px"><button class="buy ad adbtn" data-fad>▶ ${t('finish')}</button><button class="buy gm" data-fgm>${E.finishGems(left / 60)} <i class="gm"></i></button></div>` : `<button class="b1 bad" data-fcol>${t('collect')}</button>`}</div></div>`;
+    ${left > 0 ? `<div class="row2" style="margin-top:4px">${adOk() ? `<button class="buy ad adbtn" data-fad>▶ ${t('finish')}</button>` : ''}<button class="buy gm" data-fgm>${E.finishGems(left / 60)} <i class="gm"></i></button></div>` : `<button class="b1 bad" data-fcol>${t('collect')}</button>`}</div></div>`;
 }
 function bindForge(root, again) {
   const a = root.querySelector('[data-fad]'); if (a) a.onclick = async () => { if (await Ads.rewarded('forge')) { S.forge.end = Date.now(); save(); again(); } };
@@ -1813,7 +1925,7 @@ function permsModal() {
   bindForge(modal, permsModal);
   modal.querySelectorAll('[data-perm]').forEach(b => b.onclick = () => { const id = b.dataset.perm, lv = S.perm[id], c = E.permCost(lv); if (S.forge) { SFX.miss(); return toast(t('busy')); } if (S.gold < c) { SFX.miss(); return toast(t('notEnough')); }
     S.gold -= c; S.forge = { id, lv: lv + 1, end: Date.now() + E.forgeMin(lv) * 60000 }; SFX.door(); SFX.chime(); save(); renderHome(); permsModal(); });
-  modal.querySelector('[data-close]').onclick = () => { closeModal(); renderHome(); };
+  modal.querySelector('[data-close]').onclick = () => closeToHome('forge');
 }
 function heroesModal() {
   const rows = E.heroes.map(h => { const own = !!S.heroes[h.id];
@@ -1825,13 +1937,13 @@ function heroesModal() {
   modal.querySelectorAll('[data-hunl]').forEach(b => b.onclick = async () => { const h = E.heroes.find(x => x.id === b.dataset.hunl); if (S.gold < h.gold) { SFX.miss(); return toast(t('notEnough')); }
     if (!await confirmBox(`<img src="${src('h_' + h.id)}" style="width:80px" alt=""><br><b>${t('h_' + h.id)}</b> · ${h.gold} <i class="gd"></i>`)) return;
     S.gold -= h.gold; S.heroes[h.id] = 1; S.hero = h.id; SFX.fanfare(); JUICE.confetti(60); save(); say('g_hero', 1, 2400); heroesModal(); });
-  modal.querySelector('[data-close]').onclick = () => { closeModal(); renderHome(); };
+  modal.querySelector('[data-close]').onclick = () => closeToHome('heroes');
 }
 function chestModal(result) {
   openModal(`<div class="big-ico"><img src="${src('chest')}" alt="" class="${result ? 'jz-pop' : ''}"></div><h2>${t('merchant')}</h2>${result ? `<div class="gain">${result}</div>` : `<p>${t('chestTxt', { a: E.chest.gold[0], b: E.chest.gold[1] })}</p>`}<p class="sub odds">${chestOdds()}</p>
     <button class="b1 big ${S.gold < E.chest.cost ? 'off' : ''}" data-open>${t('openChest')} · ${E.chest.cost} <i class="gd"></i></button><button class="b2" data-close>${t('close')}</button>`);
   modal.querySelector('[data-open]').onclick = () => { if (S.gold < E.chest.cost) { SFX.miss(); return toast(t('notEnough')); } S.gold -= E.chest.cost; chestModal(openChest()); SFX.fanfare(); JUICE.confetti(70); buzz([20, 40]); renderHomeHead(); };
-  modal.querySelector('[data-close]').onclick = () => { closeModal(); renderHome(); };
+  modal.querySelector('[data-close]').onclick = () => closeToHome('chest');
 }
 // the real odds of each prize, shown in the chest window: a prize that can no longer be won (every dye owned, a bonus
 // already waiting) turns into gold, so its share is added to the gold
@@ -1861,13 +1973,21 @@ function wardrobeModal() {
     if (!await confirmBox(`<img src="${src(o.id)}" style="width:80px" alt=""><br><b>${t('o_' + o.id)}</b> · ${o.gems} <i class="gm"></i>`)) return;
     S.gems -= o.gems; S.outfits[o.id] = 1; S.outfit = o.id; SFX.fanfare(); JUICE.confetti(50); save(); renderHomeHead(); wardrobeModal(); });
   modal.querySelectorAll('[data-dye]').forEach(b => b.onclick = () => { const d = b.dataset.dye; if (d && !S.dyes[d]) { SFX.miss(); return toast(t('oh_chest')); } S.dye = d; SFX.chime(); save(); wardrobeModal(); });
-  modal.querySelector('[data-close]').onclick = () => { closeModal(); renderHome(); };
+  modal.querySelector('[data-close]').onclick = () => closeToHome('wardrobe');
+}
+// free gold for a video (by choice): one every 10 min, 5 a day (econ.js), so the forge and the chest keep their pace
+const bonusWait = () => { const b = S.bonus; if (b.day !== today()) { b.day = today(); b.n = 0; } return b.n >= E.ads.bonusPerDay ? -1 : Math.max(0, b.at + E.ads.bonusEverySec * 1000 - Date.now()) / 1000; };
+function bonusHtml() {
+  if (!adOk()) return ''; const w = bonusWait();
+  return `<div class="it"><div class="ico"><img src="${src('coin')}" alt=""></div><div class="tx"><b>${t('bonusT')}</b><small>${w < 0 ? t('bonusDone') : t('bonusSub', { n: E.ads.bonusGold })}</small></div><button class="buy ad adbtn ${w ? 'off' : ''}" data-bonus>${w < 0 ? '✓' : w > 0 ? fmtTime(w) : '▶ +' + E.ads.bonusGold}</button></div>`;
 }
 function shopModal() {
-  openModal(`<h2 data-shop>${t('shop')}</h2><div class="note">${t('webNote')}</div>${E.store.map(it => `<div class="it"><div class="ico"><img src="${storeIcon(it)}" alt=""></div><div class="tx"><b>${storeName(it)}</b><small>${storeSub(it)}</small></div>${it.once && S.owned[it.id] ? `<span class="own">${t('owned')}</span>` : `<button class="buy price" data-buy="${it.id}">${Store.price(it)}</button>`}</div>`).join('')}
+  openModal(`<h2 data-shop>${t('shop')}</h2><div class="note">${t('webNote')}</div>${bonusHtml()}${E.store.map(it => `<div class="it"><div class="ico"><img src="${storeIcon(it)}" alt=""></div><div class="tx"><b>${storeName(it)}</b><small>${storeSub(it)}</small></div>${it.once && S.owned[it.id] ? `<span class="own">${t('owned')}</span>` : `<button class="buy price" data-buy="${it.id}">${Store.price(it)}</button>`}</div>`).join('')}
     <p class="note">${t('noPower')}</p><button class="b2" data-restore>${t('restore')}</button><button class="b2 big" data-close>${t('close')}</button>`, 'wide');
   modal.querySelectorAll('[data-buy]').forEach(b => b.onclick = async () => { SFX.click(); if (await Store.buy(E.store.find(x => x.id === b.dataset.buy))) shopModal(); });
   modal.querySelector('[data-restore]').onclick = () => Store.restore();
+  const bn = modal.querySelector('[data-bonus]'); if (bn) bn.onclick = async () => { if (bonusWait() !== 0) { SFX.miss(); return; }
+    if (await Ads.rewarded('bonus')) { S.bonus.n++; S.bonus.at = Date.now(); S.gold += E.ads.bonusGold; save(); SFX.coins(); JUICE.confetti(40); renderHomeHead(); } if (modal.querySelector('[data-shop]')) shopModal(); };
   modal.querySelector('[data-close]').onclick = () => { closeModal(); renderHome(); };
 }
 function settingsModal(back) {
@@ -1886,7 +2006,7 @@ function settingsModal(back) {
   modal.querySelector('[data-close]').onclick = () => { closeModal(); if (back) back(); };
 }
 function consentModal(fromSettings) {
-  if (NADS() && fromSettings) return nads('consentForm');   // iOS: "Ad choices" reopens Google's consent form
+  if (NADS() && fromSettings) return ZVADS.choix();   /* native: "Ad choices" reopens Google’s consent form */
   openModal(`<div class="big-ico s"><img src="${src('gus_0')}" alt=""></div><h2>${t('consentTitle')}</h2><p>${t('consentText')}</p><div class="row2"><button class="b2" data-c="0">${t('refuse')}</button><button class="b1" data-c="1">${t('accept')}</button></div>`);
   modal.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { S.consent = b.dataset.c === '1'; save(); fromSettings ? settingsModal() : (closeModal(), afterConsent()); });
   if (NADS()) modal.querySelector('[data-c="1"]').onclick();   // iOS: no in-game box, the shell asks (Google form if required, then ATT)
@@ -1896,14 +2016,16 @@ function pauseModal() {
   G.paused = true; G.stick = null; SFX.click();
   openModal(`<h2>${t('pause')}</h2><button class="b1 big" data-c>${t('cont')}</button><button class="b2" data-q>${t('quit')}<br><small>${t('quitSub')}</small></button><button class="b2" data-s>${t('settings')}</button>`);
   modal.querySelector('[data-c]').onclick = () => { closeModal(); G.paused = false; };
-  modal.querySelector('[data-q]').onclick = () => { save(); closeModal(); G.paused = false; showHome(); };
+  modal.querySelector('[data-q]').onclick = () => { save(); afterGame('quit', () => { G.paused = false; showHome(); }); };
   modal.querySelector('[data-s]').onclick = () => settingsModal(pauseModal);
 }
 
 // ---------- overlays ----------
 const modal = $('#modal');
-function openModal(html, cls = '') { modal.innerHTML = `<div class="card ${cls}">${html}</div>`; modal.classList.add('on'); G.stick = null; }
-function closeModal() { modal.classList.remove('on'); modal.innerHTML = ''; }
+function openModal(html, cls = '') { modal.innerHTML = `<div class="card ${cls}" id="mcard">${html}</div>`; modal.classList.add('on'); G.stick = null; adScreen(); }
+function closeModal() { modal.classList.remove('on'); modal.innerHTML = ''; adScreen(); }
+// leaving a tavern screen for the tavern: the "between" interstitial (behind the remote switch, off by default)
+const closeToHome = why => { closeModal(); renderHome(); Ads.between(why); };
 function confirmBox(html) { return new Promise(res => { const el = div('confirm', `<div class="card"><p>${html}</p><div class="row2"><button class="b2" data-v="0">${t('cancel')}</button><button class="b1" data-v="1">${t('ok')}</button></div></div>`); el.onclick = e => { const v = e.target.closest('[data-v]'); if (v) { el.remove(); res(v.dataset.v === '1'); } }; document.body.appendChild(el); }); }
 const TQ = []; let tBusy = false;
 function toast(s) { if (TQ.length > 4) TQ.shift(); TQ.push(s); if (!tBusy) nextToast(); }
@@ -1971,7 +2093,7 @@ function showHome(fromRun) {
   G.mode = 'home'; G.R = null; G.stick = null; hideCards(); tutUi(); $('#hud').classList.remove('on'); $('#bossbar').classList.remove('on'); $('#title').classList.remove('on'); gusHide();
   $('#home').style.backgroundImage = `url(${src('tavern_wall')})`; $('#home').classList.add('on');
   G.goldShown = fromRun && G.lastRun ? S.gold - G.lastRun.gold * (G.x2used ? 2 : 1) : null;
-  ensureLogin(); ensureQuests(); buildHome(); save();
+  ensureLogin(); ensureQuests(); buildHome(); save(); adScreen();
   if (fromRun && G.lastRun) say(G.lastRun.won ? 'g_win' : 'g_back', G.lastRun.won ? 1 : 3, 3200);
   else if (S.login.pending && S.tut) setTimeout(giftModal, 450);
   else if (!S.forge && E.perms.some(id => S.perm[id] < E.maxPerm && S.gold >= E.permCost(S.perm[id]))) say('g_forge', 2);
@@ -1981,10 +2103,10 @@ function titleScreen() {
   G.mode = 'title'; const el = $('#title');
   el.style.backgroundImage = `url(${src('tavern_wall')})`;
   el.innerHTML = `<div class="logo"><img src="${src('logo')}" alt="Pocket Dungeon Dash"><p>${t('subtitle')}</p></div><img class="tbg" src="${src('title_bg')}" alt=""><button class="b1 big" data-play>${S.tut ? t('cont') : t('play')}</button>`;
-  el.classList.add('on');
+  el.classList.add('on'); adScreen();
   el.querySelector('[data-play]').onclick = () => { audioInit(); SFX.chime(); el.classList.remove('on'); S.consent == null ? consentModal(false) : afterConsent(); };
 }
-function afterConsent() { Ads.init(); Store.init(); if (!S.tut) startRun(!!S.run); else showHome(); }
+function afterConsent() { Store.init(); if (!S.tut) startRun(!!S.run); else showHome(); }
 
 // ---------- drawing the room ----------
 function drawRoom() {
@@ -2133,6 +2255,7 @@ function frame(now) {
   let gdt = rdt * G.slowK;
   if (G.stop > 0) { G.stop -= rdt; gdt = 0; }
   if (G.mode === 'run' && R && !G.paused && !modal.classList.contains('on') && !G.cardsUp && (R.phase === 'room' || R.phase === 'clear')) {
+    if (!document.hidden) ZVADS.jouer(rdt);   /* the new-player protection counts real play only */
     applyStick(); const was = R.h.rollCd; acc += gdt; let n = 0; while (acc >= C.DT && n < 5) { C.step(R, C.DT); events(); acc -= C.DT; n++; } if (n >= 5) acc = 0;
     if (was > 0 && R.h.rollCd <= 0) G.readyRing = 0.3;
   }
@@ -2160,6 +2283,10 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { sav
 addEventListener('pagehide', save);
 addEventListener('resize', resize);
 window.DD = { S: () => S, G, C, E, R: () => G.R, toScreen, toWorld, startRun, showHome, SFX, save, src, events, view: () => ({ SC, OX, OY, W, H }), showCards, deadModal, permsModal };
+// ads: interstitial from the 2nd run, 75 s apart, after the tutorial and 3 min played; banner on the title, the tavern and the results only
+ZVADS.setup({ jeu: 'dungeondash', defauts: { gap: 75, premier: 2, minPlay: 180, between: false }, menus: ['mcard', 'title', 'home'],
+  pause: on => { const c = AU.ctx; if (c) (on ? c.suspend() : c.resume()).catch(() => {}); },   /* no game sound under an ad */
+  estNouveau: () => !S.tut, enJeu: () => inRun() || !!S.owned.noads });
 resize(); titleScreen(); requestAnimationFrame(frame);
 })();
 </script>
