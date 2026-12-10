@@ -562,5 +562,77 @@
    "promotionalText": "Układaj klocki, czyść linie i łącz combo. Bez wifi!",
    "description": "Cukierkowe klocki na granatowej planszy: układaj je sprytnie i rób porządek!\n\n• Przeciągaj klocki na siatkę 8×8, po trzy naraz\n• Wypełnij rząd lub kolumnę: znika i daje punkty\n• Czyść raz za razem, by podbić combo, z wielkimi efektami\n• Opróżnij całą planszę, by zdobyć 300 punktów bonusu\n• Wyzwanie dnia: codziennie te same klocki dla wszystkich\n• Pobij swój rekord; zdobyte monety dają nowe klocki, gdy utkniesz\n• Gra zapisuje się sama, wracaj kiedy chcesz\n\nBez limitu czasu: gra kończy się, gdy żaden klocek już się nie mieści. Gra offline, bez konta. 10 języków."
   }
+ },
+ "marblejars": {
+  "fr-FR": {
+   "name": "Marble Jars : Tri de billes",
+   "subtitle": "Trie les couleurs, en douceur",
+   "keywords": "trier,couleur,bocal,balle,tube,eau,casse-tête,logique,zen,relax,hors ligne,cerveau,verre,boule",
+   "promotionalText": "Trie les billes par couleur dans les bocaux. Un casse-tête zen, sans wifi !",
+   "description": "Des billes brillantes, des bocaux en verre sur une étagère en bois : range chaque couleur dans son bocal !\n\n• Touche un bocal pour soulever la bille du dessus, puis touche le bocal où la poser\n• Une bille ne se pose que sur une bille de la même couleur, ou dans un bocal vide\n• Un bocal rempli d'une seule couleur se ferme avec son bouchon\n• 300 niveaux, de 3 à 10 couleurs, sur une carte à parcourir\n• Bloqué ? Annule 5 coups ou ajoute un bocal vide avec tes pièces\n• Gagne des étoiles, bats ton record de coups, ouvre un cadeau tous les 5 niveaux\n• 3 thèmes de billes à débloquer : Classique, Pierres précieuses, Bonbons\n• Chaque couleur a aussi son symbole, pour bien les distinguer\n\nUn petit chrono par niveau pour les étoiles, sans stress. Jouable hors ligne, sans compte. 10 langues."
+  },
+  "en-US": {
+   "name": "Marble Jars: Ball Sort Puzzle",
+   "subtitle": "Sort colors, relax your mind",
+   "keywords": "color,bubble,tube,water,logic,brain,zen,relax,offline,match,stack,bottle,glass,calm,easy,game",
+   "promotionalText": "Sort the marbles by color into jars. A calm, satisfying brain puzzle. Offline!",
+   "description": "Shiny marbles and glass jars on a wooden shelf: put every color in its own jar!\n\n• Tap a jar to lift the top marble, then tap the jar where it goes\n• A marble only lands on a marble of the same color, or in an empty jar\n• A jar filled with a single color closes with its lid\n• 300 levels, from 3 to 10 colors, on a map to explore\n• Stuck? Undo 5 moves or add an empty jar with your coins\n• Earn stars, beat your move record, open a gift every 5 levels\n• 3 marble themes to unlock: Classic, Gemstones, Candy\n• Every color also has its own symbol, so they are easy to tell apart\n\nA gentle timer per level for the stars, no stress. Plays offline, no account. 10 languages."
+  },
+  "es-ES": {
+   "name": "Marble Jars: Ordenar bolas",
+   "subtitle": "Ordena colores y relájate",
+   "keywords": "color,frasco,canica,tubo,agua,lógica,cerebro,zen,relajante,sin internet,rompecabezas,vidrio",
+   "promotionalText": "Ordena las canicas por color en los frascos. Un puzle zen, ¡sin wifi!",
+   "description": "Canicas brillantes y frascos de cristal en una estantería de madera: ¡pon cada color en su frasco!\n\n• Toca un frasco para levantar la canica de arriba y luego toca el frasco donde va\n• Una canica solo cae sobre otra del mismo color o en un frasco vacío\n• Un frasco lleno de un solo color se cierra con su tapa\n• 300 niveles, de 3 a 10 colores, en un mapa por recorrer\n• ¿Atascado? Deshaz 5 jugadas o añade un frasco vacío con tus monedas\n• Gana estrellas, supera tu récord de jugadas, abre un regalo cada 5 niveles\n• 3 temas de canicas para desbloquear: Clásico, Piedras preciosas, Caramelos\n• Cada color tiene también su símbolo, para distinguirlos bien\n\nUn pequeño cronómetro por nivel para las estrellas, sin estrés. Sin conexión y sin cuenta. 10 idiomas."
+  },
+  "pt-BR": {
+   "name": "Marble Jars: Ordenar Bolas",
+   "subtitle": "Ordene cores e relaxe",
+   "keywords": "cor,pote,bolinha,tubo,água,lógica,cérebro,zen,relaxar,offline,quebra-cabeça,puzzle,vidro",
+   "promotionalText": "Organize as bolinhas por cor nos potes. Um puzzle relaxante, sem wi-fi!",
+   "description": "Bolinhas brilhantes e potes de vidro numa prateleira de madeira: coloque cada cor no seu pote!\n\n• Toque um pote para levantar a bolinha de cima e depois toque o pote de destino\n• Uma bolinha só cai sobre outra da mesma cor ou num pote vazio\n• Um pote cheio de uma só cor se fecha com a tampa\n• 300 fases, de 3 a 10 cores, num mapa para percorrer\n• Travou? Desfaça 5 jogadas ou ganhe um pote vazio com suas moedas\n• Ganhe estrelas, bata seu recorde de jogadas, abra um presente a cada 5 fases\n• 3 temas de bolinhas para desbloquear: Clássico, Pedras preciosas, Doces\n• Cada cor também tem seu símbolo, para diferenciar bem\n\nUm cronômetro leve por fase para as estrelas, sem estresse. Funciona offline, sem conta. 10 idiomas."
+  },
+  "de-DE": {
+   "name": "Marble Jars: Kugeln sortieren",
+   "subtitle": "Farben sortieren, entspannen",
+   "keywords": "farbe,glas,murmel,ball,röhre,wasser,logik,gehirn,zen,entspannen,offline,knobeln,denkspiel",
+   "promotionalText": "Sortiere die Murmeln nach Farbe in die Gläser. Entspannend und offline!",
+   "description": "Glänzende Murmeln und Gläser auf einem Holzregal: Bring jede Farbe in ihr eigenes Glas!\n\n• Tippe ein Glas an, um die oberste Murmel anzuheben, dann das Glas, in das sie soll\n• Eine Murmel landet nur auf einer Murmel derselben Farbe oder in einem leeren Glas\n• Ein Glas mit nur einer Farbe wird mit seinem Deckel verschlossen\n• 300 Level mit 3 bis 10 Farben auf einer Karte\n• Festgefahren? Nimm 5 Züge zurück oder hol dir ein leeres Glas mit deinen Münzen\n• Sammle Sterne, knack deinen Zug-Rekord, öffne alle 5 Level ein Geschenk\n• 3 Murmel-Themen zum Freischalten: Klassisch, Edelsteine, Bonbons\n• Jede Farbe hat auch ihr eigenes Symbol, damit man sie leicht unterscheidet\n\nEine sanfte Uhr pro Level für die Sterne, ganz ohne Stress. Offline spielbar, ohne Konto. 10 Sprachen."
+  },
+  "it": {
+   "name": "Marble Jars: Ordina le biglie",
+   "subtitle": "Ordina i colori e rilassati",
+   "keywords": "colore,barattolo,palla,tubo,acqua,logica,cervello,zen,relax,offline,rompicapo,bolle,vetro",
+   "promotionalText": "Ordina le biglie per colore nei barattoli. Un rompicapo zen, senza wifi!",
+   "description": "Biglie lucenti e barattoli di vetro su una mensola di legno: metti ogni colore nel suo barattolo!\n\n• Tocca un barattolo per sollevare la biglia in cima, poi tocca il barattolo di arrivo\n• Una biglia si posa solo su una biglia dello stesso colore o in un barattolo vuoto\n• Un barattolo pieno di un solo colore si chiude con il suo tappo\n• 300 livelli, da 3 a 10 colori, su una mappa da percorrere\n• Bloccato? Annulla 5 mosse o aggiungi un barattolo vuoto con le tue monete\n• Guadagna stelle, batti il tuo record di mosse, apri un regalo ogni 5 livelli\n• 3 temi di biglie da sbloccare: Classico, Pietre preziose, Caramelle\n• Ogni colore ha anche il suo simbolo, per distinguerli bene\n\nUn piccolo timer per livello per le stelle, senza stress. Si gioca offline, senza account. 10 lingue."
+  },
+  "ja": {
+   "name": "Marble Jars：ボールソート",
+   "subtitle": "色を揃えて頭の体操",
+   "keywords": "仕分け,色,ビー玉,瓶,パズル,脳トレ,癒し,リラックス,オフライン,無料,暇つぶし,ウォーター",
+   "promotionalText": "ビー玉を色ごとに瓶へ仕分けよう。癒しの脳トレパズル。オフラインOK！",
+   "description": "木の棚に並んだガラス瓶と、つやつやのビー玉。同じ色をひとつの瓶に集めよう！\n\n• 瓶をタップすると一番上のビー玉が持ち上がり、置きたい瓶をタップして移動\n• ビー玉は同じ色の上か、空いている瓶にだけ置ける\n• 1色でいっぱいになった瓶にはフタが閉まる\n• 3〜10色、300ステージをマップで進もう\n• 困ったら、コインで5手戻すか、空き瓶を1つ追加\n• 星を集めて最少手数を更新、5ステージごとにプレゼント\n• ビー玉のテーマは3種類：クラシック、宝石、キャンディ\n• 色ごとにマークつきで見分けやすい\n\n星のためのゆるいタイマーつき、焦らず遊べる。オフラインで遊べて、アカウント不要。10言語対応。"
+  },
+  "ko": {
+   "name": "Marble Jars: 볼 정렬 퍼즐",
+   "subtitle": "색을 맞추는 힐링 퍼즐",
+   "keywords": "분류,색깔,구슬,병,두뇌,힐링,오프라인,무료,게임,워터,튜브,유리병",
+   "promotionalText": "구슬을 색깔별로 병에 정리하세요. 마음이 편해지는 두뇌 퍼즐, 오프라인 OK!",
+   "description": "나무 선반 위의 유리병과 반짝이는 구슬. 같은 색을 한 병에 모아 보세요!\n\n• 병을 탭하면 맨 위 구슬이 올라오고, 놓을 병을 탭하면 이동해요\n• 구슬은 같은 색 구슬 위나 빈 병에만 놓을 수 있어요\n• 한 가지 색으로 가득 찬 병은 뚜껑이 닫혀요\n• 3~10가지 색, 300개 레벨을 지도에서 진행\n• 막혔나요? 코인으로 5수 되돌리기 또는 빈 병 추가\n• 별을 모으고 최소 이동 기록에 도전, 5레벨마다 선물\n• 구슬 테마 3종: 클래식, 보석, 사탕\n• 색깔마다 기호가 있어 구분하기 쉬워요\n\n별을 위한 여유로운 타이머, 스트레스 없이. 오프라인, 계정 없이 플레이. 10개 언어."
+  },
+  "tr": {
+   "name": "Marble Jars: Top Sıralama",
+   "subtitle": "Renkleri sırala, rahatla",
+   "keywords": "renk,kavanoz,bilye,tüp,su,mantık,beyin,zen,rahatla,çevrimdışı,bulmaca,cam,şişe,oyun",
+   "promotionalText": "Bilyeleri renklerine göre kavanozlara sırala. Rahatlatıcı bir bulmaca, internetsiz!",
+   "description": "Ahşap rafta cam kavanozlar ve parlak bilyeler: her rengi kendi kavanozuna koy!\n\n• Bir kavanoza dokun, en üstteki bilye kalksın; sonra gideceği kavanoza dokun\n• Bilye yalnızca aynı renkte bir bilyenin üstüne ya da boş kavanoza konur\n• Tek renkle dolan kavanozun kapağı kapanır\n• 3 ila 10 renk, haritada 300 seviye\n• Takıldın mı? Altınlarınla 5 hamle geri al ya da boş bir kavanoz ekle\n• Yıldız topla, hamle rekorunu kır, her 5 seviyede bir hediye aç\n• Açılacak 3 bilye teması: Klasik, Değerli taşlar, Şekerler\n• Her rengin kendi sembolü de var, kolayca ayırt edilir\n\nYıldızlar için hafif bir süre sayacı, stres yok. Çevrimdışı, hesapsız oynanır. 10 dil."
+  },
+  "pl": {
+   "name": "Marble Jars: Sortuj kulki",
+   "subtitle": "Sortuj kolory i odpocznij",
+   "keywords": "kolor,słoik,probówka,woda,logika,mózg,relaks,offline,łamigłówka,szkło,butelka,zen,gra",
+   "promotionalText": "Sortuj kulki według kolorów w słoikach. Relaksująca łamigłówka bez wifi!",
+   "description": "Błyszczące kulki i szklane słoiki na drewnianej półce: umieść każdy kolor w jego słoiku!\n\n• Dotknij słoika, by podnieść górną kulkę, potem dotknij słoika docelowego\n• Kulka trafia tylko na kulkę tego samego koloru albo do pustego słoika\n• Słoik pełen jednego koloru zamyka się wieczkiem\n• 300 poziomów, od 3 do 10 kolorów, na mapie do przejścia\n• Utknąłeś? Cofnij 5 ruchów albo dodaj pusty słoik za monety\n• Zdobywaj gwiazdki, bij rekord ruchów, otwieraj prezent co 5 poziomów\n• 3 motywy kulek do odblokowania: Klasyczny, Klejnoty, Cukierki\n• Każdy kolor ma też swój symbol, łatwo je odróżnić\n\nŁagodny zegar na poziom dla gwiazdek, bez stresu. Gra offline, bez konta. 10 języków."
+  }
  }
 }
