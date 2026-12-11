@@ -115,8 +115,7 @@ final class NativeAds: NSObject, WKScriptMessageHandlerWithReply, FullScreenCont
         if #available(iOS 14, *), ATTrackingManager.trackingAuthorizationStatus == .notDetermined {
             _ = await ATTrackingManager.requestTrackingAuthorization()
         }
-        // Cap ad content at Teen: sensitive/mature ads excluded (privacy page says so).
-        MobileAds.shared.requestConfiguration.maxAdContentRating = .teen
+        // No max ad content rating in code: the AdMob account setting applies (Zack 11/12: max impressions).
         _ = await MobileAds.shared.start()
         started = true
         loadInterstitial()

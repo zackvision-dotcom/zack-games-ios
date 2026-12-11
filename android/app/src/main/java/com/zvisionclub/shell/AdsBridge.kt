@@ -64,9 +64,7 @@ class AdsBridge(private val act: MainActivity) {
             }, { if (c.isActive) c.resume(Unit) })
         }
         if (consent.canRequestAds()) {
-            // Audience 13+ on Play: cap ad content at Teen so sensitive/mature ads are excluded (privacy page says so).
-            MobileAds.setRequestConfiguration(RequestConfiguration.Builder()
-                .setMaxAdContentRating(RequestConfiguration.MAX_AD_CONTENT_RATING_T).build())
+            // Audience 13+ on Play, no max ad content rating in code: the AdMob account setting applies (Zack 11/12).
             suspendCancellableCoroutine { c -> MobileAds.initialize(act) { if (c.isActive) c.resume(Unit) } }
             started = true
             loadInterstitial(); loadRewarded()
