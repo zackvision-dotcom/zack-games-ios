@@ -1,8 +1,9 @@
-SETBUILD coralstack version 1.1 PREPARE_FOR_SUBMISSION -> build 1094 VALID
-  notes 1403 chars, UMP/ATT sentence: True | attachments []
-  appInfo READY_FOR_SALE lootBox False advertising True
-  privacy fr-FR https://zackvision.fr/jeux/confidentialite/
-  privacy en-US https://zackvision.fr/jeux/confidentialite/
-  appInfo PREPARE_FOR_SUBMISSION lootBox False advertising True
-  privacy fr-FR https://zackvision.fr/jeux/confidentialite/
-  privacy en-US https://zackvision.fr/jeux/confidentialite/
+SUBMIT coralstack marketingUrl https://zackvision.fr on every locale
+SUBMIT coralstack release type AFTER_APPROVAL
+SUBMIT coralstack version item added
+SUBMIT coralstack iap shells ERR STATE_ERROR.INVALID_REQUEST_ENTITY_STATE_INVALID | This in-app purchase cannot be reviewed, please check associated errors. | STATE_ERROR.FIRST_CONSUMABLE_MUST_BE_SUBMITTED_ON_VERSION
+SUBMIT coralstack iap starter APPROVED skipped
+SUBMIT coralstack iap noads APPROVED skipped
+SUBMIT coralstack iap theme APPROVED skipped
+SUBMIT coralstack submission WAITING_FOR_REVIEW
+SUBMIT coralstack version 1.1 WAITING_FOR_REVIEW
