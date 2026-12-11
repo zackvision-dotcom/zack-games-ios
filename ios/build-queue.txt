@@ -76,4 +76,6 @@
 # (built 1091, run 91 OK) JamLine ADS_TEST=0 VERSION=1.1
 # 11/12 Pocket Dungeon Dash 1.1 aggressive ads (Expert GO, web ce27ff7)
 # DungeonDash ADS_TEST=0 VERSION=1.1  (built 1093)
-CoralStack ADS_TEST=0 VERSION=1.1
+# CoralStack ADS_TEST=0 VERSION=1.1  (built 1094)
+# 11/12 Gull Street 1.1 aggressive ads (Expert GO, web 70eb32b)
+GullStreet ADS_TEST=0 VERSION=1.1
