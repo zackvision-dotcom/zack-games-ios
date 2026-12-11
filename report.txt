@@ -1,6 +1,1 @@
-NEWVER dungeondash 1.1 created PREPARE_FOR_SUBMISSION
-NEWVER dungeondash 1.1 fr-FR whatsNew set
-NEWVER dungeondash 1.1 en-US whatsNew set
-NEWVER coralstack 1.1 created PREPARE_FOR_SUBMISSION
-NEWVER coralstack 1.1 en-US whatsNew set
-NEWVER coralstack 1.1 fr-FR whatsNew set
+COPYRIGHT marblejars ok
