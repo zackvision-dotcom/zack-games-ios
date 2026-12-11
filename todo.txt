@@ -1,2 +1,2 @@
-submit
-gullstreet
+testflight
+gullstreet:1096
