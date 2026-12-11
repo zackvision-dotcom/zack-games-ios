@@ -1,1 +1,8 @@
-TESTFLIGHT dungeondash build 1093 | tester linked | beta review submitted
+SETBUILD coralstack version 1.1 PREPARE_FOR_SUBMISSION -> build 1094 VALID
+  notes 1403 chars, UMP/ATT sentence: True | attachments []
+  appInfo READY_FOR_SALE lootBox False advertising True
+  privacy fr-FR https://zackvision.fr/jeux/confidentialite/
+  privacy en-US https://zackvision.fr/jeux/confidentialite/
+  appInfo PREPARE_FOR_SUBMISSION lootBox False advertising True
+  privacy fr-FR https://zackvision.fr/jeux/confidentialite/
+  privacy en-US https://zackvision.fr/jeux/confidentialite/
