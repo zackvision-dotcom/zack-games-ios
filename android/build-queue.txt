@@ -46,4 +46,5 @@
 # 11/12 aggressive ads 1.1 (Expert GO): Dungeon Dash ce27ff7, Coral Stack 2eb2d22
 # dungeondash ADS_TEST=0 VERSION=1.1 (built run 37)
 # coralstack ADS_TEST=0 VERSION=1.1 (built run 37)
+# gullstreet (built before consent fix)
 gullstreet ADS_TEST=0 VERSION=1.1

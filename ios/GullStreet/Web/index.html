@@ -2140,8 +2140,8 @@ function consentModal(fromSettings) {
     <div class="row"><button class="b2" data-c="0">${t('refuse')}</button><button class="b1" data-c="1">${t('accept')}</button></div>
     <a href="#" data-privacy>${t('privacy')}</a>`);
   modal.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { S.consent = b.dataset.c === '1'; save(); track('consent', { personalised: S.consent }); fromSettings ? settingsModal() : (closeModal(), afterConsent()); });
-  if (NADS()) modal.querySelector('[data-c="1"]').onclick();   // iOS: no in-game box, the shell asks (Google form if required, then ATT)
   modal.querySelector('[data-privacy]').onclick = e => { e.preventDefault(); openModal(`<div class="legal">${window.GS_PRIVACY || ''}</div><button class="b2 big" data-back>${t('close')}</button>`, 'wide'); modal.querySelector('[data-back]').onclick = () => consentModal(fromSettings); };
+  if (NADS()) modal.querySelector('[data-c="1"]').onclick();   /* iOS: no in-game box, the shell asks (Google form if required, then ATT); last, because it closes the modal */
 }
 
 // ---------- title ----------
