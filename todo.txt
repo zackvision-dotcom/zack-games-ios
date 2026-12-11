@@ -1,2 +1,2 @@
-setbuild 1093
+submit
 dungeondash
