@@ -1,10 +1,1 @@
-SUBMIT dungeondash marketingUrl https://zackvision.fr on every locale
-SUBMIT dungeondash release type AFTER_APPROVAL
-SUBMIT dungeondash version item added
-SUBMIT dungeondash iap gems APPROVED skipped
-SUBMIT dungeondash iap cite_engloutie APPROVED skipped
-SUBMIT dungeondash iap starter APPROVED skipped
-SUBMIT dungeondash iap pass_hiver_2026 APPROVED skipped
-SUBMIT dungeondash iap noads APPROVED skipped
-SUBMIT dungeondash submission WAITING_FOR_REVIEW
-SUBMIT dungeondash version 1.1 WAITING_FOR_REVIEW
+TESTFLIGHT dungeondash build 1093 | tester linked | beta review submitted
