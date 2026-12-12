@@ -80,4 +80,6 @@
 # 11/12 Gull Street 1.1 aggressive ads (Expert GO, web 70eb32b)
 # GullStreet ADS_TEST=0 VERSION=1.1  (built 1095, consent bug, superseded)
 # 11/12 Gull Street 1.1 rebuild with the consent fix (web 576485b)
-GullStreet ADS_TEST=0 VERSION=1.1
+# GullStreet ADS_TEST=0 VERSION=1.1  (built 1096, submitted)
+# 12/12 Circuit Caper 1.1 aggressive ads (testeur + Expert GO, web e213f1b)
+CircuitCaper ADS_TEST=0 VERSION=1.1

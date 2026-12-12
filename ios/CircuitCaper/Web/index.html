@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#1a1638">
 <title>Circuit Caper</title>
 <style>
-:root{--ink:#1a1028;--paper:#fff6e6;--deep:#1a1028;--violet:#6a4aa0;--gold:#ffd34d;--red:#ff4a3a;--tu-bg:var(--paper);--tu-ink:var(--ink);--tu-line:var(--deep);--tu-accent:var(--gold)}
+:root{--ink:#1a1028;--paper:#fff6e6;--deep:#1a1028;--violet:#6a4aa0;--gold:#ffd34d;--red:#ff4a3a;--tu-bg:var(--paper);--tu-ink:var(--ink);--tu-line:var(--deep);--tu-accent:var(--gold);--ban:0px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#1a1638;font-family:ui-rounded,"SF Pro Rounded","Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);user-select:none;-webkit-user-select:none;touch-action:manipulation}
 #cv{position:fixed;inset:0;display:block;touch-action:none}
@@ -61,13 +61,106 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
 #title.on{display:flex}#title .logo{text-align:center}#title .logo img{width:min(92vw,460px);filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
 #title h1{font-size:60px;margin:0;line-height:.9;color:#fff;-webkit-text-stroke:3px var(--deep);text-shadow:0 6px 0 var(--deep)}#title h1 span{color:var(--gold)}
 #title p{color:#ffe9c0;font-weight:800;text-shadow:0 2px 3px #000}#title .hero{font-size:110px;animation:sneak 3s ease-in-out infinite}@keyframes sneak{50%{transform:translateX(16px) rotate(4deg)}}#title .b1{max-width:320px}
+/* AdMob banner (games-kit/zvads.js): the title, the map and the menus stop above it with 44 px to spare, compact (html.tight) if they don't fit, else no banner
+   (#title scrolls under the banner so that its overflow into the reserved space counts in zvads' fit test) */
+html.ban #title,html.ban #modal,html.ban #mapv{padding-bottom:calc(var(--ban) + 44px)}
+html.ban #title{overflow-y:auto}html.ban .card{max-height:100%}
+html.ban.tight .card{padding:10px 12px}html.ban.tight .card h2{font-size:20px;margin:2px 0 4px}html.ban.tight .stars{font-size:40px}html.ban.tight .starlist{margin:2px auto 4px;font-size:13px}
+html.ban.tight .gain{font-size:22px}html.ban.tight .b1,html.ban.tight .b2,html.ban.tight .b3{margin-top:5px;padding:7px 12px}html.ban.tight .big{font-size:17px;padding:9px}
+html.ban.tight .sitem{margin-bottom:4px;padding:4px 8px}html.ban.tight .sw{padding:4px 2px}html.ban.tight #mapv .grid{gap:6px}
+.sitem .b1.off{filter:grayscale(.8);opacity:.6}
 </style>
 </head>
 <body>
 <canvas id="cv"></canvas>
 <div id="game"><div id="hud"></div><div id="rico"><div class="rf"></div><div class="rt"></div></div><div id="bar"></div></div>
 <div id="mapv"></div><div id="modal"></div><div id="toasts"></div><div id="title"></div>
-<script>window.CC_VERSION="1.0";window.CC_SPR={"d_alarm": "assets/d_alarm.png", "d_button": "assets/d_button.png", "d_cam": "assets/d_cam.png", "d_door": "assets/d_door.png", "d_door_open": "assets/d_door_open.png", "d_elev": "assets/d_elev.png", "d_exit": "assets/d_exit.png", "d_lamp_off": "assets/d_lamp_off.png", "d_lamp_on": "assets/d_lamp_on.png", "d_painting": "assets/d_painting.png", "d_sack": "assets/d_sack.png", "d_safe": "assets/d_safe.png", "d_switch": "assets/d_switch.png", "d_trap": "assets/d_trap.png", "d_trap_open": "assets/d_trap_open.png", "deco_aquarium": "assets/deco_aquarium.png", "deco_armor": "assets/deco_armor.png", "deco_cat": "assets/deco_cat.png", "deco_chandelier": "assets/deco_chandelier.png", "deco_flamingo": "assets/deco_flamingo.png", "deco_globe": "assets/deco_globe.png", "deco_record": "assets/deco_record.png", "deco_rug": "assets/deco_rug.png", "deco_throne": "assets/deco_throne.png", "deco_vase": "assets/deco_vase.png", "guard_alert": "assets/guard_alert.png", "guard_ko": "assets/guard_ko.png", "guard_w0": "assets/guard_w0.png", "guard_w1": "assets/guard_w1.png", "logo": "assets/logo.png", "loot_0": "assets/loot_0.png", "loot_1": "assets/loot_1.png", "loot_2": "assets/loot_2.png", "loot_3": "assets/loot_3.png", "loot_4": "assets/loot_4.png", "loot_5": "assets/loot_5.png", "loot_6": "assets/loot_6.png", "loot_7": "assets/loot_7.png", "rico_fall": "assets/rico_fall.png", "rico_g0": "assets/rico_g0.png", "rico_g1": "assets/rico_g1.png", "rico_sneak": "assets/rico_sneak.png", "rico_w0": "assets/rico_w0.png", "rico_w1": "assets/rico_w1.png", "rico_w2": "assets/rico_w2.png", "rico_win": "assets/rico_win.png", "title_bg": "assets/title_bg.png", "ui_fast": "assets/ui_fast.png", "ui_gear": "assets/ui_gear.png", "ui_gift": "assets/ui_gift.png", "ui_hide": "assets/ui_hide.png", "ui_hint": "assets/ui_hint.png", "ui_lock": "assets/ui_lock.png", "ui_map": "assets/ui_map.png", "ui_retry": "assets/ui_retry.png", "ui_star": "assets/ui_star.png", "ui_star0": "assets/ui_star0.png", "wall_0": "assets/wall_0.png", "wall_1": "assets/wall_1.png", "wall_2": "assets/wall_2.png", "wall_3": "assets/wall_3.png", "wall_4": "assets/wall_4.png", "wall_5": "assets/wall_5.png"};window.CC_PRIVACY="<h4>Politique de confidentialité — Circuit Caper</h4>\n<p><b>En bref :</b> aucun compte, aucune inscription. Ta progression reste sur ton appareil, les achats passent par l’App Store ou Google Play, et le jeu affiche des publicités Google AdMob que tu peux refuser.</p>\n<h4>Ta sauvegarde reste sur ton appareil</h4>\n<p>Niveaux, objets et réglages sont enregistrés uniquement sur ton appareil. Nous ne les recevons jamais. Supprimer le jeu efface la sauvegarde.</p>\n<h4>Achats intégrés</h4>\n<p>Les paiements sont gérés par Apple (App Store) ou Google (Google Play). Nous ne recevons ni coordonnées bancaires ni identité, seulement la liste des produits que tu possèdes. « Restaurer les achats » te permet de les récupérer sur un autre appareil. Aucun achat ne donne d’objet tiré au hasard, et il n’y a aucun abonnement.</p>\n<h4>Publicité (Google AdMob)</h4>\n<p>Des publicités plein écran apparaissent entre deux parties, et des vidéos bonus sont proposées si tu le veux. L’achat « Sans pub » retire les publicités plein écran. Le SDK Google Mobile Ads peut collecter l’identifiant publicitaire de l’appareil (sur iPhone l’IDFA, seulement si tu l’autorises dans la demande d’Apple « Autoriser le suivi » ; sur Android l’identifiant publicitaire, que tu peux réinitialiser ou supprimer dans les réglages Android), ainsi que des données techniques et d’interaction avec les annonces. Dans l’EEE, au Royaume-Uni et en Suisse, un écran de consentement de Google (UMP) te permet d’accepter, de refuser ou de gérer tes choix. Si tu refuses, seules des publicités non personnalisées s’affichent. Tu peux changer d’avis à tout moment dans Réglages → Choix publicitaires. Comment Google utilise ces données : <a href=\"https://policies.google.com/technologies/ads\" target=\"_blank\" rel=\"noopener\">https://policies.google.com/technologies/ads</a></p>\n<h4>Mesure d’audience et plantages (Google Firebase)</h4>\n<p>Le jeu utilise Google Firebase Analytics et Firebase Crashlytics pour savoir comment il est joué (niveaux, durée des parties, écrans ouverts) et corriger les plantages. Ils collectent un identifiant d’installation aléatoire (pas l’identifiant publicitaire), le modèle d’appareil, la version du système, la langue, le pays déduit de l’adresse IP, des événements de jeu et, en cas de plantage, un rapport technique. Ces données ne servent pas à la publicité et ne sont pas reliées à ton identité : <a href=\"https://firebase.google.com/support/privacy\" target=\"_blank\" rel=\"noopener\">https://firebase.google.com/support/privacy</a></p>\n<h4>Ce que nous ne faisons pas</h4>\n<p>Aucun autre outil tiers que Google AdMob et Google Firebase, aucun profil, aucune vente de données, aucun accès aux contacts, photos, micro, caméra ou position GPS.</p>\n<h4>Enfants</h4>\n<p>Circuit Caper s’adresse à un public général. Nous ne collectons sciemment aucune donnée d’enfant, et les publicités excluent les contenus sensibles.</p>\n<h4>Tes droits et contact</h4>\n<p>Nous ne détenons aucune donnée qui t’identifie : il n’y a donc rien à consulter ni à supprimer chez nous. Tu peux effacer ta partie dans les Réglages. Les données publicitaires se gèrent avec Réglages → Choix publicitaires ou les outils de Google. Pour toute question : <a href=\"mailto:contact@zackvision.fr\" target=\"_blank\">contact@zackvision.fr</a>. Politique complète : <a href=\"https://zackvision.fr/jeux/confidentialite/\" target=\"_blank\" rel=\"noopener\">https://zackvision.fr/jeux/confidentialite/</a></p>\n<hr>\n<h4>Privacy policy — Circuit Caper</h4>\n<p><b>In short:</b> no account, no sign-up. Your progress stays on your device, purchases go through the App Store or Google Play, and the game shows Google AdMob ads that you can decline.</p>\n<p><b>Your save stays on your device:</b> levels, items and settings are kept only on your device. We never receive them. Deleting the game erases the save.</p>\n<p><b>In-app purchases:</b> payments are handled by Apple (App Store) or Google (Google Play). We receive no payment or identity details, only which products you own. Restore purchases lets you get them back on another device. No purchase gives a random item, and there is no subscription.</p>\n<p><b>Advertising (Google AdMob):</b> full-screen ads appear between games, and bonus videos are offered if you want them. The “No ads” purchase removes full-screen ads. The Google Mobile Ads SDK may collect your device’s advertising identifier (on iPhone the IDFA, only if you allow it in Apple’s prompt “Allow tracking”; on Android the advertising ID, which you can reset or delete in Android settings), as well as technical data and ad interaction data. In the EEA, the UK and Switzerland, Google’s consent screen (UMP) lets you accept, decline or manage your choices. If you decline, only non-personalised ads are shown. Change your mind any time in Settings → Ad choices. How Google uses this data: <a href=\"https://policies.google.com/technologies/ads\" target=\"_blank\" rel=\"noopener\">https://policies.google.com/technologies/ads</a></p>\n<p><b>Analytics and crash reports (Google Firebase):</b> the game uses Google Firebase Analytics and Firebase Crashlytics to understand how it is played (levels, session length, screens opened) and to fix crashes. They collect a random installation identifier (not the advertising identifier), device model, system version, language, the country inferred from the IP address, game events and, if the game crashes, a technical report. This data is not used for advertising and is not linked to your identity: <a href=\"https://firebase.google.com/support/privacy\" target=\"_blank\" rel=\"noopener\">https://firebase.google.com/support/privacy</a></p>\n<p><b>What we don’t do:</b> no third-party tools other than Google AdMob and Google Firebase, no profiles, no data sales, no access to contacts, photos, microphone, camera or GPS location.</p>\n<p><b>Children:</b> Circuit Caper is meant for a general audience. We do not knowingly collect children’s data, and ads exclude sensitive content.</p>\n<p><b>Your rights and contact:</b> we hold no data that identifies you, so there is nothing to access or delete on our side. You can erase your progress in Settings. Ad data is managed with Settings → Ad choices or Google’s tools. Questions: <a href=\"mailto:contact@zackvision.fr\" target=\"_blank\">contact@zackvision.fr</a>. Full policy: <a href=\"https://zackvision.fr/jeux/confidentialite/\" target=\"_blank\" rel=\"noopener\">https://zackvision.fr/jeux/confidentialite/</a></p>\n";</script>
+<script>window.CC_VERSION="1.1";window.CC_SPR={"d_alarm": "assets/d_alarm.png", "d_button": "assets/d_button.png", "d_cam": "assets/d_cam.png", "d_door": "assets/d_door.png", "d_door_open": "assets/d_door_open.png", "d_elev": "assets/d_elev.png", "d_exit": "assets/d_exit.png", "d_lamp_off": "assets/d_lamp_off.png", "d_lamp_on": "assets/d_lamp_on.png", "d_painting": "assets/d_painting.png", "d_sack": "assets/d_sack.png", "d_safe": "assets/d_safe.png", "d_switch": "assets/d_switch.png", "d_trap": "assets/d_trap.png", "d_trap_open": "assets/d_trap_open.png", "deco_aquarium": "assets/deco_aquarium.png", "deco_armor": "assets/deco_armor.png", "deco_cat": "assets/deco_cat.png", "deco_chandelier": "assets/deco_chandelier.png", "deco_flamingo": "assets/deco_flamingo.png", "deco_globe": "assets/deco_globe.png", "deco_record": "assets/deco_record.png", "deco_rug": "assets/deco_rug.png", "deco_throne": "assets/deco_throne.png", "deco_vase": "assets/deco_vase.png", "guard_alert": "assets/guard_alert.png", "guard_ko": "assets/guard_ko.png", "guard_w0": "assets/guard_w0.png", "guard_w1": "assets/guard_w1.png", "logo": "assets/logo.png", "loot_0": "assets/loot_0.png", "loot_1": "assets/loot_1.png", "loot_2": "assets/loot_2.png", "loot_3": "assets/loot_3.png", "loot_4": "assets/loot_4.png", "loot_5": "assets/loot_5.png", "loot_6": "assets/loot_6.png", "loot_7": "assets/loot_7.png", "rico_fall": "assets/rico_fall.png", "rico_g0": "assets/rico_g0.png", "rico_g1": "assets/rico_g1.png", "rico_sneak": "assets/rico_sneak.png", "rico_w0": "assets/rico_w0.png", "rico_w1": "assets/rico_w1.png", "rico_w2": "assets/rico_w2.png", "rico_win": "assets/rico_win.png", "title_bg": "assets/title_bg.png", "ui_fast": "assets/ui_fast.png", "ui_gear": "assets/ui_gear.png", "ui_gift": "assets/ui_gift.png", "ui_hide": "assets/ui_hide.png", "ui_hint": "assets/ui_hint.png", "ui_lock": "assets/ui_lock.png", "ui_map": "assets/ui_map.png", "ui_retry": "assets/ui_retry.png", "ui_star": "assets/ui_star.png", "ui_star0": "assets/ui_star0.png", "wall_0": "assets/wall_0.png", "wall_1": "assets/wall_1.png", "wall_2": "assets/wall_2.png", "wall_3": "assets/wall_3.png", "wall_4": "assets/wall_4.png", "wall_5": "assets/wall_5.png"};window.CC_PRIVACY="<h4>Politique de confidentialité — Circuit Caper</h4>\n<p><b>En bref :</b> aucun compte, aucune inscription. Ta progression reste sur ton appareil, les achats passent par l’App Store ou Google Play, et le jeu affiche des publicités Google AdMob que tu peux refuser.</p>\n<h4>Ta sauvegarde reste sur ton appareil</h4>\n<p>Niveaux, objets et réglages sont enregistrés uniquement sur ton appareil. Nous ne les recevons jamais. Supprimer le jeu efface la sauvegarde.</p>\n<h4>Achats intégrés</h4>\n<p>Les paiements sont gérés par Apple (App Store) ou Google (Google Play). Nous ne recevons ni coordonnées bancaires ni identité, seulement la liste des produits que tu possèdes. « Restaurer les achats » te permet de les récupérer sur un autre appareil. Aucun achat ne donne d’objet tiré au hasard, et il n’y a aucun abonnement.</p>\n<h4>Publicité (Google AdMob)</h4>\n<p>Des publicités plein écran apparaissent entre deux parties, et des vidéos bonus sont proposées si tu le veux. L’achat « Sans pub » retire les publicités plein écran. Le SDK Google Mobile Ads peut collecter l’identifiant publicitaire de l’appareil (sur iPhone l’IDFA, seulement si tu l’autorises dans la demande d’Apple « Autoriser le suivi » ; sur Android l’identifiant publicitaire, que tu peux réinitialiser ou supprimer dans les réglages Android), ainsi que des données techniques et d’interaction avec les annonces. Dans l’EEE, au Royaume-Uni et en Suisse, un écran de consentement de Google (UMP) te permet d’accepter, de refuser ou de gérer tes choix. Si tu refuses, seules des publicités non personnalisées s’affichent. Tu peux changer d’avis à tout moment dans Réglages → Choix publicitaires. Comment Google utilise ces données : <a href=\"https://policies.google.com/technologies/ads\" target=\"_blank\" rel=\"noopener\">https://policies.google.com/technologies/ads</a></p>\n<h4>Mesure d’audience et plantages (Google Firebase)</h4>\n<p>Le jeu utilise Google Firebase Analytics et Firebase Crashlytics pour savoir comment il est joué (niveaux, durée des parties, écrans ouverts) et corriger les plantages. Ils collectent un identifiant d’installation aléatoire (pas l’identifiant publicitaire), le modèle d’appareil, la version du système, la langue, le pays déduit de l’adresse IP, des événements de jeu et, en cas de plantage, un rapport technique. Ces données ne servent pas à la publicité et ne sont pas reliées à ton identité : <a href=\"https://firebase.google.com/support/privacy\" target=\"_blank\" rel=\"noopener\">https://firebase.google.com/support/privacy</a></p>\n<h4>Ce que nous ne faisons pas</h4>\n<p>Aucun autre outil tiers que Google AdMob et Google Firebase, aucun profil, aucune vente de données, aucun accès aux contacts, photos, micro, caméra ou position GPS.</p>\n<h4>Enfants</h4>\n<p>Circuit Caper s’adresse à un public général. Nous ne collectons sciemment aucune donnée d’enfant. Les publicités sont choisies par Google selon ses propres règles.</p>\n<h4>Tes droits et contact</h4>\n<p>Nous ne détenons aucune donnée qui t’identifie : il n’y a donc rien à consulter ni à supprimer chez nous. Tu peux effacer ta partie dans les Réglages. Les données publicitaires se gèrent avec Réglages → Choix publicitaires ou les outils de Google. Pour toute question : <a href=\"mailto:contact@zackvision.fr\" target=\"_blank\">contact@zackvision.fr</a>. Politique complète : <a href=\"https://zackvision.fr/jeux/confidentialite/\" target=\"_blank\" rel=\"noopener\">https://zackvision.fr/jeux/confidentialite/</a></p>\n<hr>\n<h4>Privacy policy — Circuit Caper</h4>\n<p><b>In short:</b> no account, no sign-up. Your progress stays on your device, purchases go through the App Store or Google Play, and the game shows Google AdMob ads that you can decline.</p>\n<p><b>Your save stays on your device:</b> levels, items and settings are kept only on your device. We never receive them. Deleting the game erases the save.</p>\n<p><b>In-app purchases:</b> payments are handled by Apple (App Store) or Google (Google Play). We receive no payment or identity details, only which products you own. Restore purchases lets you get them back on another device. No purchase gives a random item, and there is no subscription.</p>\n<p><b>Advertising (Google AdMob):</b> full-screen ads appear between games, and bonus videos are offered if you want them. The “No ads” purchase removes full-screen ads. The Google Mobile Ads SDK may collect your device’s advertising identifier (on iPhone the IDFA, only if you allow it in Apple’s prompt “Allow tracking”; on Android the advertising ID, which you can reset or delete in Android settings), as well as technical data and ad interaction data. In the EEA, the UK and Switzerland, Google’s consent screen (UMP) lets you accept, decline or manage your choices. If you decline, only non-personalised ads are shown. Change your mind any time in Settings → Ad choices. How Google uses this data: <a href=\"https://policies.google.com/technologies/ads\" target=\"_blank\" rel=\"noopener\">https://policies.google.com/technologies/ads</a></p>\n<p><b>Analytics and crash reports (Google Firebase):</b> the game uses Google Firebase Analytics and Firebase Crashlytics to understand how it is played (levels, session length, screens opened) and to fix crashes. They collect a random installation identifier (not the advertising identifier), device model, system version, language, the country inferred from the IP address, game events and, if the game crashes, a technical report. This data is not used for advertising and is not linked to your identity: <a href=\"https://firebase.google.com/support/privacy\" target=\"_blank\" rel=\"noopener\">https://firebase.google.com/support/privacy</a></p>\n<p><b>What we don’t do:</b> no third-party tools other than Google AdMob and Google Firebase, no profiles, no data sales, no access to contacts, photos, microphone, camera or GPS location.</p>\n<p><b>Children:</b> Circuit Caper is meant for a general audience. We do not knowingly collect children’s data. Ads are selected by Google under its own policies.</p>\n<p><b>Your rights and contact:</b> we hold no data that identifies you, so there is nothing to access or delete on our side. You can erase your progress in Settings. Ad data is managed with Settings → Ad choices or Google’s tools. Questions: <a href=\"mailto:contact@zackvision.fr\" target=\"_blank\">contact@zackvision.fr</a>. Full policy: <a href=\"https://zackvision.fr/jeux/confidentialite/\" target=\"_blank\" rel=\"noopener\">https://zackvision.fr/jeux/confidentialite/</a></p>\n";</script>
+<script>/* zvads.js : module de pubs commun aux jeux ZVision (04/12/2026), repris de Girouette v1204-1030 (validé testeur + Expert).
+ * Modèle : jarvis-kb/modele-pubs-jeux.md. Pont natif : window.webkit.messageHandlers.ads (iOS NativeAds.swift, Android AdsBridge.kt).
+ *
+ *   ZVADS.setup({ jeu:'shelfsort', defauts:{...}, pause:on=>{}, menus:['title','end'], estNouveau:()=>bool, enJeu:()=>bool })
+ *   ZVADS.inter(raison)        -> Promise<bool> interstitielle si les règles l'autorisent (sinon false, sans attendre)
+ *   ZVADS.video()              -> Promise<bool> vidéo récompensée, true seulement si la récompense est gagnée
+ *   ZVADS.ok()                 -> le SDK est prêt (sinon cacher les boutons vidéo)
+ *   ZVADS.banniere()           -> à appeler à chaque changement d'écran : bannière sur les menus seulement, zone sûre, jamais en jeu
+ *   ZVADS.choix()              -> formulaire « choix publicitaires » (réglages)
+ *   ZVADS.jouer(dt)            -> compteur de temps de jeu (protection du nouveau joueur)
+ * Règles (Expert 04/12) : interstitielle seulement si le tutoriel est fini, 3 min de jeu cumulées, partie/niveau >= premier,
+ * 75 s entre deux pubs (remis à zéro par une vidéo), jamais pendant le jeu. Réglages à distance : docs/ads/<jeu>.json.
+ * La bannière : les menus s'arrêtent au-dessus (html.ban + --ban), marge 44 px, compacte (html.tight) puis rien si ça ne tient pas. */
+(function (W) {
+  'use strict';
+  var D = W.document, DE = D.documentElement;
+  var Z = W.ZVADS = { prets: false, occupe: false, dernier: 0 };
+  var C = { jeu: 'jeu', defauts: {}, pause: function () {}, menus: [], estNouveau: function () { return false; }, enJeu: function () { return false; } };
+  var ADC = {}, CLE = '', PT = 0, BAN = false, BANH = 0, tk = 0;
+  function NH(n) { return W.webkit && W.webkit.messageHandlers && W.webkit.messageHandlers[n]; }
+  function natif(n, m) { var h = NH(n); return h ? Promise.resolve(h.postMessage(m)).catch(function () { return false; }) : Promise.resolve(null); }
+  Z.natif = natif; Z.NH = NH;
+  Z.setup = function (cfg) {
+    for (var k in cfg) C[k] = cfg[k];
+    CLE = 'zvads.' + C.jeu;
+    ADC = Object.assign({ gap: 75, premier: 4, minPlay: 180, between: true }, C.defauts);
+    try { Object.assign(ADC, JSON.parse(localStorage.getItem(CLE + '.adc') || '{}')); PT = +localStorage.getItem(CLE + '.pt') || 0; } catch (e) {}
+    try {
+      fetch('https://zackvision-dotcom.github.io/zack-games-ios/ads/' + C.jeu + '.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+        if (!j || typeof j !== 'object') return; var k2 = {};
+        for (var n in j) if (typeof j[n] === 'number' || typeof j[n] === 'boolean') k2[n] = j[n];
+        Object.assign(ADC, k2); try { localStorage.setItem(CLE + '.adc', JSON.stringify(k2)); } catch (e) {}
+      }).catch(function () {});
+    } catch (e) {}
+    var go = function () { if (!NH('ads') || Z.lance) return; Z.lance = true;
+      natif('ads', { op: 'init' }).then(function (r) { Z.prets = !!r; if (Z.prets) Z.banniere(); return natif('ads', { op: 'status' }); })
+        .then(function (st) { Z.statut = st || null; if (C.statut) C.statut(st); }); };
+    W.addEventListener('pointerdown', go, { capture: true, once: true });
+    setTimeout(go, 1200);   // the shell also starts UMP + ATT at launch (iOS 7cac684)
+    W.addEventListener('resize', function () { if (Z.prets) Z.banniere(); });
+    return ADC;
+  };
+  Z.reglages = function () { return ADC; };
+  Z.ok = function () { return Z.prets; };
+  Z.jouer = function (dt) { PT += dt; if (Math.random() < 0.02) try { localStorage.setItem(CLE + '.pt', String(Math.round(PT))); } catch (e) {} };
+  function pause(on) {   /* tester 04/12: the game music must stop during the ad (it mixed with the ad sound) */
+    Z.occupe = on; try { C.pause(on); } catch (e) {}
+    try { var c = W.ZVK && W.ZVK.audio && W.ZVK.audio(); if (c) { if (on) c.suspend(); else c.resume(); } } catch (e) {}
+  }
+  Z.peutInter = function (n) {   // n = numéro de partie / niveau atteint
+    if (!Z.prets || C.estNouveau() || PT < ADC.minPlay || Date.now() - Z.dernier < ADC.gap * 1000) return false;
+    return (n || 0) >= ADC.premier;
+  };
+  Z.inter = function (n) {
+    if (!Z.peutInter(n)) return Promise.resolve(false);
+    pause(true);
+    return natif('ads', { op: 'interstitial' }).then(function (r) { pause(false); if (r) Z.dernier = Date.now(); return r; });
+  };
+  Z.video = function () {
+    if (!Z.prets || Z.occupe) return Promise.resolve(false);
+    pause(true);
+    return natif('ads', { op: 'rewarded' }).then(function (r) { pause(false); if (r === true) Z.dernier = Date.now(); return r === true; });
+  };
+  Z.choix = function () { return natif('ads', { op: 'consentForm' }); };
+  /* banner : the visible menu overlay must still fit above it, else no banner */
+  function menuVisible() { for (var i = 0; i < C.menus.length; i++) { var e = D.getElementById(C.menus[i]); if (e && !e.hidden) return e; } return null; }
+  function fits() { var m = menuVisible(); return !m || m.scrollHeight <= m.clientHeight + 1; }
+  function layout(h) {
+    DE.style.setProperty('--ban', h + 'px'); DE.classList.toggle('ban', h > 0); DE.classList.remove('tight');
+    if (h > 0 && !fits()) { DE.classList.add('tight'); if (!fits()) { DE.classList.remove('ban', 'tight'); DE.style.setProperty('--ban', '0px'); return false; } }
+    return true;
+  }
+  function check() { if (BAN && !(BANH > 0 && layout(BANH))) { layout(0); BAN = false; natif('ads', { op: 'banner', show: false }); } }
+  Z.banniere = function () {
+    if (!NH('ads') || !Z.prets) { if (DE.classList.contains('ban')) layout(0); return; }   // no SDK (web) or not ready yet: no reserved space
+    var show = !C.enJeu() && !!menuVisible() && W.innerHeight >= 600;
+    show = show && layout(BANH > 0 ? BANH : (W.innerWidth >= 728 ? 90 : 62));
+    if (!show) layout(0);
+    if (BAN === show) { if (BAN && show) check(); return; }
+    BAN = show; var t = ++tk;
+    natif('ads', { op: 'banner', show: show }).then(function (h) { if (!show || !BAN || t !== tk) return; BANH = h; check(); });
+  };
+  Z.recheck = check;
+})(window);
+</script>
 <script>// BETA IA — a simulated player inside the game, for tests and in-game video capture (spec: ZVisionAI/partage/spec-mode-beta-ia.md).
 // Shared by every game: copy this file into <game>/src/beta.js, load it BEFORE the game scripts, and register the game's
 // scenes after them with BETA.game({...}) (see <game>/src/beta-game.js).
@@ -467,7 +560,8 @@ window.I18N = (() => {
     consentTitle: ['Tes données', 'Your data'], consentText: ['Le jeu est gratuit grâce à la pub. Acceptes-tu des pubs personnalisées ? Tu peux changer d’avis dans les réglages.', 'The game is free thanks to ads. Do you accept personalised ads? You can change your mind in settings.'],
     accept: ['Accepter', 'Accept'], refuse: ['Refuser', 'Refuse'], ok: ['OK', 'OK'], cancel: ['Annuler', 'Cancel'], testAd: ['Pub de test', 'Test ad'], testBuy: ['Achat de test : rien n’est payé.', 'Test purchase: nothing is charged.'],
     shop: ['Boutique', 'Shop'], sNoAds: ['Sans pub', 'No ads'], sStarter: ['Pack de démarrage', 'Starter pack'], sStarterSub: ['Costume de Rico + 500 de butin', 'Rico outfit + 500 loot'], sCostume: ['Costume « Gentleman »', '“Gentleman” outfit'], sLoot: ['Sac de butin', 'Loot bag'], sLootSub: ['+{n} 💰 pour décorer la planque', '+{n} 💰 to decorate the hideout'], buyFail: ['L’achat n’a pas abouti. Rien n’a été payé.', 'The purchase did not go through. Nothing was charged.'], buyPending: ['Achat en attente de validation', 'Purchase waiting for approval'], restore: ['Restaurer les achats', 'Restore purchases'], restored: ['Achats restaurés', 'Purchases restored'],
-    noAdsSub: ['Plus aucune pub imposée', 'No more forced ads'], costumeSub: ['Haut-de-forme et monocle pour Rico', 'Top hat and monocle for Rico'],
+    noAdsSub: ['Plus aucune pub imposée ni bannière', 'No more forced ads, no banner'],
+    bonusT: ['Butin gratuit', 'Free loot'], bonusSub: ['Regarde une vidéo : +{n} 💰', 'Watch a video: +{n} 💰'], bonusDone: ['Reviens demain pour plus de butin', 'Come back tomorrow for more loot'], costumeSub: ['Haut-de-forme et monocle pour Rico', 'Top hat and monocle for Rico'],
     locked: ['Termine le niveau précédent', 'Finish the previous level'], tutWire: ['Glisse du doigt d’un appareil à un autre pour les relier.', 'Drag from one device to another to connect them.'],
     dev_S: ['Interrupteur', 'Switch'], dev_B: ['Bouton', 'Button'], dev_C: ['Caméra', 'Camera'], dev_D: ['Porte', 'Door'], dev_L: ['Lampe', 'Lamp'], dev_T: ['Trappe', 'Trapdoor'], dev_E: ['Ascenseur', 'Elevator'], alarm: ['Alarme', 'Alarm'],
     // Rico
@@ -628,8 +722,9 @@ const today = () => { const d = new Date(); return d.getFullYear() + '-' + (d.ge
 
 // ---------- save ----------
 const KEY = 'circuitcaper.save.v1';
-const fresh = () => ({ v: 1, stars: {}, coins: 0, deco: [], fails: {}, hints: {}, lang: I.detect(), sound: true, music: true, vib: true, consent: null, owned: {}, outfit: '', lastAdAt: 0, levelsPlayed: 0, login: { last: '', streak: 0, pending: false }, seenTips: {}, tuto: 0 });
+const fresh = () => ({ v: 1, stars: {}, coins: 0, deco: [], fails: {}, hints: {}, lang: I.detect(), sound: true, music: true, vib: true, consent: null, owned: {}, outfit: '', lastAdAt: 0, levelsPlayed: 0, bonus: { day: '', n: 0, at: 0 }, login: { last: '', streak: 0, pending: false }, seenTips: {}, tuto: 0 });
 let S; try { const raw = JSON.parse(localStorage.getItem(KEY) || 'null'); S = Object.assign(fresh(), raw || {}); if (raw && raw.tuto == null) S.tuto = 1; } catch (e) { S = fresh(); }   // saves from before the tutorial: already seen
+S.bonus = Object.assign(fresh().bonus, S.bonus);
 I.set(S.lang);
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const track = (ev, d) => { try { if (window.ZV && ZV.available) ZV.event(ev, d); } catch (e) {} try { console.debug('[ga]', ev, d || ''); } catch (e) {} };
@@ -675,10 +770,11 @@ function musicTick() {
 const buzz = ms => { if (S.vib && navigator.vibrate) try { navigator.vibrate(ms); } catch (e) {} };
 
 // ---------- ads & store (test overlays on the web) ----------
-// iOS shell: AdMob through the `ads` message handler (ios/Ads/NativeAds.swift; test units unless the build sets ADS_TEST=0).
-// Its promises never reject; on the web there is no handler and the labelled test advert stands in.
+// Ads: games-kit/zvads.js (ZVADS, rules of jarvis-kb/modele-pubs-jeux.md) over the shell's `ads` message handler
+// (test units unless the build sets ADS_TEST=0); remote settings in ads/circuitcaper.json. On the web there is no
+// handler: no interstitial, no banner, and the labelled test advert stands in for the rewarded videos.
 const NADS = () => window.webkit?.messageHandlers?.ads;
-const nads = op => NADS() ? NADS().postMessage({ op }).catch(() => false) : Promise.resolve(false);
+const adOk = () => !NADS() || ZVADS.ok();   /* a rewarded button only when a video can really play */
 
 // ---------- studio kit (ios/Shared/NativeKit.swift): rating after a moment of joy, share, our other games, house ad ----------
 const ZVK = () => window.ZV && ZV.available ? ZV : null;
@@ -689,11 +785,23 @@ const zvButtons = () => ZVK() ? `${ZVK().others ? `<button class="b2" data-zvmor
 const zvBind = root => { const m = root && root.querySelector('[data-zvmore]'), s = root && root.querySelector('[data-zvshare]');
   if (m) m.onclick = () => ZVK().moreGames(zvLang()).then(ok => { if (!ok) { m.textContent = zvEn() ? 'Coming soon!' : 'Bientôt !'; m.disabled = true; } });
   if (s) s.onclick = () => ZVK().share((zvEn() ? 'I’m playing ' : 'Je joue à ') + 'Circuit Caper'); };
+const inHeist = () => G.mode === 'heist';   /* Rico is on the move: no banner, no interstitial */
 const Ads = {
-  async init() { if (NADS()) await nads('init'); },   // first time: Google consent form (if required) → Apple ATT → SDK
-  async rewarded(kind) { track('ad_rewarded', { kind }); if (NADS()) return (await nads('rewarded')) === true; return testAd(); },
-  async interstitial() { if (S.owned.noads || S.levelsPlayed < 6) return; if (Date.now() - S.lastAdAt < 180000) return; S.lastAdAt = Date.now(); if (NADS()) { if (!(await nads('interstitial')) && ZVK()) await ZVK().houseAd(zvLang()); return; } await testAd(); }
+  // rewarded videos stay where the player asks for them (win: loot x2; plan: hint; hideout: free loot); on the web the test advert
+  async rewarded(kind) { track('ad_rewarded', { kind }); if (NADS()) return ZVADS.video(); return testAd(); },
+  // interstitial: only when leaving a won heist (Next), never during a heist, never with "No ads", at least one heist
+  // played since the last ad (Expert 10/12); ZVADS adds the rest (tutorial done + 3 min played, from the 2nd heist, 75 s apart)
+  async interstitial(why) {
+    if (inHeist() || S.owned.noads || !ZVADS.peutInter(S.levelsPlayed) || (G.joues || 0) <= (G.adAtPlays == null ? -1 : G.adAtPlays)) return false;
+    track('ad_interstitial', { why }); const r = await ZVADS.inter(S.levelsPlayed); G.adAtPlays = G.joues || 0;
+    if (!r && ZVK()) { ZVADS.dernier = Date.now(); await ZVK().houseAd(zvLang()); }   /* no AdMob fill: our own house ad, same spacing */
+    return r;
+  },
+  // closing a menu: only if the remote settings turn it on (off by default and online), and a heist played in this session since the last ad
+  between(why) { return ZVADS.reglages().between && (G.joues || 0) > (G.adAtPlays || 0) ? this.interstitial(why) : Promise.resolve(false); }
 };
+// the banner follows the screens: title, map, menus and results only, never during a heist or with "No ads" (see ZVADS.setup)
+function adScreen() { for (const id of ['title', 'mapv']) { const e = document.getElementById(id); if (e) e.hidden = !e.classList.contains('on'); } ZVADS.banniere(); }
 function testAd() { return new Promise(res => { const el = div('adov', `<div class="adbox"><div class="adtag">${t('testAd')}</div><div class="adart">🦝💰🦝</div><div class="adcount">3</div></div>`); document.body.appendChild(el); let n = 3; const iv = setInterval(() => { n--; el.querySelector('.adcount').textContent = n > 0 ? n : '✓'; if (n <= 0) { clearInterval(iv); setTimeout(() => { el.remove(); res(true); }, 300); } }, 700); }); }
 const STORE = [{ id: 'noads', price: '3,99 €', once: true }, { id: 'starter', price: '1,99 €', once: true }, { id: 'costume', price: '1,99 €', once: true }, { id: 'loot', price: '0,99 €', coins: 1000 }];
 // Real purchases go through Apple (StoreKit 2) via the iOS shell's `store` message handler (ios/Shared/NativeStore.swift);
@@ -703,6 +811,7 @@ const iap = (op, a) => IAP.postMessage(Object.assign({ op }, a));
 function grant(it, loud = true) {
   if (it.id === 'loot') S.coins += it.coins; else { S.owned[it.id] = true; if (it.id === 'starter') { S.coins += 500; S.outfit = 'costume'; } if (it.id === 'costume') S.outfit = 'costume'; }
   save(); if (loud) { SFX.fanfare(); JUICE.confetti(50); } renderHud();
+  if (it.id === 'noads') adScreen();
 }
 const Store = {
   prices: {},
@@ -919,7 +1028,7 @@ const changed = () => Object.keys(G.wires).filter(k => G.wires[k] !== C.defaults
 // ---------- heist ----------
 function startHeist() {
   const tut = TUTO.active(); if (tut) tutoEnd();
-  G.mode = 'heist'; G.s = C.make(G.lvl, G.wires, []); G.acc = 0; G.evN = 0; G.slow = 0; G.speed = 1; S.levelsPlayed++; renderBar(); rico(tut ? 'r_hello' : 'r_go'); SFX.click(); track('heist', { lvl: G.lvl.id });
+  G.mode = 'heist'; G.s = C.make(G.lvl, G.wires, []); G.acc = 0; G.evN = 0; G.slow = 0; G.speed = 1; S.levelsPlayed++; G.joues = (G.joues || 0) + 1; renderBar(); adScreen(); rico(tut ? 'r_hello' : 'r_go'); SFX.click(); track('heist', { lvl: G.lvl.id });
 }
 function pressBtn(id) { if (!G.s || G.s.done) return; G.s.presses.push({ id, t: G.s.t }); G.s.presses.sort((a, b) => a.t - b.t); SFX.click(); buzz(15); const so = sock(id); G.fx.push({ kind: 'ring', x: so.x, y: so.y, t: 0, d: 0.4 }); }
 function heistTick(dt) {
@@ -951,12 +1060,14 @@ function win() {
   rico(Math.random() < 0.5 ? 'r_win' : 'r_win2'); SFX.fanfare(); JUICE.confetti(50);
   safeGame(mult => {
     const base = (40 + L.id * 12) * st * mult, prev = S.stars[L.id] || 0; S.stars[L.id] = Math.max(prev, st); S.coins += Math.round(base); save(); if (st === 3 && L.id > 3) zvJoy('stars3');
+    /* a record (more stars than before on a replay, or a first 3 stars) or the vault cracked (the museum done): no interstitial after it (Expert) */
+    const calm = (st > prev && (prev > 0 || st === 3)) || (!!L.boss && !prev);
     openModal(`<h2>${L.boss ? t('jackpot') : t('win')}</h2><div class="stars">${[0, 1, 2].map(i => `<span class="st" data-i="${i}">★</span>`).join('')}</div>
       <div class="starlist">${[t('star1'), t('star2'), t('star3') + ` (${changed()}/${L.par})`].map((s, i) => `<div class="${i < st ? 'ok' : ''}">${i < st ? '✔' : '✖'} ${s}</div>`).join('')}</div>
-      <div class="gain">+${Math.round(base)} 💰</div><button class="b2" data-double>${t('double')}</button><button class="b1 big" data-next>${t('next')}</button>`, 'wincard');
+      <div class="gain">+${Math.round(base)} 💰</div>${adOk() ? `<button class="b2" data-double>${t('double')}</button>` : ''}<button class="b1 big" data-next>${t('next')}</button>`, 'wincard');
     modal.querySelectorAll('.st').forEach((el, i) => { if (i < st) setTimeout(() => { el.classList.add('on'); SFX.star(i); buzz(20); }, 300 + i * 350); });
-    const dbl = modal.querySelector('[data-double]'); dbl.onclick = async () => { dbl.disabled = true; if (await Ads.rewarded('double')) { S.coins += Math.round(base); save(); JUICE.confetti(40); SFX.coin(); dbl.remove(); renderHud(); } else dbl.disabled = false; };
-    modal.querySelector('[data-next]').onclick = async () => { closeModal(); await Ads.interstitial(); const nx = LV.find(l => l.id === L.id + 1); if (L.boss) { rico('r_ring'); mapScreen(); } else if (nx) startLevel(nx); else mapScreen(); };
+    const dbl = modal.querySelector('[data-double]'); if (dbl) dbl.onclick = async () => { dbl.disabled = true; if (await Ads.rewarded('double')) { S.coins += Math.round(base); save(); JUICE.confetti(40); SFX.coin(); dbl.remove(); renderHud(); } else dbl.disabled = false; };
+    modal.querySelector('[data-next]').onclick = async () => { closeModal(); if (!calm) await Ads.interstitial('win'); const nx = LV.find(l => l.id === L.id + 1); if (L.boss) { rico('r_ring'); mapScreen(); } else if (nx) startLevel(nx); else mapScreen(); };
     renderHud();
   });
 }
@@ -978,8 +1089,10 @@ function safeGame(done) {
 
 // ---------- screens ----------
 const modal = $('#modal');
-function openModal(html, cls = '') { modal.innerHTML = `<div class="card ${cls}">${html}</div>`; modal.classList.add('on'); }
-function closeModal() { modal.classList.remove('on'); modal.innerHTML = ''; }
+function openModal(html, cls = '') { modal.innerHTML = `<div class="card ${cls}" id="mcard">${html}</div>`; modal.classList.add('on'); adScreen(); }
+function closeModal() { modal.classList.remove('on'); modal.innerHTML = ''; adScreen(); }
+// leaving a menu (hideout, gift, settings): the "between" interstitial, behind the remote switch (off by default)
+const closeToGame = why => { closeModal(); Ads.between(why); };
 function confirmBox(html) { return new Promise(res => { const el = div('confirm', `<div class="card"><p>${html}</p><div class="row2"><button class="b2" data-v="0">${t('cancel')}</button><button class="b1" data-v="1">${t('ok')}</button></div></div>`); el.onclick = e => { const v = e.target.dataset.v; if (v != null) { el.remove(); res(v === '1'); } }; document.body.appendChild(el); }); }
 function toast(s) { const box = $('#toasts'); while (box.children.length >= 2) box.firstChild.remove(); const el = div('toast', s); box.appendChild(el); setTimeout(() => el.classList.add('out'), 3800); setTimeout(() => el.remove(), 4300); }
 let ricoT = 0;
@@ -994,6 +1107,7 @@ function renderBar() {
   } else if (G.mode === 'heist') {
     bar.innerHTML = `${G.lvl.btns.length ? `<button class="press" data-a="press">${t('press')}</button>` : ''}<div class="row2"><button class="b2" data-a="abort">${UI('retry', '↻')} ${t('retry')}</button><button class="b2" data-a="speed">${UI('fast', '⏩')} ×${G.speed}</button></div>`;
   } else bar.innerHTML = '';
+  if (G.mode === 'plan' && !adOk()) { const h = bar.querySelector('[data-a="hintad"]'); if (h) h.remove(); }   /* no SDK ready: no hint video */
 }
 $('#bar').addEventListener('click', async e => {
   const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return; audioInit();
@@ -1009,7 +1123,7 @@ $('#hud').addEventListener('click', e => { const a = e.target.closest('[data-a]'
 function toPlan() { G.mode = 'plan'; G.s = null; G.preview = null; layout(); renderBar(); }
 function startLevel(L) {
   closeModal(); $('#mapv').classList.remove('on'); G.lvl = L; G.wires = C.defaults(L); G.hl = null; G.camSaid = 0; G.lootSaid = 0; G.mode = 'plan'; G.s = null;
-  $('#game').classList.add('on'); renderHud(); renderBar(); layout();
+  $('#game').classList.add('on'); renderHud(); renderBar(); layout(); adScreen();
   if (L.id === 1 && !S.tuto) { G.hl = { a: 'S1', b: 'D1' }; setTimeout(tutoShow, 300); return; }   // first run: the guided tutorial instead of the tip
   if (L.tip && !S.seenTips[L.id]) { S.seenTips[L.id] = 1; save(); setTimeout(() => toast('💡 ' + I.pick(L.tip)), 400); }
   if (L.id === 1 && !S.stars[1]) { setTimeout(() => rico('r_plan'), 300); G.hl = { a: 'S1', b: 'D1' }; }
@@ -1030,18 +1144,29 @@ function mapScreen() {
   TUTO.hide(); G.mode = 'map'; closeModal(); renderHud(); $('#bar').innerHTML = ''; const m = $('#mapv');
   const total = Object.values(S.stars).reduce((a, b) => a + b, 0);
   m.innerHTML = `<h2>${t('world1')} <small>★ ${total}/${LV.length * 3}</small></h2><div class="grid">${LV.map(L => { const u = unlocked(L.id), st = S.stars[L.id] || 0; return `<button class="lv ${u ? '' : 'lock'} ${L.boss ? 'boss' : ''}" data-l="${L.id}"><b>${L.boss ? '🏆' : L.id}</b><span>${u ? (UI('star', '★').repeat(st) + UI('star0', '☆').repeat(3 - st)) : UI('lock', '🔒')}</span></button>`; }).join('')}</div>`;
-  m.classList.add('on');
+  m.classList.add('on'); adScreen();
   m.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { const L = LV.find(l => l.id === +b.dataset.l); if (!unlocked(L.id)) { toast(t('locked')); return; } SFX.click(); startLevel(L); });
 }
 function hideout() {
   const items = DECO.map(([id, cost, ico]) => { const own = S.deco.includes(id); return `<div class="deco ${own ? 'own' : ''}"><span class="di">${DI(id, ico)}</span><b>${I.pick(DECO_NAMES[id])}</b>${own ? `<small>${t('owned')}</small>` : `<button class="b1" data-d="${id}" ${S.coins >= cost ? '' : 'disabled'}>💰 ${cost}</button>`}</div>`; }).join('');
-  openModal(`<h2>🛋️ ${t('hideout')}</h2><div class="room">${S.deco.map(id => `<span>${DI(id, DECO.find(d => d[0] === id)[2])}</span>`).join('') || (SPR.rico_sneak ? `<span><img src="${SPR.rico_sneak}" alt=""></span>` : '🦝')}</div><p>${t('hideTxt')}</p><div class="decos">${items}</div>
+  openModal(`<h2 data-hide>🛋️ ${t('hideout')}</h2><div class="room">${S.deco.map(id => `<span>${DI(id, DECO.find(d => d[0] === id)[2])}</span>`).join('') || (SPR.rico_sneak ? `<span><img src="${SPR.rico_sneak}" alt=""></span>` : '🦝')}</div><p>${t('hideTxt')}</p>${bonusHtml()}<div class="decos">${items}</div>
     <h3>${t('shop')}</h3>${STORE.map(it => `<div class="sitem"><span>${{ noads: t('sNoAds'), starter: t('sStarter'), costume: t('sCostume'), loot: t('sLoot') }[it.id]}<small>${{ noads: t('noAdsSub'), starter: t('sStarterSub'), costume: t('costumeSub'), loot: t('sLootSub', { n: it.coins }) }[it.id]}</small></span>${it.once && S.owned[it.id] ? '✔' : `<button class="b1" data-buy="${it.id}">${Store.price(it)}</button>`}</div>`).join('')}
     <button class="b2" data-restore>${t('restore')}</button><button class="b2 big" data-close>${t('close')}</button>`, 'wide');
   modal.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { const d = DECO.find(x => x[0] === b.dataset.d); if (S.coins < d[1]) return; S.coins -= d[1]; S.deco.push(d[0]); save(); SFX.fanfare(); JUICE.confetti(40); rico('r_deco'); renderHud(); hideout(); });
   modal.querySelectorAll('[data-buy]').forEach(b => b.onclick = async () => { if (await Store.buy(STORE.find(x => x.id === b.dataset.buy))) hideout(); });
   modal.querySelector('[data-restore]').onclick = async () => { if (await Store.restore()) hideout(); };
-  modal.querySelector('[data-close]').onclick = closeModal;
+  const bn = modal.querySelector('[data-bonus]'); if (bn) bn.onclick = async () => { if (bonusWait() !== 0) { SFX.sad(); return; }
+    bn.disabled = true; const n = bonusN(); if (await Ads.rewarded('bonus')) { S.bonus.n++; S.bonus.at = Date.now(); S.coins += n; save(); SFX.coin(); toast('+' + n + ' 💰'); renderHud(); } if (modal.querySelector('[data-hide]')) hideout(); };
+  modal.querySelector('[data-close]').onclick = () => closeToGame('hideout');
+}
+// free loot for a video (by choice): one every 10 min, 5 a day, so decorating keeps its pace
+const BONUS = { coins: 60, perStar: 5, everySec: 600, perDay: 5 };
+const bonusN = () => Math.min(200, BONUS.coins + BONUS.perStar * Object.values(S.stars).reduce((a, b) => a + b, 0));
+const bonusWait = () => { const b = S.bonus; if (b.day !== today()) { b.day = today(); b.n = 0; } return b.n >= BONUS.perDay ? -1 : Math.max(0, b.at + BONUS.everySec * 1000 - Date.now()) / 1000; };
+const fmtWait = s => Math.floor(s / 60) + ':' + String(Math.ceil(s % 60) % 60).padStart(2, '0');
+function bonusHtml() {
+  if (!adOk()) return ''; const w = bonusWait();
+  return `<div class="sitem"><span>${t('bonusT')}<small>${w < 0 ? t('bonusDone') : t('bonusSub', { n: bonusN() })}</small></span><button class="b1 ${w ? 'off' : ''}" data-bonus>${w < 0 ? '✓' : w > 0 ? fmtWait(w) : '▶ +' + bonusN() + ' 💰'}</button></div>`;
 }
 const LOGIN = [50, 80, 120, 160, 220, 300, 600];
 function ensureLogin() { if (S.login.last !== today()) { const y = new Date(Date.now() - 864e5), ys = y.getFullYear() + '-' + (y.getMonth() + 1) + '-' + y.getDate(); S.login.streak = S.login.last === ys ? (S.login.streak % 7) + 1 : 1; S.login.last = today(); S.login.pending = true; save(); } }
@@ -1049,7 +1174,7 @@ function giftModal() {
   const k = S.login.streak;
   openModal(`<h2>${t('login')}</h2><div class="login">${LOGIN.map((v, i) => `<div class="lg ${i < k - (S.login.pending ? 1 : 0) ? 'got' : ''} ${i === k - 1 && S.login.pending ? 'now' : ''}"><small>${t('day')} ${i + 1}</small>💰<b>${v}</b></div>`).join('')}</div>${S.login.pending ? `<button class="b1 big" data-claim>${t('claim')}</button>` : ''}<button class="b2" data-close>${t('close')}</button>`);
   const c = modal.querySelector('[data-claim]'); if (c) c.onclick = () => { S.coins += LOGIN[k - 1]; S.login.pending = false; save(); SFX.fanfare(); JUICE.confetti(50); renderHud(); giftModal(); };
-  modal.querySelector('[data-close]').onclick = closeModal;
+  modal.querySelector('[data-close]').onclick = () => closeToGame('gift');
 }
 function settingsModal() {
   const sw = (k, l) => `<label class="sw"><span>${l}</span><input type="checkbox" data-k="${k}" ${S[k] ? 'checked' : ''}></label>`;
@@ -1062,10 +1187,10 @@ function settingsModal() {
   modal.querySelector('[data-privacy]').onclick = () => { openModal(`<div class="legal">${window.CC_PRIVACY || ''}</div><button class="b2 big" data-close>${t('close')}</button>`, 'wide'); modal.querySelector('[data-close]').onclick = settingsModal; };
   zvBind(modal);
   modal.querySelector('[data-reset]').onclick = async () => { if (await confirmBox(t('resetSure'))) { localStorage.removeItem(KEY); location.reload(); } };
-  modal.querySelector('[data-close]').onclick = closeModal;
+  modal.querySelector('[data-close]').onclick = () => closeToGame('settings');
 }
 function consentModal(fromSettings) {
-  if (NADS() && fromSettings) return nads('consentForm');   // iOS: "Ad choices" reopens Google's consent form
+  if (NADS() && fromSettings) return ZVADS.choix();   /* native: "Ad choices" reopens Google’s consent form */
   openModal(`<h2>${t('consentTitle')}</h2><p>${t('consentText')}</p><div class="row2"><button class="b2" data-c="0">${t('refuse')}</button><button class="b1" data-c="1">${t('accept')}</button></div>`);
   modal.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { S.consent = b.dataset.c === '1'; save(); fromSettings ? settingsModal() : (closeModal(), begin()); });
   if (NADS()) modal.querySelector('[data-c="1"]').onclick();   // iOS: no in-game box, the shell asks (Google form if required, then ATT)
@@ -1073,10 +1198,10 @@ function consentModal(fromSettings) {
 function titleScreen() {
   G.mode = 'title'; const el = $('#title');
   el.innerHTML = `<div class="logo">${SPR.logo ? `<img src="${SPR.logo}" alt="Circuit Caper">` : '<h1>Circuit<br><span>Caper</span></h1>'}<p>${t('subtitle')}</p></div><div class="hero">${SPR.title_bg ? '' : '🦝'}</div><button class="b1 big" data-play>${Object.keys(S.stars).length ? t('cont') : t('play')}</button>`;
-  el.classList.add('on'); el.querySelector('[data-play]').onclick = () => { audioInit(); SFX.fanfare(); el.classList.remove('on'); S.consent == null ? consentModal(false) : begin(); };
+  el.classList.add('on'); adScreen(); el.querySelector('[data-play]').onclick = () => { audioInit(); SFX.fanfare(); el.classList.remove('on'); adScreen(); S.consent == null ? consentModal(false) : begin(); };
 }
 function begin() {
-  Ads.init(); ensureLogin(); $('#game').classList.add('on'); renderHud();
+  ensureLogin(); $('#game').classList.add('on'); renderHud();
   Store.init();
   const next = LV.find(L => !S.stars[L.id] && unlocked(L.id));
   if (!Object.keys(S.stars).length) { startLevel(LV[0]); if (S.tuto) { setTimeout(() => rico('r_hello'), 100); setTimeout(() => rico('r_plan'), 4200); } }
@@ -1084,8 +1209,14 @@ function begin() {
 }
 addEventListener('resize', layout);
 let last = performance.now();
-function frame(now) { const dt = Math.min(0.05, (now - last) / 1000); last = now; G.t += dt; if (G.mode === 'heist') heistTick(dt); musicTick(); draw(); requestAnimationFrame(frame); }
-window.CAPER = { G, S: () => S, startLevel, LV, startHeist, pressBtn, toPlan, C, sock, sockets, SFX, mapScreen, save };
+function frame(now) { const dt = Math.min(0.05, (now - last) / 1000); last = now; G.t += dt;
+  if ((G.mode === 'plan' || G.mode === 'heist') && !ZVADS.occupe && !document.hidden && !modal.classList.contains('on')) ZVADS.jouer(dt);   /* the new-player protection counts real play only */
+  if (G.mode === 'heist' && !ZVADS.occupe) heistTick(dt); musicTick(); draw(); requestAnimationFrame(frame); }
+// ads: interstitial from the 2nd heist, 75 s apart, after the tutorial and 3 min played; banner on the title, the map, the menus and the results only
+ZVADS.setup({ jeu: 'circuitcaper', defauts: { gap: 75, premier: 2, minPlay: 180, between: false }, menus: ['mcard', 'title', 'mapv'],
+  pause: on => { const c = AU.ctx; if (c) (on ? c.suspend() : c.resume()).catch(() => {}); },   /* no game sound under an ad */
+  estNouveau: () => !S.tuto, enJeu: () => inHeist() || !!S.owned.noads, statut: () => { if (G.mode === 'plan') renderBar(); } });
+window.CAPER = { G, S: () => S, startLevel, LV, startHeist, pressBtn, toPlan, C, sock, sockets, SFX, mapScreen, save, Ads, adScreen, hideout, settingsModal, giftModal };
 titleScreen(); requestAnimationFrame(frame);
 })();
 </script>

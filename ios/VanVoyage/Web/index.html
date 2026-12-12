@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#f0a35a">
 <title>Van Voyage</title>
 <style>
-:root{--ink:#3a2a1a;--paper:#fdf4e3;--orange:#f0a35a;--sage:#8fb98a;--lav:#a9b4e8;--brick:#c0563a;--sea:#3ab0b8;--deep:#3a2a1a}
+:root{--ink:#3a2a1a;--paper:#fdf4e3;--orange:#f0a35a;--sage:#8fb98a;--lav:#a9b4e8;--brick:#c0563a;--sea:#3ab0b8;--deep:#3a2a1a;--ban:0px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#cfe3c8;font-family:ui-rounded,"SF Pro Rounded","Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);user-select:none;-webkit-user-select:none;touch-action:none}
 #cv{position:fixed;inset:0;display:block;touch-action:none}
@@ -75,13 +75,105 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
 .tuhand.tap::before{content:'';position:absolute;left:2px;top:-18px;width:44px;height:44px;border-radius:50%;border:4px solid #fff;animation:tuRing .9s ease-out infinite}@keyframes tuRing{0%,40%{transform:scale(.3);opacity:0}50%{opacity:1}100%{transform:scale(1.6);opacity:0}}
 .tubub{position:absolute;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);white-space:nowrap;background:var(--paper);border:3px solid var(--deep);border-radius:16px;padding:8px 14px;font-weight:900;font-size:18px;text-align:center;box-shadow:0 3px 0 var(--deep);animation:tuPop .35s cubic-bezier(.3,1.6,.5,1)}@keyframes tuPop{from{transform:translateX(-50%) scale(.6);opacity:0}}
 .tuskip{position:absolute;right:10px;top:calc(env(safe-area-inset-top) + 108px);min-width:92px;min-height:46px;padding:0 14px;pointer-events:auto;background:var(--paper);border:3px solid var(--deep);border-radius:999px;box-shadow:0 3px 0 var(--deep);font-weight:900;font-size:16px}
+/* AdMob banner (games-kit/zvads.js): the menus stop above it with 44 px to spare, compact (html.tight) if they don't fit, else no banner
+   (#title scrolls under the banner so that its overflow into the reserved space counts in zvads' fit test) */
+html.ban #title,html.ban #modal,html.ban #mapv{padding-bottom:calc(var(--ban) + 44px)}
+html.ban #title{overflow-y:auto}html.ban .card{max-height:100%}.it .b1.off{filter:grayscale(.8);opacity:.55}
+html.ban.tight .card{padding:8px 12px}html.ban.tight .card h2{font-size:18px;margin:2px 0 4px}html.ban.tight .card p{margin:4px 0 6px}html.ban.tight .card .big:not(button){font-size:40px}
+html.ban.tight .card>.b1,html.ban.tight .card>.b2,html.ban.tight .card>.b3,html.ban.tight .mapc>.b1,html.ban.tight .row2>*{margin-top:5px;padding:7px 12px}html.ban.tight .big{font-size:17px}html.ban.tight .it{margin-bottom:4px;padding:4px 8px}
+html.ban.tight .pp .face{width:40px;height:40px}html.ban.tight .sw{padding:4px 2px}html.ban.tight .stop{padding:3px 0}html.ban.tight .stop b{width:36px;height:36px}html.ban.tight .stops{margin:8px auto}
 </style>
 </head>
 <body>
 <canvas id="cv"></canvas>
 <div id="game"><div id="hud"></div><div id="biscuit"><div class="bf">🐶</div><div class="bt"></div></div><div id="seats"></div><button id="honk">📯</button></div>
 <div id="mapv"></div><div id="modal"></div><div id="toasts"></div><div id="title"></div>
-<script>window.VV_VERSION="1.0";window.VV_SPR={"dog_0": "assets/dog_0.png", "dog_1": "assets/dog_1.png", "dog_2": "assets/dog_2.png", "dog_3": "assets/dog_3.png", "ev_bakery": "assets/ev_bakery.png", "ev_bike": "assets/ev_bike.png", "ev_cherry": "assets/ev_cherry.png", "ev_fair": "assets/ev_fair.png", "ev_flat": "assets/ev_flat.png", "ev_fog": "assets/ev_fog.png", "ev_garage": "assets/ev_garage.png", "ev_goat": "assets/ev_goat.png", "ev_hitch": "assets/ev_hitch.png", "ev_honey": "assets/ev_honey.png", "ev_kite": "assets/ev_kite.png", "ev_lake": "assets/ev_lake.png", "ev_lost": "assets/ev_lost.png", "ev_market": "assets/ev_market.png", "ev_picnic": "assets/ev_picnic.png", "ev_police": "assets/ev_police.png", "ev_radio": "assets/ev_radio.png", "ev_sheep": "assets/ev_sheep.png", "ev_short": "assets/ev_short.png", "ev_starry": "assets/ev_starry.png", "ev_storm": "assets/ev_storm.png", "ev_sunset": "assets/ev_sunset.png", "ev_tunnel": "assets/ev_tunnel.png", "ev_well": "assets/ev_well.png", "ev_yard": "assets/ev_yard.png", "it_card": "assets/it_card.png", "it_coin": "assets/it_coin.png", "it_cone": "assets/it_cone.png", "it_fuel": "assets/it_fuel.png", "it_hole": "assets/it_hole.png", "it_sheep": "assets/it_sheep.png", "logo": "assets/logo.png", "p_chef": "assets/p_chef.png", "p_grandma": "assets/p_grandma.png", "p_hiker": "assets/p_hiker.png", "p_kid": "assets/p_kid.png", "p_mechanic": "assets/p_mechanic.png", "p_musician": "assets/p_musician.png", "pc_0": "assets/pc_0.png", "pc_1": "assets/pc_1.png", "pc_2": "assets/pc_2.png", "pc_3": "assets/pc_3.png", "pc_4": "assets/pc_4.png", "pc_5": "assets/pc_5.png", "pc_6": "assets/pc_6.png", "pc_7": "assets/pc_7.png", "pc_8": "assets/pc_8.png", "pc_9": "assets/pc_9.png", "road_0": "assets/road_0.png", "title_bg": "assets/title_bg.png", "van_0": "assets/van_0.png", "van_1": "assets/van_1.png", "van_2": "assets/van_2.png", "van_3": "assets/van_3.png"};window.VV_PRIVACY="<h4>Politique de confidentialité — Van Voyage</h4>\n<p><b>En bref :</b> aucun compte, aucune inscription. Ta progression reste sur ton appareil, les achats passent par l’App Store ou Google Play, et le jeu affiche des publicités Google AdMob que tu peux refuser.</p>\n<h4>Ta sauvegarde reste sur ton appareil</h4>\n<p>Niveaux, objets et réglages sont enregistrés uniquement sur ton appareil. Nous ne les recevons jamais. Supprimer le jeu efface la sauvegarde.</p>\n<h4>Achats intégrés</h4>\n<p>Les paiements sont gérés par Apple (App Store) ou Google (Google Play). Nous ne recevons ni coordonnées bancaires ni identité, seulement la liste des produits que tu possèdes. « Restaurer les achats » te permet de les récupérer sur un autre appareil. Aucun achat ne donne d’objet tiré au hasard, et il n’y a aucun abonnement.</p>\n<h4>Publicité (Google AdMob)</h4>\n<p>Des publicités plein écran apparaissent entre deux parties, et des vidéos bonus sont proposées si tu le veux. L’achat « Sans pub » retire les publicités plein écran. Le SDK Google Mobile Ads peut collecter l’identifiant publicitaire de l’appareil (sur iPhone l’IDFA, seulement si tu l’autorises dans la demande d’Apple « Autoriser le suivi » ; sur Android l’identifiant publicitaire, que tu peux réinitialiser ou supprimer dans les réglages Android), ainsi que des données techniques et d’interaction avec les annonces. Dans l’EEE, au Royaume-Uni et en Suisse, un écran de consentement de Google (UMP) te permet d’accepter, de refuser ou de gérer tes choix. Si tu refuses, seules des publicités non personnalisées s’affichent. Tu peux changer d’avis à tout moment dans Réglages → Choix publicitaires. Comment Google utilise ces données : <a href=\"https://policies.google.com/technologies/ads\" target=\"_blank\" rel=\"noopener\">https://policies.google.com/technologies/ads</a></p>\n<h4>Mesure d’audience et plantages (Google Firebase)</h4>\n<p>Le jeu utilise Google Firebase Analytics et Firebase Crashlytics pour savoir comment il est joué (niveaux, durée des parties, écrans ouverts) et corriger les plantages. Ils collectent un identifiant d’installation aléatoire (pas l’identifiant publicitaire), le modèle d’appareil, la version du système, la langue, le pays déduit de l’adresse IP, des événements de jeu et, en cas de plantage, un rapport technique. Ces données ne servent pas à la publicité et ne sont pas reliées à ton identité : <a href=\"https://firebase.google.com/support/privacy\" target=\"_blank\" rel=\"noopener\">https://firebase.google.com/support/privacy</a></p>\n<h4>Ce que nous ne faisons pas</h4>\n<p>Aucun autre outil tiers que Google AdMob et Google Firebase, aucun profil, aucune vente de données, aucun accès aux contacts, photos, micro, caméra ou position GPS.</p>\n<h4>Enfants</h4>\n<p>Van Voyage s’adresse à un public général. Nous ne collectons sciemment aucune donnée d’enfant, et les publicités excluent les contenus sensibles.</p>\n<h4>Tes droits et contact</h4>\n<p>Nous ne détenons aucune donnée qui t’identifie : il n’y a donc rien à consulter ni à supprimer chez nous. Tu peux effacer ta partie dans les Réglages. Les données publicitaires se gèrent avec Réglages → Choix publicitaires ou les outils de Google. Pour toute question : <a href=\"mailto:contact@zackvision.fr\" target=\"_blank\">contact@zackvision.fr</a>. Politique complète : <a href=\"https://zackvision.fr/jeux/confidentialite/\" target=\"_blank\" rel=\"noopener\">https://zackvision.fr/jeux/confidentialite/</a></p>\n<hr>\n<h4>Privacy policy — Van Voyage</h4>\n<p><b>In short:</b> no account, no sign-up. Your progress stays on your device, purchases go through the App Store or Google Play, and the game shows Google AdMob ads that you can decline.</p>\n<p><b>Your save stays on your device:</b> levels, items and settings are kept only on your device. We never receive them. Deleting the game erases the save.</p>\n<p><b>In-app purchases:</b> payments are handled by Apple (App Store) or Google (Google Play). We receive no payment or identity details, only which products you own. Restore purchases lets you get them back on another device. No purchase gives a random item, and there is no subscription.</p>\n<p><b>Advertising (Google AdMob):</b> full-screen ads appear between games, and bonus videos are offered if you want them. The “No ads” purchase removes full-screen ads. The Google Mobile Ads SDK may collect your device’s advertising identifier (on iPhone the IDFA, only if you allow it in Apple’s prompt “Allow tracking”; on Android the advertising ID, which you can reset or delete in Android settings), as well as technical data and ad interaction data. In the EEA, the UK and Switzerland, Google’s consent screen (UMP) lets you accept, decline or manage your choices. If you decline, only non-personalised ads are shown. Change your mind any time in Settings → Ad choices. How Google uses this data: <a href=\"https://policies.google.com/technologies/ads\" target=\"_blank\" rel=\"noopener\">https://policies.google.com/technologies/ads</a></p>\n<p><b>Analytics and crash reports (Google Firebase):</b> the game uses Google Firebase Analytics and Firebase Crashlytics to understand how it is played (levels, session length, screens opened) and to fix crashes. They collect a random installation identifier (not the advertising identifier), device model, system version, language, the country inferred from the IP address, game events and, if the game crashes, a technical report. This data is not used for advertising and is not linked to your identity: <a href=\"https://firebase.google.com/support/privacy\" target=\"_blank\" rel=\"noopener\">https://firebase.google.com/support/privacy</a></p>\n<p><b>What we don’t do:</b> no third-party tools other than Google AdMob and Google Firebase, no profiles, no data sales, no access to contacts, photos, microphone, camera or GPS location.</p>\n<p><b>Children:</b> Van Voyage is meant for a general audience. We do not knowingly collect children’s data, and ads exclude sensitive content.</p>\n<p><b>Your rights and contact:</b> we hold no data that identifies you, so there is nothing to access or delete on our side. You can erase your progress in Settings. Ad data is managed with Settings → Ad choices or Google’s tools. Questions: <a href=\"mailto:contact@zackvision.fr\" target=\"_blank\">contact@zackvision.fr</a>. Full policy: <a href=\"https://zackvision.fr/jeux/confidentialite/\" target=\"_blank\" rel=\"noopener\">https://zackvision.fr/jeux/confidentialite/</a></p>\n";</script>
+<script>window.VV_VERSION="1.1";window.VV_SPR={"dog_0": "assets/dog_0.png", "dog_1": "assets/dog_1.png", "dog_2": "assets/dog_2.png", "dog_3": "assets/dog_3.png", "ev_bakery": "assets/ev_bakery.png", "ev_bike": "assets/ev_bike.png", "ev_cherry": "assets/ev_cherry.png", "ev_fair": "assets/ev_fair.png", "ev_flat": "assets/ev_flat.png", "ev_fog": "assets/ev_fog.png", "ev_garage": "assets/ev_garage.png", "ev_goat": "assets/ev_goat.png", "ev_hitch": "assets/ev_hitch.png", "ev_honey": "assets/ev_honey.png", "ev_kite": "assets/ev_kite.png", "ev_lake": "assets/ev_lake.png", "ev_lost": "assets/ev_lost.png", "ev_market": "assets/ev_market.png", "ev_picnic": "assets/ev_picnic.png", "ev_police": "assets/ev_police.png", "ev_radio": "assets/ev_radio.png", "ev_sheep": "assets/ev_sheep.png", "ev_short": "assets/ev_short.png", "ev_starry": "assets/ev_starry.png", "ev_storm": "assets/ev_storm.png", "ev_sunset": "assets/ev_sunset.png", "ev_tunnel": "assets/ev_tunnel.png", "ev_well": "assets/ev_well.png", "ev_yard": "assets/ev_yard.png", "it_card": "assets/it_card.png", "it_coin": "assets/it_coin.png", "it_cone": "assets/it_cone.png", "it_fuel": "assets/it_fuel.png", "it_hole": "assets/it_hole.png", "it_sheep": "assets/it_sheep.png", "logo": "assets/logo.png", "p_chef": "assets/p_chef.png", "p_grandma": "assets/p_grandma.png", "p_hiker": "assets/p_hiker.png", "p_kid": "assets/p_kid.png", "p_mechanic": "assets/p_mechanic.png", "p_musician": "assets/p_musician.png", "pc_0": "assets/pc_0.png", "pc_1": "assets/pc_1.png", "pc_2": "assets/pc_2.png", "pc_3": "assets/pc_3.png", "pc_4": "assets/pc_4.png", "pc_5": "assets/pc_5.png", "pc_6": "assets/pc_6.png", "pc_7": "assets/pc_7.png", "pc_8": "assets/pc_8.png", "pc_9": "assets/pc_9.png", "road_0": "assets/road_0.png", "title_bg": "assets/title_bg.png", "van_0": "assets/van_0.png", "van_1": "assets/van_1.png", "van_2": "assets/van_2.png", "van_3": "assets/van_3.png"};window.VV_PRIVACY="<h4>Politique de confidentialité — Van Voyage</h4>\n<p><b>En bref :</b> aucun compte, aucune inscription. Ta progression reste sur ton appareil, les achats passent par l’App Store ou Google Play, et le jeu affiche des publicités Google AdMob que tu peux refuser.</p>\n<h4>Ta sauvegarde reste sur ton appareil</h4>\n<p>Niveaux, objets et réglages sont enregistrés uniquement sur ton appareil. Nous ne les recevons jamais. Supprimer le jeu efface la sauvegarde.</p>\n<h4>Achats intégrés</h4>\n<p>Les paiements sont gérés par Apple (App Store) ou Google (Google Play). Nous ne recevons ni coordonnées bancaires ni identité, seulement la liste des produits que tu possèdes. « Restaurer les achats » te permet de les récupérer sur un autre appareil. Aucun achat ne donne d’objet tiré au hasard, et il n’y a aucun abonnement.</p>\n<h4>Publicité (Google AdMob)</h4>\n<p>Des publicités plein écran apparaissent entre deux parties, et des vidéos bonus sont proposées si tu le veux. L’achat « Sans pub » retire les publicités plein écran. Le SDK Google Mobile Ads peut collecter l’identifiant publicitaire de l’appareil (sur iPhone l’IDFA, seulement si tu l’autorises dans la demande d’Apple « Autoriser le suivi » ; sur Android l’identifiant publicitaire, que tu peux réinitialiser ou supprimer dans les réglages Android), ainsi que des données techniques et d’interaction avec les annonces. Dans l’EEE, au Royaume-Uni et en Suisse, un écran de consentement de Google (UMP) te permet d’accepter, de refuser ou de gérer tes choix. Si tu refuses, seules des publicités non personnalisées s’affichent. Tu peux changer d’avis à tout moment dans Réglages → Choix publicitaires. Comment Google utilise ces données : <a href=\"https://policies.google.com/technologies/ads\" target=\"_blank\" rel=\"noopener\">https://policies.google.com/technologies/ads</a></p>\n<h4>Mesure d’audience et plantages (Google Firebase)</h4>\n<p>Le jeu utilise Google Firebase Analytics et Firebase Crashlytics pour savoir comment il est joué (niveaux, durée des parties, écrans ouverts) et corriger les plantages. Ils collectent un identifiant d’installation aléatoire (pas l’identifiant publicitaire), le modèle d’appareil, la version du système, la langue, le pays déduit de l’adresse IP, des événements de jeu et, en cas de plantage, un rapport technique. Ces données ne servent pas à la publicité et ne sont pas reliées à ton identité : <a href=\"https://firebase.google.com/support/privacy\" target=\"_blank\" rel=\"noopener\">https://firebase.google.com/support/privacy</a></p>\n<h4>Ce que nous ne faisons pas</h4>\n<p>Aucun autre outil tiers que Google AdMob et Google Firebase, aucun profil, aucune vente de données, aucun accès aux contacts, photos, micro, caméra ou position GPS.</p>\n<h4>Enfants</h4>\n<p>Van Voyage s’adresse à un public général. Nous ne collectons sciemment aucune donnée d’enfant. Les publicités sont choisies par Google selon ses propres règles.</p>\n<h4>Tes droits et contact</h4>\n<p>Nous ne détenons aucune donnée qui t’identifie : il n’y a donc rien à consulter ni à supprimer chez nous. Tu peux effacer ta partie dans les Réglages. Les données publicitaires se gèrent avec Réglages → Choix publicitaires ou les outils de Google. Pour toute question : <a href=\"mailto:contact@zackvision.fr\" target=\"_blank\">contact@zackvision.fr</a>. Politique complète : <a href=\"https://zackvision.fr/jeux/confidentialite/\" target=\"_blank\" rel=\"noopener\">https://zackvision.fr/jeux/confidentialite/</a></p>\n<hr>\n<h4>Privacy policy — Van Voyage</h4>\n<p><b>In short:</b> no account, no sign-up. Your progress stays on your device, purchases go through the App Store or Google Play, and the game shows Google AdMob ads that you can decline.</p>\n<p><b>Your save stays on your device:</b> levels, items and settings are kept only on your device. We never receive them. Deleting the game erases the save.</p>\n<p><b>In-app purchases:</b> payments are handled by Apple (App Store) or Google (Google Play). We receive no payment or identity details, only which products you own. Restore purchases lets you get them back on another device. No purchase gives a random item, and there is no subscription.</p>\n<p><b>Advertising (Google AdMob):</b> full-screen ads appear between games, and bonus videos are offered if you want them. The “No ads” purchase removes full-screen ads. The Google Mobile Ads SDK may collect your device’s advertising identifier (on iPhone the IDFA, only if you allow it in Apple’s prompt “Allow tracking”; on Android the advertising ID, which you can reset or delete in Android settings), as well as technical data and ad interaction data. In the EEA, the UK and Switzerland, Google’s consent screen (UMP) lets you accept, decline or manage your choices. If you decline, only non-personalised ads are shown. Change your mind any time in Settings → Ad choices. How Google uses this data: <a href=\"https://policies.google.com/technologies/ads\" target=\"_blank\" rel=\"noopener\">https://policies.google.com/technologies/ads</a></p>\n<p><b>Analytics and crash reports (Google Firebase):</b> the game uses Google Firebase Analytics and Firebase Crashlytics to understand how it is played (levels, session length, screens opened) and to fix crashes. They collect a random installation identifier (not the advertising identifier), device model, system version, language, the country inferred from the IP address, game events and, if the game crashes, a technical report. This data is not used for advertising and is not linked to your identity: <a href=\"https://firebase.google.com/support/privacy\" target=\"_blank\" rel=\"noopener\">https://firebase.google.com/support/privacy</a></p>\n<p><b>What we don’t do:</b> no third-party tools other than Google AdMob and Google Firebase, no profiles, no data sales, no access to contacts, photos, microphone, camera or GPS location.</p>\n<p><b>Children:</b> Van Voyage is meant for a general audience. We do not knowingly collect children’s data. Ads are selected by Google under its own policies.</p>\n<p><b>Your rights and contact:</b> we hold no data that identifies you, so there is nothing to access or delete on our side. You can erase your progress in Settings. Ad data is managed with Settings → Ad choices or Google’s tools. Questions: <a href=\"mailto:contact@zackvision.fr\" target=\"_blank\">contact@zackvision.fr</a>. Full policy: <a href=\"https://zackvision.fr/jeux/confidentialite/\" target=\"_blank\" rel=\"noopener\">https://zackvision.fr/jeux/confidentialite/</a></p>\n";</script>
+<script>/* zvads.js : module de pubs commun aux jeux ZVision (04/12/2026), repris de Girouette v1204-1030 (validé testeur + Expert).
+ * Modèle : jarvis-kb/modele-pubs-jeux.md. Pont natif : window.webkit.messageHandlers.ads (iOS NativeAds.swift, Android AdsBridge.kt).
+ *
+ *   ZVADS.setup({ jeu:'shelfsort', defauts:{...}, pause:on=>{}, menus:['title','end'], estNouveau:()=>bool, enJeu:()=>bool })
+ *   ZVADS.inter(raison)        -> Promise<bool> interstitielle si les règles l'autorisent (sinon false, sans attendre)
+ *   ZVADS.video()              -> Promise<bool> vidéo récompensée, true seulement si la récompense est gagnée
+ *   ZVADS.ok()                 -> le SDK est prêt (sinon cacher les boutons vidéo)
+ *   ZVADS.banniere()           -> à appeler à chaque changement d'écran : bannière sur les menus seulement, zone sûre, jamais en jeu
+ *   ZVADS.choix()              -> formulaire « choix publicitaires » (réglages)
+ *   ZVADS.jouer(dt)            -> compteur de temps de jeu (protection du nouveau joueur)
+ * Règles (Expert 04/12) : interstitielle seulement si le tutoriel est fini, 3 min de jeu cumulées, partie/niveau >= premier,
+ * 75 s entre deux pubs (remis à zéro par une vidéo), jamais pendant le jeu. Réglages à distance : docs/ads/<jeu>.json.
+ * La bannière : les menus s'arrêtent au-dessus (html.ban + --ban), marge 44 px, compacte (html.tight) puis rien si ça ne tient pas. */
+(function (W) {
+  'use strict';
+  var D = W.document, DE = D.documentElement;
+  var Z = W.ZVADS = { prets: false, occupe: false, dernier: 0 };
+  var C = { jeu: 'jeu', defauts: {}, pause: function () {}, menus: [], estNouveau: function () { return false; }, enJeu: function () { return false; } };
+  var ADC = {}, CLE = '', PT = 0, BAN = false, BANH = 0, tk = 0;
+  function NH(n) { return W.webkit && W.webkit.messageHandlers && W.webkit.messageHandlers[n]; }
+  function natif(n, m) { var h = NH(n); return h ? Promise.resolve(h.postMessage(m)).catch(function () { return false; }) : Promise.resolve(null); }
+  Z.natif = natif; Z.NH = NH;
+  Z.setup = function (cfg) {
+    for (var k in cfg) C[k] = cfg[k];
+    CLE = 'zvads.' + C.jeu;
+    ADC = Object.assign({ gap: 75, premier: 4, minPlay: 180, between: true }, C.defauts);
+    try { Object.assign(ADC, JSON.parse(localStorage.getItem(CLE + '.adc') || '{}')); PT = +localStorage.getItem(CLE + '.pt') || 0; } catch (e) {}
+    try {
+      fetch('https://zackvision-dotcom.github.io/zack-games-ios/ads/' + C.jeu + '.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+        if (!j || typeof j !== 'object') return; var k2 = {};
+        for (var n in j) if (typeof j[n] === 'number' || typeof j[n] === 'boolean') k2[n] = j[n];
+        Object.assign(ADC, k2); try { localStorage.setItem(CLE + '.adc', JSON.stringify(k2)); } catch (e) {}
+      }).catch(function () {});
+    } catch (e) {}
+    var go = function () { if (!NH('ads') || Z.lance) return; Z.lance = true;
+      natif('ads', { op: 'init' }).then(function (r) { Z.prets = !!r; if (Z.prets) Z.banniere(); return natif('ads', { op: 'status' }); })
+        .then(function (st) { Z.statut = st || null; if (C.statut) C.statut(st); }); };
+    W.addEventListener('pointerdown', go, { capture: true, once: true });
+    setTimeout(go, 1200);   // the shell also starts UMP + ATT at launch (iOS 7cac684)
+    W.addEventListener('resize', function () { if (Z.prets) Z.banniere(); });
+    return ADC;
+  };
+  Z.reglages = function () { return ADC; };
+  Z.ok = function () { return Z.prets; };
+  Z.jouer = function (dt) { PT += dt; if (Math.random() < 0.02) try { localStorage.setItem(CLE + '.pt', String(Math.round(PT))); } catch (e) {} };
+  function pause(on) {   /* tester 04/12: the game music must stop during the ad (it mixed with the ad sound) */
+    Z.occupe = on; try { C.pause(on); } catch (e) {}
+    try { var c = W.ZVK && W.ZVK.audio && W.ZVK.audio(); if (c) { if (on) c.suspend(); else c.resume(); } } catch (e) {}
+  }
+  Z.peutInter = function (n) {   // n = numéro de partie / niveau atteint
+    if (!Z.prets || C.estNouveau() || PT < ADC.minPlay || Date.now() - Z.dernier < ADC.gap * 1000) return false;
+    return (n || 0) >= ADC.premier;
+  };
+  Z.inter = function (n) {
+    if (!Z.peutInter(n)) return Promise.resolve(false);
+    pause(true);
+    return natif('ads', { op: 'interstitial' }).then(function (r) { pause(false); if (r) Z.dernier = Date.now(); return r; });
+  };
+  Z.video = function () {
+    if (!Z.prets || Z.occupe) return Promise.resolve(false);
+    pause(true);
+    return natif('ads', { op: 'rewarded' }).then(function (r) { pause(false); if (r === true) Z.dernier = Date.now(); return r === true; });
+  };
+  Z.choix = function () { return natif('ads', { op: 'consentForm' }); };
+  /* banner : the visible menu overlay must still fit above it, else no banner */
+  function menuVisible() { for (var i = 0; i < C.menus.length; i++) { var e = D.getElementById(C.menus[i]); if (e && !e.hidden) return e; } return null; }
+  function fits() { var m = menuVisible(); return !m || m.scrollHeight <= m.clientHeight + 1; }
+  function layout(h) {
+    DE.style.setProperty('--ban', h + 'px'); DE.classList.toggle('ban', h > 0); DE.classList.remove('tight');
+    if (h > 0 && !fits()) { DE.classList.add('tight'); if (!fits()) { DE.classList.remove('ban', 'tight'); DE.style.setProperty('--ban', '0px'); return false; } }
+    return true;
+  }
+  function check() { if (BAN && !(BANH > 0 && layout(BANH))) { layout(0); BAN = false; natif('ads', { op: 'banner', show: false }); } }
+  Z.banniere = function () {
+    if (!NH('ads') || !Z.prets) { if (DE.classList.contains('ban')) layout(0); return; }   // no SDK (web) or not ready yet: no reserved space
+    var show = !C.enJeu() && !!menuVisible() && W.innerHeight >= 600;
+    show = show && layout(BANH > 0 ? BANH : (W.innerWidth >= 728 ? 90 : 62));
+    if (!show) layout(0);
+    if (BAN === show) { if (BAN && show) check(); return; }
+    BAN = show; var t = ++tk;
+    natif('ads', { op: 'banner', show: show }).then(function (h) { if (!show || !BAN || t !== tk) return; BANH = h; check(); });
+  };
+  Z.recheck = check;
+})(window);
+</script>
 <script>// BETA IA — a simulated player inside the game, for tests and in-game video capture (spec: ZVisionAI/partage/spec-mode-beta-ia.md).
 // Shared by every game: copy this file into <game>/src/beta.js, load it BEFORE the game scripts, and register the game's
 // scenes after them with BETA.game({...}) (see <game>/src/beta-game.js).
@@ -369,6 +461,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
       { id: 'roof', name: ['Galerie de toit', 'Roof rack'], desc: ['Un 4e passager', 'A 4th passenger'], min: 240, cost: 900 },
     ],
     postcards: 10,
+    ads: { bonusCoins: 40, bonusPerLevel: 5, bonusEverySec: 600, bonusPerDay: 5 },   // free coins video in the shop: 40 + 5 per level, every 10 min, 5 a day
     login: [40, 60, 90, 120, 160, 220, 400],
     store: [{ id: 'noads', price: '3,99 €', once: true }, { id: 'starter', price: '1,99 €', once: true }, { id: 'paint', price: '1,99 €', once: true }, { id: 'coins', price: '0,99 €', coins: 500 }],
     // event cards: two choices; effects: coins, fuel, hp, mood (all passengers), card (postcard), pass (recruit a passenger), time
@@ -418,7 +511,7 @@ window.I18N = (() => {
     refuel: ['Faire le plein', 'Refuel'], repair: ['Réparer', 'Repair'], garage: ['Garage', 'Garage'], album: ['Cartes postales', 'Postcards'], drive: ['Reprendre la route', 'Hit the road'],
     welcome: ['{s} monte à bord !', '{s} hops on board!'], garageTxt: ['Une amélioration à la fois. Elle se fait même quand tu ne joues pas.', 'One upgrade at a time. It keeps going while you are away.'], garageDone: ['Amélioration terminée !', 'Upgrade done!'], back: ['Retour', 'Back'],
     pauseT: ['Pause', 'Pause'], resume: ['Reprendre', 'Resume'], login: ['Cadeau du jour', 'Daily gift'], day: ['Jour', 'Day'], claim: ['Récupérer', 'Claim'], close: ['Fermer', 'Close'],
-    shop: ['Boutique', 'Shop'], s_noads: ['Sans pub', 'No ads'], sd_noads: ['Plus aucune pub imposée', 'No more forced ads'], s_starter: ['Pack de démarrage', 'Starter pack'], sd_starter: ['300 pièces pour le voyage', '300 coins for the trip'],
+    shop: ['Boutique', 'Shop'], s_noads: ['Sans pub', 'No ads'], sd_noads: ['Plus aucune pub imposée ni bannière', 'No more forced ads, no banner'], bonusT: ['Pièces gratuites', 'Free coins'], bonusSub: ['Regarde une vidéo : +{n} pièces', 'Watch a video: +{n} coins'], bonusDone: ['Reviens demain pour plus de pièces', 'Come back tomorrow for more coins'], s_starter: ['Pack de démarrage', 'Starter pack'], sd_starter: ['300 pièces pour le voyage', '300 coins for the trip'],
     s_paint: ['Peinture « Menthe »', '“Mint” paint'], sd_paint: ['Un van vert menthe', 'A mint-green van'], testBuy: ['Achat de test : rien n’est payé.', 'Test purchase: nothing is charged.'], s_coins: ['Tirelire de route', 'Road piggy bank'], sd_coins: ['+{n} pièces pour le garage', '+{n} coins for the garage'], restore: ['Restaurer les achats', 'Restore purchases'], restored: ['Achats restaurés', 'Purchases restored'], buyFail: ['L’achat n’a pas abouti. Rien n’a été payé.', 'The purchase did not go through. Nothing was charged.'], buyPending: ['Achat en attente de validation', 'Purchase waiting for approval'], testAd: ['Pub de test', 'Test ad'],
     settings: ['Réglages', 'Settings'], sound: ['Sons', 'Sounds'], music: ['Musique', 'Music'], vibration: ['Vibrations', 'Vibrations'], language: ['Langue', 'Language'], privacy: ['Confidentialité', 'Privacy'], adChoices: ['Choix publicitaires', 'Ad choices'],
     reset: ['Effacer la partie', 'Erase game'], resetSure: ['Tout effacer ? C’est définitif.', 'Erase everything? This cannot be undone.'], ok: ['OK', 'OK'], cancel: ['Annuler', 'Cancel'],
@@ -506,8 +599,9 @@ const today = () => { const d = new Date(); return d.getFullYear() + '-' + (d.ge
 // ---------- save ----------
 const KEY = 'vanvoyage.save.v1';
 const fresh = () => ({ v: 1, coins: 40, xp: 0, level: 1, stage: 0, trips: 0, hp: D.hp, fuel: D.fuel.max, pass: [], met: [], cards: [], garage: {}, job: null, best: 0,
-  lang: I.detect(), sound: true, music: true, vib: true, consent: null, owned: {}, paint: '', lastAdAt: 0, stagesDriven: 0, tut: 0, login: { last: '', streak: 0, pending: false } });
+  lang: I.detect(), sound: true, music: true, vib: true, consent: null, owned: {}, paint: '', lastAdAt: 0, bonus: { day: '', n: 0, at: 0 }, stagesDriven: 0, tut: 0, login: { last: '', streak: 0, pending: false } });
 let S, hadSave = false; try { hadSave = !!localStorage.getItem(KEY); S = Object.assign(fresh(), JSON.parse(localStorage.getItem(KEY) || 'null') || {}); } catch (e) { S = fresh(); }
+S.bonus = Object.assign(fresh().bonus, S.bonus);
 if (S.tutoDone == null) S.tutoDone = hadSave;   // saves from before the tutorial count it as seen
 I.set(S.lang);
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
@@ -551,10 +645,11 @@ function musicTick() {
 const buzz = ms => { if (S.vib && navigator.vibrate) try { navigator.vibrate(ms); } catch (e) {} };
 
 // ---------- ads & store ----------
-// iOS shell: AdMob through the `ads` message handler (ios/Ads/NativeAds.swift; test units unless the build sets ADS_TEST=0).
-// Its promises never reject; on the web there is no handler and the labelled test advert stands in.
+// Ads: games-kit/zvads.js (ZVADS, rules of jarvis-kb/modele-pubs-jeux.md) over the shell's `ads` message handler
+// (test units unless the build sets ADS_TEST=0); remote settings in ads/vanvoyage.json. On the web there is no
+// handler: no interstitial, no banner, and the labelled test advert stands in for the rewarded videos.
 const NADS = () => window.webkit?.messageHandlers?.ads;
-const nads = op => NADS() ? NADS().postMessage({ op }).catch(() => false) : Promise.resolve(false);
+const adOk = () => !NADS() || ZVADS.ok();   /* a rewarded button only when a video can really play */
 
 // ---------- studio kit (ios/Shared/NativeKit.swift): rating after a moment of joy, share, our other games, house ad ----------
 const ZVK = () => window.ZV && ZV.available ? ZV : null;
@@ -565,11 +660,24 @@ const zvButtons = () => ZVK() ? `${ZVK().others ? `<button class="b2" data-zvmor
 const zvBind = root => { const m = root && root.querySelector('[data-zvmore]'), s = root && root.querySelector('[data-zvshare]');
   if (m) m.onclick = () => ZVK().moreGames(zvLang()).then(ok => { if (!ok) { m.textContent = zvEn() ? 'Coming soon!' : 'Bientôt !'; m.disabled = true; } });
   if (s) s.onclick = () => ZVK().share((zvEn() ? 'I’m playing ' : 'Je joue à ') + 'Van Voyage'); };
+// on the road (driving, an event card, out of fuel / broken down, the pause menu): no banner, no interstitial; the stage result is not the road
+const inPlay = () => G.mode === 'drive' || G.mode === 'event' || (G.mode === 'pause' && !G.fin);
 const Ads = {
-  async init() { if (NADS()) await nads('init'); },   // first time: Google consent form (if required) → Apple ATT → SDK
-  async rewarded(kind) { track('ad_rewarded', { kind }); if (NADS()) return (await nads('rewarded')) === true; return testAd(); },
-  async interstitial() { if (S.owned.noads || S.stagesDriven < 3) return; if (Date.now() - S.lastAdAt < 180000) return; S.lastAdAt = Date.now(); if (NADS()) { if (!(await nads('interstitial')) && ZVK()) await ZVK().houseAd(zvLang()); return; } await testAd(); }
+  // rewarded videos stay where the player asks for them (jerrycan, coins x2, garage, free coins in the shop); on the web the test advert
+  async rewarded(kind) { track('ad_rewarded', { kind }); if (NADS()) return ZVADS.video(); return testAd(); },   // true only if the reward was earned
+  // interstitial: only when leaving the stage result for the village, never on the road, never with "No ads",
+  // at least one stage played since the last ad (Expert 10/12); ZVADS adds the rest (tutorial done + 3 min driven, from the 2nd stage, 75 s apart)
+  async interstitial(why) {
+    if (inPlay() || S.owned.noads || !ZVADS.peutInter(S.stagesDriven) || (G.joues || 0) <= (G.adAtPlays == null ? -1 : G.adAtPlays)) return false;
+    track('ad_interstitial', { why }); const r = await ZVADS.inter(S.stagesDriven); G.adAtPlays = G.joues || 0;
+    if (!r && ZVK()) { ZVADS.dernier = Date.now(); await ZVK().houseAd(zvLang()); }   /* no AdMob fill: our own house ad, same spacing */
+    return r;
+  },
+  // closing a menu back to the map or the village: only if the remote settings turn it on (off by default)
+  between(why) { return ZVADS.reglages().between ? this.interstitial(why) : Promise.resolve(false); }
 };
+// the banner follows the screens: title, map, village and its menus, stage result only; never on the road or with "No ads" (see ZVADS.setup)
+function adScreen() { for (const id of ['title', 'mapv']) { const e = document.getElementById(id); if (e) e.hidden = !e.classList.contains('on'); } ZVADS.banniere(); }
 function testAd() { return new Promise(res => { const el = div('adov', `<div class="adbox"><div class="adtag">${t('testAd')}</div><div class="adart">🚐🐶🌄</div><div class="adcount">3</div></div>`); document.body.appendChild(el); let n = 3; const iv = setInterval(() => { n--; el.querySelector('.adcount').textContent = n > 0 ? n : '✓'; if (n <= 0) { clearInterval(iv); setTimeout(() => { el.remove(); res(true); }, 300); } }, 700); }); }
 
 // ---------- canvas ----------
@@ -590,7 +698,7 @@ const seats = () => 3 + (S.garage.roof ? 1 : 0);
 const coinMult = () => (has('kid') ? 1.5 : 1) * (S.garage.engine ? 1.25 : 1);
 
 function startStage() {
-  G.mode = 'drive'; G.dist = 0; G.items = []; G.vanX = 0; G.targetX = 0; G.speed = 0; G.combo = 0; G.stageCoins = 0; G.nextSpawn = 140; G.needT = 5; G.eventAt = D.stage.length * rnd(0.45, 0.6); G.eventDone = false;
+  G.joues = (G.joues || 0) + 1; G.fin = false; G.mode = 'drive'; G.dist = 0; G.items = []; G.vanX = 0; G.targetX = 0; G.speed = 0; G.combo = 0; G.stageCoins = 0; G.nextSpawn = 140; G.needT = 5; G.eventAt = D.stage.length * rnd(0.45, 0.6); G.eventDone = false;
   if (S.fuel < 25) S.fuel = 25;   // never strand the player at the very start
   for (const p of S.pass) { p.need = null; }
   $('#game').classList.add('on'); $('#mapv').classList.remove('on'); closeModal(); renderHud(); renderSeats(); audioInit(); engineHum(true);
@@ -637,7 +745,7 @@ function update(dt) {
   G.t += dt; if (G.shake > 0) G.shake = Math.max(0, G.shake - dt * 3); if (G.hit > 0) G.hit -= dt; if (G.comboT > 0) G.comboT -= dt; else G.combo = 0;
   for (const f of G.floats) f.t += dt; G.floats = G.floats.filter(f => f.t < f.d);
   for (const p of G.parts) { p.t += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 300 * dt; } G.parts = G.parts.filter(p => p.t < p.life);
-  if (G.mode !== 'drive' || G.paused) return;
+  if (G.mode !== 'drive' || G.paused || ZVADS.occupe) return;
   const max = D.stage.speedMax * (S.garage.engine ? 1.15 : 1), base = D.stage.speed * (S.garage.engine ? 1.15 : 1);
   G.speed = Math.min(TU.on ? base * 0.8 : max, G.speed + (base * 1.2) * dt); if (G.hit > 0) G.speed = Math.min(G.speed, base * 0.5);
   G.dist += G.speed * dt;
@@ -669,8 +777,8 @@ function update(dt) {
 function honk() { if (G.mode !== 'drive') return; if (TU.on && TU.step === 'honk' && !TU.wait) { TU.wait = 1; setTimeout(tuNext, 700); } SFX.honk(); buzz(10); G.honkT = 0.4; let n = 0; for (const it of G.items) if (it.k === 'sheep' && !it.hit && it.y - G.dist < H * 0.8) { it.vx = (it.x < 0 ? -1 : 1) * 2.2; n++; } if (n) { biscuit('b_honk'); SFX.baa(); } }
 function outOfFuel() {
   G.mode = 'pause'; engineHum(false); SFX.sad(); biscuit('b_empty');
-  openModal(`<div class="big">⛽</div><h2>${t('noFuel')}</h2><p>${t('noFuelTxt')}</p><button class="b1 big" data-ad>▶ ${t('jerrycan')}</button><button class="b2" data-restart>${t('restartStage')}</button>`);
-  modal.querySelector('[data-ad]').onclick = async () => { if (await Ads.rewarded('fuel')) { S.fuel = 60; closeModal(); G.mode = 'drive'; engineHum(true); SFX.fuel(); } };
+  openModal(`<div class="big">⛽</div><h2>${t('noFuel')}</h2><p>${t('noFuelTxt')}</p>${adOk() ? `<button class="b1 big" data-ad>▶ ${t('jerrycan')}</button>` : ''}<button class="b2" data-restart>${t('restartStage')}</button>`);
+  const fa = modal.querySelector('[data-ad]'); if (fa) fa.onclick = async () => { if (await Ads.rewarded('fuel')) { S.fuel = 60; closeModal(); G.mode = 'drive'; engineHum(true); SFX.fuel(); } };
   modal.querySelector('[data-restart]').onclick = () => { S.fuel = D.fuel.max * 0.7; startStage(); };
 }
 function breakdown() {
@@ -696,17 +804,19 @@ function applyFx(e) {
   if (S.hp <= 0) breakdown();
 }
 function endStage() {
-  G.mode = 'pause'; engineHum(false); S.stagesDriven++; const happy = S.pass.reduce((a, p) => a + (p.mood || 3), 0), tip = Math.round(happy * 4);
+  G.mode = 'pause'; G.fin = true; engineHum(false); S.stagesDriven++; const lv0 = S.level; const happy = S.pass.reduce((a, p) => a + (p.mood || 3), 0), tip = Math.round(happy * 4);
   S.coins += tip; S.xp += G.stageCoins + 20; checkLevel();
   if (has('grandma')) cardFound();
   const st = D.route.stages[S.stage]; S.stage++; save();
+  G.calm = S.stage < D.route.stages.length && D.route.stages[S.stage].scene !== st.scene;   /* a new landscape reached: no interstitial after it (Expert 11/12: level ups no longer block it) */
   SFX.fanfare(); JUICE.confetti(50);
   if (S.stage >= D.route.stages.length) return cityArrival();
   openModal(`<div class="big">🏁</div><h2>${t('stageDone')}</h2><p>${t('stageTxt', { s: P(D.route.stages[S.stage].name) })}</p>
     <div class="stats"><div>🪙 ${t('road')}<b>+${G.stageCoins}</b></div><div>😊 ${t('tips')}<b>+${tip}</b></div><div>📮 ${t('cards')}<b>${S.cards.length}/${D.postcards}</b></div></div>
-    <button class="b2" data-double>▶ ${t('double')}</button><button class="b1 big" data-go>${t('toVillage')} ▶</button>`);
-  const db = modal.querySelector('[data-double]'); db.onclick = async () => { db.disabled = true; if (await Ads.rewarded('double')) { S.coins += G.stageCoins; JUICE.confetti(30); SFX.coin(8); db.remove(); renderHud(); } else db.disabled = false; };
-  modal.querySelector('[data-go]').onclick = async () => { closeModal(); await Ads.interstitial(); halt(); };
+    ${adOk() ? `<button class="b2" data-double>▶ ${t('double')}</button>` : ''}<button class="b1 big" data-go>${t('toVillage')} ▶</button>`);
+  const db = modal.querySelector('[data-double]'); if (db) db.onclick = async () => { db.disabled = true; if (await Ads.rewarded('double')) { S.coins += G.stageCoins; JUICE.confetti(30); SFX.coin(8); db.remove(); renderHud(); } else db.disabled = false; };
+  // the result is left for the village: the interstitial may pass here (not after a level up or a new landscape), then the village
+  modal.querySelector('[data-go]').onclick = async () => { closeModal(); if (!G.calm) await Ads.interstitial('stage'); halt(); };
 }
 function cityArrival() {
   S.trips++; S.stage = 0; const bonus = 150 + S.trips * 50; S.coins += bonus; save();
@@ -743,15 +853,15 @@ function garageModal() {
   const fmtT = s => { s = Math.ceil(s); const h = Math.floor(s / 3600), m = Math.ceil(s % 3600 / 60); return h ? `${h} h ${m}` : `${m} min`; };
   if (S.job && Date.now() >= S.job.end) { S.garage[S.job.id] = 1; toast('🛠️ ' + t('garageDone')); S.job = null; save(); }
   openModal(`<h2>🛠️ ${t('garage')}</h2><p class="sub">${t('garageTxt')}</p>${D.garage.map(g => { const done = S.garage[g.id], cur = S.job && S.job.id === g.id;
-    return `<div class="it"><span>${P(g.name)}<small>${P(g.desc)} · ${g.min >= 60 ? g.min / 60 + ' h' : g.min + ' min'}</small></span>${done ? '✅' : cur ? `<button class="b1" data-ad>▶ ${fmtT((S.job.end - Date.now()) / 1000)}</button>` : `<button class="b1" data-g="${g.id}" ${S.job || S.coins < g.cost ? 'disabled' : ''}>${g.cost} 🪙</button>`}</div>`; }).join('')}
+    return `<div class="it"><span>${P(g.name)}<small>${P(g.desc)} · ${g.min >= 60 ? g.min / 60 + ' h' : g.min + ' min'}</small></span>${done ? '✅' : cur ? (adOk() ? `<button class="b1" data-ad>▶ ${fmtT((S.job.end - Date.now()) / 1000)}</button>` : `<b>${fmtT((S.job.end - Date.now()) / 1000)}</b>`) : `<button class="b1" data-g="${g.id}" ${S.job || S.coins < g.cost ? 'disabled' : ''}>${g.cost} 🪙</button>`}</div>`; }).join('')}
     <button class="b2 big" data-back>${t('back')}</button>`);
   modal.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { const g = D.garage.find(x => x.id === b.dataset.g); S.coins -= g.cost; S.job = { id: g.id, end: Date.now() + g.min * 60000 }; SFX.click(); save(); garageModal(); });
   const ad = modal.querySelector('[data-ad]'); if (ad) ad.onclick = async () => { if (await Ads.rewarded('garage')) { S.job.end = Date.now(); garageModal(); SFX.fanfare(); } };
-  modal.querySelector('[data-back]').onclick = () => halt();
+  modal.querySelector('[data-back]').onclick = () => { halt(); Ads.between('garage'); };
 }
 function albumModal(fromMap) {
   openModal(`<h2>📮 ${t('album')}</h2><p class="sub">${S.cards.length}/${D.postcards}</p><div class="album">${Array.from({ length: D.postcards }, (_, i) => S.cards.includes(i) ? `<div class="pc got">${SPR['pc_' + i] ? `<img src="${SPR['pc_' + i]}" alt="">` : '🏞️'}</div>` : `<div class="pc">?</div>`).join('')}</div><button class="b2 big" data-back>${t('back')}</button>`, 'wide');
-  modal.querySelector('[data-back]').onclick = () => fromMap === true ? closeModal() : halt();
+  modal.querySelector('[data-back]').onclick = () => { fromMap === true ? closeModal() : halt(); Ads.between('album'); };
 }
 
 // ---------- input: drag anywhere to steer, honk button ----------
@@ -875,8 +985,10 @@ $('#hud').addEventListener('click', e => { if (e.target.closest('[data-a=menu]')
 let bisT = 0;
 function biscuit(key) { if (TU.on) return; const el = $('#biscuit'); el.querySelector('.bf').style.backgroundImage = SPR['dog_' + ({ b_ouch: 2, b_broken: 2, b_empty: 2, b_fuel: 3, b_sheep: 2, b_honk: 1, b_new: 0, b_sea: 0 }[key] ?? (key.includes('Ahead') ? 1 : 0))] ? `url(${SPR['dog_' + ({ b_ouch: 2, b_broken: 2, b_empty: 2, b_fuel: 3, b_sheep: 2, b_honk: 1, b_new: 0, b_sea: 0 }[key] ?? (key.includes('Ahead') ? 1 : 0))]})` : ''; el.querySelector('.bt').textContent = t(key); el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); clearTimeout(bisT); bisT = setTimeout(() => el.classList.remove('on'), 3600); }
 const modal = $('#modal');
-function openModal(html, cls = '') { modal.innerHTML = emo(`<div class="card ${cls}">${html}</div>`); modal.classList.add('on'); }
-function closeModal() { modal.classList.remove('on'); modal.innerHTML = ''; }
+function openModal(html, cls = '') { modal.innerHTML = emo(`<div class="card ${cls}" id="mcard">${html}</div>`); modal.classList.add('on'); adScreen(); }
+function closeModal() { modal.classList.remove('on'); modal.innerHTML = ''; adScreen(); }
+// leaving a menu for the map: the "between" interstitial (behind the remote switch, off by default)
+const closeToMap = why => { mapScreen(); Ads.between(why); };
 const TQ = []; let tBusy = false;
 function toast(s) { TQ.push(s); if (!tBusy) nextToast(); }
 function nextToast() { const s = TQ.shift(); if (s == null) { tBusy = false; return; } tBusy = true; const box = $('#toasts'); box.innerHTML = ''; const el = div('toast', s); box.appendChild(el); setTimeout(() => { el.remove(); nextToast(); }, 1900); }
@@ -895,7 +1007,7 @@ function giftModal() {
   const k = S.login.streak;
   openModal(`<h2>${t('login')}</h2><div class="login">${D.login.map((v, i) => `<div class="lg ${i < k - (S.login.pending ? 1 : 0) ? 'got' : ''} ${i === k - 1 && S.login.pending ? 'now' : ''}"><small>${t('day')} ${i + 1}</small>🪙<b>${v}</b></div>`).join('')}</div>${S.login.pending ? `<button class="b1 big" data-claim>${t('claim')}</button>` : ''}<button class="b2" data-close>${t('close')}</button>`);
   const c = modal.querySelector('[data-claim]'); if (c) c.onclick = () => { S.coins += D.login[k - 1]; S.login.pending = false; save(); SFX.fanfare(); JUICE.confetti(50); renderHud(); giftModal(); };
-  modal.querySelector('[data-close]').onclick = () => G.mode === 'map' ? mapScreen() : menuModal();
+  modal.querySelector('[data-close]').onclick = () => G.mode === 'map' ? closeToMap('gift') : menuModal();
 }
 // Real purchases go through Apple (StoreKit 2) via the iOS shell's `store` message handler (ios/Shared/NativeStore.swift);
 // on the web there is no handler and a test box stands in (nothing is charged).
@@ -903,7 +1015,7 @@ const IAP = window.webkit?.messageHandlers?.store, PID = id => 'com.zvisionclub.
 const iap = (op, a) => IAP.postMessage(Object.assign({ op }, a));
 function grant(it, loud = true) {
   if (it.id === 'coins') S.coins += it.coins; else { S.owned[it.id] = true; if (it.id === 'starter') S.coins += 300; if (it.id === 'paint') S.paint = '#6ac0b0'; }
-  save(); if (loud) { SFX.fanfare(); JUICE.confetti(50); } renderHud();
+  save(); if (it.id === 'noads') adScreen(); if (loud) { SFX.fanfare(); JUICE.confetti(50); } renderHud();
 }
 const Store = {
   prices: {},
@@ -925,11 +1037,21 @@ const Store = {
   },
   async restore() { if (IAP) { try { this.own(await iap('restore')); } catch (e) { toast(t('buyFail')); return false; } } toast(t('restored')); return true; }
 };
+// free coins for a video (by choice): one every 10 min, 5 a day (data.js ads), so the garage keeps its pace
+const bonusN = () => Math.min(100, D.ads.bonusCoins + S.level * D.ads.bonusPerLevel);
+const bonusWait = () => { const b = S.bonus; if (b.day !== today()) { b.day = today(); b.n = 0; } return b.n >= D.ads.bonusPerDay ? -1 : Math.max(0, b.at + D.ads.bonusEverySec * 1000 - Date.now()) / 1000; };
+const fmtWait = s => Math.floor(s / 60) + ':' + String(Math.ceil(s % 60) % 60).padStart(2, '0');
+function bonusHtml() {
+  if (!adOk()) return ''; const w = bonusWait();
+  return `<div class="it"><span>${t('bonusT')}<small>${w < 0 ? t('bonusDone') : t('bonusSub', { n: bonusN() })}</small></span><button class="b1 ${w ? 'off' : ''}" data-bonus>${w < 0 ? '✓' : w > 0 ? fmtWait(w) : '▶ +' + bonusN() + ' 🪙'}</button></div>`;
+}
 function shopModal() {
-  openModal(`<h2>${t('shop')}</h2>${D.store.map(it => `<div class="it"><span>${t('s_' + it.id, { n: it.coins })}<small>${t('sd_' + it.id, { n: it.coins })}</small></span>${it.once && S.owned[it.id] ? '✔' : `<button class="b1" data-buy="${it.id}">${Store.price(it)}</button>`}</div>`).join('')}<button class="b2" data-restore>${t('restore')}</button><button class="b2" data-close>${t('close')}</button>`);
+  openModal(`<h2 data-shopm>${t('shop')}</h2>${bonusHtml()}${D.store.map(it => `<div class="it"><span>${t('s_' + it.id, { n: it.coins })}<small>${t('sd_' + it.id, { n: it.coins })}</small></span>${it.once && S.owned[it.id] ? '✔' : `<button class="b1" data-buy="${it.id}">${Store.price(it)}</button>`}</div>`).join('')}<button class="b2" data-restore>${t('restore')}</button><button class="b2" data-close>${t('close')}</button>`);
   modal.querySelectorAll('[data-buy]').forEach(b => b.onclick = async () => { if (await Store.buy(D.store.find(x => x.id === b.dataset.buy))) shopModal(); });
   modal.querySelector('[data-restore]').onclick = async () => { if (await Store.restore()) shopModal(); };
-  modal.querySelector('[data-close]').onclick = () => G.mode === 'map' ? mapScreen() : menuModal();
+  const bn = modal.querySelector('[data-bonus]'); if (bn) bn.onclick = async () => { if (bonusWait() !== 0) { SFX.sad(); return; }
+    bn.disabled = true; const n = bonusN(); if (await Ads.rewarded('bonus')) { S.bonus.n++; S.bonus.at = Date.now(); S.coins += n; save(); SFX.coin(5); toast('+' + n + ' 🪙'); renderHud(); } if (modal.querySelector('[data-shopm]')) shopModal(); };
+  modal.querySelector('[data-close]').onclick = () => G.mode === 'map' ? closeToMap('shop') : menuModal();
 }
 function confirmBox(html) { return new Promise(res => { const el = div('confirm', `<div class="card"><p>${html}</p><div class="row2"><button class="b2" data-v="0">${t('cancel')}</button><button class="b1" data-v="1">${t('ok')}</button></div></div>`); el.onclick = e => { const v = e.target.dataset.v; if (v != null) { el.remove(); res(v === '1'); } }; document.body.appendChild(el); }); }
 function settingsModal() {
@@ -943,10 +1065,10 @@ function settingsModal() {
   zvBind(modal);
   modal.querySelector('[data-tuto]').onclick = () => { S.tutoDone = false; save(); closeModal(); if (G.mode === 'drive') { G.paused = false; engineHum(true); tuStart(); } else { if (G.mode === 'map') mapScreen(); toast(t('tuNext')); } };
   modal.querySelector('[data-reset]').onclick = async () => { if (await confirmBox(t('resetSure'))) { localStorage.removeItem(KEY); location.reload(); } };
-  modal.querySelector('[data-close]').onclick = () => G.mode === 'map' ? mapScreen() : menuModal();
+  modal.querySelector('[data-close]').onclick = () => G.mode === 'map' ? closeToMap('settings') : menuModal();
 }
 function consentModal(fromSettings) {
-  if (NADS() && fromSettings) return nads('consentForm');   // iOS: "Ad choices" reopens Google's consent form
+  if (NADS() && fromSettings) return ZVADS.choix();   /* native: "Ad choices" reopens Google’s consent form */
   openModal(`<h2>${t('consentTitle')}</h2><p>${t('consentText')}</p><div class="row2"><button class="b2" data-c="0">${t('refuse')}</button><button class="b1" data-c="1">${t('accept')}</button></div>`);
   modal.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { S.consent = b.dataset.c === '1'; save(); fromSettings ? settingsModal() : (closeModal(), begin()); });
   if (NADS()) modal.querySelector('[data-c="1"]').onclick();   // iOS: no in-game box, the shell asks (Google form if required, then ATT)
@@ -956,20 +1078,24 @@ function mapScreen() {
   m.innerHTML = emo(`<div class="mapc"><h2>${P(D.route.name)}</h2><p class="sub">${t('trip')} ${S.trips + 1} · ${t('level')} ${S.level} · 🪙 ${S.coins}</p>
     <div class="stops">${D.route.stages.map((s, i) => `<div class="stop ${i < S.stage ? 'done' : i === S.stage ? 'now' : ''}"><b>${i < S.stage ? '✔' : i === S.stage ? '🚐' : i + 1}</b><span>${P(s.name)}</span></div>`).join('')}<div class="stop city"><b>🌊</b><span>${P(D.route.city)}</span></div></div>
     <button class="b1 big" data-go>🚐 ${S.stage ? t('continueTrip') : t('startTrip')}</button><div class="row2"><button class="b2" data-album>📮 ${S.cards.length}/${D.postcards}</button><button class="b2" data-gift>🎁</button><button class="b2" data-shop>🛒</button><button class="b2" data-set>⚙️</button></div></div>`);
-  m.classList.add('on');
+  m.classList.add('on'); adScreen();
   m.querySelector('[data-go]').onclick = () => { audioInit(); m.classList.remove('on'); S.stage === 0 && !S.pass.length && !S.met.length ? startStage() : halt(); };
   m.querySelector('[data-album]').onclick = () => albumModal(true); m.querySelector('[data-gift]').onclick = giftModal; m.querySelector('[data-shop]').onclick = shopModal; m.querySelector('[data-set]').onclick = settingsModal;
 }
 function titleScreen() {
   G.mode = 'title'; const el = $('#title');
   el.innerHTML = `<div class="logo">${SPR.logo ? `<img src="${SPR.logo}" alt="Van Voyage">` : '<h1>Van<br>Voyage</h1>'}<p>${t('subtitle')}</p></div><button class="b1 big" data-play>${S.stagesDriven ? t('cont') : t('play')}</button>`;
-  el.classList.add('on'); el.querySelector('[data-play]').onclick = () => { audioInit(); SFX.honk(); el.classList.remove('on'); S.consent == null ? consentModal() : begin(); };
+  el.classList.add('on'); adScreen(); el.querySelector('[data-play]').onclick = () => { audioInit(); SFX.honk(); el.classList.remove('on'); S.consent == null ? consentModal() : begin(); };
 }
-function begin() { Ads.init(); ensureLogin(); Store.init(); if (!S.stagesDriven) startStage(); else { mapScreen(); if (S.login.pending) setTimeout(giftModal, 500); } }
+function begin() { ensureLogin(); Store.init(); if (!S.stagesDriven) startStage(); else { mapScreen(); if (S.login.pending) setTimeout(giftModal, 500); } }
 let last = performance.now(), hudT = 0;
-function frame(now) { const dt = Math.min(0.05, (now - last) / 1000); last = now; update(dt); musicTick(); draw(); if (G.mode === 'drive' && (hudT += dt) > 0.2) { hudT = 0; renderHud(); renderSeats(); } requestAnimationFrame(frame); }
+function frame(now) { const dt = Math.min(0.05, (now - last) / 1000); last = now; if (G.mode === 'drive' && !G.paused && !ZVADS.occupe && !document.hidden) ZVADS.jouer(dt); update(dt); musicTick(); draw(); if (G.mode === 'drive' && (hudT += dt) > 0.2) { hudT = 0; renderHud(); renderSeats(); } requestAnimationFrame(frame); }
 document.addEventListener('visibilitychange', () => { if (document.hidden) { save(); if (G.mode === 'drive') { G.paused = true; engineHum(false); menuModal(); } } });
-window.VV = { G, S: () => S, tu: () => TU.on ? TU.step : '', tuEnd, startStage, halt, update, steer, honk, D, shopModal, SFX, laneX, VAN_Y, ROAD, mapScreen, save, seats };   // the BETA IA player reads the road (items, van, lanes) from here
+window.VV = { G, S: () => S, tu: () => TU.on ? TU.step : '', tuEnd, startStage, halt, update, steer, honk, D, shopModal, SFX, laneX, VAN_Y, ROAD, mapScreen, save, seats, endStage, Ads, adScreen };   // the BETA IA player reads the road (items, van, lanes) from here
+// ads: interstitial from the 2nd stage, 75 s apart, after the tutorial and 3 min driven; banner on the title, the map, the village and the results only
+ZVADS.setup({ jeu: 'vanvoyage', defauts: { gap: 75, premier: 2, minPlay: 180, between: false }, menus: ['mcard', 'mapv', 'title'],
+  pause: on => { const c = AU.ctx; if (c) (on ? c.suspend() : c.resume()).catch(() => {}); },   /* no game sound under an ad */
+  estNouveau: () => !S.tutoDone, enJeu: () => inPlay() || !!S.owned.noads });
 resize(); titleScreen(); requestAnimationFrame(frame);
 })();
 </script>
