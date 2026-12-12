@@ -1,4 +1,2 @@
-newver 1.1
+setbuild 1096
 gullstreet
-circuitcaper
-vanvoyage
