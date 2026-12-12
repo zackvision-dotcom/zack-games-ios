@@ -1,1 +1,3 @@
-SETBUILD vanvoyage build 1097 not found
+SUBMIT vanvoyage marketingUrl https://zackvision.fr on every locale
+SUBMIT vanvoyage release type AFTER_APPROVAL
+SUBMIT vanvoyage ITEM ERR STATE_ERROR.ENTITY_STATE_INVALID | appStoreVersions with id '577559d8-20f1-4ea3-adc9-f04ec5c273c4' is not in valid state. | This resource cannot be reviewed, please check associated errors to see why. | ENTITY_ERROR.RELATIONSHIP.INVALID | The provided entity includes a relationship with an invalid value | The build associated with appStoreVersions 577559d8-20f1-4ea3-adc9-f04ec5c273c4 was not found.
