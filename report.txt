@@ -1,7 +1,8 @@
-TESTFLIGHT vanvoyage ERROR POST /betaAppReviewSubmissions -> 422 {
-  "errors" : [ {
-    "id" : "5dfd1f01-b55e-4406-a59c-adda9b380373",
-    "status" : "422",
-    "code" : "ENTITY_UNPROCESSABLE.CLOSED_VERSION",
-    "title" : "Cannot accept new beta review submission.",
-    "detail" : "This version and prior versions are closed 
+SETBUILD vanvoyage version 1.1 PREPARE_FOR_SUBMISSION -> build 1098 VALID
+  notes 1231 chars, UMP/ATT sentence: True | attachments []
+  appInfo READY_FOR_SALE lootBox False advertising True
+  privacy fr-FR https://zackvision.fr/jeux/confidentialite/
+  privacy en-US https://zackvision.fr/jeux/confidentialite/
+  appInfo PREPARE_FOR_SUBMISSION lootBox False advertising True
+  privacy en-US https://zackvision.fr/jeux/confidentialite/
+  privacy fr-FR https://zackvision.fr/jeux/confidentialite/
