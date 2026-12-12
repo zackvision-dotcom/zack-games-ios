@@ -1,1 +1,9 @@
-TESTFLIGHT gullstreet build 1096 | group created, tester linked | beta review submitted
+NEWVER gullstreet 1.1 created PREPARE_FOR_SUBMISSION
+NEWVER gullstreet 1.1 fr-FR whatsNew set
+NEWVER gullstreet 1.1 en-US whatsNew set
+NEWVER circuitcaper 1.1 created PREPARE_FOR_SUBMISSION
+NEWVER circuitcaper 1.1 en-US whatsNew set
+NEWVER circuitcaper 1.1 fr-FR whatsNew set
+NEWVER vanvoyage 1.1 created PREPARE_FOR_SUBMISSION
+NEWVER vanvoyage 1.1 en-US whatsNew set
+NEWVER vanvoyage 1.1 fr-FR whatsNew set
