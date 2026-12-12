@@ -84,4 +84,4 @@
 # 12/12 Circuit Caper 1.1 aggressive ads (testeur + Expert GO, web e213f1b)
 # CircuitCaper ADS_TEST=0 VERSION=1.1  (built 1097, submitted)
 # 12/12 Van Voyage 1.1 aggressive ads (testeur + Expert GO, web 300c080)
-VanVoyage ADS_TEST=0 VERSION=1.1
+# VanVoyage ADS_TEST=0 VERSION=1.1  (built 1098, submitted)
