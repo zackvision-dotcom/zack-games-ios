@@ -1,8 +1,8 @@
-SETBUILD vanvoyage version 1.1 PREPARE_FOR_SUBMISSION -> build 1098 VALID
-  notes 1231 chars, UMP/ATT sentence: True | attachments []
-  appInfo READY_FOR_SALE lootBox False advertising True
-  privacy fr-FR https://zackvision.fr/jeux/confidentialite/
-  privacy en-US https://zackvision.fr/jeux/confidentialite/
-  appInfo PREPARE_FOR_SUBMISSION lootBox False advertising True
-  privacy en-US https://zackvision.fr/jeux/confidentialite/
-  privacy fr-FR https://zackvision.fr/jeux/confidentialite/
+SUBMIT vanvoyage marketingUrl https://zackvision.fr on every locale
+SUBMIT vanvoyage version item added
+SUBMIT vanvoyage iap starter APPROVED skipped
+SUBMIT vanvoyage iap paint APPROVED skipped
+SUBMIT vanvoyage iap noads APPROVED skipped
+SUBMIT vanvoyage iap coins APPROVED skipped
+SUBMIT vanvoyage submission WAITING_FOR_REVIEW
+SUBMIT vanvoyage version 1.1 WAITING_FOR_REVIEW
