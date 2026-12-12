@@ -1,2 +1,2 @@
-setbuild 1096
+submit
 gullstreet
