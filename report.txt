@@ -1,3 +1,7 @@
-SUBMIT vanvoyage marketingUrl https://zackvision.fr on every locale
-SUBMIT vanvoyage release type AFTER_APPROVAL
-SUBMIT vanvoyage ITEM ERR STATE_ERROR.ENTITY_STATE_INVALID | appStoreVersions with id '577559d8-20f1-4ea3-adc9-f04ec5c273c4' is not in valid state. | This resource cannot be reviewed, please check associated errors to see why. | ENTITY_ERROR.RELATIONSHIP.INVALID | The provided entity includes a relationship with an invalid value | The build associated with appStoreVersions 577559d8-20f1-4ea3-adc9-f04ec5c273c4 was not found.
+TESTFLIGHT vanvoyage ERROR POST /betaAppReviewSubmissions -> 422 {
+  "errors" : [ {
+    "id" : "5dfd1f01-b55e-4406-a59c-adda9b380373",
+    "status" : "422",
+    "code" : "ENTITY_UNPROCESSABLE.CLOSED_VERSION",
+    "title" : "Cannot accept new beta review submission.",
+    "detail" : "This version and prior versions are closed 
