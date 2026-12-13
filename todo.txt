@@ -1,2 +1,2 @@
-testflight
-escarpot:1107
+setbuild 1107
+escarpot
