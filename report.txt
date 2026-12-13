@@ -1,1 +1,1 @@
-SETBUILD escarpot build 1107 not found
+TESTFLIGHT escarpot build 1107 | tester linked | beta review submitted
