@@ -27,7 +27,7 @@ body.minioff .zoom{bottom:16px}@media (max-width:700px){#mt{right:102px;bottom:1
 <div id="load" hidden>Préparation du monde…</div>
 <script src="touch.js"></script><script src="iso3d.js"></script><script src="konoha-gate.js"></script><script src="konoha-hokage3d.js"></script><script src="trees.js"></script><script src="flora.js"></script>
 <script src="konoha-town.js"></script><script src="konoha-more.js"></script><script src="konoha-props.js"></script><script src="konoha-world.js"></script><script src="konoha-layout.js"></script>
-<script src="ground.js"></script><script src="hero.js"></script><script src="baker.js"></script><script src="perf.js"></script><script src="fx.js"></script><script src="creatures.js"></script><script src="icons.js"></script><script src="ambience.js"></script><script src="streets.js"></script><script src="interiors.js"></script><script src="paintkit.js"></script><script src="biomekit.js"></script><script src="game.js"></script><script src="looks.js"></script><script src="seals.js"></script><script src="ui2.js"></script><script src="title.js"></script><script src="intro.js"></script>
+<script src="ground.js"></script><script src="hero.js"></script><script src="baker.js"></script><script src="perf.js"></script><script src="fx.js"></script><script src="creatures.js"></script><script src="icons.js"></script><script src="ambience.js"></script><script src="streets.js"></script><script src="interiors.js"></script><script src="paintkit.js"></script><script src="biomekit.js"></script><script src="../../../../games-kit/zvads.js"></script><script src="game.js"></script><script src="looks.js"></script><script src="seals.js"></script><script src="ui2.js"></script><script src="title.js"></script><script src="intro.js"></script>
 <script>
 (()=>{
 const cv=document.getElementById('c'),g=cv.getContext('2d');let W=0,H=0,DPR=1;
@@ -323,7 +323,8 @@ let entering=false;function enterHouse(b,after){if(entering)return;entering=true
   bakeRoom();hero.x=OX;hero.y=OY+.35;hero.yaw=180;hero.z=0;const p=toS(hero.x,hero.y);cam.x=p[0];cam.y=p[1]-40;KAMB.step('wood',false);FADE.style.opacity=0;if(after)after(INT);},300);}
 // inside a building: go through a door or up/down the stairs to another room
 function goRoom(l){if(entering||!INT||!INT.bld)return;entering=true;FADE.style.opacity=1;setTimeout(()=>{entering=false;INT.rk=l.to;INT.room=INT.bld.rooms[l.to];bakeRoom();hero.x=OX+l.at[0];hero.y=OY+l.at[1];hero.z=0;hero.yaw=180;const p=toS(hero.x,hero.y);cam.x=p[0];cam.y=p[1]-40;KAMB.step('wood',false);FADE.style.opacity=0;},280);}
-function exitHouse(){const o=INT.out;FADE.style.opacity=1;INT.leaving=true;setTimeout(()=>{INT=null;hero.x=o[0];hero.y=o[1]+.6;hero.yaw=0;const p=toS(hero.x,hero.y);cam.x=p[0];cam.y=p[1]-40;FADE.style.opacity=0;},280);}
+function exitHouse(){const o=INT.out;FADE.style.opacity=1;INT.leaving=true;setTimeout(()=>{INT=null;hero.x=o[0];hero.y=o[1]+.6;hero.yaw=0;const p=toS(hero.x,hero.y);cam.x=p[0];cam.y=p[1]-40;Promise.resolve(KGAME.adInter('maison')).catch(()=>0).then(()=>{FADE.style.opacity=0;});},280);}
+/* leaving a house: the interstitial, if the ad rules allow one, plays behind the black fade (KGAME.adInter, games-kit/zvads.js) */
 const SA={toS,PM,CP,SP,hero,wind:(t,x,y)=>KGROUND.wind(t,x,y)};
 const PRINTS=[],DUST=[];let stepAcc=0,stepSide=1,lastLand=[hero.x,hero.y],sprintOn=false,visTrees=0,lastCamX=0;
 function addPrint(x,y,a,s,side){const k=.14*(side||0);PRINTS.push({x:x-Math.sin(a)*k,y:y+Math.cos(a)*k,a,s,t:performance.now()/1000});if(PRINTS.length>240)PRINTS.shift();}

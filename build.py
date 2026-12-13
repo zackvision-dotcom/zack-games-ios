@@ -11,6 +11,8 @@ def kunai():
     s = io.open(os.path.join(src, 'konoha-full.html'), encoding='utf-8').read()
     for f in re.findall(r'<script src="([^"]+)"></script>', s):
         s = s.replace(f'<script src="{f}"></script>', '<script>' + io.open(os.path.join(src, f), encoding='utf-8').read() + '</script>')
+    # the shared ads rules (games-kit/zvads.js, ZVADS) come in through konoha-full.html's <script src="../../../../games-kit/zvads.js">
+    assert 'var Z = W.ZVADS' in s, 'games-kit/zvads.js not inlined'
     # the painted logo (art/kunai-gaiden) on the title screen, embedded as a data URI
     import base64
     logo = base64.b64encode(open(os.path.join(ROOT, 'games', 'kunai-gaiden', 'logo.webp'), 'rb').read()).decode()

@@ -3297,6 +3297,90 @@ window.KBIOME = (() => {
   const T = o => () => scene(TREES.make(o));
   return { M, m, mix, surface, mat, winTex, doorTex, signTex, panel, drum, block, tower, bridgeSpan, wallSeg, gate, rocks, cargo, lamp, banner, tent, fire, fence, cart, jars, statueSmall, T, lg, tint };
 })();
+</script><script>/* zvads.js : module de pubs commun aux jeux ZVision (04/12/2026), repris de Girouette v1204-1030 (validé testeur + Expert).
+ * Modèle : jarvis-kb/modele-pubs-jeux.md. Pont natif : window.webkit.messageHandlers.ads (iOS NativeAds.swift, Android AdsBridge.kt).
+ *
+ *   ZVADS.setup({ jeu:'shelfsort', defauts:{...}, pause:on=>{}, menus:['title','end'], estNouveau:()=>bool, enJeu:()=>bool })
+ *   ZVADS.inter(raison)        -> Promise<bool> interstitielle si les règles l'autorisent (sinon false, sans attendre)
+ *   ZVADS.video()              -> Promise<bool> vidéo récompensée, true seulement si la récompense est gagnée
+ *   ZVADS.ok()                 -> le SDK est prêt (sinon cacher les boutons vidéo)
+ *   ZVADS.banniere()           -> à appeler à chaque changement d'écran : bannière sur les menus seulement, zone sûre, jamais en jeu
+ *   ZVADS.choix()              -> formulaire « choix publicitaires » (réglages)
+ *   ZVADS.jouer(dt)            -> compteur de temps de jeu (protection du nouveau joueur)
+ * Règles (Expert 04/12) : interstitielle seulement si le tutoriel est fini, 3 min de jeu cumulées, partie/niveau >= premier,
+ * 75 s entre deux pubs (remis à zéro par une vidéo), jamais pendant le jeu. Réglages à distance : docs/ads/<jeu>.json.
+ * La bannière : les menus s'arrêtent au-dessus (html.ban + --ban), marge 44 px, compacte (html.tight) puis rien si ça ne tient pas. */
+(function (W) {
+  'use strict';
+  var D = W.document, DE = D.documentElement;
+  var Z = W.ZVADS = { prets: false, occupe: false, dernier: 0 };
+  var C = { jeu: 'jeu', defauts: {}, pause: function () {}, menus: [], estNouveau: function () { return false; }, enJeu: function () { return false; } };
+  var ADC = {}, CLE = '', PT = 0, BAN = false, BANH = 0, tk = 0;
+  function NH(n) { return W.webkit && W.webkit.messageHandlers && W.webkit.messageHandlers[n]; }
+  function natif(n, m) { var h = NH(n); return h ? Promise.resolve(h.postMessage(m)).catch(function () { return false; }) : Promise.resolve(null); }
+  Z.natif = natif; Z.NH = NH;
+  Z.setup = function (cfg) {
+    for (var k in cfg) C[k] = cfg[k];
+    CLE = 'zvads.' + C.jeu;
+    ADC = Object.assign({ gap: 75, premier: 4, minPlay: 180, between: true }, C.defauts);
+    try { Object.assign(ADC, JSON.parse(localStorage.getItem(CLE + '.adc') || '{}')); PT = +localStorage.getItem(CLE + '.pt') || 0; } catch (e) {}
+    try {
+      fetch('https://zackvision-dotcom.github.io/zack-games-ios/ads/' + C.jeu + '.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+        if (!j || typeof j !== 'object') return; var k2 = {};
+        for (var n in j) if (typeof j[n] === 'number' || typeof j[n] === 'boolean') k2[n] = j[n];
+        Object.assign(ADC, k2); try { localStorage.setItem(CLE + '.adc', JSON.stringify(k2)); } catch (e) {}
+      }).catch(function () {});
+    } catch (e) {}
+    var go = function () { if (!NH('ads') || Z.lance) return; Z.lance = true;
+      natif('ads', { op: 'init' }).then(function (r) { Z.prets = !!r; if (Z.prets) Z.banniere(); return natif('ads', { op: 'status' }); })
+        .then(function (st) { Z.statut = st || null; if (C.statut) C.statut(st); }); };
+    W.addEventListener('pointerdown', go, { capture: true, once: true });
+    setTimeout(go, 1200);   // the shell also starts UMP + ATT at launch (iOS 7cac684)
+    W.addEventListener('resize', function () { if (Z.prets) Z.banniere(); });
+    return ADC;
+  };
+  Z.reglages = function () { return ADC; };
+  Z.ok = function () { return Z.prets; };
+  Z.jouer = function (dt) { PT += dt; if (Math.random() < 0.02) try { localStorage.setItem(CLE + '.pt', String(Math.round(PT))); } catch (e) {} };
+  function pause(on) {   /* tester 04/12: the game music must stop during the ad (it mixed with the ad sound) */
+    Z.occupe = on; try { C.pause(on); } catch (e) {}
+    try { var c = W.ZVK && W.ZVK.audio && W.ZVK.audio(); if (c) { if (on) c.suspend(); else c.resume(); } } catch (e) {}
+  }
+  Z.peutInter = function (n) {   // n = numéro de partie / niveau atteint
+    if (!Z.prets || C.estNouveau() || PT < ADC.minPlay || Date.now() - Z.dernier < ADC.gap * 1000) return false;
+    return (n || 0) >= ADC.premier;
+  };
+  Z.inter = function (n) {
+    if (!Z.peutInter(n)) return Promise.resolve(false);
+    pause(true);
+    return natif('ads', { op: 'interstitial' }).then(function (r) { pause(false); if (r) Z.dernier = Date.now(); return r; });
+  };
+  Z.video = function () {
+    if (!Z.prets || Z.occupe) return Promise.resolve(false);
+    pause(true);
+    return natif('ads', { op: 'rewarded' }).then(function (r) { pause(false); if (r === true) Z.dernier = Date.now(); return r === true; });
+  };
+  Z.choix = function () { return natif('ads', { op: 'consentForm' }); };
+  /* banner : the visible menu overlay must still fit above it, else no banner */
+  function menuVisible() { for (var i = 0; i < C.menus.length; i++) { var e = D.getElementById(C.menus[i]); if (e && !e.hidden) return e; } return null; }
+  function fits() { var m = menuVisible(); return !m || m.scrollHeight <= m.clientHeight + 1; }
+  function layout(h) {
+    DE.style.setProperty('--ban', h + 'px'); DE.classList.toggle('ban', h > 0); DE.classList.remove('tight');
+    if (h > 0 && !fits()) { DE.classList.add('tight'); if (!fits()) { DE.classList.remove('ban', 'tight'); DE.style.setProperty('--ban', '0px'); return false; } }
+    return true;
+  }
+  function check() { if (BAN && !(BANH > 0 && layout(BANH))) { layout(0); BAN = false; natif('ads', { op: 'banner', show: false }); } }
+  Z.banniere = function () {
+    if (!NH('ads') || !Z.prets) { if (DE.classList.contains('ban')) layout(0); return; }   // no SDK (web) or not ready yet: no reserved space
+    var show = !C.enJeu() && !!menuVisible() && W.innerHeight >= 600;
+    show = show && layout(BANH > 0 ? BANH : (W.innerWidth >= 728 ? 90 : 62));
+    if (!show) layout(0);
+    if (BAN === show) { if (BAN && show) check(); return; }
+    BAN = show; var t = ++tk;
+    natif('ads', { op: 'banner', show: show }).then(function (h) { if (!show || !BAN || t !== tk) return; BANH = h; check(); });
+  };
+  Z.recheck = check;
+})(window);
 </script><script>/* Kunai Online — game layer for the Aozora map: title & character creation, ninja-scroll interface (HUD, skill bar,
    dialogues, bag, missions, shop, options), progression (levels, ryō, items, techniques), combat against wolves,
    bandits and a rogue ninja, a five-mission story, synthesized sound effects and a local save.
@@ -3304,15 +3388,51 @@ window.KBIOME = (() => {
 window.KGAME = (() => {
   let A = null;                                   // api handed over by the map
   const EXT = { hooks: { kill: [], place: [] }, peers: [] };   // peers: the other players (net.js)   // filled by saga.js (story chapters across the regions)
-  // AdMob, iOS app only (ios/Ads/NativeAds.swift, handler "ads"). Never during a fight: an interstitial after a finished
-  // mission (at most one every 3 minutes), an optional video on the KO screen to keep your ryō, "Choix publicitaires" in the menu.
+  /* ================= ads: games-kit/zvads.js (ZVADS, rules jarvis-kb/modele-pubs-jeux.md) =================
+     Over the iOS shell's "ads" handler (ios/Ads/NativeAds.swift); the shell asks ATT at launch, the web never does. Remote settings:
+     ads/kunaigaiden.json. Defaults {gap 75, premier 2, minPlay 180, between false}.
+     Interstitial only at a transition: closing the dialogue where a story mission was handed in, or leaving a house (behind the
+     black fade), with a mission or a contract done since the last ad; never in play (world running), never in a fight, never online,
+     never within 60 s of a new technique, a rank, a boss, a legendary item or an achievement. "Between" (closing a menu) only
+     behind the remote switch. Banner on the title and the menus (world paused) only, everything stops above it.
+     Free ryō video first in Aiko's shop (PUB), the KO video keeps your ryō. Under an ad: world frozen, AudioContext suspended. */
   const NADS = () => window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.ads;
-  const nads = op => NADS() ? NADS().postMessage({ op }).catch(() => false) : Promise.resolve(false);
-  const AD_GAP = 180e3; let adsInit = null, lastAd = Date.now(), keepRyo = false;
-  const adsReady = () => adsInit || (adsInit = nads('init'));   // 1st time: Google consent (UMP) → Apple tracking prompt (ATT) → SDK
-  async function adBreak() { if (!NADS() || Date.now() - lastAd < AD_GAP || (A && A.hero && A.hero.dead > 0)) return; await adsReady(); lastAd = Date.now(); await nads('interstitial'); }
+  const ZA = window.ZVADS || { occupe: false, dernier: 0, setup() {}, reglages: () => ({ between: false }), ok: () => false, peutInter: () => false,
+    inter: () => Promise.resolve(false), video: () => Promise.resolve(false), banniere() {}, choix: () => Promise.resolve(null), jouer() {} };
+  /* the free ryō video: no paid pack in the game, so the cap is 40 % of the cheapest weapon of the shop (150 + 10 x level) */
+  const PUB = { base: 15, parLv: 5, attente: 300, parJour: 10 };
+  const pubBonus = () => PUB.base + PUB.parLv * S.lvl;
+  /* AG: this session. fait = missions + contracts done, adFait = that count at the last interstitial, deblo = last big unlock */
+  const AG = { fait: 0, adFait: 0, deblo: 0, touche: 0, w: null, timer: 0 };
+  let keepRyo = false;
+  const enLigne = () => !!EXT.net;
+  const nFait = () => Object.values(S.q).filter(v => v === 'done').length + (S.st.contracts || 0);
+  const nTech = () => Object.values(S.skills).filter(Boolean).length;
+  function veille(init) { const w = [nTech(), S.rank, S.kills.boss || 0, S.st.legend || 0, Object.keys(S.ach || {}).length].join('|');
+    if (!init && AG.w !== null && w !== AG.w) AG.deblo = Date.now(); AG.w = w; const f = nFait(); if (init) AG.fait = AG.adFait = f; else AG.fait = f; }
+  function adPause(on) { document.documentElement.classList.toggle('pubon', on);
+    try { const c = window.KAMB && KAMB.ctx(); if (c) { if (on) c.suspend(); else c.resume(); } } catch (e) {} }
+  const enJeu = () => enLigne() || (started && !panel && !creatorOpen);
+  function adsSetup() { ZA.setup({ jeu: 'kunaigaiden', defauts: { gap: 75, premier: 2, minPlay: 180, between: false }, pause: adPause, menus: ['k-title', 'k-panel'],
+    estNouveau: () => !S.tutoDone, enJeu, statut: () => { if (panel === 'shop' || panel === 'opts') openPanel(panel, true); } }); }
+  function adPeut(raison) { veille();
+    if (!NADS() || !started || enLigne() || traveling || (A && A.hero.dead > 0) || inCombat() || (window.KINTRO && KINTRO.active())) return false;
+    if (raison === 'entre' ? !!panel : (panel || dlg)) return false;
+    if (AG.fait <= AG.adFait || (AG.deblo && Date.now() - AG.deblo < 60000)) return false;
+    return ZA.peutInter(AG.fait); }
+  function adInter(raison) { if (!adPeut(raison)) return Promise.resolve(false); AG.adFait = AG.fait; return ZA.inter(AG.fait); }
+  function pubJour() { const d = new Date().toDateString(); if (S.pubJ !== d) { S.pubJ = d; S.pubN = 0; } return S.pubN || 0; }
+  function pubAttente() { if (pubJour() >= PUB.parJour) { const m = new Date(); m.setHours(24, 0, 0, 0); return { jour: true, s: Math.ceil((m - Date.now()) / 1000) }; }
+    return { jour: false, s: Math.max(0, Math.ceil(((S.pubA || 0) + PUB.attente * 1000 - Date.now()) / 1000)) }; }
+  const hms = s => { const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0'); };
+  function pubLabel(b) { const w = pubAttente(), sp = b.querySelector('span');
+    b.disabled = w.s > 0 || ZA.occupe; sp.textContent = w.jour ? 'Nouvelles vidéos dans ' + hms(w.s) : w.s > 0 ? 'Prochaine vidéo dans ' + hms(w.s) : 'Regarder une vidéo'; }
+  async function pubRyo() { const b = $('#k-pubryo'); if (!b || b.disabled || pubAttente().s > 0 || ZA.occupe || enLigne()) return; b.disabled = true;
+    const ok = await ZA.video(); if (ok) { const n = pubBonus(); S.ryo += n; S.pubN = pubJour() + 1; S.pubA = Date.now(); sfx('coin2'); refresh(); save(); toastMini('+' + n + ' ryō'); }
+    if (panel === 'shop') openPanel('shop', true); }
+  addEventListener('pointerdown', () => { AG.touche = Date.now(); }, true); addEventListener('keydown', () => { AG.touche = Date.now(); }, true);
   document.addEventListener('click', async e => { const b = e.target && e.target.closest && e.target.closest('#k-keepryo'); if (!b || b.disabled || !A || !A.hero.dead) return;
-    b.disabled = true; const h = A.hero; h.dead = 999; await adsReady(); const ok = (await nads('rewarded')) === true; lastAd = Date.now(); keepRyo = ok; b.hidden = true; b.disabled = false; h.dead = .3; });
+    b.disabled = true; const h = A.hero; h.dead = 999; const ok = await ZA.video(); keepRyo = ok; b.hidden = true; b.disabled = false; h.dead = .3; });
   const TAU = Math.PI * 2, $ = s => document.querySelector(s), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), rnd = Math.random;
   const store = { get(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
 
@@ -3340,7 +3460,7 @@ window.KGAME = (() => {
 
   /* ================= sound (synthesized, no files) ================= */
   let AC = null;
-  const sfx = (kind) => { if (!S.sound) return; AC = window.KAMB && KAMB.ctx(); if (!AC) return; const t = AC.currentTime, o = AC.createGain(); o.connect(KAMB.out());
+  const sfx = (kind) => { if (!S.sound || ZA.occupe) return; AC = window.KAMB && KAMB.ctx(); if (!AC) return; const t = AC.currentTime, o = AC.createGain(); o.connect(KAMB.out());
     const tone = (f, d, type, v, f2) => { const s = AC.createOscillator(); s.type = type || 'sine'; s.frequency.setValueAtTime(f, t); if (f2) s.frequency.exponentialRampToValueAtTime(f2, t + d); const gg = AC.createGain(); gg.gain.setValueAtTime(v || .2, t); gg.gain.exponentialRampToValueAtTime(.001, t + d); s.connect(gg); gg.connect(o); s.start(t); s.stop(t + d); };
     const noise = (d, v, fq, q) => { const n = AC.createBuffer(1, AC.sampleRate * d, AC.sampleRate), dd = n.getChannelData(0); for (let i = 0; i < dd.length; i++) dd[i] = (Math.random() * 2 - 1) * (1 - i / dd.length); const s = AC.createBufferSource(); s.buffer = n; const f = AC.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = fq || 1200; f.Q.value = q || 1; const gg = AC.createGain(); gg.gain.value = v || .3; s.connect(f); f.connect(gg); gg.connect(o); s.start(t); };
     ({ swing: () => noise(.14, .25, 2400, 2), hit: () => { noise(.12, .45, 700, 1.5); tone(140, .12, 'square', .08, 60); }, throw: () => noise(.18, .2, 3800, 4), fire: () => { noise(.6, .35, 500, .7); tone(90, .5, 'sawtooth', .05, 50); },
@@ -3586,6 +3706,18 @@ window.KGAME = (() => {
   body.touch:not(.compact) #k-track{left:14px;right:auto;top:138px}body.touch #k-bar .rod{display:none!important}
   body.touch.compact #k-dlg{width:min(520px,62vw);left:8px;transform:none}
   @media (orientation:portrait){body.touch #k-bar{transform:scale(.9);transform-origin:bottom right}}
+  /* ===== ads (games-kit/zvads.js): the AdMob banner only on the title and the menus, every screen stops above it (--ban + 44 px),
+     compact (html.tight), else no banner; nothing can be touched under an ad ===== */
+  html.pubon body{pointer-events:none}
+  #k-pubryo{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;margin:0 0 12px;min-height:52px;font:700 15px 'M PLUS Rounded 1c',system-ui,sans-serif}
+  #k-pubryo span{font:600 12px system-ui,sans-serif;font-variant-numeric:tabular-nums;opacity:.9}
+  html.ban #k-title{padding-bottom:calc(var(--ban) + 44px)}
+  html.ban body.tcine #k-title .box{bottom:calc(var(--ban) + 44px)}
+  html.ban #k-panel{top:calc(50% - (var(--ban) + 44px) / 2);max-height:calc(100vh - 70px - var(--ban) - 44px)}
+  html.ban #k-panel .scr{max-height:calc(100vh - 170px - var(--ban) - 44px)}
+  @media (max-width:700px),(max-height:500px){html.ban #k-panel{top:6px;bottom:calc(var(--ban) + 44px);max-height:none}html.ban #k-panel .scr{max-height:none!important}}
+  html.ban.tight #k-pubryo{min-height:44px;margin-bottom:6px}
+  html.ban.tight #k-panel h2{margin-bottom:4px}
 
   `;
   function buildDom() {
@@ -3718,7 +3850,7 @@ window.KGAME = (() => {
     if (r.skill) { S.skills[r.skill] = true; msg.push('Technique : ' + SK[r.skill].name); }
     if (r.rank) { S.rank = r.rank; S.done = true; msg.push('Promotion : ' + r.rank + ' !'); }
     if (r.gear !== undefined) { const it = genItem(S.lvl, r.gear); giveItem(it); msg.push(it.name); }
-    toast('Mission accomplie', q.title + ' — ' + msg.join(' · ')); if (r.xp) gainXp(r.xp); refresh(); save(); setTimeout(adBreak, 2500); }
+    toast('Mission accomplie', q.title + ' — ' + msg.join(' · ')); if (r.xp) gainXp(r.xp); refresh(); save(); AG.mission = dlg ? id : null; }
   function gainXp(n) { S.xp += n; addText(A.hero.x, A.hero.y, '+' + n + ' XP', '#ffe08a', 1.3);
     while (S.lvl < MAXL && S.xp >= xpNeed()) { S.xp -= xpNeed(); S.lvl++; S.sp++; S.hp = maxHp(); S.ck = maxCk(); checkAch(); sfx('lvl'); fx('leafSwirl', A.hero.x, A.hero.y, 1, 1.6);
       let extra = ''; if (S.lvl >= 4 && !S.skills.sphere) { S.skills.sphere = true; extra = ' · Technique : Sphère de chakra (U)'; } for (const [id, lv] of [['dash', 5], ['water', 7], ['clone', 9], ['chidori', 11], ['wind', 13]]) if (S.lvl >= lv && !S.skills[id]) { S.skills[id] = true; extra += ' · Technique : ' + SK[id].name + ' (' + SK[id].key.toUpperCase() + ')'; } for (const [id, lv] of [['dash', 5], ['water', 7], ['clone', 9], ['chidori', 11], ['wind', 13]]) if (S.lvl >= lv && !S.skills[id]) { S.skills[id] = true; extra += ' · Technique : ' + SK[id].name + ' (' + SK[id].key.toUpperCase() + ')'; } for (const [id, lv] of [['dash', 5], ['water', 7], ['clone', 9], ['chidori', 11], ['wind', 13]]) if (S.lvl >= lv && !S.skills[id]) { S.skills[id] = true; extra += ' · Technique : ' + SK[id].name + ' (' + SK[id].key.toUpperCase() + ')'; } for (const [id, lv] of [['dash', 5], ['water', 7], ['clone', 9], ['chidori', 11], ['wind', 13]]) if (S.lvl >= lv && !S.skills[id]) { S.skills[id] = true; extra += ' · Technique : ' + SK[id].name + ' (' + SK[id].key.toUpperCase() + ')'; } for (const [id, lv] of [['dash', 5], ['water', 7], ['clone', 9], ['chidori', 11], ['wind', 13]]) if (S.lvl >= lv && !S.skills[id]) { S.skills[id] = true; extra += ' · Technique : ' + SK[id].name + ' (' + SK[id].key.toUpperCase() + ')'; } toast('Niveau ' + S.lvl + ' !', 'Vie et chakra augmentés · +1 point de technique (T)' + extra); } refresh(); }
@@ -3763,7 +3895,8 @@ window.KGAME = (() => {
     const t = dlg.lines[dlg.i]; dlg.full = t; dlg.shown = 0; dlg.typing = true; sfx('talk');
     const ch = $('#k-dlg .ch'); ch.innerHTML = ''; const b = document.createElement('button'); b.className = 'kbtn'; b.textContent = dlg.i < dlg.lines.length - 1 ? 'Suite ▸' : 'Au revoir'; b.onclick = e => { e.stopPropagation(); advance(); }; ch.appendChild(b); }
   function advance() { if (!dlg) return; if (dlg.typing) { dlg.shown = dlg.full.length; dlg.typing = false; } else nextLine(); }
-  function closeDlg() { const cb = dlg && dlg.onClose; dlg = null; $('#k-dlg').hidden = true; refresh(); save(); if (cb) setTimeout(cb, 0); }
+  function closeDlg() { const cb = dlg && dlg.onClose; dlg = null; $('#k-dlg').hidden = true; refresh(); save(); if (cb) setTimeout(cb, 0);
+    if (AG.mission) { const m = AG.mission; AG.mission = null; if (m !== 'q5') adInter('mission'); } }
 
   /* ================= menus v2 (the approved mock-up): Sac, Rouleau des jutsus, Missions ================= */
   let bagSel = null, bagF = 'all', jutSel = null, qSel = null, qF = 'story';
@@ -3910,12 +4043,12 @@ window.KGAME = (() => {
   let panel = null;
   function iconCanvas(name, px) { const c = document.createElement('canvas'), d = Math.min(2, devicePixelRatio || 1); c.width = c.height = px * d; const q = c.getContext('2d'); q.scale(d, d); try { ICONS.draw(q, name === 'ramenBowl' ? 'ramen' : name, px); } catch (e) {} return c; }
   const V2 = { bag: renderBag, jutsu: renderJutsu, quests: renderQuests };
-  function openPanel(kind) { panel = kind; sfx('ui'); if (window.KTOUCH) KTOUCH.show(false); const P = $('#k-panel'); P.style.setProperty('--pw', kind === 'map' || V2[kind] ? '920px' : '640px'); P.classList.toggle('v2p', !!V2[kind]); P.hidden = false; $('#k-dim').hidden = false; const VT = { bag: '忍具袋', jutsu: '巻物', quests: '任務書', shop: '道具屋', map: '青空地図', opts: '巻物' }; let h = ROD() + '<span class="vt">' + VT[kind] + '</span><button class="x" aria-label="Fermer">✕</button><div class="scr">';
+  function openPanel(kind, quiet) { panel = kind; if (!quiet) sfx('ui'); clearInterval(AG.timer); if (window.KTOUCH) KTOUCH.show(false); const P = $('#k-panel'); P.style.setProperty('--pw', kind === 'map' || V2[kind] ? '920px' : '640px'); P.classList.toggle('v2p', !!V2[kind]); P.hidden = false; $('#k-dim').hidden = false; const VT = { bag: '忍具袋', jutsu: '巻物', quests: '任務書', shop: '道具屋', map: '青空地図', opts: '巻物' }; let h = ROD() + '<span class="vt">' + VT[kind] + '</span><button class="x" aria-label="Fermer">✕</button><div class="scr">';
     if (V2[kind]) h += '<div class="v2" id="k-v2"></div>';
-    if (kind === 'shop') { h += `<h2><span class="seal">店</span>Boutique d’Aiko</h2><p>Tu as <b>${S.ryo} ryō</b>.${S.herbs ? ` <button class="kbtn alt" id="k-sellh">Vendre ${S.herbs} herbe${S.herbs > 1 ? 's' : ''} (${S.herbs * 6} 両)</button>` : ''}</p><div class="grid" id="k-shop"></div>`; }
+    if (kind === 'shop') { h += `<h2><span class="seal">店</span>Boutique d’Aiko</h2>${NADS() && ZA.ok() && !enLigne() ? `<button class="kbtn" id="k-pubryo"><b>Vidéo gratuite : +${pubBonus()} ryō</b><span></span></button>` : ''}<p>Tu as <b>${S.ryo} ryō</b>.${S.herbs ? ` <button class="kbtn alt" id="k-sellh">Vendre ${S.herbs} herbe${S.herbs > 1 ? 's' : ''} (${S.herbs * 6} 両)</button>` : ''}</p><div class="grid" id="k-shop"></div>`; }
     if (kind === 'map') { h += '<h2><span class="seal">地</span>Carte ' + (A.region ? '· ' + A.region.name : 'd’Aozora') + (window.KREG ? '<button class="kbtn" id="k-towrld" style="margin-left:auto;min-height:0;padding:5px 12px;font-size:13px">🗺 Carte du monde · voyager</button>' : '') + '</h2><div id="k-mapview"><canvas id="k-bigmap"></canvas><div class="mz"><button data-z="in" aria-label="Zoomer">+</button><button data-z="out" aria-label="Dézoomer">−</button><button data-z="fit" aria-label="Voir toute la carte">⤢</button><button data-z="me" aria-label="Centrer sur moi">◎</button><button data-z="clr" aria-label="Retirer la destination" class="clr">✕</button></div><div class="mtip">Touche la carte pour poser ta destination</div></div><p class="help">Le point rouge, c’est toi. Touche un endroit pour y poser ta destination : le chemin s’affiche en violet, sur la carte et au sol. Touche le repère pour le retirer. Glisse pour te déplacer, pince ou molette pour zoomer.</p>'; }
     if (kind === 'opts') { h += `<h2><span class="seal">巻</span>Menu</h2><div style="display:grid;gap:10px;max-width:340px"><button class="kbtn" data-o="resume">Reprendre</button><button class="kbtn alt" data-o="save">Sauvegarder</button>
-        <button class="kbtn alt" data-o="sound">Son : ${S.sound ? 'activé' : 'coupé'}</button><button class="kbtn alt" data-o="quality">Qualité : ${({ high: 'haute', auto: 'auto', perf: 'performance' })[window.KMAP && KMAP.quality ? KMAP.quality() : 'high']}</button><button class="kbtn alt" data-o="look">Changer d’apparence</button><button class="kbtn alt" data-o="tuto">☝️ ${tt('replay')}</button>${NADS() ? '<button class="kbtn alt" data-o="adchoices">Choix publicitaires</button>' : ''}<button class="kbtn alt" data-o="reset">Recommencer une partie</button></div>
+        <button class="kbtn alt" data-o="sound">Son : ${S.sound ? 'activé' : 'coupé'}</button><button class="kbtn alt" data-o="quality">Qualité : ${({ high: 'haute', auto: 'auto', perf: 'performance' })[window.KMAP && KMAP.quality ? KMAP.quality() : 'high']}</button><button class="kbtn alt" data-o="look">Changer d’apparence</button><button class="kbtn alt" data-o="tuto">☝️ ${tt('replay')}</button>${NADS() && ZA.statut && ZA.statut.privacyOptions !== false ? '<button class="kbtn alt" data-o="adchoices" id="k-adchoices">Choix publicitaires</button>' : ''}<button class="kbtn alt" data-o="reset">Recommencer une partie</button></div>
         <h2 style="margin-top:18px;font-size:18px">Commandes</h2><div class="help">Déplacement : ZQSD / WASD / flèches, ou maintenir le doigt · Tab ou clic : cibler un ennemi · T : techniques · Maj : course ninja · Espace : saut, double saut · E : parler · Dès le niveau 3, tu peux marcher sur l’eau (coûte un peu de chakra)<br>J : taijutsu · K : kunai · L : boule de feu · U : sphère de chakra · I : substitution · G : shunshin · P : dragon d’eau · H : multiclonage · O : Lame-tonnerre · Y : lame de vent · 1 2 3 : objets<br>B : sac · M : missions · N : carte · Échap : menu · Molette : zoom<br>Sur téléphone : joystick avec le pouce gauche, pincer à deux doigts pour zoomer, bouton 地 pour cacher la carte. Avec un katana, une hache, un marteau ou un fouet (boutique d’Aiko), glisse le doigt sur les ennemis pour trancher, plusieurs d’un seul geste pour un bonus.</div>`; }
     const TABS = [['bag', '袋', 'Sac'], ['jutsu', '術', 'Jutsus'], ['quests', '任', 'Missions'], ['map', '地', 'Carte'], ['opts', '巻', 'Menu']];
     if (kind !== 'shop') h = h.replace('<div class="scr">', '<div class="ptabs">' + TABS.map(([k, kj, n]) => `<button data-t="${k}" class="${k === kind ? 'on' : ''}"><b>${kj}</b>${n}</button>`).join('') + '</div><div class="scr">');
@@ -3928,16 +4061,19 @@ window.KGAME = (() => {
         t.innerHTML = `<b>${WT[w].n} du village</b>${pr} ryō · arme · ${(window.KTOUCH && KTOUCH.enabled) ? 'glisse le doigt pour trancher' : 'touche J pour frapper'}`; el.appendChild(t);
         const b = document.createElement('button'); b.className = 'kbtn'; b.textContent = 'Acheter et équiper'; b.disabled = S.ryo < pr; b.onclick = () => { if (S.ryo < pr) return; S.ryo -= pr; const it = { id: Math.random().toString(36).slice(2, 9), slot: 'weapon', w, r: 0, lvl: S.lvl, st: { atk: Math.round(3 * (1 + S.lvl * .35) * WT[w].dmg) }, name: WT[w].n + ' du village' };
           if (S.eq.weapon) { if (S.bag.length < 30) S.bag.push(S.eq.weapon); else S.ryo += itemValue(S.eq.weapon); } S.eq.weapon = it; sfx('coin2'); openPanel('shop'); refresh(); weaponHint(true); }; el.appendChild(b); g.appendChild(el); } }
+    if (kind === 'shop' && P.querySelector('#k-pubryo')) { const b = P.querySelector('#k-pubryo'); b.onclick = pubRyo; pubLabel(b); AG.timer = setInterval(() => { if (panel === 'shop' && b.isConnected) pubLabel(b); else clearInterval(AG.timer); }, 1000); }
     if (kind === 'shop' && P.querySelector('#k-sellh')) P.querySelector('#k-sellh').onclick = () => { S.ryo += S.herbs * 6; S.herbs = 0; sfx('coin'); openPanel('shop'); refresh(); };
     if (kind === 'map') { P.classList.add('mapP'); const tw = P.querySelector('#k-towrld'); if (tw) tap(tw, () => { closePanel(); KREG.open(); }); drawBigMap(P.querySelector('#k-bigmap')); mapView(P.querySelector('#k-mapview')); } else P.classList.remove('mapP');
     if (kind === 'opts') P.querySelectorAll('[data-o]').forEach(b => b.onclick = () => { const o = b.dataset.o;
       if (o === 'resume') closePanel(); if (o === 'save') { save(); toastMini('Partie sauvegardée'); } if (o === 'quality' && window.KMAP) { const order = ['high', 'auto', 'perf'], q = order[(order.indexOf(KMAP.quality()) + 1) % 3]; KMAP.setQuality(q); openPanel('opts'); }
-      if (o === 'adchoices') adsReady().then(() => nads('consentForm'));
+      if (o === 'adchoices') ZA.choix();
       if (o === 'sound') { S.sound = !S.sound; window.KAMB && KAMB.setMuted(!S.sound); openPanel('opts'); }
       if (o === 'tuto') { closePanel(); S.tutoDone = false; save(); setTimeout(tuStart, 300); }
       if (o === 'look') { closePanel(); showCreator(true); } if (o === 'reset') { if (confirm('Effacer ta progression et recommencer ?')) { store.set('kunai-save', null); location.reload(); } } });
+    ZA.banniere();
   }
-  function closePanel() { panel = null; $('#k-panel').hidden = true; $('#k-dim').hidden = true; if (window.KTOUCH) KTOUCH.show(true); }
+  function closePanel() { const was = panel; panel = null; clearInterval(AG.timer); $('#k-panel').hidden = true; $('#k-dim').hidden = true; if (window.KTOUCH) KTOUCH.show(true); ZA.banniere();
+    if (was && ZA.reglages().between) adInter('entre'); }
   function drawBigMap(c) { const m = A.mapArt, W = 1000, H = Math.round(W * m.height / m.width), RS = 2; c.width = W * RS; c.height = H * RS; c.style.width = W + 'px'; c.style.height = H + 'px'; const q = c.getContext('2d'), k = W / (m.width / A.mapPPM); q.setTransform(RS, 0, 0, RS, 0, 0); q.imageSmoothingQuality = 'high'; q.drawImage(m, 0, 0, W, H);
     const P = (x, y) => [(x - A.L.x0) * k, (y - A.L.y0) * k];
     const label = (txt, x, y, big) => { q.font = (big ? '400 21px' : '700 14px') + (big ? ' "Potta One",sans-serif' : ' "M PLUS Rounded 1c",sans-serif'); q.textAlign = 'center'; q.lineJoin = 'round'; q.lineWidth = big ? 6 : 4.5; q.strokeStyle = 'rgba(247,241,222,.95)'; q.strokeText(txt, x, y); q.fillStyle = big ? '#7a2a18' : '#2a2230'; q.fillText(txt, x, y); };
@@ -4113,7 +4249,7 @@ window.KGAME = (() => {
     shot: m => shots.push({ k: m.k === 'fireball' ? 'fireball' : 'kunai', x: m.x, y: m.y, vx: m.vx, vy: m.vy, life: m.life, dmg: m.dmg, r: m.r || undefined, from: 'enemy' }) };
   function hurtHero(dmg, fromX, fromY) { const h = H(); if (h.inv > 0 || h.dead || h.z > 2.2) return; dmg = Math.max(1, Math.round(dmg * 100 / (100 + gear().def))); if (noDeath) dmg = Math.min(dmg, Math.max(0, S.hp - 1)); S.hp -= dmg; combo.n = 0; showCombo(); h.inv = .75; h.act = 'hurt'; h.actT = 0; sfx('hurt'); A.punch(0, .2); addText(h.x, h.y, '-' + dmg, '#ff6a5a', 1.2); fx('hit', h.x, h.y, .3, 1, .8);
     const d = Math.hypot(h.x - fromX, h.y - fromY) || 1; A.move(h, (h.x - fromX) / d * 1.2, (h.y - fromY) / d * 1.2);
-    if (S.hp <= 0) { S.hp = 0; const offer = !!NADS() && S.ryo >= 50; h.dead = offer ? 5 : 2.5; keepRyo = false; $('#k-keepryo').hidden = !offer; $('#k-dead').hidden = false; } refresh(); }
+    if (S.hp <= 0) { S.hp = 0; const offer = !!NADS() && ZA.ok() && !enLigne() && S.ryo >= 50; h.dead = offer ? 5 : 2.5; keepRyo = false; $('#k-keepryo').hidden = !offer; $('#k-dead').hidden = false; } refresh(); }
 
   // a tap that works for the first finger (click) and for a second finger (pointerup, never followed by a click)
   function tap(el, fn) { el.addEventListener('click', e => { e.stopPropagation(); fn(e); }); el.addEventListener('pointerup', e => { if (!e.isPrimary) { e.stopPropagation(); fn(e); } }); el.addEventListener('pointerdown', e => e.stopPropagation()); }
@@ -4164,10 +4300,11 @@ window.KGAME = (() => {
     el.querySelector('.kbar i').style.width = Math.max(0, target.hp / target.max * 100) + '%'; el.querySelector('.kbar b').textContent = Math.max(0, Math.ceil(target.hp)) + ' / ' + target.max; }
   function showCombo() { const el = $('#k-combo'); if (!el) return; if (combo.n < 3) { el.classList.remove('on'); return; } el.querySelector('b').textContent = combo.n; el.classList.remove('pop'); void el.offsetWidth; el.classList.add('on', 'pop');
     el.querySelector('small').textContent = combo.n >= 30 ? 'TEMPÊTE !' : combo.n >= 15 ? 'DÉCHAÎNÉ !' : combo.n >= 8 ? 'SUPERBE !' : 'COMBO'; }
-  function update(dt, t) { if (!A) return; const h = H();
+  function update(dt, t) { if (!A || ZA.occupe) return; const h = H();
     if (toastT > 0) { toastT -= dt; if (toastT <= 0) $('#k-toast').classList.remove('on'); }
     if (dlg && dlg.typing) { dlg.shown = Math.min(dlg.full.length, dlg.shown + dt * 55); const tx = $('#k-dlg .txt'); tx.textContent = dlg.full.slice(0, Math.floor(dlg.shown)); tx.classList.toggle('done', dlg.shown >= dlg.full.length); if (dlg.shown >= dlg.full.length) dlg.typing = false; }
     if (!started || panel || dlg || creatorOpen) return;      // menus and dialogues pause the world
+    veille(); if (!h.dead && Date.now() - AG.touche < 20000) ZA.jouer(dt);
     if (h.dead) { h.dead -= dt; if (h.dead <= 0) { h.dead = 0; $('#k-dead').hidden = true; S.hp = maxHp() * .6; S.ck = maxCk() * .5; const lost = keepRyo ? 0 : Math.floor(S.ryo * .1); keepRyo = false; S.ryo -= lost; const r = NPCS.find(n => n.id === 'ren'); h.x = r.x; h.y = r.y + 2.5; h.z = 0; A.snap(); toast('Soigné par Ren', lost ? 'Tu as perdu ' + lost + ' ryō' : ''); refresh(); } return; }
     // regen
     S.ck = Math.min(maxCk(), S.ck + dt * (2.2 + S.lvl * .3)); if (S.regen > 0) { S.regen -= dt; S.hp = Math.min(maxHp(), S.hp + dt * 9); }
@@ -4341,7 +4478,7 @@ window.KGAME = (() => {
     if (crReflect) { q.fillStyle = '#2a5a6a'; q.fillRect(0, 0, 520, 600); for (let i = 0; i < 9; i++) { q.strokeStyle = 'rgba(200,235,245,' + (.12 + .04 * Math.sin(t * 2 + i)) + ')'; q.lineWidth = 2; q.beginPath(); q.ellipse(260, 330, 60 + i * 34 + Math.sin(t * 1.5 + i) * 6, (60 + i * 34) * .5, 0, 0, TAU); q.stroke(); } }
     q.save(); if (crReflect) { q.translate(260 + Math.sin(t * 3) * 3, 520); q.scale(2.5, 2.5); q.globalAlpha = .85; } else { q.translate(260, 540); q.scale(2.5, 2.5); } try { HERO.draw(q, { anim: 'idle', phase: (t / 1.6) % 1, yaw: (Math.floor(t / .9) * 45) % 360, look: lookOf(S.look) }); } catch (e) {} q.restore(); }
   function begin(fresh, keepPos) { if (A.prep && !begin.ready) { begin.ready = true; A.prep(() => begin(fresh, keepPos)); return; }   // fight poses + nearby scenery ready before the player gets control
-    started = true; if (NADS()) adsReady(); setTimeout(() => weaponHint(), 4500); $('#k-title').hidden = true; for (const id of ['#k-hud', '#k-top', '#k-track', '#k-bar', '#k-weather']) $(id).hidden = false; window.KAMB && KAMB.setMuted(!S.sound); A.onStart();
+    started = true; veille(true); setTimeout(() => weaponHint(), 4500); $('#k-title').hidden = true; setTimeout(ZA.banniere, 0); for (const id of ['#k-hud', '#k-top', '#k-track', '#k-bar', '#k-weather']) $(id).hidden = false; window.KAMB && KAMB.setMuted(!S.sound); A.onStart();
     const h = H(); if (!keepPos) { const here = A.region ? A.region.id : 'konoha'; if (!fresh && S.pos && (S.region || 'konoha') === here) { h.x = S.pos[0]; h.y = S.pos[1]; } else if (A.region) { h.x = A.region.spawn[0]; h.y = A.region.spawn[1]; h.yaw = 180; } else { h.x = 0; h.y = A.R0 + 9; h.yaw = 180; } h.z = 0; A.snap(); } refresh();
     if (fresh && !keepPos) setTimeout(() => toast('Kunai Gaiden', 'Parle au gardien de la porte (touche E)'), 600);
     else { const today = new Date().toDateString(); if (S.daily.last !== today) { const y = new Date(Date.now() - 864e5).toDateString(); S.daily.streak = S.daily.last === y ? S.daily.streak + 1 : 1; S.daily.last = today;
@@ -4384,7 +4521,7 @@ window.KGAME = (() => {
     fillContracts(); }
 
   /* ================= keys ================= */
-  function onKey(e) { if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName || '')) return false; const k = e.key.toLowerCase(); if (!A || !A.isReady()) return false; if (window.KINTRO && KINTRO.active() && (k === 'escape' || !started || KINTRO.grab())) return false;   // the intro reads these itself
+  function onKey(e) { if (ZA.occupe) return true; if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName || '')) return false; const k = e.key.toLowerCase(); if (!A || !A.isReady()) return false; if (window.KINTRO && KINTRO.active() && (k === 'escape' || !started || KINTRO.grab())) return false;   // the intro reads these itself
     if (dlg) { if (k === 'e' || k === ' ' || k === 'enter') { advance(); return true; } if (k === 'escape') { closeDlg(); return true; } return true; }
     if (panel) { if (k === 'escape' || k === 'b' || k === 'm' || k === 'n') { closePanel(); return true; } return true; }
     if (!started) return true;
@@ -4395,7 +4532,7 @@ window.KGAME = (() => {
     return false; }
 
   /* ================= init ================= */
-  function init(api) { A = api; buildDom(); buildBar(); setTimeout(sealPad, 0);
+  function init(api) { A = api; buildDom(); buildBar(); setTimeout(sealPad, 0); adsSetup();
     const sv = store.get('kunai-save'); if (sv && sv.v === 1) { S = Object.assign(NEW(), sv); S.inv = Object.assign(NEW().inv, sv.inv); S.skills = Object.assign(NEW().skills, sv.skills); S.rk = Object.assign(NEW().rk, sv.rk);
       // older saves: every ninja now starts with a katana (any other weapon goes to the bag)
       if (sv.tutoDone == null) S.tutoDone = true;   // saves from before the first-run tutorial
@@ -4416,7 +4553,7 @@ window.KGAME = (() => {
   const blockInput = () => !started || !!dlg || !!panel || creatorOpen || (A && A.hero.dead > 0) || (A && A.hero.act && A.hero.act !== 'hurt' && A.hero.act !== 'throw');
   const canWaterWalk = () => started && S.lvl >= 3 && S.ck > 1, drainCk = n => { S.ck = Math.max(0, S.ck - n); }, inCombat = () => enemies.some(e => !e.dead && e.state === 'chase');
   let waterHint = 0; const sinkHint = () => { if (performance.now() - waterHint > 6000) { waterHint = performance.now(); toastMini(S.lvl < 3 ? 'Marcher sur l’eau : niveau 3' : 'Plus assez de chakra'); } };
-  const timeScale = dt => { if (hitstop > 0) { hitstop -= dt; return .06; } return 1; }, speedMul = () => 1 + gear().spd / 100;
+  const timeScale = dt => { if (ZA.occupe) return 0; if (hitstop > 0) { hitstop -= dt; return .06; } return 1; }, speedMul = () => 1 + gear().spd / 100;
   let prompt = null; const setPrompt = p => { prompt = p; };
   const say = (name, look, lines, onClose) => { openDlg({ name, look, id: '_' }, lines); if (dlg) dlg.onClose = onClose; };
   function openChest(id) { const today = new Date().toDateString(); S.chests = S.chests || {}; if (S.chests[id] === today) { toastMini('Coffre vide — reviens demain'); return; } S.chests[id] = today; sfx('coin');
@@ -4482,7 +4619,7 @@ window.KGAME = (() => {
   Object.assign(EXT, { netApi: NETAPI, Q, DLG, ETYPE, enemies, NPCS, S: () => S, qStep, kill, startQuest, finishQuest, spawn, toast, gainXp, refresh, save, sfx, fx, region: () => A.region, hero: () => A.hero,
     free: (x, y, r) => { for (let a = 0; a < 6; a += .7) if (A.blocked(x + Math.cos(a) * r, y + Math.sin(a) * r)) return false; return !A.blocked(x, y); },
     end: html => setTimeout(() => { openPanel('quests'); $('#k-panel .scr').insertAdjacentHTML('afterbegin', html); }, 400) });
-  return { warmCreatures, ext: EXT, travel, intro, init, onReady, update, sortItems, timeScale, setPrompt, say, openChest, speedMul, pickAt, slashOn, slashWants, tap, slashStart, slashMove, slashEnd, drawItem, drawOverlay, miniMarks, blockInput, canWaterWalk, drainCk, inCombat, sinkHint, isStarted: () => started, dbg: () => ({ enemies, NPCS, S, Q, openPanel, closePanel, openDlg, closeDlg, toast }) };
+  return { warmCreatures, ext: EXT, adInter, pubs: { AG, PUB, pubBonus, veille, enJeu, S: () => S, panel: () => panel, dlg: () => !!dlg, openPanel, closePanel, finishQuest, closeDlg, say }, travel, intro, init, onReady, update, sortItems, timeScale, setPrompt, say, openChest, speedMul, pickAt, slashOn, slashWants, tap, slashStart, slashMove, slashEnd, drawItem, drawOverlay, miniMarks, blockInput, canWaterWalk, drainCk, inCombat, sinkHint, isStarted: () => started, dbg: () => ({ enemies, NPCS, S, Q, openPanel, closePanel, openDlg, closeDlg, toast }) };
 })();
 </script><script>window.LOOKS = {
   hero:     { label: 'Héros (Kaze)', coat: '#2f90aa', hair: '#2b2a3b', eyes: '#1c6fe0', headband: true },
@@ -5761,7 +5898,8 @@ let entering=false;function enterHouse(b,after){if(entering)return;entering=true
   bakeRoom();hero.x=OX;hero.y=OY+.35;hero.yaw=180;hero.z=0;const p=toS(hero.x,hero.y);cam.x=p[0];cam.y=p[1]-40;KAMB.step('wood',false);FADE.style.opacity=0;if(after)after(INT);},300);}
 // inside a building: go through a door or up/down the stairs to another room
 function goRoom(l){if(entering||!INT||!INT.bld)return;entering=true;FADE.style.opacity=1;setTimeout(()=>{entering=false;INT.rk=l.to;INT.room=INT.bld.rooms[l.to];bakeRoom();hero.x=OX+l.at[0];hero.y=OY+l.at[1];hero.z=0;hero.yaw=180;const p=toS(hero.x,hero.y);cam.x=p[0];cam.y=p[1]-40;KAMB.step('wood',false);FADE.style.opacity=0;},280);}
-function exitHouse(){const o=INT.out;FADE.style.opacity=1;INT.leaving=true;setTimeout(()=>{INT=null;hero.x=o[0];hero.y=o[1]+.6;hero.yaw=0;const p=toS(hero.x,hero.y);cam.x=p[0];cam.y=p[1]-40;FADE.style.opacity=0;},280);}
+function exitHouse(){const o=INT.out;FADE.style.opacity=1;INT.leaving=true;setTimeout(()=>{INT=null;hero.x=o[0];hero.y=o[1]+.6;hero.yaw=0;const p=toS(hero.x,hero.y);cam.x=p[0];cam.y=p[1]-40;Promise.resolve(KGAME.adInter('maison')).catch(()=>0).then(()=>{FADE.style.opacity=0;});},280);}
+/* leaving a house: the interstitial, if the ad rules allow one, plays behind the black fade (KGAME.adInter, games-kit/zvads.js) */
 const SA={toS,PM,CP,SP,hero,wind:(t,x,y)=>KGROUND.wind(t,x,y)};
 const PRINTS=[],DUST=[];let stepAcc=0,stepSide=1,lastLand=[hero.x,hero.y],sprintOn=false,visTrees=0,lastCamX=0;
 function addPrint(x,y,a,s,side){const k=.14*(side||0);PRINTS.push({x:x-Math.sin(a)*k,y:y+Math.cos(a)*k,a,s,t:performance.now()/1000});if(PRINTS.length>240)PRINTS.shift();}
