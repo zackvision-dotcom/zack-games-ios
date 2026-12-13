@@ -1,2 +1,2 @@
-testflight
-crumblecrew:1100
+setbuild 1100
+lanternhold
