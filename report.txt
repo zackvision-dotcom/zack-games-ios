@@ -1,1 +1,6 @@
-TESTFLIGHT lanternhold build 1101 | tester linked | beta review submitted
+NEWVER clockpawsquad 1.1 created PREPARE_FOR_SUBMISSION
+NEWVER clockpawsquad 1.1 en-US whatsNew set
+NEWVER clockpawsquad 1.1 fr-FR whatsNew set
+NEWVER nimbuscatch 1.1 created PREPARE_FOR_SUBMISSION
+NEWVER nimbuscatch 1.1 fr-FR whatsNew set
+NEWVER nimbuscatch 1.1 en-US whatsNew set
