@@ -38,5 +38,13 @@
   "lanternhold": {
     "fr-FR": "Nouveau : des glands dorés gratuits dans la boutique en regardant une courte vidéo (jusqu'à 5 fois par jour), un bouton « Choix publicitaires » dans les réglages, et des corrections.",
     "en-US": "New: free golden acorns in the shop by watching a short video (up to 5 times a day), an \"Ad choices\" button in Settings, and fixes."
+  },
+  "clockpawsquad": {
+    "fr-FR": "Nouveau : des clés dorées gratuites en tête de boutique en regardant une courte vidéo (jusqu'à 8 par jour), un bouton « Choix publicitaires » dans les réglages, et des corrections.",
+    "en-US": "New: free golden keys at the top of the shop by watching a short video (up to 8 a day), an \"Ad choices\" button in Settings, and fixes."
+  },
+  "nimbuscatch": {
+    "fr-FR": "Nouveau : des perles gratuites en tête de boutique en regardant une courte vidéo (jusqu'à 8 par jour), un bouton « Choix publicitaires » dans les réglages, et des corrections.",
+    "en-US": "New: free pearls at the top of the shop by watching a short video (up to 8 a day), an \"Ad choices\" button in Settings, and fixes."
   }
 }
