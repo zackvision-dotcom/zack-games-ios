@@ -1,9 +1,1 @@
-SUBMIT crumblecrew marketingUrl https://zackvision.fr on every locale
-SUBMIT crumblecrew release type AFTER_APPROVAL
-SUBMIT crumblecrew version item added
-SUBMIT crumblecrew iap starter APPROVED skipped
-SUBMIT crumblecrew iap gold APPROVED skipped
-SUBMIT crumblecrew iap noads APPROVED skipped
-SUBMIT crumblecrew iap theme APPROVED skipped
-SUBMIT crumblecrew submission WAITING_FOR_REVIEW
-SUBMIT crumblecrew version 1.1 WAITING_FOR_REVIEW
+TESTFLIGHT crumblecrew build 1100 | tester linked | beta review submitted
