@@ -1,6 +1,8 @@
-NEWVER clockpawsquad 1.1 created PREPARE_FOR_SUBMISSION
-NEWVER clockpawsquad 1.1 en-US whatsNew set
-NEWVER clockpawsquad 1.1 fr-FR whatsNew set
-NEWVER nimbuscatch 1.1 created PREPARE_FOR_SUBMISSION
-NEWVER nimbuscatch 1.1 fr-FR whatsNew set
-NEWVER nimbuscatch 1.1 en-US whatsNew set
+SETBUILD clockpawsquad version 1.1 PREPARE_FOR_SUBMISSION -> build 1103 VALID
+  notes 1230 chars, UMP/ATT sentence: True | attachments []
+  appInfo READY_FOR_SALE lootBox False advertising True
+  privacy en-US https://zackvision.fr/jeux/confidentialite/
+  privacy fr-FR https://zackvision.fr/jeux/confidentialite/
+  appInfo PREPARE_FOR_SUBMISSION lootBox False advertising True
+  privacy en-US https://zackvision.fr/jeux/confidentialite/
+  privacy fr-FR https://zackvision.fr/jeux/confidentialite/
