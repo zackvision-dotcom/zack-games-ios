@@ -46,5 +46,9 @@
   "nimbuscatch": {
     "fr-FR": "Nouveau : des perles gratuites en tête de boutique en regardant une courte vidéo (jusqu'à 8 par jour), un bouton « Choix publicitaires » dans les réglages, et des corrections.",
     "en-US": "New: free pearls at the top of the shop by watching a short video (up to 8 a day), an \"Ad choices\" button in Settings, and fixes."
+  },
+  "escarpot": {
+    "fr-FR": "Nouveau : de l'énergie gratuite en regardant une courte vidéo (jusqu'à 10 fois par jour), proposée aussi quand Escarpot est à plat, une page Réglages avec le son et les « Choix publicitaires », et des corrections.",
+    "en-US": "New: free energy by watching a short video (up to 10 times a day), also offered when Escarpot runs out, a Settings page with sound and \"Ad choices\", and fixes."
   }
 }
