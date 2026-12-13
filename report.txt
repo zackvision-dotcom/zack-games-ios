@@ -1,8 +1,10 @@
-SETBUILD clockpawsquad version 1.1 PREPARE_FOR_SUBMISSION -> build 1103 VALID
-  notes 1230 chars, UMP/ATT sentence: True | attachments []
-  appInfo READY_FOR_SALE lootBox False advertising True
-  privacy en-US https://zackvision.fr/jeux/confidentialite/
-  privacy fr-FR https://zackvision.fr/jeux/confidentialite/
-  appInfo PREPARE_FOR_SUBMISSION lootBox False advertising True
-  privacy en-US https://zackvision.fr/jeux/confidentialite/
-  privacy fr-FR https://zackvision.fr/jeux/confidentialite/
+SUBMIT clockpawsquad marketingUrl https://zackvision.fr on every locale
+SUBMIT clockpawsquad release type AFTER_APPROVAL
+SUBMIT clockpawsquad version item added
+SUBMIT clockpawsquad iap keys APPROVED skipped
+SUBMIT clockpawsquad iap hints APPROVED skipped
+SUBMIT clockpawsquad iap starter APPROVED skipped
+SUBMIT clockpawsquad iap pass_hiver_2026 APPROVED skipped
+SUBMIT clockpawsquad iap noads APPROVED skipped
+SUBMIT clockpawsquad submission WAITING_FOR_REVIEW
+SUBMIT clockpawsquad version 1.1 WAITING_FOR_REVIEW
