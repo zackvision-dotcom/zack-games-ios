@@ -1,3 +1,1 @@
-SUBMIT lanternhold marketingUrl https://zackvision.fr on every locale
-SUBMIT lanternhold release type AFTER_APPROVAL
-SUBMIT lanternhold ITEM ERR STATE_ERROR.ENTITY_STATE_INVALID | appStoreVersions with id '40deee95-e1c4-4b12-8cf1-405b8b447a2d' is not in valid state. | This resource cannot be reviewed, please check associated errors to see why. | ENTITY_ERROR.RELATIONSHIP.INVALID | The provided entity includes a relationship with an invalid value | The build associated with appStoreVersions 40deee95-e1c4-4b12-8cf1-405b8b447a2d was not found.
+TESTFLIGHT lanternhold build 1017 | tester linked | IN_BETA_TESTING
