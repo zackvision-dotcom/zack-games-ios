@@ -1,10 +1,1 @@
-SUBMIT nimbuscatch marketingUrl https://zackvision.fr on every locale
-SUBMIT nimbuscatch release type AFTER_APPROVAL
-SUBMIT nimbuscatch version item added
-SUBMIT nimbuscatch iap perles_100 APPROVED skipped
-SUBMIT nimbuscatch iap perles_300 APPROVED skipped
-SUBMIT nimbuscatch iap starter APPROVED skipped
-SUBMIT nimbuscatch iap pass_saison_2026 APPROVED skipped
-SUBMIT nimbuscatch iap noads APPROVED skipped
-SUBMIT nimbuscatch submission WAITING_FOR_REVIEW
-SUBMIT nimbuscatch version 1.1 WAITING_FOR_REVIEW
+TESTFLIGHT nimbuscatch build 1104 | tester linked | beta review submitted
