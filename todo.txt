@@ -1,2 +1,2 @@
-setbuild 1107
-escarpot
+newver 1.1
+kunaigaiden
