@@ -88,4 +88,4 @@
 # 13/12 Crumble Crew 1.1 aggressive ads (testeur + Expert GO, web 7d07c10)
 # CrumbleCrew ADS_TEST=0 VERSION=1.1  (built 1099/1100, submitted)
 # 13/12 Lantern Hold 1.1 aggressive ads (testeur + Expert GO, web a703c8a)
-LanternHold ADS_TEST=0 VERSION=1.1
+# LanternHold ADS_TEST=0 VERSION=1.1  (built 1101, submitted)
