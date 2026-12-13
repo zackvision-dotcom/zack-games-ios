@@ -50,5 +50,9 @@
   "escarpot": {
     "fr-FR": "Nouveau : de l'énergie gratuite en regardant une courte vidéo (jusqu'à 10 fois par jour), proposée aussi quand Escarpot est à plat, une page Réglages avec le son et les « Choix publicitaires », et des corrections.",
     "en-US": "New: free energy by watching a short video (up to 10 times a day), also offered when Escarpot runs out, a Settings page with sound and \"Ad choices\", and fixes."
+  },
+  "kunaigaiden": {
+    "fr-FR": "Nouveau : des ryō gratuits dans la boutique d'Aiko en regardant une courte vidéo (jusqu'à 10 par jour), un bouton « Choix publicitaires » dans le menu, et des corrections.",
+    "en-US": "New: free ryō in Aiko's shop by watching a short video (up to 10 a day), an \"Ad choices\" button in the menu, and fixes."
   }
 }
