@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#1F2A4A">
 <title>Lantern Hold</title>
 <style>
-:root{--night:#1F2A4A;--orange:#FFB347;--yellow:#FFE66D;--moss:#6A9C5A;--wood:#8B5A3C;--violet:#5B3F8C;--cream:#FFF6DC}
+:root{--night:#1F2A4A;--orange:#FFB347;--yellow:#FFE66D;--moss:#6A9C5A;--wood:#8B5A3C;--violet:#5B3F8C;--cream:#FFF6DC;--ban:0px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--night);font-family:ui-rounded,"SF Pro Rounded","Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--night);user-select:none;-webkit-user-select:none;touch-action:manipulation}
 #cv{position:fixed;inset:0;display:block;touch-action:none}
@@ -120,6 +120,12 @@ h3{margin:10px 0 6px;font-size:16px;text-align:left}
 #title{position:fixed;inset:0;z-index:10;display:none;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 30px) 24px calc(env(safe-area-inset-bottom) + 40px);background:var(--night) center/cover no-repeat}
 #title.on{display:flex}#title .logo img{width:min(88vw,430px)}#title .tbg{width:min(76vw,44vh);border-radius:32px;border:4px solid var(--cream);box-shadow:6px 6px 0 rgba(0,0,0,.4);animation:pbob 2.4s ease-in-out infinite}
 #title p{font-weight:900;margin:4px 0;font-size:17px;color:var(--cream);text-align:center}#title .b1{max-width:320px}
+/* AdMob banner (games-kit/zvads.js): the title, the village and the menus stop above it with 44 px to spare, compact (html.tight) if they don't fit, else no banner
+   (#title scrolls under the banner so that its overflow into the reserved space counts in zvads' fit test) */
+html.ban #title,html.ban #modal,html.ban #home{padding-bottom:calc(var(--ban) + 44px)}
+html.ban #title{overflow-y:auto}html.ban .card{max-height:100%}
+html.ban.tight .card{padding:8px 12px}html.ban.tight .card h2{font-size:19px;margin:2px 0 4px}html.ban.tight .card p{margin:4px 0 6px}html.ban.tight .big-ico img,html.ban.tight .big-ico.s img{width:64px;height:64px}
+html.ban.tight .card .b1,html.ban.tight .card .b2{margin-top:5px;padding:7px 12px}html.ban.tight .big{font-size:17px}html.ban.tight .it{margin-bottom:4px;padding:4px 8px}html.ban.tight .stat{padding:1px 4px}
 </style>
 </head>
 <body>
@@ -128,7 +134,92 @@ h3{margin:10px 0 6px;font-size:16px;text-align:left}
 <div id="pomme"><img class="pf" alt=""><div class="pt"></div></div>
 <div id="home"><div id="hhead"></div><div id="hmid"></div><div id="hfoot"></div></div>
 <div id="modal"></div><div id="toasts"></div><div id="title"></div>
-<script>window.LH_VERSION="1.0";window.LH_SPR={"acorn": "assets/acorn.png", "b_berry": "assets/b_berry.png", "b_burrow": "assets/b_burrow.png", "b_forge": "assets/b_forge.png", "b_mill": "assets/b_mill.png", "b_tower": "assets/b_tower.png", "b_trap": "assets/b_trap.png", "b_wall": "assets/b_wall.png", "banner": "assets/banner.png", "bg_forest": "assets/bg_forest.png", "dawn_star": "assets/dawn_star.png", "e_big": "assets/e_big.png", "e_boss": "assets/e_boss.png", "e_fast": "assets/e_fast.png", "e_fly": "assets/e_fly.png", "e_pop": "assets/e_pop.png", "e_shade": "assets/e_shade.png", "fireflies": "assets/fireflies.png", "firefly": "assets/firefly.png", "h_apprentice": "assets/h_apprentice.png", "h_archer": "assets/h_archer.png", "h_healer": "assets/h_healer.png", "h_miller": "assets/h_miller.png", "h_scout": "assets/h_scout.png", "h_smith": "assets/h_smith.png", "lantern_1": "assets/lantern_1.png", "lantern_2": "assets/lantern_2.png", "lantern_3": "assets/lantern_3.png", "lantern_deco": "assets/lantern_deco.png", "logo": "assets/logo.png", "merchant_chest": "assets/merchant_chest.png", "pomme_0": "assets/pomme_0.png", "pomme_1": "assets/pomme_1.png", "pomme_2": "assets/pomme_2.png", "pomme_3": "assets/pomme_3.png", "rune": "assets/rune.png", "s_bolt": "assets/s_bolt.png", "s_puddle": "assets/s_puddle.png", "s_shield": "assets/s_shield.png", "sunrise": "assets/sunrise.png", "title_bg": "assets/title_bg.png", "ui_build": "assets/ui_build.png", "ui_gift": "assets/ui_gift.png", "ui_settings": "assets/ui_settings.png", "ui_shop": "assets/ui_shop.png"};window.LH_PRIVACY="<h4>Politique de confidentialité — Lantern Hold</h4>\n<p><b>En bref :</b> aucun compte, aucune inscription. Ta progression reste sur ton appareil, les achats passent par l’App Store ou Google Play, et le jeu affiche des publicités Google AdMob que tu peux refuser.</p>\n<h4>Ta sauvegarde reste sur ton appareil</h4>\n<p>Niveaux, objets et réglages sont enregistrés uniquement sur ton appareil. Nous ne les recevons jamais. Supprimer le jeu efface la sauvegarde.</p>\n<h4>Achats intégrés</h4>\n<p>Les paiements sont gérés par Apple (App Store) ou Google (Google Play). Nous ne recevons ni coordonnées bancaires ni identité, seulement la liste des produits que tu possèdes. « Restaurer les achats » te permet de les récupérer sur un autre appareil. Aucun achat ne donne d’objet tiré au hasard, et il n’y a aucun abonnement.</p>\n<h4>Publicité (Google AdMob)</h4>\n<p>Des publicités plein écran apparaissent entre deux parties, et des vidéos bonus sont proposées si tu le veux. L’achat « Sans pub » retire les publicités plein écran. Le SDK Google Mobile Ads peut collecter l’identifiant publicitaire de l’appareil (sur iPhone l’IDFA, seulement si tu l’autorises dans la demande d’Apple « Autoriser le suivi » ; sur Android l’identifiant publicitaire, que tu peux réinitialiser ou supprimer dans les réglages Android), ainsi que des données techniques et d’interaction avec les annonces. Dans l’EEE, au Royaume-Uni et en Suisse, un écran de consentement de Google (UMP) te permet d’accepter, de refuser ou de gérer tes choix. Si tu refuses, seules des publicités non personnalisées s’affichent. Tu peux changer d’avis à tout moment dans Réglages → Choix publicitaires. Comment Google utilise ces données : <a href=\"https://policies.google.com/technologies/ads\" target=\"_blank\" rel=\"noopener\">https://policies.google.com/technologies/ads</a></p>\n<h4>Mesure d’audience et plantages (Google Firebase)</h4>\n<p>Le jeu utilise Google Firebase Analytics et Firebase Crashlytics pour savoir comment il est joué (niveaux, durée des parties, écrans ouverts) et corriger les plantages. Ils collectent un identifiant d’installation aléatoire (pas l’identifiant publicitaire), le modèle d’appareil, la version du système, la langue, le pays déduit de l’adresse IP, des événements de jeu et, en cas de plantage, un rapport technique. Ces données ne servent pas à la publicité et ne sont pas reliées à ton identité : <a href=\"https://firebase.google.com/support/privacy\" target=\"_blank\" rel=\"noopener\">https://firebase.google.com/support/privacy</a></p>\n<h4>Ce que nous ne faisons pas</h4>\n<p>Aucun autre outil tiers que Google AdMob et Google Firebase, aucun profil, aucune vente de données, aucun accès aux contacts, photos, micro, caméra ou position GPS.</p>\n<h4>Enfants</h4>\n<p>Lantern Hold s’adresse à un public général. Nous ne collectons sciemment aucune donnée d’enfant, et les publicités excluent les contenus sensibles.</p>\n<h4>Tes droits et contact</h4>\n<p>Nous ne détenons aucune donnée qui t’identifie : il n’y a donc rien à consulter ni à supprimer chez nous. Tu peux effacer ta partie dans les Réglages. Les données publicitaires se gèrent avec Réglages → Choix publicitaires ou les outils de Google. Pour toute question : <a href=\"mailto:contact@zackvision.fr\" target=\"_blank\">contact@zackvision.fr</a>. Politique complète : <a href=\"https://zackvision.fr/jeux/confidentialite/\" target=\"_blank\" rel=\"noopener\">https://zackvision.fr/jeux/confidentialite/</a></p>\n<hr>\n<h4>Privacy policy — Lantern Hold</h4>\n<p><b>In short:</b> no account, no sign-up. Your progress stays on your device, purchases go through the App Store or Google Play, and the game shows Google AdMob ads that you can decline.</p>\n<p><b>Your save stays on your device:</b> levels, items and settings are kept only on your device. We never receive them. Deleting the game erases the save.</p>\n<p><b>In-app purchases:</b> payments are handled by Apple (App Store) or Google (Google Play). We receive no payment or identity details, only which products you own. Restore purchases lets you get them back on another device. No purchase gives a random item, and there is no subscription.</p>\n<p><b>Advertising (Google AdMob):</b> full-screen ads appear between games, and bonus videos are offered if you want them. The “No ads” purchase removes full-screen ads. The Google Mobile Ads SDK may collect your device’s advertising identifier (on iPhone the IDFA, only if you allow it in Apple’s prompt “Allow tracking”; on Android the advertising ID, which you can reset or delete in Android settings), as well as technical data and ad interaction data. In the EEA, the UK and Switzerland, Google’s consent screen (UMP) lets you accept, decline or manage your choices. If you decline, only non-personalised ads are shown. Change your mind any time in Settings → Ad choices. How Google uses this data: <a href=\"https://policies.google.com/technologies/ads\" target=\"_blank\" rel=\"noopener\">https://policies.google.com/technologies/ads</a></p>\n<p><b>Analytics and crash reports (Google Firebase):</b> the game uses Google Firebase Analytics and Firebase Crashlytics to understand how it is played (levels, session length, screens opened) and to fix crashes. They collect a random installation identifier (not the advertising identifier), device model, system version, language, the country inferred from the IP address, game events and, if the game crashes, a technical report. This data is not used for advertising and is not linked to your identity: <a href=\"https://firebase.google.com/support/privacy\" target=\"_blank\" rel=\"noopener\">https://firebase.google.com/support/privacy</a></p>\n<p><b>What we don’t do:</b> no third-party tools other than Google AdMob and Google Firebase, no profiles, no data sales, no access to contacts, photos, microphone, camera or GPS location.</p>\n<p><b>Children:</b> Lantern Hold is meant for a general audience. We do not knowingly collect children’s data, and ads exclude sensitive content.</p>\n<p><b>Your rights and contact:</b> we hold no data that identifies you, so there is nothing to access or delete on our side. You can erase your progress in Settings. Ad data is managed with Settings → Ad choices or Google’s tools. Questions: <a href=\"mailto:contact@zackvision.fr\" target=\"_blank\">contact@zackvision.fr</a>. Full policy: <a href=\"https://zackvision.fr/jeux/confidentialite/\" target=\"_blank\" rel=\"noopener\">https://zackvision.fr/jeux/confidentialite/</a></p>\n";</script>
+<script>window.LH_VERSION="1.1";window.LH_SPR={"acorn": "assets/acorn.png", "b_berry": "assets/b_berry.png", "b_burrow": "assets/b_burrow.png", "b_forge": "assets/b_forge.png", "b_mill": "assets/b_mill.png", "b_tower": "assets/b_tower.png", "b_trap": "assets/b_trap.png", "b_wall": "assets/b_wall.png", "banner": "assets/banner.png", "bg_forest": "assets/bg_forest.png", "dawn_star": "assets/dawn_star.png", "e_big": "assets/e_big.png", "e_boss": "assets/e_boss.png", "e_fast": "assets/e_fast.png", "e_fly": "assets/e_fly.png", "e_pop": "assets/e_pop.png", "e_shade": "assets/e_shade.png", "fireflies": "assets/fireflies.png", "firefly": "assets/firefly.png", "h_apprentice": "assets/h_apprentice.png", "h_archer": "assets/h_archer.png", "h_healer": "assets/h_healer.png", "h_miller": "assets/h_miller.png", "h_scout": "assets/h_scout.png", "h_smith": "assets/h_smith.png", "lantern_1": "assets/lantern_1.png", "lantern_2": "assets/lantern_2.png", "lantern_3": "assets/lantern_3.png", "lantern_deco": "assets/lantern_deco.png", "logo": "assets/logo.png", "merchant_chest": "assets/merchant_chest.png", "pomme_0": "assets/pomme_0.png", "pomme_1": "assets/pomme_1.png", "pomme_2": "assets/pomme_2.png", "pomme_3": "assets/pomme_3.png", "rune": "assets/rune.png", "s_bolt": "assets/s_bolt.png", "s_puddle": "assets/s_puddle.png", "s_shield": "assets/s_shield.png", "sunrise": "assets/sunrise.png", "title_bg": "assets/title_bg.png", "ui_build": "assets/ui_build.png", "ui_gift": "assets/ui_gift.png", "ui_settings": "assets/ui_settings.png", "ui_shop": "assets/ui_shop.png"};window.LH_PRIVACY="<h4>Politique de confidentialité — Lantern Hold</h4>\n<p><b>En bref :</b> aucun compte, aucune inscription. Ta progression reste sur ton appareil, les achats passent par l’App Store ou Google Play, et le jeu affiche des publicités Google AdMob que tu peux refuser.</p>\n<h4>Ta sauvegarde reste sur ton appareil</h4>\n<p>Niveaux, objets et réglages sont enregistrés uniquement sur ton appareil. Nous ne les recevons jamais. Supprimer le jeu efface la sauvegarde.</p>\n<h4>Achats intégrés</h4>\n<p>Les paiements sont gérés par Apple (App Store) ou Google (Google Play). Nous ne recevons ni coordonnées bancaires ni identité, seulement la liste des produits que tu possèdes. « Restaurer les achats » te permet de les récupérer sur un autre appareil. Aucun achat ne donne d’objet tiré au hasard, et il n’y a aucun abonnement.</p>\n<h4>Publicité (Google AdMob)</h4>\n<p>Des publicités plein écran apparaissent entre deux parties, et des vidéos bonus sont proposées si tu le veux. L’achat « Sans pub » retire les publicités plein écran. Le SDK Google Mobile Ads peut collecter l’identifiant publicitaire de l’appareil (sur iPhone l’IDFA, seulement si tu l’autorises dans la demande d’Apple « Autoriser le suivi » ; sur Android l’identifiant publicitaire, que tu peux réinitialiser ou supprimer dans les réglages Android), ainsi que des données techniques et d’interaction avec les annonces. Dans l’EEE, au Royaume-Uni et en Suisse, un écran de consentement de Google (UMP) te permet d’accepter, de refuser ou de gérer tes choix. Si tu refuses, seules des publicités non personnalisées s’affichent. Tu peux changer d’avis à tout moment dans Réglages → Choix publicitaires. Comment Google utilise ces données : <a href=\"https://policies.google.com/technologies/ads\" target=\"_blank\" rel=\"noopener\">https://policies.google.com/technologies/ads</a></p>\n<h4>Mesure d’audience et plantages (Google Firebase)</h4>\n<p>Le jeu utilise Google Firebase Analytics et Firebase Crashlytics pour savoir comment il est joué (niveaux, durée des parties, écrans ouverts) et corriger les plantages. Ils collectent un identifiant d’installation aléatoire (pas l’identifiant publicitaire), le modèle d’appareil, la version du système, la langue, le pays déduit de l’adresse IP, des événements de jeu et, en cas de plantage, un rapport technique. Ces données ne servent pas à la publicité et ne sont pas reliées à ton identité : <a href=\"https://firebase.google.com/support/privacy\" target=\"_blank\" rel=\"noopener\">https://firebase.google.com/support/privacy</a></p>\n<h4>Ce que nous ne faisons pas</h4>\n<p>Aucun autre outil tiers que Google AdMob et Google Firebase, aucun profil, aucune vente de données, aucun accès aux contacts, photos, micro, caméra ou position GPS.</p>\n<h4>Enfants</h4>\n<p>Lantern Hold s’adresse à un public général. Nous ne collectons sciemment aucune donnée d’enfant. Les publicités sont choisies par Google selon ses propres règles.</p>\n<h4>Tes droits et contact</h4>\n<p>Nous ne détenons aucune donnée qui t’identifie : il n’y a donc rien à consulter ni à supprimer chez nous. Tu peux effacer ta partie dans les Réglages. Les données publicitaires se gèrent avec Réglages → Choix publicitaires ou les outils de Google. Pour toute question : <a href=\"mailto:contact@zackvision.fr\" target=\"_blank\">contact@zackvision.fr</a>. Politique complète : <a href=\"https://zackvision.fr/jeux/confidentialite/\" target=\"_blank\" rel=\"noopener\">https://zackvision.fr/jeux/confidentialite/</a></p>\n<hr>\n<h4>Privacy policy — Lantern Hold</h4>\n<p><b>In short:</b> no account, no sign-up. Your progress stays on your device, purchases go through the App Store or Google Play, and the game shows Google AdMob ads that you can decline.</p>\n<p><b>Your save stays on your device:</b> levels, items and settings are kept only on your device. We never receive them. Deleting the game erases the save.</p>\n<p><b>In-app purchases:</b> payments are handled by Apple (App Store) or Google (Google Play). We receive no payment or identity details, only which products you own. Restore purchases lets you get them back on another device. No purchase gives a random item, and there is no subscription.</p>\n<p><b>Advertising (Google AdMob):</b> full-screen ads appear between games, and bonus videos are offered if you want them. The “No ads” purchase removes full-screen ads. The Google Mobile Ads SDK may collect your device’s advertising identifier (on iPhone the IDFA, only if you allow it in Apple’s prompt “Allow tracking”; on Android the advertising ID, which you can reset or delete in Android settings), as well as technical data and ad interaction data. In the EEA, the UK and Switzerland, Google’s consent screen (UMP) lets you accept, decline or manage your choices. If you decline, only non-personalised ads are shown. Change your mind any time in Settings → Ad choices. How Google uses this data: <a href=\"https://policies.google.com/technologies/ads\" target=\"_blank\" rel=\"noopener\">https://policies.google.com/technologies/ads</a></p>\n<p><b>Analytics and crash reports (Google Firebase):</b> the game uses Google Firebase Analytics and Firebase Crashlytics to understand how it is played (levels, session length, screens opened) and to fix crashes. They collect a random installation identifier (not the advertising identifier), device model, system version, language, the country inferred from the IP address, game events and, if the game crashes, a technical report. This data is not used for advertising and is not linked to your identity: <a href=\"https://firebase.google.com/support/privacy\" target=\"_blank\" rel=\"noopener\">https://firebase.google.com/support/privacy</a></p>\n<p><b>What we don’t do:</b> no third-party tools other than Google AdMob and Google Firebase, no profiles, no data sales, no access to contacts, photos, microphone, camera or GPS location.</p>\n<p><b>Children:</b> Lantern Hold is meant for a general audience. We do not knowingly collect children’s data. Ads are selected by Google under its own policies.</p>\n<p><b>Your rights and contact:</b> we hold no data that identifies you, so there is nothing to access or delete on our side. You can erase your progress in Settings. Ad data is managed with Settings → Ad choices or Google’s tools. Questions: <a href=\"mailto:contact@zackvision.fr\" target=\"_blank\">contact@zackvision.fr</a>. Full policy: <a href=\"https://zackvision.fr/jeux/confidentialite/\" target=\"_blank\" rel=\"noopener\">https://zackvision.fr/jeux/confidentialite/</a></p>\n";</script>
+<script>/* zvads.js : module de pubs commun aux jeux ZVision (04/12/2026), repris de Girouette v1204-1030 (validé testeur + Expert).
+ * Modèle : jarvis-kb/modele-pubs-jeux.md. Pont natif : window.webkit.messageHandlers.ads (iOS NativeAds.swift, Android AdsBridge.kt).
+ *
+ *   ZVADS.setup({ jeu:'shelfsort', defauts:{...}, pause:on=>{}, menus:['title','end'], estNouveau:()=>bool, enJeu:()=>bool })
+ *   ZVADS.inter(raison)        -> Promise<bool> interstitielle si les règles l'autorisent (sinon false, sans attendre)
+ *   ZVADS.video()              -> Promise<bool> vidéo récompensée, true seulement si la récompense est gagnée
+ *   ZVADS.ok()                 -> le SDK est prêt (sinon cacher les boutons vidéo)
+ *   ZVADS.banniere()           -> à appeler à chaque changement d'écran : bannière sur les menus seulement, zone sûre, jamais en jeu
+ *   ZVADS.choix()              -> formulaire « choix publicitaires » (réglages)
+ *   ZVADS.jouer(dt)            -> compteur de temps de jeu (protection du nouveau joueur)
+ * Règles (Expert 04/12) : interstitielle seulement si le tutoriel est fini, 3 min de jeu cumulées, partie/niveau >= premier,
+ * 75 s entre deux pubs (remis à zéro par une vidéo), jamais pendant le jeu. Réglages à distance : docs/ads/<jeu>.json.
+ * La bannière : les menus s'arrêtent au-dessus (html.ban + --ban), marge 44 px, compacte (html.tight) puis rien si ça ne tient pas. */
+(function (W) {
+  'use strict';
+  var D = W.document, DE = D.documentElement;
+  var Z = W.ZVADS = { prets: false, occupe: false, dernier: 0 };
+  var C = { jeu: 'jeu', defauts: {}, pause: function () {}, menus: [], estNouveau: function () { return false; }, enJeu: function () { return false; } };
+  var ADC = {}, CLE = '', PT = 0, BAN = false, BANH = 0, tk = 0;
+  function NH(n) { return W.webkit && W.webkit.messageHandlers && W.webkit.messageHandlers[n]; }
+  function natif(n, m) { var h = NH(n); return h ? Promise.resolve(h.postMessage(m)).catch(function () { return false; }) : Promise.resolve(null); }
+  Z.natif = natif; Z.NH = NH;
+  Z.setup = function (cfg) {
+    for (var k in cfg) C[k] = cfg[k];
+    CLE = 'zvads.' + C.jeu;
+    ADC = Object.assign({ gap: 75, premier: 4, minPlay: 180, between: true }, C.defauts);
+    try { Object.assign(ADC, JSON.parse(localStorage.getItem(CLE + '.adc') || '{}')); PT = +localStorage.getItem(CLE + '.pt') || 0; } catch (e) {}
+    try {
+      fetch('https://zackvision-dotcom.github.io/zack-games-ios/ads/' + C.jeu + '.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+        if (!j || typeof j !== 'object') return; var k2 = {};
+        for (var n in j) if (typeof j[n] === 'number' || typeof j[n] === 'boolean') k2[n] = j[n];
+        Object.assign(ADC, k2); try { localStorage.setItem(CLE + '.adc', JSON.stringify(k2)); } catch (e) {}
+      }).catch(function () {});
+    } catch (e) {}
+    var go = function () { if (!NH('ads') || Z.lance) return; Z.lance = true;
+      natif('ads', { op: 'init' }).then(function (r) { Z.prets = !!r; if (Z.prets) Z.banniere(); return natif('ads', { op: 'status' }); })
+        .then(function (st) { Z.statut = st || null; if (C.statut) C.statut(st); }); };
+    W.addEventListener('pointerdown', go, { capture: true, once: true });
+    setTimeout(go, 1200);   // the shell also starts UMP + ATT at launch (iOS 7cac684)
+    W.addEventListener('resize', function () { if (Z.prets) Z.banniere(); });
+    return ADC;
+  };
+  Z.reglages = function () { return ADC; };
+  Z.ok = function () { return Z.prets; };
+  Z.jouer = function (dt) { PT += dt; if (Math.random() < 0.02) try { localStorage.setItem(CLE + '.pt', String(Math.round(PT))); } catch (e) {} };
+  function pause(on) {   /* tester 04/12: the game music must stop during the ad (it mixed with the ad sound) */
+    Z.occupe = on; try { C.pause(on); } catch (e) {}
+    try { var c = W.ZVK && W.ZVK.audio && W.ZVK.audio(); if (c) { if (on) c.suspend(); else c.resume(); } } catch (e) {}
+  }
+  Z.peutInter = function (n) {   // n = numéro de partie / niveau atteint
+    if (!Z.prets || C.estNouveau() || PT < ADC.minPlay || Date.now() - Z.dernier < ADC.gap * 1000) return false;
+    return (n || 0) >= ADC.premier;
+  };
+  Z.inter = function (n) {
+    if (!Z.peutInter(n)) return Promise.resolve(false);
+    pause(true);
+    return natif('ads', { op: 'interstitial' }).then(function (r) { pause(false); if (r) Z.dernier = Date.now(); return r; });
+  };
+  Z.video = function () {
+    if (!Z.prets || Z.occupe) return Promise.resolve(false);
+    pause(true);
+    return natif('ads', { op: 'rewarded' }).then(function (r) { pause(false); if (r === true) Z.dernier = Date.now(); return r === true; });
+  };
+  Z.choix = function () { return natif('ads', { op: 'consentForm' }); };
+  /* banner : the visible menu overlay must still fit above it, else no banner */
+  function menuVisible() { for (var i = 0; i < C.menus.length; i++) { var e = D.getElementById(C.menus[i]); if (e && !e.hidden) return e; } return null; }
+  function fits() { var m = menuVisible(); return !m || m.scrollHeight <= m.clientHeight + 1; }
+  function layout(h) {
+    DE.style.setProperty('--ban', h + 'px'); DE.classList.toggle('ban', h > 0); DE.classList.remove('tight');
+    if (h > 0 && !fits()) { DE.classList.add('tight'); if (!fits()) { DE.classList.remove('ban', 'tight'); DE.style.setProperty('--ban', '0px'); return false; } }
+    return true;
+  }
+  function check() { if (BAN && !(BANH > 0 && layout(BANH))) { layout(0); BAN = false; natif('ads', { op: 'banner', show: false }); } }
+  Z.banniere = function () {
+    if (!NH('ads') || !Z.prets) { if (DE.classList.contains('ban')) layout(0); return; }   // no SDK (web) or not ready yet: no reserved space
+    var show = !C.enJeu() && !!menuVisible() && W.innerHeight >= 600;
+    show = show && layout(BANH > 0 ? BANH : (W.innerWidth >= 728 ? 90 : 62));
+    if (!show) layout(0);
+    if (BAN === show) { if (BAN && show) check(); return; }
+    BAN = show; var t = ++tk;
+    natif('ads', { op: 'banner', show: show }).then(function (h) { if (!show || !BAN || t !== tk) return; BANH = h; check(); });
+  };
+  Z.recheck = check;
+})(window);
+</script>
 <script>// BETA IA — a simulated player inside the game, for tests and in-game video capture (spec: ZVisionAI/partage/spec-mode-beta-ia.md).
 // Shared by every game: copy this file into <game>/src/beta.js, load it BEFORE the game scripts, and register the game's
 // scenes after them with BETA.game({...}) (see <game>/src/beta-game.js).
@@ -807,7 +898,10 @@ h3{margin:10px 0 6px;font-size:16px;text-align:left}
       { id: 'pass_hiver_2026', price: '2,99 €', once: true },
     ],
     // the starter pack gives NO fireflies: fireflies open the merchant's (random) chest, so they are never sold, even indirectly
-    ads: { interFromPlay: 3, gapSec: 180 },
+    // ads (games-kit/zvads.js, remote settings ads/lanternhold.json): the free golden acorns video at the top of the shop,
+    // 5 + 1 per 2 player levels, at most 8 a video (Expert 13/12), one every 10 min, 5 a day: 5 x 8 = 40 a day at most, under the smallest
+    // paid pack (100 golden acorns for 1,99 €)
+    ads: { bonusAcorns: 5, bonusPer2Lv: 1, bonusMax: 8, bonusEverySec: 600, bonusPerDay: 5 },
   };
   root.LHE = E; if (typeof module !== 'undefined') module.exports = E;
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -879,7 +973,8 @@ window.I18N = (() => {
     login: ['Cadeau du jour', 'Daily gift'], dayK: ['J', 'D'], claim: ['Récupérer', 'Claim'], comeBack: ['Reviens demain !', 'Come back tomorrow!'],
     levelUp: ['Niveau {n} !', 'Level {n}!'], newHero: ['Nouveau héros : {s} !', 'New hero: {s}!'],
     shop: ['Boutique', 'Shop'], settings: ['Réglages', 'Settings'], gift: ['Cadeau', 'Gift'],
-    s_noads: ['Sans pub', 'No ads'], s_noadsSub: ['Plus aucune publicité entre les parties', 'No more ads between runs'],
+    s_noads: ['Sans pub', 'No ads'], s_noadsSub: ['Plus aucune publicité entre les parties ni bannière', 'No more ads between runs, no banner'],
+    bonusT: ['Glands d’or gratuits', 'Free golden acorns'], bonusSub: ['Regarde une vidéo : +{n} glands d’or', 'Watch a video: +{n} golden acorns'], bonusDone: ['Reviens demain pour d’autres glands', 'Come back tomorrow for more acorns'],
     s_starter: ['Pack de démarrage', 'Starter pack'], s_starterSub: ['L’archère dès le départ et la lanterne Ruban', 'The archer from the start and the Ribbon lantern'],
     s_festival: ['Lanternes de fête', 'Festival lanterns'], s_festivalSub: ['Thème visuel complet : nuit de fête, guirlandes, musique', 'Full visual theme: festival night, garlands, music'],
     s_acorns: ['100 glands d’or', '100 golden acorns'], s_acornsSub: ['Pour des lanternes à prix fixe ou finir un chantier', 'For fixed-price lanterns or finishing a worksite'],
@@ -1065,11 +1160,11 @@ const KEY = 'lanternhold.save.v1';
 function fresh() {
   return { v: 1, lang: I.detect(), sound: true, music: true, vib: true, consent: null, tut: 0, ff: 0, acorns: 0, xp: 0, plv: 1,
     up: { hp: 0, berries: 0, sling: 0, bolt: 0, mill: 0, ff: 0 }, ws: null, millAt: Date.now(), owned: {}, theme: '', lantern: 'classic', lanterns: { classic: 1 }, token: null,
-    run: null, fails: {}, login: { last: '', streak: 0, pending: false }, plays: 0, lastAdAt: 0, said: {}, totals: { runs: 0, wins: 0, kills: 0, nights: 0, best: 0 } };
+    run: null, fails: {}, login: { last: '', streak: 0, pending: false }, plays: 0, lastAdAt: 0, bonus: { day: '', n: 0, at: 0 }, said: {}, totals: { runs: 0, wins: 0, kills: 0, nights: 0, best: 0 } };
 }
 let S;
 try { S = Object.assign(fresh(), JSON.parse(localStorage.getItem(KEY) || 'null') || {}); } catch (e) { S = fresh(); }
-S.fails = S.fails || {}; S.totals = Object.assign(fresh().totals, S.totals); S.login = Object.assign(fresh().login, S.login); S.up = Object.assign(fresh().up, S.up);
+S.fails = S.fails || {}; S.totals = Object.assign(fresh().totals, S.totals); S.login = Object.assign(fresh().login, S.login); S.up = Object.assign(fresh().up, S.up); S.bonus = Object.assign(fresh().bonus, S.bonus);
 I.set(S.lang);
 function save() { try { if (G && G.R && G.mode === 'run' && G.R.phase !== 'won') S.run = C.pack(G.R); localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 const track = (ev, data) => { try { if (window.ZV && ZV.available) ZV.event(ev, data); } catch (e) {} try { (window.GSAnalytics || console.debug)('[ga]', ev, data || ''); } catch (e) {} };
@@ -1136,10 +1231,11 @@ function musicTick() {
 const buzz = ms => { if (S.vib && navigator.vibrate) try { navigator.vibrate(ms); } catch (e) {} };
 
 // ---------- ads & purchases (AdMob + StoreKit through the iOS shell, test overlays on the web) ----------
-// iOS shell: AdMob through the `ads` message handler (ios/Ads/NativeAds.swift; test units unless the build sets ADS_TEST=0).
-// Its promises never reject; on the web there is no handler and the labelled test advert stands in.
+// Ads: games-kit/zvads.js (ZVADS, rules of jarvis-kb/modele-pubs-jeux.md) over the shell's `ads` message handler
+// (test units unless the build sets ADS_TEST=0); remote settings in ads/lanternhold.json. On the web there is no
+// handler: no interstitial, no banner, and the labelled test advert stands in for the rewarded videos.
 const NADS = () => window.webkit?.messageHandlers?.ads;
-const nads = op => NADS() ? NADS().postMessage({ op }).catch(() => false) : Promise.resolve(false);
+const adOk = () => !NADS() || ZVADS.ok();   /* a rewarded button only when a video can really play */
 
 // ---------- studio kit (ios/Shared/NativeKit.swift): rating after a moment of joy, share, our other games, house ad ----------
 const ZVK = () => window.ZV && ZV.available ? ZV : null;
@@ -1150,12 +1246,34 @@ const zvButtons = () => ZVK() ? `${ZVK().others ? `<button class="b2" data-zvmor
 const zvBind = root => { const m = root && root.querySelector('[data-zvmore]'), s = root && root.querySelector('[data-zvshare]');
   if (m) m.onclick = () => ZVK().moreGames(zvLang()).then(ok => { if (!ok) { m.textContent = zvEn() ? 'Coming soon!' : 'Bientôt !'; m.disabled = true; } });
   if (s) s.onclick = () => ZVK().share((zvEn() ? 'I’m playing ' : 'Je joue à ') + 'Lantern Hold'); };
+// in play: a run on the clearing (day, night, the dawn bonus, the second chance, the pause menu) until its result card is up (G.fin)
+const inPlay = () => G.mode === 'run' && !G.fin;
 const Ads = {
-  async init() { if (NADS()) await nads('init'); },   // first time: Google consent form (if required) → Apple ATT → SDK
-  async rewarded(kind) { track('ad_rewarded', { kind }); if (NADS()) return (await nads('rewarded')) === true; return testAd(); },
-  // between two runs only, from the 3rd run, at most every 3 minutes, never with "No ads"
-  async interstitial() { if (S.owned.noads || S.plays < E.ads.interFromPlay) return; const now = Date.now(); if (now - S.lastAdAt < E.ads.gapSec * 1000) return; S.lastAdAt = now; save(); track('ad_interstitial'); if (NADS()) { if (!(await nads('interstitial')) && ZVK()) await ZVK().houseAd(zvLang()); return; } await testAd(); }
+  // rewarded videos stay where the player asks for them (dawn bonus, second chance, fireflies x2, worksite, free acorns in the shop); on the web the test advert
+  async rewarded(kind) { track('ad_rewarded', { kind }); if (NADS()) return ZVADS.video(); return testAd(); },   // true only if the reward was earned
+  // interstitial: only when leaving the result card of a run (village or again), never in play, never with "No ads",
+  // at least one run played since the last ad (Expert 10/12); ZVADS adds the rest (tutorial done + 3 min played, from the 2nd run, 75 s apart)
+  async interstitial(why) {
+    if (inPlay() || S.owned.noads || !ZVADS.peutInter(S.plays) || (G.joues || 0) <= (G.adAtPlays == null ? -1 : G.adAtPlays)) return false;
+    track('ad_interstitial', { why }); const r = await ZVADS.inter(S.plays); G.adAtPlays = G.joues || 0; G.adAtNights = G.nuits || 0;
+    if (!r && ZVK()) { ZVADS.dernier = Date.now(); await ZVK().houseAd(zvLang()); }   /* no AdMob fill: our own house ad, same spacing */
+    return r;
+  },
+  // dawn (Expert 13/12): leaving the dawn card for the next night, inside a run but between two nights. Same ZVADS rules (tutorial done,
+  // 3 min played, 75 s apart), counted in nights held (S.totals.nights >= premier) so that it can come in the 1st run; instead of
+  // "a run since the last ad", a night held in this session since the last ad is enough (else a 2nd dawn ad in a run would never pass);
+  // never after a new record, the first night held ever, a new hero, or a night lost and saved by the second chance (G.dawnCalm)
+  async dawn() {
+    if (G.mode !== 'run' || G.fin || G.dawnCalm !== false || S.owned.noads || !ZVADS.peutInter(S.totals.nights) || (G.nuits || 0) <= (G.adAtNights || 0)) return false;
+    track('ad_interstitial', { why: 'dawn' }); G.atDawn = true; const r = await ZVADS.inter(S.totals.nights); G.atDawn = false; G.adAtNights = G.nuits || 0; G.adAtPlays = G.joues || 0;
+    if (!r && ZVK()) { ZVADS.dernier = Date.now(); await ZVK().houseAd(zvLang()); }   /* no AdMob fill: our own house ad, same spacing */
+    return r;
+  },
+  // closing a village menu: only if the remote settings turn it on (off by default), and a run played in this session since the last ad
+  between(why) { return ZVADS.reglages().between && (G.joues || 0) > (G.adAtPlays || 0) ? this.interstitial(why) : Promise.resolve(false); }
 };
+// the banner follows the screens: title, village and its menus, run result only; never in play or with "No ads" (see ZVADS.setup)
+function adScreen() { for (const id of ['title', 'home']) { const e = document.getElementById(id); if (e) e.hidden = !e.classList.contains('on'); } ZVADS.banniere(); }
 function testAd() { return new Promise(res => { const el = div('adov', `<div class="adbox"><div class="adtag">${t('testAd')}</div><div class="adart"><img src="${src('pomme_1')}" alt=""></div><div class="adcount">3</div></div>`); document.body.appendChild(el); let n = 3; const iv = setInterval(() => { n--; el.querySelector('.adcount').textContent = n > 0 ? n : '✓'; if (n <= 0) { clearInterval(iv); setTimeout(() => { el.remove(); res(true); }, 300); } }, 1000); }); }
 // Real purchases go through Apple (StoreKit 2) via the iOS shell's `store` message handler (ios/Shared/NativeStore.swift);
 // on the web there is no handler and a test box stands in (nothing is charged).
@@ -1191,7 +1309,7 @@ function grant(it, loud = true) {
     if (it.id === 'starter') { S.lanterns.gift = 1; }
     if (it.id === 'festival') { S.lanterns.fest = 1; S.theme = 'fest'; }
     if (it.id === 'pass_hiver_2026') { S.lanterns.snow = 1; S.theme = 'winter'; } }
-  save(); if (loud) { SFX.fanfare(); JUICE.confetti(70); } renderHomeHead();
+  save(); if (it.id === 'noads') adScreen(); if (loud) { SFX.fanfare(); JUICE.confetti(70); } renderHomeHead();
 }
 
 // ---------- images: painted sprites (src/sprites, window.LH_SPR) when present, drawn stand-ins (art.js) otherwise ----------
@@ -1257,7 +1375,9 @@ const unlockedHeroes = () => C.HEROES.filter(h => S.plv >= E.heroAt[h]);
 
 function startRun(resume) {
   closeModal(); hideSel(); G.parts = []; G.floats = []; G.shots = []; G.bolts = []; G.pop = {}; G.armed = null; G.ending = false; G.dawnShown = false; G.said = {}; G.x2used = false; G.combo = 0; G.comboT = 0; G.stop = 0; G.flash = 0; G.surge = 0; G.disp = { br: null, ff: null };
+  G.heroUp = false; G.heroNow = false; G.dawnCalm = true; G.lostNight = 0; G.recSeen = false;
   if (resume && S.run) { try { G.R = C.unpack(S.run); } catch (e) { G.R = null; } }
+  G.fin = false; G.calm = false; G.joues = (G.joues || 0) + 1;
   if (!G.R || !resume) {
     G.R = C.newRun({ seed: (Date.now() % 1e9) | 0, tut: !S.tut, meta: S.up, starter: !!S.owned.starter, token: S.token, heroes: unlockedHeroes(), help: helpNights() });
     if (S.token) { toast('✨ ' + t('tokenHas', { s: t('bo_' + S.token) })); S.token = null; }
@@ -1265,7 +1385,7 @@ function startRun(resume) {
   }
   G.mode = 'run'; G.tut = G.R.tut && !S.tut ? 1 : 0; G.dark = G.R.phase === 'night' ? 1 : 0;
   $('#home').classList.remove('on'); $('#title').classList.remove('on'); $('#hud').classList.add('on'); $('#tray').classList.add('on'); pommeHide();
-  buildHud(); buildTray(); resize(); save();
+  buildHud(); buildTray(); resize(); save(); adScreen();
   tutSkipBtn(!!G.tut);
   if (G.tut) say('p_tower', 2, 0, true);
   else if (resume && G.R.phase === 'night') { G.paused = true; openModal(`<div class="big-ico s"><img src="${src('pomme_2')}" alt=""></div><h2>${t('resumeTitle')}</h2><button class="b1 big" data-go>${t('cont')}</button>`); modal.querySelector('[data-go]').onclick = () => { closeModal(); G.paused = false; audioInit(); }; }
@@ -1389,17 +1509,20 @@ function flyTo(sx, sy, key, sel, n = 1) { const el = $(sel); if (!el) return; co
 
 // ---------- dawn, victory, defeat ----------
 function onDawn(n) {
-  G.sun = 0.001; SFX.fanfare(); buzz([20, 40, 60]); banner(t('dawnB', { n }), 'o'); addXp(E.xpNight(n)); S.totals.nights++; if (!G.tut) say('p_dance', 3, 1600); save();
+  G.heroNow = false; G.sun = 0.001; SFX.fanfare(); buzz([20, 40, 60]); banner(t('dawnB', { n }), 'o'); addXp(E.xpNight(n)); S.totals.nights++; G.nuits = (G.nuits || 0) + 1; if (!G.tut) say('p_dance', 3, 1600); save();
+  /* no dawn interstitial after a new record (the run's score passing the best for the first time), the first night held ever, a new hero, or a night saved by the second chance */
+  const sc = C.score(G.R), rec = S.totals.best > 0 && sc > S.totals.best && !G.recSeen; if (sc > S.totals.best) G.recSeen = true;
+  G.dawnCalm = !!G.tut || rec || S.totals.nights === 1 || G.heroNow || G.lostNight === n;
   setTimeout(() => { if (G.R && G.R.phase === 'dawn') showDawn(); }, 1700);
 }
 function showDawn() {
   const R = G.R; if (!R || R.phase !== 'dawn') return; G.dawnShown = true;
   const card = id => `<button class="bon" data-bon="${id}"><img src="${src(bonusIcon(id))}" alt=""><span><b>${t('bo_' + id)}</b><small>${t('bos_' + id)}</small></span></button>`;
   openModal(`<div class="big-ico s"><img src="${src('pomme_1')}" alt=""></div><h2>${t('dawnTitle')}</h2><div class="bons">${R.choices.map(card).join('')}</div>
-    ${R.choices.length < 4 ? `<button class="b1 bad adbtn" data-more>▶ ${t('moreBonus')}</button>` : ''}`);
+    ${R.choices.length < 4 && adOk() ? `<button class="b1 bad adbtn" data-more>▶ ${t('moreBonus')}</button>` : ''}`);
   modal.querySelectorAll('.bon').forEach((b, i) => b.style.animationDelay = i * 0.08 + 's');
   if (G.tut) say('p_dawn', 1, 0, true);
-  modal.querySelectorAll('[data-bon]').forEach(b => b.onclick = () => { SFX.chime(); if (C.pickBonus(R, b.dataset.bon)) { closeModal(); events(); JUICE.confetti(30); if (!G.tut) say('p_dawnPick', 1, 1800); save(); } });
+  modal.querySelectorAll('[data-bon]').forEach(b => b.onclick = async () => { SFX.chime(); if (C.pickBonus(R, b.dataset.bon)) { closeModal(); save(); await Ads.dawn(); G.dawnCalm = true; events(); JUICE.confetti(30); if (!G.tut) say('p_dawnPick', 1, 1800); save(); } });
   const m = modal.querySelector('[data-more]'); if (m) m.onclick = async () => { if (await Ads.rewarded('bonus') && C.moreChoice(R)) showDawn(); };
 }
 const bonusIcon = id => ({ sharp: 'b_tower', quick: 'b_tower', thick: 'b_wall', spores: 'b_trap', bolt: 's_bolt', puddle: 's_puddle', shield: 's_shield', harvest: 'b_berry', lantern: 'lantern_2', fireflies: 'fireflies', range: 'banner', heroes: 'b_burrow' }[id] || 'dawn_star');
@@ -1412,8 +1535,8 @@ function onLose() { const n = G.R.night; if (!G.R.revived) S.fails[n] = Math.max
 function lostModal() {
   const R = G.R; if (!R || R.phase !== 'lost') return;
   if (R.revived) { G.ending = true; finishRun(); return endModal(false); }
-  openModal(`<div class="big-ico s"><img src="${src('pomme_0')}" alt=""></div><h2>${t('lost')}</h2><p class="tip">${lostTip(R)}</p><button class="b1 bad adbtn big" data-rev>▶ ${t('secondChance')}<br><small>${t('secondSub')}</small></button><button class="b2" data-give>${t('giveUp')}</button>`);
-  modal.querySelector('[data-rev]').onclick = async () => { if (await Ads.rewarded('revive')) { closeModal(); C.revive(R); events(); renderHud(); } };
+  openModal(`<div class="big-ico s"><img src="${src('pomme_0')}" alt=""></div><h2>${t('lost')}</h2><p class="tip">${lostTip(R)}</p>${adOk() ? `<button class="b1 bad adbtn big" data-rev>▶ ${t('secondChance')}<br><small>${t('secondSub')}</small></button>` : ''}<button class="b2" data-give>${t('giveUp')}</button>`);
+  const rv = modal.querySelector('[data-rev]'); if (rv) rv.onclick = async () => { if (await Ads.rewarded('revive')) { G.lostNight = R.night; closeModal(); C.revive(R); events(); renderHud(); } };
   modal.querySelector('[data-give]').onclick = () => { closeModal(); G.ending = true; finishRun(); endModal(false); };
 }
 // why the lantern fell, in one sentence: the most useful advice for the next run
@@ -1425,8 +1548,10 @@ function lostTip(R) {
   return t('tip_shield');
 }
 function finishRun() {
-  const R = G.R; G.runFF = R.ff; S.ff += R.ff; S.totals.kills += R.stats.kills; const sc = C.score(R); G.prevBest = S.totals.best; G.newBest = sc > S.totals.best && sc > 0; S.totals.best = Math.max(S.totals.best, sc); S.run = null; save();
+  const R = G.R; G.runFF = R.ff; G.fin = true; S.ff += R.ff; S.totals.kills += R.stats.kills; const sc = C.score(R); G.prevBest = S.totals.best; G.newBest = sc > S.totals.best && sc > 0; S.totals.best = Math.max(S.totals.best, sc); S.run = null; save();
   track('run_end', { won: R.phase === 'won', night: R.night, score: sc }); if (R.phase === 'won') zvJoy('night_won');
+  /* a new record, the first sunrise ever or a new hero unlocked in this run: no interstitial after it (Expert) */
+  G.calm = G.newBest || (R.phase === 'won' && S.totals.wins === 1) || !!G.heroUp;
 }
 function endModal(won) {
   const R = G.R, sc = C.score(R), nextHero = C.HEROES.find(k => E.heroAt[k] === S.plv + 1), need = E.xpLevel(S.plv) - S.xp, xpK = clamp(S.xp / E.xpLevel(S.plv), 0, 1);
@@ -1442,7 +1567,7 @@ function endModal(won) {
     <div class="gain"><i class="ff"></i> <span data-g>+0</span></div>
     <div class="endxp"><span>${t('level')} ${S.plv}</span><div id="endxp"><i style="width:0%"></i></div></div><div class="almost">${almost.map(a => `<div>${a}</div>`).join('')}</div>
     <button class="b1 bgreen big again" data-again>↻ ${t('again')}</button>
-    ${R.ff > 0 ? `<button class="b1 bad adbtn" data-x2>▶ ${t('x2')}</button>` : ''}<button class="b2" data-home>${t('home')}</button>`);
+    ${R.ff > 0 && adOk() ? `<button class="b1 bad adbtn" data-x2>▶ ${t('x2')}</button>` : ''}<button class="b2" data-home>${t('home')}</button>`);
   setTimeout(() => { const xb = modal.querySelector('#endxp i'); if (xb) xb.style.width = xpK * 100 + '%'; }, 200);
   // the score, then the fireflies, count up; a new record is celebrated when the score has finished rolling
   const el = modal.querySelector('[data-sc]'), g = modal.querySelector('[data-g]'), t0 = performance.now();
@@ -1451,13 +1576,14 @@ function endModal(won) {
     if (!el.isConnected) return; JUICE.bump(g);
     if (G.newBest) { const r = modal.querySelector('[data-rec]'); r.innerHTML = `<b class="newrec">★ ${t('newRecord')} ★</b>`; JUICE.pop(r); SFX.record(); JUICE.confetti(90); buzz([30, 40, 60]); } })();
   const x2 = modal.querySelector('[data-x2]'); if (x2) x2.onclick = async () => { if (G.x2used) return; if (await Ads.rewarded('x2')) { G.x2used = true; S.ff += R.ff; save(); x2.remove(); modal.querySelector('[data-g]').textContent = '+' + R.ff * 2; SFX.coins(); JUICE.confetti(40); } };
-  modal.querySelector('[data-home]').onclick = async () => { closeModal(); await Ads.interstitial(); showHome(); };
-  modal.querySelector('[data-again]').onclick = async () => { closeModal(); await Ads.interstitial(); startRun(false); };
+  // the result is left (village or again): the interstitial may pass here (not after a record, the first sunrise or a new hero)
+  modal.querySelector('[data-home]').onclick = async () => { closeModal(); if (!G.calm) await Ads.interstitial('home'); showHome(); };
+  modal.querySelector('[data-again]').onclick = async () => { closeModal(); if (!G.calm) await Ads.interstitial('again'); startRun(false); };
 }
 
 // ---------- meta: XP, worksite, mill, gift, chest, lanterns ----------
 function addXp(n) {
-  S.xp += n; let upn = 0; while (S.xp >= E.xpLevel(S.plv)) { S.xp -= E.xpLevel(S.plv); S.plv++; upn++; S.ff += E.levelGift(S.plv); const h = C.HEROES.find(k => E.heroAt[k] === S.plv); if (h) setTimeout(() => toast('🦔 ' + t('newHero', { s: t('h_' + h) })), 2600); }
+  S.xp += n; let upn = 0; while (S.xp >= E.xpLevel(S.plv)) { S.xp -= E.xpLevel(S.plv); S.plv++; upn++; S.ff += E.levelGift(S.plv); const h = C.HEROES.find(k => E.heroAt[k] === S.plv); if (h) { G.heroUp = true; G.heroNow = true; } if (h) setTimeout(() => toast('🦔 ' + t('newHero', { s: t('h_' + h) })), 2600); }
   if (upn) setTimeout(() => { banner(t('levelUp', { n: S.plv }), 'o'); SFX.chime(); }, 1900); save();
 }
 function ensureLogin() { if (S.login.last === today()) return; const y = new Date(Date.now() - 864e5), ys = y.getFullYear() + '-' + (y.getMonth() + 1) + '-' + y.getDate(); S.login.streak = S.login.last === ys ? (S.login.streak % 7) + 1 : 1; S.login.last = today(); S.login.pending = true; save(); }
@@ -1469,7 +1595,7 @@ function giftModal() {
   const row = E.login.map((g, i) => `<div class="lg ${i < k - (S.login.pending ? 1 : 0) ? 'got' : ''} ${i === k - 1 && S.login.pending ? 'now' : ''}"><small>${t('dayK')}${i + 1}</small><i class="ff"></i><b>${g * mul}</b>${i === 6 ? `<i class="ac"></i><b>${E.loginAcorns}</b>` : ''}</div>`).join('');
   openModal(`<div class="big-ico s"><img src="${src('ui_gift')}" alt=""></div><h2>${t('login')}</h2><div class="login">${row}</div>${S.login.pending ? `<button class="b1 big" data-claim>${t('claim')}</button>` : `<p class="sub">${t('comeBack')}</p>`}<button class="b2" data-close>${t('close')}</button>`);
   const b = modal.querySelector('[data-claim]'); if (b) b.onclick = () => { const v = E.login[k - 1] * mul; S.login.pending = false; S.ff += v; if (k === 7) S.acorns += E.loginAcorns; SFX.coins(); JUICE.confetti(60); save(); renderHome(); giftModal(); };
-  modal.querySelector('[data-close]').onclick = () => { closeModal(); renderHome(); };
+  modal.querySelector('[data-close]').onclick = () => closeToHome('gift');
 }
 function upgradesModal() {
   const rows = E.upgrades.map(id => { const lv = S.up[id], inWs = S.ws && S.ws.id === id, max = lv >= E.maxUp, c = E.upCost(lv);
@@ -1481,13 +1607,13 @@ function upgradesModal() {
   bindWs(upgradesModal);
   modal.querySelectorAll('[data-upg]').forEach(b => b.onclick = () => { const id = b.dataset.upg, lv = S.up[id], c = E.upCost(lv); if (S.ws) { SFX.miss(); return toast(t('busy')); } if (S.ff < c) { SFX.miss(); return toast(t('notEnough')); }
     S.ff -= c; S.ws = { id, lv: lv + 1, end: Date.now() + E.upMin(lv) * 60000 }; SFX.place(); SFX.chime(); save(); renderHome(); upgradesModal(); });
-  modal.querySelector('[data-close]').onclick = () => { closeModal(); renderHome(); };
+  modal.querySelector('[data-close]').onclick = () => closeToHome('upgrades');
 }
 function wsHtml() {
   if (!S.ws) return `<div class="hcard"><img src="${src('ui_build')}" alt=""><div class="tx">${t('wsIdle')}</div></div>`;
   const left = Math.max(0, S.ws.end - Date.now()) / 1000, tot = E.upMin(S.ws.lv - 1) * 60, k = 1 - left / tot;
   return `<div class="hcard"><img src="${src(E.upIcon[S.ws.id])}" alt=""><div class="tx"><b>${t('up_' + S.ws.id)} ${t('lvl', { n: S.ws.lv })}</b><div class="pbar"><i style="width:${k * 100}%"></i></div>${left > 0 ? t('building', { s: fmtTime(left) }) : t('ready')}
-    ${left > 0 ? `<div class="row2" style="margin-top:4px"><button class="buy ad adbtn" data-wad>▶ ${t('finish')}</button><button class="buy ac" data-wac>${t('finishAc', { n: E.finishAcorns(left / 60) })} <i class="ac"></i></button></div>` : `<button class="b1 bgreen" data-wcol>${t('collect')}</button>`}</div></div>`;
+    ${left > 0 ? `<div class="row2" style="margin-top:4px">${adOk() ? `<button class="buy ad adbtn" data-wad>▶ ${t('finish')}</button>` : ''}<button class="buy ac" data-wac>${t('finishAc', { n: E.finishAcorns(left / 60) })} <i class="ac"></i></button></div>` : `<button class="b1 bgreen" data-wcol>${t('collect')}</button>`}</div></div>`;
 }
 function bindWs(again) {
   const a = modal.querySelector('[data-wad]'); if (a) a.onclick = async () => { if (await Ads.rewarded('worksite')) { S.ws.end = Date.now(); save(); again(); } };
@@ -1499,7 +1625,7 @@ function chestModal(result) {
   openModal(`<div class="big-ico"><img src="${src('merchant_chest')}" alt="" class="${result ? 'jz-pop' : ''}"></div><h2>${t('merchant')}</h2>${result ? `<div class="gain">${result}</div>` : `<p>${t('chestTxt')}</p>`}<p class="sub odds">${chestOdds()}</p>
     <button class="b1 big ${S.ff < E.chest.cost ? 'off' : ''}" data-open>${t('openChest')} · ${E.chest.cost} <i class="ff"></i></button><button class="b2" data-close>${t('close')}</button>`);
   modal.querySelector('[data-open]').onclick = () => { if (S.ff < E.chest.cost) { SFX.miss(); return toast(t('notEnough')); } S.ff -= E.chest.cost; chestModal(openChest()); SFX.fanfare(); JUICE.confetti(70); buzz([20, 40]); renderHomeHead(); };
-  modal.querySelector('[data-close]').onclick = () => { closeModal(); renderHome(); };
+  modal.querySelector('[data-close]').onclick = () => closeToHome('chest');
 }
 // the real odds of each prize, shown in the chest window: a prize that can no longer be won (no rare lantern left, a bonus
 // already waiting) turns into fireflies, so its share is added to the fireflies
@@ -1525,14 +1651,26 @@ function lanternsModal() {
     if (S.acorns < l.acorns) { SFX.miss(); return toast(t('notEnough')); }
     if (!await confirmBox(`<span class="skinS">${skinHtml(l.id)}</span><br><b>${t('ln_' + l.id)}</b> · ${l.acorns} <i class="ac"></i>`)) return;
     S.acorns -= l.acorns; S.lanterns[l.id] = 1; S.lantern = l.id; SFX.fanfare(); JUICE.confetti(50); save(); renderHomeHead(); lanternsModal(); });
-  modal.querySelector('[data-close]').onclick = () => { closeModal(); renderHome(); };
+  modal.querySelector('[data-close]').onclick = () => closeToHome('lanterns');
+}
+// free golden acorns for a video (by choice), at the top of the shop: one every 10 min, 5 a day, never more than the smallest pack (econ.js ads)
+const bonusN = () => Math.min(E.ads.bonusMax, E.ads.bonusAcorns + Math.floor(S.plv / 2) * E.ads.bonusPer2Lv);
+const bonusWait = () => { const b = S.bonus; if (b.day !== today()) { b.day = today(); b.n = 0; } return b.n >= E.ads.bonusPerDay ? -1 : Math.max(0, b.at + E.ads.bonusEverySec * 1000 - Date.now()) / 1000; };
+const fmtWait = s => Math.floor(s / 60) + ':' + String(Math.ceil(s % 60) % 60).padStart(2, '0');
+function bonusHtml() {
+  if (!adOk()) return ''; const w = bonusWait();
+  return `<div class="it"><div class="ico"><img src="${src('acorn')}" alt=""></div><div class="tx"><b>${t('bonusT')}</b><small>${w < 0 ? t('bonusDone') : t('bonusSub', { n: bonusN() })}</small></div><button class="buy ad adbtn ${w ? 'off' : ''}" data-bonus>${w < 0 ? '✓' : w > 0 ? fmtWait(w) : '▶ +' + bonusN() + ' <i class="ac"></i>'}</button></div>`;
 }
 function shopModal() {
-  openModal(`<h2 data-shop>${t('shop')}</h2><div class="note">${t('webNote')}</div>${E.store.map(it => `<div class="it"><div class="ico"><img src="${storeIcon(it)}" alt=""></div><div class="tx"><b>${storeName(it)}</b><small>${storeSub(it)}</small></div>${it.once && S.owned[it.id] ? `<span class="own">${t('owned')}</span>` : `<button class="buy price" data-buy="${it.id}">${Store.price(it)}</button>`}</div>`).join('')}
+  openModal(`<h2 data-shop>${t('shop')}</h2>${bonusHtml()}<div class="note">${t('webNote')}</div>${E.store.map(it => `<div class="it"><div class="ico"><img src="${storeIcon(it)}" alt=""></div><div class="tx"><b>${storeName(it)}</b><small>${storeSub(it)}</small></div>${it.once && S.owned[it.id] ? `<span class="own">${t('owned')}</span>` : `<button class="buy price" data-buy="${it.id}">${Store.price(it)}</button>`}</div>`).join('')}
     <button class="b2" data-restore>${t('restore')}</button><button class="b2 big" data-close>${t('close')}</button>`, 'wide');
   modal.querySelectorAll('[data-buy]').forEach(b => b.onclick = async () => { SFX.click(); if (await Store.buy(E.store.find(x => x.id === b.dataset.buy))) shopModal(); });
   modal.querySelector('[data-restore]').onclick = () => Store.restore();
-  modal.querySelector('[data-close]').onclick = () => { closeModal(); renderHome(); };
+  clearInterval(G.bonusT); G.bonusT = setInterval(() => { const b = modal.querySelector('[data-bonus]'); if (!b || !modal.querySelector('[data-shop]')) { clearInterval(G.bonusT); return; }   /* the wait counts down live while the shop is open */
+    if (b.disabled) return; const w = bonusWait(); b.classList.toggle('off', !!w); b.innerHTML = w < 0 ? '✓' : w > 0 ? fmtWait(w) : '▶ +' + bonusN() + ' <i class="ac"></i>'; }, 1000);
+  const bn = modal.querySelector('[data-bonus]'); if (bn) bn.onclick = async () => { if (bonusWait() !== 0) { SFX.miss(); return; }
+    bn.disabled = true; const n = bonusN(); if (await Ads.rewarded('bonus')) { S.bonus.n++; S.bonus.at = Date.now(); S.acorns += n; save(); SFX.coins(); toast('+' + n + ' ' + t('acorns')); renderHomeHead(); } if (modal.querySelector('[data-shop]')) shopModal(); };
+  modal.querySelector('[data-close]').onclick = () => closeToHome('shop');
 }
 function settingsModal(back) {
   const sw = (k, l) => `<label class="sw"><span>${l}</span><input type="checkbox" data-k="${k}" ${S[k] ? 'checked' : ''}></label>`;
@@ -1550,10 +1688,10 @@ function settingsModal(back) {
   modal.querySelector('[data-privacy]').onclick = () => { openModal(`<div class="legal">${window.LH_PRIVACY || ''}</div><button class="b2 big" data-close>${t('close')}</button>`, 'wide'); modal.querySelector('[data-close]').onclick = () => settingsModal(back); };
   zvBind(modal);
   modal.querySelector('[data-reset]').onclick = async () => { if (await confirmBox(t('resetSure'))) { localStorage.removeItem(KEY); S = null; location.reload(); } };
-  modal.querySelector('[data-close]').onclick = () => { closeModal(); if (back) back(); };
+  modal.querySelector('[data-close]').onclick = () => { if (back) { closeModal(); back(); } else if (G.mode === 'home') closeToHome('settings'); else closeModal(); };
 }
 function consentModal(fromSettings) {
-  if (NADS() && fromSettings) return nads('consentForm');   // iOS: "Ad choices" reopens Google's consent form
+  if (NADS() && fromSettings) return ZVADS.choix();   /* native: "Ad choices" reopens Google’s consent form */
   openModal(`<div class="big-ico s"><img src="${src('pomme_0')}" alt=""></div><h2>${t('consentTitle')}</h2><p>${t('consentText')}</p><div class="row2"><button class="b2" data-c="0">${t('refuse')}</button><button class="b1" data-c="1">${t('accept')}</button></div>`);
   modal.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { S.consent = b.dataset.c === '1'; save(); fromSettings ? settingsModal() : (closeModal(), afterConsent()); });
   if (NADS()) modal.querySelector('[data-c="1"]').onclick();   // iOS: no in-game box, the shell asks (Google form if required, then ATT)
@@ -1568,8 +1706,10 @@ function pauseModal() {
 
 // ---------- overlays ----------
 const modal = $('#modal');
-function openModal(html, cls = '') { modal.innerHTML = `<div class="card ${cls}">${html}</div>`; modal.classList.add('on'); }
-function closeModal() { modal.classList.remove('on'); modal.innerHTML = ''; }
+function openModal(html, cls = '') { modal.innerHTML = `<div class="card ${cls}" id="mcard">${html}</div>`; modal.classList.add('on'); adScreen(); }
+function closeModal() { modal.classList.remove('on'); modal.innerHTML = ''; adScreen(); }
+// leaving a village menu: the "between" interstitial, behind the remote switch (off by default)
+const closeToHome = why => { closeModal(); renderHome(); Ads.between(why); };
 function confirmBox(html) { return new Promise(res => { const el = div('confirm', `<div class="card"><p>${html}</p><div class="row2"><button class="b2" data-v="0">${t('cancel')}</button><button class="b1" data-v="1">${t('ok')}</button></div></div>`); el.onclick = e => { const v = e.target.closest('[data-v]'); if (v) { el.remove(); res(v.dataset.v === '1'); } }; document.body.appendChild(el); }); }
 const TQ = []; let tBusy = false;
 function toast(s) { if (TQ.length > 4) TQ.shift(); TQ.push(s); if (!tBusy) nextToast(); }
@@ -1682,7 +1822,7 @@ function bindWsHome() {
 function showHome() {
   G.mode = 'home'; G.R = null; hideSel(); tutSkipBtn(false); tutHand(null); $('#hud').classList.remove('on'); $('#tray').classList.remove('on'); $('#title').classList.remove('on'); pommeHide();
   $('#home').style.backgroundImage = `linear-gradient(rgba(31,42,74,.55),rgba(31,42,74,.55)),url(${src('bg_forest')})`; $('#home').classList.add('on');
-  ensureLogin(); buildHome(); save();
+  ensureLogin(); buildHome(); save(); adScreen();
   if (S.login.pending && S.tut) setTimeout(giftModal, 450);
   else if (millPending() >= 20 && !G.said.mill) { G.said.mill = 1; say('p_mill', 1); }
   else if (!S.ws && E.upgrades.some(id => S.up[id] < E.maxUp && S.ff >= E.upCost(S.up[id]))) say('p_ws', 2);
@@ -1691,10 +1831,10 @@ function titleScreen() {
   G.mode = 'title'; const el = $('#title');
   el.style.backgroundImage = `linear-gradient(rgba(31,42,74,.5),rgba(31,42,74,.5)),url(${src('bg_forest')})`;
   el.innerHTML = `<div class="logo"><img src="${src('logo')}" alt="Lantern Hold"><p>${t('subtitle')}</p></div><img class="tbg" src="${src('title_bg')}" alt=""><button class="b1 big" data-play>${S.tut ? t('cont') : t('play')}</button>`;
-  el.classList.add('on');
-  el.querySelector('[data-play]').onclick = () => { audioInit(); SFX.chime(); el.classList.remove('on'); S.consent == null ? consentModal(false) : afterConsent(); };
+  el.classList.add('on'); adScreen();
+  el.querySelector('[data-play]').onclick = () => { audioInit(); SFX.chime(); el.classList.remove('on'); adScreen(); S.consent == null ? consentModal(false) : afterConsent(); };
 }
-function afterConsent() { Ads.init(); Store.init(); if (!S.tut) startRun(!!S.run); else showHome(); }
+function afterConsent() { Store.init(); if (!S.tut) startRun(!!S.run); else showHome(); }
 
 // ---------- drawing the clearing ----------
 const hopPos = h => [h.x, h.y - Math.abs(Math.sin(G.time * 5 + h.id)) * 20];
@@ -1818,7 +1958,8 @@ function frame(now) {
   if (G.stop > 0) { G.stop -= rdt; G.flash = Math.max(0, G.flash - rdt); draw(); requestAnimationFrame(frame); return; }   // hit-stop: frozen picture
   G.time += rdt; if (G.comboT > 0) G.comboT -= rdt; if (G.flash > 0) G.flash = Math.max(0, G.flash - rdt * 2.5); if (G.surge > 0) G.surge -= rdt;
   const R = G.R;
-  if (G.mode === 'run' && R && !G.paused && !modal.classList.contains('on')) {
+  if (G.mode === 'run' && R && !G.paused && !ZVADS.occupe && !document.hidden && !modal.classList.contains('on') && (R.phase === 'day' || R.phase === 'night')) ZVADS.jouer(rdt);   /* the new-player protection counts real play only */
+  if (G.mode === 'run' && R && !G.paused && !ZVADS.occupe && !modal.classList.contains('on')) {
     if (R.phase === 'night' || (R.phase === 'day' && R.dayT > 0 && !G.drag)) { acc += rdt; let n = 0; while (acc >= C.DT && n < 6) { if (G.tut) R.lan.hp = Math.max(R.lan.hp, R.lan.max * 0.6);   /* nobody loses during the guide */ C.step(R, C.DT); events(); acc -= C.DT; n++; } if (n >= 6) acc = 0; }
   }
   if (R) {
@@ -1842,7 +1983,11 @@ function frame(now) {
 document.addEventListener('visibilitychange', () => { if (document.hidden) { save(); if (G.mode === 'run' && G.R && G.R.phase === 'night' && !modal.classList.contains('on')) { G.paused = true; G.ptr = null; openModal(`<h2>${t('pause')}</h2><button class="b1 big" data-go>${t('cont')}</button>`); modal.querySelector('[data-go]').onclick = () => { closeModal(); G.paused = false; }; } } });
 addEventListener('pagehide', save);
 addEventListener('resize', resize);
-window.LH = { HOLD: HOLD_UP, hopPos, S: () => S, G, C, E, R: () => G.R, toScreen, toWorld, cellCenter, startRun, showHome, SFX, save, src, events, view: () => ({ SC, OX, OY, W, H }), selectB };
+window.LH = { HOLD: HOLD_UP, hopPos, S: () => S, G, C, E, R: () => G.R, toScreen, toWorld, cellCenter, startRun, showHome, SFX, save, src, events, view: () => ({ SC, OX, OY, W, H }), selectB, Ads, adScreen, shopModal, settingsModal, giftModal, endModal, finishRun, lostModal, addXp, onDawn, showDawn };
+// ads: interstitial from the 2nd run, 75 s apart, after the tutorial and 3 min played; banner on the title, the village and its menus and the run result only
+ZVADS.setup({ jeu: 'lanternhold', defauts: { gap: 75, premier: 2, minPlay: 180, between: false }, menus: ['mcard', 'title', 'home'],
+  pause: on => { const c = AU.ctx; if (c) (on ? c.suspend() : c.resume()).catch(() => {}); },   /* no game sound under an ad */
+  estNouveau: () => !S.tut, enJeu: () => inPlay() || !!S.owned.noads });
 resize(); titleScreen(); requestAnimationFrame(frame);
 })();
 </script>

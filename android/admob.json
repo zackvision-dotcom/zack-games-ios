@@ -49,7 +49,8 @@
   "crumblecrew": {
     "app": "ca-app-pub-3447270747554208~5061393907",
     "interstitial": "ca-app-pub-3447270747554208/8903281043",
-    "rewarded": "ca-app-pub-3447270747554208/8122671511"
+    "rewarded": "ca-app-pub-3447270747554208/8122671511",
+    "banner": "ca-app-pub-3447270747554208/5460005262"
   },
   "dungeondash": {
     "app": "ca-app-pub-3447270747554208~2689226480",
@@ -72,7 +73,8 @@
   "lanternhold": {
     "app": "ca-app-pub-3447270747554208~8888958276",
     "interstitial": "ca-app-pub-3447270747554208/3452798763",
-    "rewarded": "ca-app-pub-3447270747554208/8460040878"
+    "rewarded": "ca-app-pub-3447270747554208/8460040878",
+    "banner": "ca-app-pub-3447270747554208/1771382554"
   },
   "nimbuscatch": {
     "app": "ca-app-pub-3447270747554208~4548716020",

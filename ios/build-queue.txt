@@ -85,3 +85,5 @@
 # CircuitCaper ADS_TEST=0 VERSION=1.1  (built 1097, submitted)
 # 12/12 Van Voyage 1.1 aggressive ads (testeur + Expert GO, web 300c080)
 # VanVoyage ADS_TEST=0 VERSION=1.1  (built 1098, submitted)
+# 13/12 Crumble Crew 1.1 aggressive ads (testeur + Expert GO, web 7d07c10)
+CrumbleCrew ADS_TEST=0 VERSION=1.1

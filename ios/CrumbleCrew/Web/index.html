@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#2a1d2e">
 <title>Crumble Crew</title>
 <style>
-:root{--ink:#3a2414;--paper:#fff3dc;--clay:#c8743c;--deep:#3a2414;--gold:#ffcf33;--teal:#4fd0d0;--panel:#4a3226;--tu-bg:var(--paper);--tu-ink:var(--ink);--tu-line:var(--deep);--tu-accent:var(--gold)}
+:root{--ink:#3a2414;--paper:#fff3dc;--clay:#c8743c;--deep:#3a2414;--gold:#ffcf33;--teal:#4fd0d0;--panel:#4a3226;--tu-bg:var(--paper);--tu-ink:var(--ink);--tu-line:var(--deep);--tu-accent:var(--gold);--ban:0px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#2a1d2e;font-family:ui-rounded,"SF Pro Rounded","Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);user-select:none;-webkit-user-select:none;touch-action:manipulation}
 #cv{position:fixed;inset:0;display:block;touch-action:none}
@@ -31,7 +31,7 @@ img.ui{width:100%;height:100%;object-fit:contain;display:block}
 #coinIco{width:30px;height:30px;display:grid;place-items:center;font-size:24px}#coinIco img{width:30px;height:30px;object-fit:contain}
 #coins{font-size:22px;font-weight:900;white-space:nowrap}#rate{color:#8a5a2a;font-weight:800;white-space:nowrap}
 .pill{background:linear-gradient(#7ef0c0,#2fb08a);border:3px solid var(--deep);border-radius:999px;padding:6px 10px;font-weight:900;color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.4);box-shadow:0 3px 0 var(--deep);white-space:nowrap}
-.pill.on{background:linear-gradient(#ffe27a,#f0a020)}
+.pill.on{background:linear-gradient(#ffe27a,#f0a020)}.pill.off{filter:grayscale(.6);opacity:.7}
 .rb{width:40px;height:40px;border-radius:50%;background:var(--paper);border:3px solid var(--deep);box-shadow:0 3px 0 var(--deep);font-size:19px;position:relative}
 .rb.dot::after{content:'';position:absolute;right:-2px;top:-2px;width:12px;height:12px;border-radius:50%;background:#e8483a;border:2px solid #fff}
 .bar2{display:flex;align-items:center;gap:8px;margin-top:7px}
@@ -89,13 +89,105 @@ img.ui{width:100%;height:100%;object-fit:contain;display:block}
 #title p{color:#ffe9c0;font-weight:800;text-shadow:0 2px 3px #000;margin:6px 0}
 #title .hero{font-size:90px;animation:bob 2.4s ease-in-out infinite}#title .hero img{width:min(66vw,300px)}@keyframes bob{50%{transform:translateY(-10px)}}
 #title .b1{max-width:320px}
+/* AdMob banner (games-kit/zvads.js): the title and the menus / result cards stop above it with 44 px to spare, compact (html.tight) if they don't fit, else no banner
+   (#title scrolls under the banner so that its overflow into the reserved space counts in zvads' fit test); never on the mine itself */
+html.ban #title,html.ban #modal{padding-bottom:calc(var(--ban) + 44px)}
+html.ban #title{overflow-y:auto}html.ban .card{max-height:100%}.it .buy.wait{background:#b9a892;filter:saturate(.3)}
+html.ban.tight .card{padding:8px 12px}html.ban.tight .card h2{font-size:18px;margin:2px 0 4px}html.ban.tight .card p{margin:4px 0 6px}html.ban.tight .big-ico{font-size:40px}html.ban.tight .big-ico img{width:70px;height:70px}
+html.ban.tight .card .b1,html.ban.tight .card .b2,html.ban.tight .card .b3{margin-top:5px;padding:7px 12px}html.ban.tight .big{font-size:17px}html.ban.tight .sw{padding:4px 2px}html.ban.tight .quest{margin-bottom:4px;padding:4px 8px}
+html.ban.tight .stars{font-size:30px}html.ban.tight .gain{font-size:24px;margin:2px 0}html.ban.tight #title .hero img{width:min(50vw,220px)}
 </style>
 </head>
 <body>
 <canvas id="cv"></canvas>
 <div id="game"><div id="top"></div><div id="chef"><div class="cf"></div><div class="ct"></div></div><div id="panel"><div id="tabs"></div><div id="modes"></div><div id="list"></div></div></div>
 <div id="modal"></div><div id="toasts"></div><div id="title"></div>
-<script>window.CC_VERSION="1.0";window.CC_SPR={"bg_0": "assets/bg_0.png", "bg_1": "assets/bg_1.png", "bg_2": "assets/bg_2.png", "chef_0": "assets/chef_0.png", "chef_1": "assets/chef_1.png", "chef_2": "assets/chef_2.png", "chef_3": "assets/chef_3.png", "chest": "assets/chest.png", "chunk": "assets/chunk.png", "coin": "assets/coin.png", "logo": "assets/logo.png", "m_conveyor": "assets/m_conveyor.png", "m_crusher": "assets/m_crusher.png", "m_foundry": "assets/m_foundry.png", "m_polisher": "assets/m_polisher.png", "nugget": "assets/nugget.png", "rock_0": "assets/rock_0.png", "rock_1": "assets/rock_1.png", "rock_2": "assets/rock_2.png", "ui_crew": "assets/ui_crew.png", "ui_fire": "assets/ui_fire.png", "ui_gear": "assets/ui_gear.png", "ui_gift": "assets/ui_gift.png", "ui_lock": "assets/ui_lock.png", "ui_mach": "assets/ui_mach.png", "ui_res": "assets/ui_res.png", "ui_shop": "assets/ui_shop.png", "ui_star": "assets/ui_star.png", "ui_x2": "assets/ui_x2.png", "w_blaster_0": "assets/w_blaster_0.png", "w_blaster_1": "assets/w_blaster_1.png", "w_blaster_2": "assets/w_blaster_2.png", "w_cart_0": "assets/w_cart_0.png", "w_cart_1": "assets/w_cart_1.png", "w_cart_2": "assets/w_cart_2.png", "w_geo_0": "assets/w_geo_0.png", "w_geo_1": "assets/w_geo_1.png", "w_geo_2": "assets/w_geo_2.png", "w_miner_0": "assets/w_miner_0.png", "w_miner_1": "assets/w_miner_1.png", "w_miner_2": "assets/w_miner_2.png", "w_porter_0": "assets/w_porter_0.png", "w_porter_1": "assets/w_porter_1.png", "w_porter_2": "assets/w_porter_2.png"};window.CC_PRIVACY="<h4>Politique de confidentialité — Crumble Crew</h4>\n<p><b>En bref :</b> aucun compte, aucune inscription. Ta progression reste sur ton appareil, les achats passent par l’App Store ou Google Play, et le jeu affiche des publicités Google AdMob que tu peux refuser.</p>\n<h4>Ta sauvegarde reste sur ton appareil</h4>\n<p>Niveaux, objets et réglages sont enregistrés uniquement sur ton appareil. Nous ne les recevons jamais. Supprimer le jeu efface la sauvegarde.</p>\n<h4>Achats intégrés</h4>\n<p>Les paiements sont gérés par Apple (App Store) ou Google (Google Play). Nous ne recevons ni coordonnées bancaires ni identité, seulement la liste des produits que tu possèdes. « Restaurer les achats » te permet de les récupérer sur un autre appareil. Aucun achat ne donne d’objet tiré au hasard, et il n’y a aucun abonnement.</p>\n<h4>Publicité (Google AdMob)</h4>\n<p>Des publicités plein écran apparaissent entre deux parties, et des vidéos bonus sont proposées si tu le veux. L’achat « Sans pub » retire les publicités plein écran. Le SDK Google Mobile Ads peut collecter l’identifiant publicitaire de l’appareil (sur iPhone l’IDFA, seulement si tu l’autorises dans la demande d’Apple « Autoriser le suivi » ; sur Android l’identifiant publicitaire, que tu peux réinitialiser ou supprimer dans les réglages Android), ainsi que des données techniques et d’interaction avec les annonces. Dans l’EEE, au Royaume-Uni et en Suisse, un écran de consentement de Google (UMP) te permet d’accepter, de refuser ou de gérer tes choix. Si tu refuses, seules des publicités non personnalisées s’affichent. Tu peux changer d’avis à tout moment dans Réglages → Choix publicitaires. Comment Google utilise ces données : <a href=\"https://policies.google.com/technologies/ads\" target=\"_blank\" rel=\"noopener\">https://policies.google.com/technologies/ads</a></p>\n<h4>Mesure d’audience et plantages (Google Firebase)</h4>\n<p>Le jeu utilise Google Firebase Analytics et Firebase Crashlytics pour savoir comment il est joué (niveaux, durée des parties, écrans ouverts) et corriger les plantages. Ils collectent un identifiant d’installation aléatoire (pas l’identifiant publicitaire), le modèle d’appareil, la version du système, la langue, le pays déduit de l’adresse IP, des événements de jeu et, en cas de plantage, un rapport technique. Ces données ne servent pas à la publicité et ne sont pas reliées à ton identité : <a href=\"https://firebase.google.com/support/privacy\" target=\"_blank\" rel=\"noopener\">https://firebase.google.com/support/privacy</a></p>\n<h4>Ce que nous ne faisons pas</h4>\n<p>Aucun autre outil tiers que Google AdMob et Google Firebase, aucun profil, aucune vente de données, aucun accès aux contacts, photos, micro, caméra ou position GPS.</p>\n<h4>Enfants</h4>\n<p>Crumble Crew s’adresse à un public général. Nous ne collectons sciemment aucune donnée d’enfant, et les publicités excluent les contenus sensibles.</p>\n<h4>Tes droits et contact</h4>\n<p>Nous ne détenons aucune donnée qui t’identifie : il n’y a donc rien à consulter ni à supprimer chez nous. Tu peux effacer ta partie dans les Réglages. Les données publicitaires se gèrent avec Réglages → Choix publicitaires ou les outils de Google. Pour toute question : <a href=\"mailto:contact@zackvision.fr\" target=\"_blank\">contact@zackvision.fr</a>. Politique complète : <a href=\"https://zackvision.fr/jeux/confidentialite/\" target=\"_blank\" rel=\"noopener\">https://zackvision.fr/jeux/confidentialite/</a></p>\n<hr>\n<h4>Privacy policy — Crumble Crew</h4>\n<p><b>In short:</b> no account, no sign-up. Your progress stays on your device, purchases go through the App Store or Google Play, and the game shows Google AdMob ads that you can decline.</p>\n<p><b>Your save stays on your device:</b> levels, items and settings are kept only on your device. We never receive them. Deleting the game erases the save.</p>\n<p><b>In-app purchases:</b> payments are handled by Apple (App Store) or Google (Google Play). We receive no payment or identity details, only which products you own. Restore purchases lets you get them back on another device. No purchase gives a random item, and there is no subscription.</p>\n<p><b>Advertising (Google AdMob):</b> full-screen ads appear between games, and bonus videos are offered if you want them. The “No ads” purchase removes full-screen ads. The Google Mobile Ads SDK may collect your device’s advertising identifier (on iPhone the IDFA, only if you allow it in Apple’s prompt “Allow tracking”; on Android the advertising ID, which you can reset or delete in Android settings), as well as technical data and ad interaction data. In the EEA, the UK and Switzerland, Google’s consent screen (UMP) lets you accept, decline or manage your choices. If you decline, only non-personalised ads are shown. Change your mind any time in Settings → Ad choices. How Google uses this data: <a href=\"https://policies.google.com/technologies/ads\" target=\"_blank\" rel=\"noopener\">https://policies.google.com/technologies/ads</a></p>\n<p><b>Analytics and crash reports (Google Firebase):</b> the game uses Google Firebase Analytics and Firebase Crashlytics to understand how it is played (levels, session length, screens opened) and to fix crashes. They collect a random installation identifier (not the advertising identifier), device model, system version, language, the country inferred from the IP address, game events and, if the game crashes, a technical report. This data is not used for advertising and is not linked to your identity: <a href=\"https://firebase.google.com/support/privacy\" target=\"_blank\" rel=\"noopener\">https://firebase.google.com/support/privacy</a></p>\n<p><b>What we don’t do:</b> no third-party tools other than Google AdMob and Google Firebase, no profiles, no data sales, no access to contacts, photos, microphone, camera or GPS location.</p>\n<p><b>Children:</b> Crumble Crew is meant for a general audience. We do not knowingly collect children’s data, and ads exclude sensitive content.</p>\n<p><b>Your rights and contact:</b> we hold no data that identifies you, so there is nothing to access or delete on our side. You can erase your progress in Settings. Ad data is managed with Settings → Ad choices or Google’s tools. Questions: <a href=\"mailto:contact@zackvision.fr\" target=\"_blank\">contact@zackvision.fr</a>. Full policy: <a href=\"https://zackvision.fr/jeux/confidentialite/\" target=\"_blank\" rel=\"noopener\">https://zackvision.fr/jeux/confidentialite/</a></p>\n";</script>
+<script>window.CC_VERSION="1.1";window.CC_SPR={"bg_0": "assets/bg_0.png", "bg_1": "assets/bg_1.png", "bg_2": "assets/bg_2.png", "chef_0": "assets/chef_0.png", "chef_1": "assets/chef_1.png", "chef_2": "assets/chef_2.png", "chef_3": "assets/chef_3.png", "chest": "assets/chest.png", "chunk": "assets/chunk.png", "coin": "assets/coin.png", "logo": "assets/logo.png", "m_conveyor": "assets/m_conveyor.png", "m_crusher": "assets/m_crusher.png", "m_foundry": "assets/m_foundry.png", "m_polisher": "assets/m_polisher.png", "nugget": "assets/nugget.png", "rock_0": "assets/rock_0.png", "rock_1": "assets/rock_1.png", "rock_2": "assets/rock_2.png", "ui_crew": "assets/ui_crew.png", "ui_fire": "assets/ui_fire.png", "ui_gear": "assets/ui_gear.png", "ui_gift": "assets/ui_gift.png", "ui_lock": "assets/ui_lock.png", "ui_mach": "assets/ui_mach.png", "ui_res": "assets/ui_res.png", "ui_shop": "assets/ui_shop.png", "ui_star": "assets/ui_star.png", "ui_x2": "assets/ui_x2.png", "w_blaster_0": "assets/w_blaster_0.png", "w_blaster_1": "assets/w_blaster_1.png", "w_blaster_2": "assets/w_blaster_2.png", "w_cart_0": "assets/w_cart_0.png", "w_cart_1": "assets/w_cart_1.png", "w_cart_2": "assets/w_cart_2.png", "w_geo_0": "assets/w_geo_0.png", "w_geo_1": "assets/w_geo_1.png", "w_geo_2": "assets/w_geo_2.png", "w_miner_0": "assets/w_miner_0.png", "w_miner_1": "assets/w_miner_1.png", "w_miner_2": "assets/w_miner_2.png", "w_porter_0": "assets/w_porter_0.png", "w_porter_1": "assets/w_porter_1.png", "w_porter_2": "assets/w_porter_2.png"};window.CC_PRIVACY="<h4>Politique de confidentialité — Crumble Crew</h4>\n<p><b>En bref :</b> aucun compte, aucune inscription. Ta progression reste sur ton appareil, les achats passent par l’App Store ou Google Play, et le jeu affiche des publicités Google AdMob que tu peux refuser.</p>\n<h4>Ta sauvegarde reste sur ton appareil</h4>\n<p>Niveaux, objets et réglages sont enregistrés uniquement sur ton appareil. Nous ne les recevons jamais. Supprimer le jeu efface la sauvegarde.</p>\n<h4>Achats intégrés</h4>\n<p>Les paiements sont gérés par Apple (App Store) ou Google (Google Play). Nous ne recevons ni coordonnées bancaires ni identité, seulement la liste des produits que tu possèdes. « Restaurer les achats » te permet de les récupérer sur un autre appareil. Aucun achat ne donne d’objet tiré au hasard, et il n’y a aucun abonnement.</p>\n<h4>Publicité (Google AdMob)</h4>\n<p>Des publicités plein écran apparaissent entre deux parties, et des vidéos bonus sont proposées si tu le veux. L’achat « Sans pub » retire les publicités plein écran. Le SDK Google Mobile Ads peut collecter l’identifiant publicitaire de l’appareil (sur iPhone l’IDFA, seulement si tu l’autorises dans la demande d’Apple « Autoriser le suivi » ; sur Android l’identifiant publicitaire, que tu peux réinitialiser ou supprimer dans les réglages Android), ainsi que des données techniques et d’interaction avec les annonces. Dans l’EEE, au Royaume-Uni et en Suisse, un écran de consentement de Google (UMP) te permet d’accepter, de refuser ou de gérer tes choix. Si tu refuses, seules des publicités non personnalisées s’affichent. Tu peux changer d’avis à tout moment dans Réglages → Choix publicitaires. Comment Google utilise ces données : <a href=\"https://policies.google.com/technologies/ads\" target=\"_blank\" rel=\"noopener\">https://policies.google.com/technologies/ads</a></p>\n<h4>Mesure d’audience et plantages (Google Firebase)</h4>\n<p>Le jeu utilise Google Firebase Analytics et Firebase Crashlytics pour savoir comment il est joué (niveaux, durée des parties, écrans ouverts) et corriger les plantages. Ils collectent un identifiant d’installation aléatoire (pas l’identifiant publicitaire), le modèle d’appareil, la version du système, la langue, le pays déduit de l’adresse IP, des événements de jeu et, en cas de plantage, un rapport technique. Ces données ne servent pas à la publicité et ne sont pas reliées à ton identité : <a href=\"https://firebase.google.com/support/privacy\" target=\"_blank\" rel=\"noopener\">https://firebase.google.com/support/privacy</a></p>\n<h4>Ce que nous ne faisons pas</h4>\n<p>Aucun autre outil tiers que Google AdMob et Google Firebase, aucun profil, aucune vente de données, aucun accès aux contacts, photos, micro, caméra ou position GPS.</p>\n<h4>Enfants</h4>\n<p>Crumble Crew s’adresse à un public général. Nous ne collectons sciemment aucune donnée d’enfant. Les publicités sont choisies par Google selon ses propres règles.</p>\n<h4>Tes droits et contact</h4>\n<p>Nous ne détenons aucune donnée qui t’identifie : il n’y a donc rien à consulter ni à supprimer chez nous. Tu peux effacer ta partie dans les Réglages. Les données publicitaires se gèrent avec Réglages → Choix publicitaires ou les outils de Google. Pour toute question : <a href=\"mailto:contact@zackvision.fr\" target=\"_blank\">contact@zackvision.fr</a>. Politique complète : <a href=\"https://zackvision.fr/jeux/confidentialite/\" target=\"_blank\" rel=\"noopener\">https://zackvision.fr/jeux/confidentialite/</a></p>\n<hr>\n<h4>Privacy policy — Crumble Crew</h4>\n<p><b>In short:</b> no account, no sign-up. Your progress stays on your device, purchases go through the App Store or Google Play, and the game shows Google AdMob ads that you can decline.</p>\n<p><b>Your save stays on your device:</b> levels, items and settings are kept only on your device. We never receive them. Deleting the game erases the save.</p>\n<p><b>In-app purchases:</b> payments are handled by Apple (App Store) or Google (Google Play). We receive no payment or identity details, only which products you own. Restore purchases lets you get them back on another device. No purchase gives a random item, and there is no subscription.</p>\n<p><b>Advertising (Google AdMob):</b> full-screen ads appear between games, and bonus videos are offered if you want them. The “No ads” purchase removes full-screen ads. The Google Mobile Ads SDK may collect your device’s advertising identifier (on iPhone the IDFA, only if you allow it in Apple’s prompt “Allow tracking”; on Android the advertising ID, which you can reset or delete in Android settings), as well as technical data and ad interaction data. In the EEA, the UK and Switzerland, Google’s consent screen (UMP) lets you accept, decline or manage your choices. If you decline, only non-personalised ads are shown. Change your mind any time in Settings → Ad choices. How Google uses this data: <a href=\"https://policies.google.com/technologies/ads\" target=\"_blank\" rel=\"noopener\">https://policies.google.com/technologies/ads</a></p>\n<p><b>Analytics and crash reports (Google Firebase):</b> the game uses Google Firebase Analytics and Firebase Crashlytics to understand how it is played (levels, session length, screens opened) and to fix crashes. They collect a random installation identifier (not the advertising identifier), device model, system version, language, the country inferred from the IP address, game events and, if the game crashes, a technical report. This data is not used for advertising and is not linked to your identity: <a href=\"https://firebase.google.com/support/privacy\" target=\"_blank\" rel=\"noopener\">https://firebase.google.com/support/privacy</a></p>\n<p><b>What we don’t do:</b> no third-party tools other than Google AdMob and Google Firebase, no profiles, no data sales, no access to contacts, photos, microphone, camera or GPS location.</p>\n<p><b>Children:</b> Crumble Crew is meant for a general audience. We do not knowingly collect children’s data. Ads are selected by Google under its own policies.</p>\n<p><b>Your rights and contact:</b> we hold no data that identifies you, so there is nothing to access or delete on our side. You can erase your progress in Settings. Ad data is managed with Settings → Ad choices or Google’s tools. Questions: <a href=\"mailto:contact@zackvision.fr\" target=\"_blank\">contact@zackvision.fr</a>. Full policy: <a href=\"https://zackvision.fr/jeux/confidentialite/\" target=\"_blank\" rel=\"noopener\">https://zackvision.fr/jeux/confidentialite/</a></p>\n";</script>
+<script>/* zvads.js : module de pubs commun aux jeux ZVision (04/12/2026), repris de Girouette v1204-1030 (validé testeur + Expert).
+ * Modèle : jarvis-kb/modele-pubs-jeux.md. Pont natif : window.webkit.messageHandlers.ads (iOS NativeAds.swift, Android AdsBridge.kt).
+ *
+ *   ZVADS.setup({ jeu:'shelfsort', defauts:{...}, pause:on=>{}, menus:['title','end'], estNouveau:()=>bool, enJeu:()=>bool })
+ *   ZVADS.inter(raison)        -> Promise<bool> interstitielle si les règles l'autorisent (sinon false, sans attendre)
+ *   ZVADS.video()              -> Promise<bool> vidéo récompensée, true seulement si la récompense est gagnée
+ *   ZVADS.ok()                 -> le SDK est prêt (sinon cacher les boutons vidéo)
+ *   ZVADS.banniere()           -> à appeler à chaque changement d'écran : bannière sur les menus seulement, zone sûre, jamais en jeu
+ *   ZVADS.choix()              -> formulaire « choix publicitaires » (réglages)
+ *   ZVADS.jouer(dt)            -> compteur de temps de jeu (protection du nouveau joueur)
+ * Règles (Expert 04/12) : interstitielle seulement si le tutoriel est fini, 3 min de jeu cumulées, partie/niveau >= premier,
+ * 75 s entre deux pubs (remis à zéro par une vidéo), jamais pendant le jeu. Réglages à distance : docs/ads/<jeu>.json.
+ * La bannière : les menus s'arrêtent au-dessus (html.ban + --ban), marge 44 px, compacte (html.tight) puis rien si ça ne tient pas. */
+(function (W) {
+  'use strict';
+  var D = W.document, DE = D.documentElement;
+  var Z = W.ZVADS = { prets: false, occupe: false, dernier: 0 };
+  var C = { jeu: 'jeu', defauts: {}, pause: function () {}, menus: [], estNouveau: function () { return false; }, enJeu: function () { return false; } };
+  var ADC = {}, CLE = '', PT = 0, BAN = false, BANH = 0, tk = 0;
+  function NH(n) { return W.webkit && W.webkit.messageHandlers && W.webkit.messageHandlers[n]; }
+  function natif(n, m) { var h = NH(n); return h ? Promise.resolve(h.postMessage(m)).catch(function () { return false; }) : Promise.resolve(null); }
+  Z.natif = natif; Z.NH = NH;
+  Z.setup = function (cfg) {
+    for (var k in cfg) C[k] = cfg[k];
+    CLE = 'zvads.' + C.jeu;
+    ADC = Object.assign({ gap: 75, premier: 4, minPlay: 180, between: true }, C.defauts);
+    try { Object.assign(ADC, JSON.parse(localStorage.getItem(CLE + '.adc') || '{}')); PT = +localStorage.getItem(CLE + '.pt') || 0; } catch (e) {}
+    try {
+      fetch('https://zackvision-dotcom.github.io/zack-games-ios/ads/' + C.jeu + '.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+        if (!j || typeof j !== 'object') return; var k2 = {};
+        for (var n in j) if (typeof j[n] === 'number' || typeof j[n] === 'boolean') k2[n] = j[n];
+        Object.assign(ADC, k2); try { localStorage.setItem(CLE + '.adc', JSON.stringify(k2)); } catch (e) {}
+      }).catch(function () {});
+    } catch (e) {}
+    var go = function () { if (!NH('ads') || Z.lance) return; Z.lance = true;
+      natif('ads', { op: 'init' }).then(function (r) { Z.prets = !!r; if (Z.prets) Z.banniere(); return natif('ads', { op: 'status' }); })
+        .then(function (st) { Z.statut = st || null; if (C.statut) C.statut(st); }); };
+    W.addEventListener('pointerdown', go, { capture: true, once: true });
+    setTimeout(go, 1200);   // the shell also starts UMP + ATT at launch (iOS 7cac684)
+    W.addEventListener('resize', function () { if (Z.prets) Z.banniere(); });
+    return ADC;
+  };
+  Z.reglages = function () { return ADC; };
+  Z.ok = function () { return Z.prets; };
+  Z.jouer = function (dt) { PT += dt; if (Math.random() < 0.02) try { localStorage.setItem(CLE + '.pt', String(Math.round(PT))); } catch (e) {} };
+  function pause(on) {   /* tester 04/12: the game music must stop during the ad (it mixed with the ad sound) */
+    Z.occupe = on; try { C.pause(on); } catch (e) {}
+    try { var c = W.ZVK && W.ZVK.audio && W.ZVK.audio(); if (c) { if (on) c.suspend(); else c.resume(); } } catch (e) {}
+  }
+  Z.peutInter = function (n) {   // n = numéro de partie / niveau atteint
+    if (!Z.prets || C.estNouveau() || PT < ADC.minPlay || Date.now() - Z.dernier < ADC.gap * 1000) return false;
+    return (n || 0) >= ADC.premier;
+  };
+  Z.inter = function (n) {
+    if (!Z.peutInter(n)) return Promise.resolve(false);
+    pause(true);
+    return natif('ads', { op: 'interstitial' }).then(function (r) { pause(false); if (r) Z.dernier = Date.now(); return r; });
+  };
+  Z.video = function () {
+    if (!Z.prets || Z.occupe) return Promise.resolve(false);
+    pause(true);
+    return natif('ads', { op: 'rewarded' }).then(function (r) { pause(false); if (r === true) Z.dernier = Date.now(); return r === true; });
+  };
+  Z.choix = function () { return natif('ads', { op: 'consentForm' }); };
+  /* banner : the visible menu overlay must still fit above it, else no banner */
+  function menuVisible() { for (var i = 0; i < C.menus.length; i++) { var e = D.getElementById(C.menus[i]); if (e && !e.hidden) return e; } return null; }
+  function fits() { var m = menuVisible(); return !m || m.scrollHeight <= m.clientHeight + 1; }
+  function layout(h) {
+    DE.style.setProperty('--ban', h + 'px'); DE.classList.toggle('ban', h > 0); DE.classList.remove('tight');
+    if (h > 0 && !fits()) { DE.classList.add('tight'); if (!fits()) { DE.classList.remove('ban', 'tight'); DE.style.setProperty('--ban', '0px'); return false; } }
+    return true;
+  }
+  function check() { if (BAN && !(BANH > 0 && layout(BANH))) { layout(0); BAN = false; natif('ads', { op: 'banner', show: false }); } }
+  Z.banniere = function () {
+    if (!NH('ads') || !Z.prets) { if (DE.classList.contains('ban')) layout(0); return; }   // no SDK (web) or not ready yet: no reserved space
+    var show = !C.enJeu() && !!menuVisible() && W.innerHeight >= 600;
+    show = show && layout(BANH > 0 ? BANH : (W.innerWidth >= 728 ? 90 : 62));
+    if (!show) layout(0);
+    if (BAN === show) { if (BAN && show) check(); return; }
+    BAN = show; var t = ++tk;
+    natif('ads', { op: 'banner', show: show }).then(function (h) { if (!show || !BAN || t !== tk) return; BANH = h; check(); });
+  };
+  Z.recheck = check;
+})(window);
+</script>
 <script>// BETA IA — a simulated player inside the game, for tests and in-game video capture (spec: ZVisionAI/partage/spec-mode-beta-ia.md).
 // Shared by every game: copy this file into <game>/src/beta.js, load it BEFORE the game scripts, and register the game's
 // scenes after them with BETA.game({...}) (see <game>/src/beta-game.js).
@@ -399,7 +491,7 @@ img.ui{width:100%;height:100%;object-fit:contain;display:block}
       { id: 'theme', price: '2,99 €', once: true },
       { id: 'gold', price: '0,99 €', minutes: 180 },   // consumable: 3 hours of production at the current rate
     ],
-    ads: { interFromSession: 3, gapSec: 180, boostMin: 5 },
+    ads: { boostMin: 5, boostMaxMin: 30, bonusMin: 15, bonusEverySec: 600, bonusPerDay: 5 },   // free coins video in the shop: 15 min of income, every 10 min, 5 a day (75 min, under the 180 min of the 0,99 € bag)
   };
   E.workerCost = (k, n) => Math.ceil(E.workers[k].cost * Math.pow(E.workers[k].g, n));
   E.machineCost = (k, lvl) => Math.ceil(E.machines[k].cost * Math.pow(E.machines[k].g, lvl));
@@ -462,7 +554,7 @@ window.I18N = (() => {
     consentTitle: ['Tes données', 'Your data'], consentText: ['Le jeu est gratuit grâce à la pub. Acceptes-tu des pubs personnalisées ? Tu peux changer d’avis dans les réglages.', 'The game is free thanks to ads. Do you accept personalised ads? You can change your mind in settings.'],
     accept: ['Accepter', 'Accept'], refuse: ['Refuser', 'Refuse'], ok: ['OK', 'OK'], cancel: ['Annuler', 'Cancel'],
     testAd: ['Pub de test', 'Test ad'], testBuy: ['Achat de test : rien n’est payé.', 'Test purchase: nothing is charged.'], owned: ['Acquis', 'Owned'],
-    shop: ['Boutique', 'Shop'], sNoAds: ['Sans pub', 'No ads'], sNoAdsSub: ['Plus aucune pub imposée', 'No more forced ads'],
+    shop: ['Boutique', 'Shop'], sNoAds: ['Sans pub', 'No ads'], sNoAdsSub: ['Plus aucune pub imposée ni bannière', 'No more forced ads, no banner'], bonusT: ['Pièces gratuites', 'Free coins'], bonusSub: ['Regarde une vidéo : +{n} pièces', 'Watch a video: +{n} coins'], bonusDone: ['Reviens demain pour plus de pièces', 'Come back tomorrow for more coins'],
     sStarter: ['Pack de démarrage', 'Starter pack'], sStarterSub: ['Équipe dorée : mineurs ×1,5 et pièces ×1,25, pour toujours', 'Golden crew: miners ×1.5 and coins ×1.25, forever'],
     sGold: ['Sac de pépites', 'Nugget bag'], sGoldSub: ['{n} h de production d’un coup', '{n} h of production at once'],
     buyFail: ['L’achat n’a pas abouti. Rien n’a été payé.', 'The purchase did not go through. Nothing was charged.'], buyPending: ['Achat en attente de validation', 'Purchase waiting for approval'],
@@ -634,11 +726,11 @@ const KEY = 'crumblecrew.save.v1';
 function fresh() {
   return { v: 1, coins: 0, w: {}, m: {}, pick: 0, stars: 0, rock: 0, layer: 0, hp: E.layerHp(0, 0), pile: 0, res: {}, job: null, boostEnd: 0, golden: false,
     lastSeen: 0, lang: I.detect(), sound: true, music: true, vib: true, consent: null, tut: 0, tuto: 1, goal: 0, quests: null, login: { last: '', streak: 0, pending: false },
-    owned: {}, theme: '', lastAdAt: 0, sessions: 0, best: 0, xp: 0, level: 1, totals: { taps: 0, earned: 0, nuggets: 0, chests: 0, layers: 0, prestiges: 0, hired: 0, frenzies: 0 } };
+    owned: {}, theme: '', lastAdAt: 0, adSess: 0, bonus: { day: '', n: 0, at: 0 }, sessions: 0, best: 0, xp: 0, level: 1, totals: { taps: 0, earned: 0, nuggets: 0, chests: 0, layers: 0, prestiges: 0, hired: 0, frenzies: 0 } };
 }
 let S;
 try { const raw = JSON.parse(localStorage.getItem(KEY) || 'null'); S = Object.assign(fresh(), raw || {}); if (raw && raw.tuto == null) { S.tut = Math.max(S.tut || 0, 4); S.tuto = 1; } } catch (e) { S = fresh(); }   // saves from before the guided tutorial: already seen
-S.totals = Object.assign(fresh().totals, S.totals);
+S.totals = Object.assign(fresh().totals, S.totals); S.bonus = Object.assign(fresh().bonus, S.bonus);
 I.set(S.lang);
 function save() { S.lastSeen = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 const track = (ev, data) => { try { if (window.ZV && ZV.available) ZV.event(ev, data); } catch (e) {} try { (window.GSAnalytics || console.debug)('[ga]', ev, data || ''); } catch (e) {} };
@@ -692,10 +784,11 @@ function musicTick() {
 const buzz = ms => { if (S.vib && navigator.vibrate) try { navigator.vibrate(ms); } catch (e) {} };
 
 // ---------- ads & purchases (AdMob + StoreKit through the iOS shell, test overlays on the web) ----------
-// iOS shell: AdMob through the `ads` message handler (ios/Ads/NativeAds.swift; test units unless the build sets ADS_TEST=0).
-// Its promises never reject; on the web there is no handler and the labelled test advert stands in.
+// Ads: games-kit/zvads.js (ZVADS, rules of jarvis-kb/modele-pubs-jeux.md) over the shell's `ads` message handler
+// (test units unless the build sets ADS_TEST=0); remote settings in ads/crumblecrew.json. On the web there is no
+// handler: no interstitial, no banner, and the labelled test advert stands in for the rewarded videos.
 const NADS = () => window.webkit?.messageHandlers?.ads;
-const nads = op => NADS() ? NADS().postMessage({ op }).catch(() => false) : Promise.resolve(false);
+const adOk = () => !NADS() || ZVADS.ok();   /* a rewarded button only when a video can really play */
 
 // ---------- studio kit (ios/Shared/NativeKit.swift): rating after a moment of joy, share, our other games, house ad ----------
 const ZVK = () => window.ZV && ZV.available ? ZV : null;
@@ -706,11 +799,31 @@ const zvButtons = () => ZVK() ? `${ZVK().others ? `<button class="b2" data-zvmor
 const zvBind = root => { const m = root && root.querySelector('[data-zvmore]'), s = root && root.querySelector('[data-zvshare]');
   if (m) m.onclick = () => ZVK().moreGames(zvLang()).then(ok => { if (!ok) { m.textContent = zvEn() ? 'Coming soon!' : 'Bientôt !'; m.disabled = true; } });
   if (s) s.onclick = () => ZVK().share((zvEn() ? 'I’m playing ' : 'Je joue à ') + 'Crumble Crew'); };
+// the mine itself is play: no banner, no interstitial. The title, a menu or a result card over the mine are not;
+// G.leaving = a result card or a menu has just been closed and an ad may pass before the mine comes back
+const modalOn = () => modal.classList.contains('on');
+const inPlay = () => G.phase === 'play' && !modalOn() && !G.leaving;
+// a record, a research done, a new worker unlocked, a rock cracked (new rock + stars): no interstitial right after it (Expert)
+const big = () => { G.bigAt = Date.now(); };
+const calm = () => Date.now() - (G.bigAt || 0) < 30000;
 const Ads = {
-  async init() { if (NADS()) await nads('init'); },   // first time: Google consent form (if required) → Apple ATT → SDK
-  async rewarded(kind) { track('ad_rewarded', { kind }); if (NADS()) return (await nads('rewarded')) === true; return testAd(); },
-  async interstitial() { if (S.owned.noads || S.sessions < E.ads.interFromSession) return; const now = Date.now(); if (now - S.lastAdAt < E.ads.gapSec * 1000) return; S.lastAdAt = now; track('ad_interstitial'); if (NADS()) { if (!(await nads('interstitial')) && ZVK()) await ZVK().houseAd(zvLang()); return; } await testAd(); }
+  // rewarded videos stay where the player asks for them (x2 boost, research, offline x2, free coins in the shop); on the web the test advert
+  async rewarded(kind) { track('ad_rewarded', { kind }); if (NADS()) return ZVADS.video(); return testAd(); },   // true only if the reward was earned
+  // interstitial: when leaving the "welcome back" result card for the mine, or when the "layer done" banner goes (layerAd); never in play, never
+  // with "No ads", never right after a record or a big unlock. After the card: at least one session played since the last ad; after a layer:
+  // 3 min played on the mine since the last interstitial instead (Expert 13/12). ZVADS adds the rest (tutorial done, from the 2nd session, 75 s apart)
+  async interstitial(why) {
+    if (inPlay() || S.owned.noads || calm() || !ZVADS.peutInter(S.sessions)) return false;
+    if (why === 'layer' ? (G.playAd || 0) < ZVADS.reglages().minPlay : S.sessions <= (S.adSess || 0)) return false;
+    track('ad_interstitial', { why }); const r = await ZVADS.inter(S.sessions); S.adSess = S.sessions; G.playAd = 0; save();
+    if (!r && ZVK()) { ZVADS.dernier = Date.now(); await ZVK().houseAd(zvLang()); }   /* no AdMob fill: our own house ad, same spacing */
+    return r;
+  },
+  // closing a menu (gift and quests, settings) back to the mine: only if the remote settings turn it on (off by default)
+  between(why) { return ZVADS.reglages().between ? this.interstitial(why) : Promise.resolve(false); }
 };
+// the banner follows the screens: the title, the menus and the result cards only; never on the mine or with "No ads" (see ZVADS.setup)
+function adScreen() { const e = document.getElementById('title'); if (e) e.hidden = !e.classList.contains('on'); ZVADS.banniere(); }
 function testAd() { return new Promise(res => { const el = div('adov', `<div class="adbox"><div class="adtag">${t('testAd')}</div><div class="adart">⛏️🪨⛏️</div><div class="adcount">3</div></div>`); document.body.appendChild(el); let n = 3; const iv = setInterval(() => { n--; el.querySelector('.adcount').textContent = n > 0 ? n : '✓'; if (n <= 0) { clearInterval(iv); setTimeout(() => { el.remove(); res(true); }, 300); } }, 700); }); }
 // Real purchases go through Apple (StoreKit 2) via the iOS shell's `store` message handler (ios/Shared/NativeStore.swift);
 // on the web there is no handler and a test box stands in (nothing is charged).
@@ -742,7 +855,7 @@ const storeSub = it => ({ starter: t('sStarterSub'), theme: t('sThemeSub'), noad
 function grant(it, loud = true) {
   if (it.id === 'gold') { const v = minutesOf(it.minutes); addCoins(v, null, null, false); if (loud) flyCoins(W / 2, H / 2, v, 18); }
   else { S.owned[it.id] = true; if (it.id === 'starter') S.golden = true; if (it.id === 'theme') S.theme = 'night'; }
-  save(); if (loud) { SFX.fanfare(); JUICE.confetti(70); } if (G.phase === 'play') renderAll();
+  save(); if (it.id === 'noads') adScreen(); if (loud) { SFX.fanfare(); JUICE.confetti(70); } if (G.phase === 'play') renderAll();
 }
 
 // ---------- the mine: layout in logical units (400 wide), scaled to the screen ----------
@@ -801,10 +914,17 @@ function breakLayer() {
   G.shake = 1.2; G.flash = 1; SFX.boom(); SFX.fanfare(); buzz([40, 60, 80]); JUICE.confetti(90);
   for (let i = 0; i < 70; i++) debris(L.rockX + rnd(-90, 90), L.rockY + rnd(-90, 90), 1.6);
   dropChest(L.rockX + rnd(-50, 50));
-  if (S.layer >= E.layers.length) { S.hp = 0; setTimeout(prestigeModal, 1400); chef('c_prestige', 3); }
+  if (S.layer >= E.layers.length) { S.hp = 0; big(); setTimeout(prestigeModal, 1400); chef('c_prestige', 3); }
   else { S.hp = E.layerHp(S.rock, S.layer); chef('c_layer', 0); banner(t('layerDone'));
-    const un = E.order.find(w => E.workers[w].unlock === S.layer && !S.stars); if (un) setTimeout(() => chef('c_unlock', 0, { s: t('w_' + un) }), 2600); }
+    const un = E.order.find(w => E.workers[w].unlock === S.layer && !S.stars); if (un) { big(); setTimeout(() => chef('c_unlock', 0, { s: t('w_' + un) }), 2600); }
+    else setTimeout(layerAd, 1850); }   /* a layer that unlocks nothing: the interstitial may pass when its banner goes (1.8 s) */
   checkGoal(); save(); renderPanel();
+}
+// the "layer done" banner has no close button: the interstitial may pass the moment it goes, and only if the player is not acting
+// (no tap in the last 1.5 s, no frenzy, no tutorial gesture, no card or confirm box); otherwise nothing, the next layer will try again
+function layerAd() {
+  if (G.phase !== 'play' || modalOn() || G.leaving || TUTO.active() || G.frenzyT > 0 || G.t - (G.tapT ?? -99) < 1.5 || document.hidden || document.querySelector('.confirm')) return;
+  G.leaving = true; Ads.interstitial('layer').then(() => { G.leaving = false; adScreen(); });
 }
 function debris(x, y, power = 1) {
   const ang = rnd(-Math.PI, 0), sp = rnd(80, 260) * power;
@@ -815,7 +935,7 @@ const rockCol = k => { const r = S.rock % 3; return r === 0 ? (k < .5 ? '#a68a62
 
 // ---------- taps ----------
 cv.addEventListener('pointerdown', e => {
-  if (G.phase !== 'play') return; audioInit();
+  if (G.phase !== 'play') return; audioInit(); G.tapT = G.t;
   const [x, y] = toWorld(e.clientX, e.clientY);
   for (const c of G.chests) if (!c.open && Math.hypot(x - c.x, y - (c.y - 14)) < 34) return openChest(c);
   for (const n of G.nuggets) if (Math.hypot(x - n.x, y - n.y) < 30) return catchNugget(n);
@@ -882,7 +1002,7 @@ function startResearch(id) {
   const r = E.research.find(x => x.id === id); if (S.res[id] || S.job) return toast(t('busy')); if (S.coins < r.cost) return no();
   S.coins -= r.cost; S.job = { id, end: Date.now() + r.min * 60000 }; SFX.chime(); save(); renderPanel();
 }
-function finishResearch() { const j = S.job; if (!j) return; S.res[j.id] = 1; S.job = null; chef('c_research', 0, { s: t('r_' + j.id) }); SFX.fanfare(); JUICE.confetti(40); save(); renderPanel(); }
+function finishResearch() { const j = S.job; if (!j) return; S.res[j.id] = 1; big(); S.job = null; chef('c_research', 0, { s: t('r_' + j.id) }); SFX.fanfare(); JUICE.confetti(40); save(); renderPanel(); }
 
 // ---------- goals, quests, daily gift, level ----------
 function goalInfo(g) {
@@ -940,7 +1060,7 @@ function tutoReplay() { closeModal(); S.tut = 0; G.tuTaps = 0; save(); renderPan
 function machinePos(k) { return k === 'crusher' ? [L.crushX, L.ground - 6] : k === 'foundry' ? [372, L.ground - 70] : k === 'polisher' ? [300, L.ground - 74] : [ (L.pileX + L.crushX) / 2, L.ground + 4]; }
 function update(dt) {
   G.t += dt;
-  if (G.phase !== 'play') return;
+  if (G.phase !== 'play' || ZVADS.occupe) return;   /* the mine stands still under an ad */
   const s = st(), fr = G.frenzyT > 0 ? E.frenzy.mult : 1;
   if (G.frenzyT > 0) G.frenzyT -= dt; else G.frenzy = Math.max(0, G.frenzy - E.frenzy.decay * dt);
   if (G.shake > 0) G.shake = Math.max(0, G.shake - dt * 2.5); if (G.flash > 0) G.flash -= dt * 2; if (G.squash > 0) G.squash = Math.max(0, G.squash - dt * 7);
@@ -985,7 +1105,7 @@ function update(dt) {
   G.floats = G.floats.filter(f => !f.dead);
   // chief's nudges
   const inc = income(); G.incomeEMA = G.incomeEMA * 0.98 + inc * 0.02;
-  if (inc > S.best * 1.5 && inc > 50 && G.t - G.recordT > 60) { S.best = inc; G.recordT = G.t; chef('c_record', 0); SFX.chime(); }
+  if (inc > S.best * 1.5 && inc > 50 && G.t - G.recordT > 60) { S.best = inc; G.recordT = G.t; big(); chef('c_record', 0); SFX.chime(); }
   if (S.tut >= 4 && G.t - G.lastHit > 25 && G.t - G.resistSaid > 90) { G.resistSaid = G.t; chef('c_resist', 3); }
   if (S.tut >= 4 && S.pile > 400 && E.dps(s) > E.haulRate(s) * 2 && G.t - (G.pileSaid || 0) > 120) { G.pileSaid = G.t; chef('c_pile', 3); }
   if (S.job && Date.now() >= S.job.end) finishResearch();
@@ -1122,7 +1242,7 @@ function renderTop() {
   el.querySelector('#goal').innerHTML = gi ? `⭐ ${gi.txt} <small>${fmt(Math.min(gi.v, gi.n))}/${fmt(gi.n)}</small>` : '⭐ ' + t('freeMode');
   el.querySelector('#fz i').style.width = (G.frenzyT > 0 ? G.frenzyT / E.frenzy.time : G.frenzy) * 100 + '%'; el.querySelector('#fz').classList.toggle('on', G.frenzyT > 0);
   el.querySelector('#layer').textContent = `${I.pick(E.rocks[S.rock % 3].name)} · ${t('layer')} ${Math.min(S.layer + 1, E.layers.length)}/${E.layers.length}${S.stars ? ' · ★' + S.stars : ''}`;
-  const bb = el.querySelector('#boost'); bb.innerHTML = (SPR.ui_x2 ? `<img class="ui" src="${SPR.ui_x2}" alt="">` : '') + (boost ? `${Math.ceil((S.boostEnd - Date.now()) / 60000)}′` : '▶'); bb.classList.toggle('on', boost);
+  const bb = el.querySelector('#boost'); bb.innerHTML = (SPR.ui_x2 ? `<img class="ui" src="${SPR.ui_x2}" alt="">` : '') + (boost ? `${Math.ceil((S.boostEnd - Date.now()) / 60000)}′` : '▶'); bb.classList.toggle('on', boost); bb.style.display = boost || adOk() ? '' : 'none'; bb.disabled = !boostMore() || !adOk(); bb.classList.toggle('off', bb.disabled);
   const gift = el.querySelector('#gift'); gift.classList.toggle('dot', !!(S.login.pending || (S.quests && S.quests.list.some(q => !q.claimed && q.p >= E.quests.find(x => x[0] === q.id)[1]))));
 }
 let tab = 'crew';
@@ -1148,12 +1268,23 @@ function renderPanel() {
   if (tab === 'res') for (const r of E.research) {
     const done = S.res[r.id], cur = S.job && S.job.id === r.id, left = cur ? Math.max(0, S.job.end - Date.now()) : 0;
     h += `<div class="it"><div class="ico">${{ picks: '⚒️', boots: '👢', lamp: '🔦', night: '🌙' }[r.id]}</div><div class="tx"><b>${t('r_' + r.id)} <em>${r.min >= 60 ? r.min / 60 + ' h' : r.min + ' min'}</em></b><small>${t('rd_' + r.id)}</small>${cur ? `<div class="pbar"><i style="width:${(1 - left / (r.min * 60000)) * 100}%"></i></div>` : ''}</div>
-      ${done ? `<span class="lk">✅</span>` : cur ? `<button class="buy ad" data-finish><span>${fmtTime(left / 1000)}</span><b>▶ ${t('finishAd')}</b></button>` : `<button class="buy ${r.cost <= S.coins && !S.job ? '' : 'off'}" data-res="${r.id}"><span>${t('start')}</span><b><i class="cn"></i> ${fmt(r.cost)}</b></button>`}</div>`;
+      ${done ? `<span class="lk">✅</span>` : cur ? (adOk() ? `<button class="buy ad" data-finish><span>${fmtTime(left / 1000)}</span><b>▶ ${t('finishAd')}</b></button>` : `<span class="lk" data-left>${fmtTime(left / 1000)}</span>`) : `<button class="buy ${r.cost <= S.coins && !S.job ? '' : 'off'}" data-res="${r.id}"><span>${t('start')}</span><b><i class="cn"></i> ${fmt(r.cost)}</b></button>`}</div>`;
   }
-  if (tab === 'shop') { h += `<div class="note">${t('webNote')}</div>`; for (const it of E.store) h += `<div class="it"><div class="ico">${{ noads: '🚫', starter: '🌟', theme: '🌙', gold: '💰' }[it.id]}</div><div class="tx"><b>${storeName(it)}</b><small>${storeSub(it)}</small></div>${it.once && S.owned[it.id] ? `<span class="lk">${t('owned')}</span>` : `<button class="buy" data-buy="${it.id}"><b>${Store.price(it)}</b></button>`}</div>`;
+  if (tab === 'shop') { h += bonusHtml() + `<div class="note">${t('webNote')}</div>`; for (const it of E.store) h += `<div class="it"><div class="ico">${{ noads: '🚫', starter: '🌟', theme: '🌙', gold: '💰' }[it.id]}</div><div class="tx"><b>${storeName(it)}</b><small>${storeSub(it)}</small></div>${it.once && S.owned[it.id] ? `<span class="lk">${t('owned')}</span>` : `<button class="buy" data-buy="${it.id}"><b>${Store.price(it)}</b></button>`}</div>`;
     h += `<div class="row2"><button class="b2" data-restore>${t('restore')}</button></div>`; }
   el.innerHTML = h;
 }
+// free coins for a video (by choice), at the top of the shop: 15 min of income, one every 10 min, 5 a day (econ.js ads),
+// capped at a tenth of the 0,99 € nugget bag so that the 5 videos of a day never give more than half of it
+const bonusN = () => Math.floor(Math.min(minutesOf(E.ads.bonusMin), minutesOf(E.store.find(x => x.id === 'gold').minutes) / (2 * E.ads.bonusPerDay)));
+const bonusWait = () => { const b = S.bonus; if (b.day !== today()) { b.day = today(); b.n = 0; } return b.n >= E.ads.bonusPerDay ? -1 : Math.max(0, b.at + E.ads.bonusEverySec * 1000 - Date.now()) / 1000; };
+const fmtWait = s => { s = Math.ceil(s); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+function bonusHtml() {
+  if (!adOk()) return ''; const w = bonusWait();
+  return `<div class="it"><div class="ico">🎬</div><div class="tx"><b>${t('bonusT')}</b><small>${w < 0 ? t('bonusDone') : t('bonusSub', { n: fmt(bonusN()) })}</small></div><button class="buy ad ${w ? 'wait' : ''}" data-bonus><b>${w < 0 ? '✓' : w > 0 ? fmtWait(w) : '▶ +' + fmt(bonusN())}</b></button></div>`;
+}
+// the x2 boost adds up, but never beyond 30 min left (no daily cap: the shop has no permanent paid x2)
+const boostMore = () => Math.max(0, S.boostEnd - Date.now()) + E.ads.boostMin * 60000 <= E.ads.boostMaxMin * 60000;
 const fmtTime = s => { s = Math.ceil(s); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return h ? `${h} h ${m}` : m ? `${m} min` : `${s} s`; };
 function renderAll() { renderTop(); renderPanel(); }
 $('#panel').addEventListener('click', async e => {
@@ -1165,19 +1296,24 @@ $('#panel').addEventListener('click', async e => {
   if (b.dataset.pick != null) return upPick();
   if (b.dataset.res) return startResearch(b.dataset.res);
   if (b.dataset.finish != null) { if (await Ads.rewarded('research')) finishResearch(); return; }
+  if (b.dataset.bonus != null) { if (bonusWait() !== 0) return no(); b.disabled = true; const n = bonusN();
+    if (await Ads.rewarded('bonus')) { S.bonus.n++; S.bonus.at = Date.now(); addCoins(n, null, null, false); flyCoins(W / 2, H / 2, n, 10); SFX.chime(); save(); renderTop(); }
+    return renderPanel(); }
   if (b.dataset.buy) { if (await Store.buy(E.store.find(x => x.id === b.dataset.buy))) renderPanel(); return; }
   if (b.dataset.restore != null) return Store.restore();
 });
 $('#top').addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b) return; audioInit(); SFX.click();
-  if (b.id === 'boost') { if (Date.now() < S.boostEnd) return; if (await Ads.rewarded('boost')) { S.boostEnd = Date.now() + E.ads.boostMin * 60000; banner('×2 !', 'lv'); SFX.fanfare(); save(); renderTop(); } }
+  if (b.id === 'boost') { if (!boostMore()) return; if (await Ads.rewarded('boost')) { S.boostEnd = Math.min(Date.now() + E.ads.boostMaxMin * 60000, Math.max(Date.now(), S.boostEnd) + E.ads.boostMin * 60000); banner('×2 !', 'lv'); SFX.fanfare(); save(); renderTop(); } }
   if (b.id === 'gift') questsModal(); if (b.id === 'set') settingsModal();
 });
 
 // ---------- modals ----------
 const modal = $('#modal');
-function openModal(html, cls = '') { modal.innerHTML = `<div class="card ${cls}">${html}</div>`; modal.classList.add('on'); }
-function closeModal() { modal.classList.remove('on'); modal.innerHTML = ''; }
+function openModal(html, cls = '') { modal.innerHTML = `<div class="card ${cls}" id="mcard">${html}</div>`; modal.classList.add('on'); adScreen(); }
+function closeModal() { modal.classList.remove('on'); modal.innerHTML = ''; adScreen(); }
+// leaving a menu for the mine: the "between" interstitial (behind the remote switch, off by default) before the mine comes back
+async function closeMenu(why) { G.leaving = true; closeModal(); await Ads.between(why); G.leaving = false; adScreen(); }
 function confirmBox(html) { return new Promise(res => { const el = div('confirm', `<div class="card"><p>${html}</p><div class="row2"><button class="b2" data-v="0">${t('cancel')}</button><button class="b1" data-v="1">${t('ok')}</button></div></div>`); el.onclick = e => { const v = e.target.dataset.v; if (v != null) { el.remove(); res(v === '1'); } }; document.body.appendChild(el); }); }
 const TQ = []; let tBusy = false;   // one bubble at a time, in order
 function toast(s) { if (TQ.length > 4) TQ.shift(); TQ.push(s); if (!tBusy) nextToast(); }
@@ -1190,7 +1326,7 @@ function questsModal() {
   openModal(`<h2>${t('login')}</h2><div class="login">${row}</div>${S.login.pending ? `<button class="b1 big" data-login>${t('claim')}</button>` : ''}<h2>${t('quests')}</h2>${qs}<button class="b2 big" data-close>${t('close')}</button>`);
   const lb = modal.querySelector('[data-login]'); if (lb) lb.onclick = () => { const v = minutesOf(E.login[k - 1]); S.login.pending = false; addCoins(v, null, null, false); flyCoins(W / 2, H / 2, v, 14); SFX.fanfare(); JUICE.confetti(60); save(); questsModal(); renderTop(); };
   modal.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { const q = S.quests.list[+b.dataset.q], d = E.quests.find(x => x[0] === q.id), v = minutesOf(d[2]); q.claimed = true; addCoins(v, null, null, false); flyCoins(W / 2, H / 2, v, 10); SFX.chime(); save(); questsModal(); renderTop(); });
-  modal.querySelector('[data-close]').onclick = closeModal;
+  modal.querySelector('[data-close]').onclick = () => closeMenu('quests');
 }
 function prestigeModal() {
   const stars = 1 + Math.floor(S.rock / 3), rockName = I.pick(E.rocks[S.rock % 3].name).toLowerCase();
@@ -1198,16 +1334,16 @@ function prestigeModal() {
   JUICE.confetti(120); SFX.fanfare();
   modal.querySelector('[data-go]').onclick = async () => {
     closeModal(); S.stars += stars; S.rock++; S.totals.prestiges++; Object.assign(S, { coins: 0, w: {}, m: {}, pick: 0, layer: 0, pile: 0, hp: E.layerHp(S.rock, 0) });
-    G.crew = []; G.chests = []; G.nuggets = []; banner(I.pick(E.rocks[S.rock % 3].name), 'lv'); SFX.whoosh(); save(); renderAll(); track('prestige', { rock: S.rock, stars: S.stars }); zvJoy('prestige');
-    await Ads.interstitial();
+    G.crew = []; G.chests = []; G.nuggets = []; banner(I.pick(E.rocks[S.rock % 3].name), 'lv'); SFX.whoosh(); big(); save(); renderAll(); track('prestige', { rock: S.rock, stars: S.stars }); zvJoy('prestige');
   };
 }
 function offlineModal(sec, gain) {
   openModal(`<div class="big-ico">${SPR.chef_0 ? `<img src="${SPR.chef_0}" alt="">` : '⛏️'}</div><h2>${t('offTitle')}</h2><p>${t('offTxt', { t: fmtTime(sec) })}</p><div class="gain"><i class="cn"></i> ${fmt(gain)}</div>
-    <div class="row2"><button class="b2" data-c>${t('collect')}</button><button class="b1" data-d>▶ ${t('double')}</button></div>`);
+    <div class="row2"><button class="b2" data-c>${t('collect')}</button>${adOk() ? `<button class="b1" data-d>▶ ${t('double')}</button>` : ''}</div>`);
   const take = n => { closeModal(); addCoins(n, null, null, false); flyCoins(W / 2, H / 2, n, 16); SFX.fanfare(); JUICE.confetti(50); save(); renderAll(); };
-  modal.querySelector('[data-c]').onclick = () => take(gain);
-  modal.querySelector('[data-d]').onclick = async () => { if (await Ads.rewarded('offline')) take(gain * 2); };
+  // the result card is left for the mine: the interstitial may pass here (not after a record or a big unlock), then the coins come in
+  modal.querySelector('[data-c]').onclick = async () => { G.leaving = true; closeModal(); await Ads.interstitial('offline'); G.leaving = false; take(gain); };
+  const dd = modal.querySelector('[data-d]'); if (dd) dd.onclick = async () => { if (await Ads.rewarded('offline')) take(gain * 2); };
 }
 function settingsModal() {
   const sw = (k, l) => `<label class="sw"><span>${l}</span><input type="checkbox" data-k="${k}" ${S[k] ? 'checked' : ''}></label>`;
@@ -1223,10 +1359,10 @@ function settingsModal() {
   modal.querySelector('[data-privacy]').onclick = () => { openModal(`<div class="legal">${window.CC_PRIVACY || ''}</div><button class="b2 big" data-close>${t('close')}</button>`, 'wide'); modal.querySelector('[data-close]').onclick = settingsModal; };
   zvBind(modal);
   modal.querySelector('[data-reset]').onclick = async () => { if (await confirmBox(t('resetSure'))) { localStorage.removeItem(KEY); location.reload(); } };
-  modal.querySelector('[data-close]').onclick = closeModal;
+  modal.querySelector('[data-close]').onclick = () => closeMenu('settings');
 }
 function consentModal(fromSettings) {
-  if (NADS() && fromSettings) return nads('consentForm');   // iOS: "Ad choices" reopens Google's consent form
+  if (NADS() && fromSettings) return ZVADS.choix();   /* native: "Ad choices" reopens Google's consent form */
   openModal(`<h2>${t('consentTitle')}</h2><p>${t('consentText')}</p><div class="row2"><button class="b2" data-c="0">${t('refuse')}</button><button class="b1" data-c="1">${t('accept')}</button></div>`);
   modal.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { S.consent = b.dataset.c === '1'; save(); fromSettings ? settingsModal() : (closeModal(), startPlay()); });
   if (NADS()) modal.querySelector('[data-c="1"]').onclick();   // iOS: no in-game box, the shell asks (Google form if required, then ATT)
@@ -1244,18 +1380,19 @@ function buildUI() {
 function titleScreen() {
   G.phase = 'title'; const el = $('#title');
   el.innerHTML = `<div class="logo">${SPR.logo ? `<img src="${SPR.logo}" alt="Crumble Crew">` : '<h1>Crumble<br>Crew</h1>'}<p>${t('subtitle')}</p></div><div class="hero"></div><button class="b1 big" data-play>${S.totals.taps ? t('cont') : t('play')}</button>`;
-  el.classList.add('on'); $('#game').classList.remove('on'); G.crew = []; ['miner', 'miner', 'porter', 'miner', 'blaster', 'miner', 'cart', 'geo'].forEach(k => { const w = spawnWorker(k, false); if (w) w.demo = 1; });
+  el.classList.add('on'); adScreen(); $('#game').classList.remove('on'); G.crew = []; ['miner', 'miner', 'porter', 'miner', 'blaster', 'miner', 'cart', 'geo'].forEach(k => { const w = spawnWorker(k, false); if (w) w.demo = 1; });
   el.querySelector('[data-play]').onclick = () => { audioInit(); SFX.chime(); el.classList.remove('on'); S.consent == null ? consentModal(false) : startPlay(); };
 }
+// offline gains: the production without the x2 boost (a boost still running does not double them)
+const offlineGain = away => Math.min(away, E.offline.capH * 3600) * E.incomeRate(Object.assign(st(), { boostT: 0 })) * (S.res.night ? E.offline.rateResearch : E.offline.rate);
 function startPlay() {
-  G.crew = []; Ads.init(); Store.init(); ensureQuests(); S.sessions++; G.phase = 'play'; $('#game').classList.add('on'); buildUI(); resize(); rebuildCrew(); renderAll();
+  G.crew = []; Store.init(); ensureQuests(); S.sessions++; G.phase = 'play'; $('#game').classList.add('on'); buildUI(); resize(); rebuildCrew(); renderAll(); adScreen();
   if (S.job && Date.now() >= S.job.end) finishResearch();
   const away = S.lastSeen ? (Date.now() - S.lastSeen) / 1000 : 0, cap = E.offline.capH * 3600, rate = S.res.night ? E.offline.rateResearch : E.offline.rate;
-  const gain = Math.min(away, cap) * income() * rate;
+  const gain = offlineGain(away);
   if (away > 60 && gain > 1) setTimeout(() => offlineModal(Math.min(away, cap), gain), 400);
   else if (S.login.pending && S.totals.taps) setTimeout(questsModal, 500);
   if (S.tut < 4) { G.tuTaps = 0; setTimeout(tutoShow, 500); }
-  if (away > 60 && S.sessions >= E.ads.interFromSession) setTimeout(() => Ads.interstitial(), 200);
   save(); track('session_start', { rock: S.rock, layer: S.layer });
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden && G.phase === 'play') save(); });
@@ -1263,6 +1400,7 @@ addEventListener('resize', resize);
 let last = performance.now(), uiT = 0, saveT = 0;
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (G.phase === 'play' && !modalOn() && !ZVADS.occupe && !document.hidden) { ZVADS.jouer(dt); G.playAd = (G.playAd || 0) + dt; }   /* play on the mine since the last interstitial */
   update(dt); musicTick(); draw(); if (TUTO.active() && (S.tut >= 4 || G.phase !== 'play')) TUTO.hide();
   if (G.phase === 'play') { if ((uiT += dt) > 0.25) { uiT = 0; renderTop(); if (tab !== 'shop') refreshButtons(); } if ((saveT += dt) > 5) { saveT = 0; save(); } }
   requestAnimationFrame(frame);
@@ -1272,9 +1410,15 @@ function refreshButtons() {   // cheap: only the affordable state and the resear
   document.querySelectorAll('#list [data-mach]').forEach(b => b.classList.toggle('off', E.machineCost(b.dataset.mach, S.m[b.dataset.mach] || 0) > S.coins));
   const p = document.querySelector('#list [data-pick]'); if (p) p.classList.toggle('off', E.pickCost(S.pick) > S.coins);
   document.querySelectorAll('#list [data-res]').forEach(b => b.classList.toggle('off', !!S.job || E.research.find(r => r.id === b.dataset.res).cost > S.coins));
-  if (tab === 'res' && S.job) { const r = E.research.find(x => x.id === S.job.id), left = Math.max(0, S.job.end - Date.now()), bar = document.querySelector('#list .pbar i'), sp = document.querySelector('#list [data-finish] span'); if (bar) bar.style.width = (1 - left / (r.min * 60000)) * 100 + '%'; if (sp) sp.textContent = fmtTime(left / 1000); }
+  if (tab === 'res' && S.job) { const r = E.research.find(x => x.id === S.job.id), left = Math.max(0, S.job.end - Date.now()), bar = document.querySelector('#list .pbar i'), sp = document.querySelector('#list [data-finish] span, #list [data-left]'); if (bar) bar.style.width = (1 - left / (r.min * 60000)) * 100 + '%'; if (sp) sp.textContent = fmtTime(left / 1000); }
 }
-window.CC = { S: () => S, G, st, income, hire, upgrade, upPick, tapRock, startResearch, E, save, SFX, step: dt => update(dt), view: () => ({ SC, OX, OY, L }) };
+window.CC = { S: () => S, G, st, income, hire, upgrade, upPick, tapRock, startResearch, E, save, SFX, step: dt => update(dt), view: () => ({ SC, OX, OY, L }),
+  Ads, adScreen, layerAd, offlineGain, boostMore, offlineModal, prestigeModal, questsModal, settingsModal, breakLayer, finishResearch, renderPanel, bonusN, minutesOf, titleScreen };
+// ads: interstitial from the 2nd session, 75 s apart, after the tutorial and 3 min of play; banner on the title, the menus and the result cards only
+ZVADS.setup({ jeu: 'crumblecrew', defauts: { gap: 75, premier: 2, minPlay: 180, between: false }, menus: ['mcard', 'title'],
+  pause: on => { const c = AU.ctx; if (c) (on ? c.suspend() : c.resume()).catch(() => {}); },   /* no game sound under an ad */
+  statut: () => { if (G.phase === 'play') renderAll(); },   /* the SDK is ready: the video buttons can show */
+  estNouveau: () => S.tut < 4, enJeu: () => inPlay() || !!S.owned.noads });
 resize(); titleScreen(); requestAnimationFrame(frame);
 })();
 </script>

@@ -48,5 +48,7 @@
 # coralstack ADS_TEST=0 VERSION=1.1 (built run 37)
 # gullstreet (built before consent fix)
 # gullstreet ADS_TEST=0 VERSION=1.1 (built)
-circuitcaper ADS_TEST=0 VERSION=1.1
-vanvoyage ADS_TEST=0 VERSION=1.1
+# circuitcaper ADS_TEST=0 VERSION=1.1 (built 40)
+# vanvoyage ADS_TEST=0 VERSION=1.1 (built 40)
+crumblecrew ADS_TEST=0 VERSION=1.1
+lanternhold ADS_TEST=0 VERSION=1.1
