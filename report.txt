@@ -1,1 +1,6 @@
-TESTFLIGHT vanvoyage build 1098 | tester linked | beta review submitted
+NEWVER crumblecrew 1.1 created PREPARE_FOR_SUBMISSION
+NEWVER crumblecrew 1.1 fr-FR whatsNew set
+NEWVER crumblecrew 1.1 en-US whatsNew set
+NEWVER lanternhold 1.1 created PREPARE_FOR_SUBMISSION
+NEWVER lanternhold 1.1 en-US whatsNew set
+NEWVER lanternhold 1.1 fr-FR whatsNew set
