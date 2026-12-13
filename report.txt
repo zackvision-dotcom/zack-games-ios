@@ -1,6 +1,8 @@
-NEWVER crumblecrew 1.1 created PREPARE_FOR_SUBMISSION
-NEWVER crumblecrew 1.1 fr-FR whatsNew set
-NEWVER crumblecrew 1.1 en-US whatsNew set
-NEWVER lanternhold 1.1 created PREPARE_FOR_SUBMISSION
-NEWVER lanternhold 1.1 en-US whatsNew set
-NEWVER lanternhold 1.1 fr-FR whatsNew set
+SETBUILD crumblecrew version 1.1 PREPARE_FOR_SUBMISSION -> build 1100 VALID
+  notes 1272 chars, UMP/ATT sentence: True | attachments []
+  appInfo READY_FOR_SALE lootBox False advertising True
+  privacy fr-FR https://zackvision.fr/jeux/confidentialite/
+  privacy en-US https://zackvision.fr/jeux/confidentialite/
+  appInfo PREPARE_FOR_SUBMISSION lootBox False advertising True
+  privacy fr-FR https://zackvision.fr/jeux/confidentialite/
+  privacy en-US https://zackvision.fr/jeux/confidentialite/
