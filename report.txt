@@ -1,5 +1,20 @@
-SETBUILD escarpot version 1.0 REJECTED -> build 1107 VALID
-  notes 1909 chars, UMP/ATT sentence: True | attachments ['gameplay-escarpot.mp4']
-  appInfo PREPARE_FOR_SUBMISSION lootBox False advertising True
-  privacy en-US https://zackvision.fr/jeux/confidentialite/
-  privacy fr-FR https://zackvision.fr/jeux/confidentialite/
+Traceback (most recent call last):
+  File "/home/runner/work/zack-games-ios/zack-games-ios/asc_sync.py", line 268, in <module>
+    ver = call('POST', '/appStoreVersions', {'data': {'type': 'appStoreVersions', 'attributes': {'platform': 'IOS', 'versionString': want, 'releaseType': 'MANUAL'},
+          ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               'relationships': {'app': {'data': {'type': 'apps', 'id': app['id']}}}}})['data']
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/zack-games-ios/zack-games-ios/asc_sync.py", line 40, in call
+    raise RuntimeError(f'{method} {path} -> {r.status_code} {r.text[:2500]}')
+RuntimeError: POST /appStoreVersions -> 409 {
+  "errors" : [ {
+    "id" : "d12989f9-c0c0-4e01-8fd4-4a7c3343c19a",
+    "status" : "409",
+    "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
+    "title" : "The provided entity includes a relationship with an invalid value",
+    "detail" : "You cannot create a new version of the App in the current state.",
+    "source" : {
+      "pointer" : "/data/relationships/app"
+    }
+  } ]
+}
