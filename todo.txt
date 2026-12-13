@@ -1,2 +1,2 @@
-submit
-crumblecrew
+testflight
+crumblecrew:1100
