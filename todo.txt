@@ -1,2 +1,2 @@
-submit
-lanternhold
+testflight
+lanternhold:1101
