@@ -1,2 +1,2 @@
-testflight
-kunaigaiden:1108
+setbuild 1108
+kunaigaiden
