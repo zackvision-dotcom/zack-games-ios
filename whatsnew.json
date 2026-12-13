@@ -30,5 +30,13 @@
   "vanvoyage": {
     "fr-FR": "Nouveau : des pièces gratuites dans la boutique en regardant une courte vidéo (jusqu'à 5 fois par jour), un bouton « Choix publicitaires » dans les réglages, et des corrections.",
     "en-US": "New: free coins in the shop by watching a short video (up to 5 times a day), an \"Ad choices\" button in Settings, and fixes."
+  },
+  "crumblecrew": {
+    "fr-FR": "Nouveau : des pièces gratuites dans la boutique en regardant une courte vidéo (jusqu'à 5 fois par jour), un boost x2 cumulable jusqu'à 30 min, un bouton « Choix publicitaires » dans les réglages, et des corrections.",
+    "en-US": "New: free coins in the shop by watching a short video (up to 5 times a day), an x2 boost that stacks up to 30 min, an \"Ad choices\" button in Settings, and fixes."
+  },
+  "lanternhold": {
+    "fr-FR": "Nouveau : des glands dorés gratuits dans la boutique en regardant une courte vidéo (jusqu'à 5 fois par jour), un bouton « Choix publicitaires » dans les réglages, et des corrections.",
+    "en-US": "New: free golden acorns in the shop by watching a short video (up to 5 times a day), an \"Ad choices\" button in Settings, and fixes."
   }
 }
