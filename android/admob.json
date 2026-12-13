@@ -38,7 +38,8 @@
   "clockpawsquad": {
     "app": "ca-app-pub-3447270747554208~6775811154",
     "interstitial": "ca-app-pub-3447270747554208/6221277380",
-    "rewarded": "ca-app-pub-3447270747554208/8314243206"
+    "rewarded": "ca-app-pub-3447270747554208/8314243206",
+    "banner": "ca-app-pub-3447270747554208/6502312550"
   },
   "coralstack": {
     "app": "ca-app-pub-3447270747554208~8567852083",
@@ -79,7 +80,8 @@
   "nimbuscatch": {
     "app": "ca-app-pub-3447270747554208~4548716020",
     "interstitial": "ca-app-pub-3447270747554208/2549238643",
-    "rewarded": "ca-app-pub-3447270747554208/7851208772"
+    "rewarded": "ca-app-pub-3447270747554208/7851208772",
+    "banner": "ca-app-pub-3447270747554208/3696506612"
   },
   "pulsepost": {
     "app": "ca-app-pub-3447270747554208~2114124379",
