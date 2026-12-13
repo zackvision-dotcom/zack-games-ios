@@ -147,6 +147,29 @@ svg .gh [fill=none]{fill:none!important;stroke:var(--pink)!important}
 .zvk-card{max-height:calc(100vh - 32px);overflow:auto}
 .vole{position:fixed;z-index:2147483050;width:30px;height:30px;pointer-events:none}
 .vole svg{width:100%;height:100%}
+/* ---------- Pubs (games-kit/zvads.js) : la bannière AdMob seulement sur l'accueil, le jardin, ses feuilles et l'écran de fin de zone ;
+   les écrans s'arrêtent au-dessus (--ban) avec 44 px de marge, compacts (html.tight), sinon pas de bannière ---------- */
+.feuille{max-height:100%;overflow:auto}
+.voile{padding-top:env(safe-area-inset-top,0)}
+.btn.off{opacity:.6;background:#9fb9b9;box-shadow:0 4px 0 #7d9696}
+.btn.bonus span{font-variant-numeric:tabular-nums}
+html.pubon body{pointer-events:none}
+html.ban #accueil,html.ban #jardin{padding-bottom:calc(var(--ban) + 44px)}
+html.ban #accueil .bas{margin-bottom:0}
+html.ban #jardin .bas{padding-bottom:0}
+html.ban .voile{padding-bottom:var(--ban)}
+html.ban .feuille{padding-bottom:44px;border-radius:24px}
+html.ban .zvk-win{padding-bottom:calc(var(--ban) + 44px)}
+html.ban .zvk-card{max-height:100%}
+html.ban .dit{bottom:calc(var(--ban) + 44px + 70px)!important}
+html.ban .toast{bottom:calc(var(--ban) + 44px + 70px)}
+html.ban.tight #accueil .haut{margin-top:2vh}
+html.ban.tight #accueil .scene{min-height:120px}
+html.ban.tight .feuille .art{width:96px;height:72px}
+html.ban.tight .feuille h3{font-size:22px;margin:0 0 4px}
+html.ban.tight .feuille p{margin:0 0 8px}
+html.ban.tight .zvk-art img{height:min(22vh,200px)!important}
+html.ban.tight .zvk-card{padding:16px 16px 14px}
 </style>
 </head>
 <body>
@@ -191,7 +214,7 @@ svg .gh [fill=none]{fill:none!important;stroke:var(--pink)!important}
   (function () { var ric = W.requestIdleCallback || function (f) { return setTimeout(f, 200); }, go = function () { ric(function () { audio(); }); };
     if (D.readyState === 'complete') go(); else W.addEventListener('load', go); })();
   ['pointerdown', 'touchstart', 'keydown'].forEach(function (ev) { D.addEventListener(ev, unlock, { capture: true, passive: true }); });
-  D.addEventListener('visibilitychange', function () { if (ctx && D.hidden) ctx.suspend(); else if (ctx && !D.hidden) ctx.resume(); });
+  D.addEventListener('visibilitychange', function () { if (ctx && D.hidden) ctx.suspend(); else if (ctx && !D.hidden && !ZVK.silence) ctx.resume(); });
 
   // --- petits outils DSP (tout est calculé une fois, puis mis en cache) ---
   var rnd = (function () { var s = 1234567; return function () { s ^= s << 13; s ^= s >>> 17; s ^= s << 5; return ((s >>> 0) / 4294967296) * 2 - 1; }; })();
@@ -346,7 +369,7 @@ svg .gh [fill=none]{fill:none!important;stroke:var(--pink)!important}
   var lastPlay = {};
   function sfx(name, o) {
     name = ALIAS[name] || name; o = o || {};
-    if (muted) return;
+    if (muted || ZVK.silence) return;   /* no sound under an ad (zvads pause) */
     var c = audio(); if (!c) return;
     if (c.state === 'suspended') { try { c.resume(); } catch (e) {} }
     var t = c.currentTime;
@@ -371,7 +394,7 @@ svg .gh [fill=none]{fill:none!important;stroke:var(--pink)!important}
     var start = function () { D.removeEventListener('pointerdown', start, true); go(); };
     D.addEventListener('pointerdown', start, true);
   };
-  ZVK.sfx = sfx;
+  ZVK.sfx = sfx; ZVK.audio = audio;   /* games-kit/zvads.js suspends it during an ad */
 
   /* ================================================================== VIBRATION ===== */
   var hapOn = store.get('haptic') !== '0', lastHap = 0;
@@ -692,7 +715,7 @@ svg .gh [fill=none]{fill:none!important;stroke:var(--pink)!important}
 </section>
 
 <section id="jardin" class="ecran" hidden>
-  <div class="hud"><div class="pill" id="pEnJ"></div><div class="pill" id="pPeJ"></div><div class="esp"></div><button class="rond zvk-btn" id="son" aria-label="Son"></button></div>
+  <div class="hud"><div class="pill" id="pEnJ"></div><div class="pill" id="pPeJ"></div><div class="esp"></div><button class="rond zvk-btn" id="son" aria-label="Son"></button><button class="rond zvk-btn" id="regl" aria-label="Réglages"></button></div>
   <div class="vue" id="vue"></div>
   <div class="bas"><button class="btn zvk-btn" id="versPlateau" data-zvk="select"></button></div>
 </section>
@@ -705,6 +728,91 @@ svg .gh [fill=none]{fill:none!important;stroke:var(--pink)!important}
   <div class="info" id="info"></div>
 </section>
 
+<script>/* zvads.js : module de pubs commun aux jeux ZVision (04/12/2026), repris de Girouette v1204-1030 (validé testeur + Expert).
+ * Modèle : jarvis-kb/modele-pubs-jeux.md. Pont natif : window.webkit.messageHandlers.ads (iOS NativeAds.swift, Android AdsBridge.kt).
+ *
+ *   ZVADS.setup({ jeu:'shelfsort', defauts:{...}, pause:on=>{}, menus:['title','end'], estNouveau:()=>bool, enJeu:()=>bool })
+ *   ZVADS.inter(raison)        -> Promise<bool> interstitielle si les règles l'autorisent (sinon false, sans attendre)
+ *   ZVADS.video()              -> Promise<bool> vidéo récompensée, true seulement si la récompense est gagnée
+ *   ZVADS.ok()                 -> le SDK est prêt (sinon cacher les boutons vidéo)
+ *   ZVADS.banniere()           -> à appeler à chaque changement d'écran : bannière sur les menus seulement, zone sûre, jamais en jeu
+ *   ZVADS.choix()              -> formulaire « choix publicitaires » (réglages)
+ *   ZVADS.jouer(dt)            -> compteur de temps de jeu (protection du nouveau joueur)
+ * Règles (Expert 04/12) : interstitielle seulement si le tutoriel est fini, 3 min de jeu cumulées, partie/niveau >= premier,
+ * 75 s entre deux pubs (remis à zéro par une vidéo), jamais pendant le jeu. Réglages à distance : docs/ads/<jeu>.json.
+ * La bannière : les menus s'arrêtent au-dessus (html.ban + --ban), marge 44 px, compacte (html.tight) puis rien si ça ne tient pas. */
+(function (W) {
+  'use strict';
+  var D = W.document, DE = D.documentElement;
+  var Z = W.ZVADS = { prets: false, occupe: false, dernier: 0 };
+  var C = { jeu: 'jeu', defauts: {}, pause: function () {}, menus: [], estNouveau: function () { return false; }, enJeu: function () { return false; } };
+  var ADC = {}, CLE = '', PT = 0, BAN = false, BANH = 0, tk = 0;
+  function NH(n) { return W.webkit && W.webkit.messageHandlers && W.webkit.messageHandlers[n]; }
+  function natif(n, m) { var h = NH(n); return h ? Promise.resolve(h.postMessage(m)).catch(function () { return false; }) : Promise.resolve(null); }
+  Z.natif = natif; Z.NH = NH;
+  Z.setup = function (cfg) {
+    for (var k in cfg) C[k] = cfg[k];
+    CLE = 'zvads.' + C.jeu;
+    ADC = Object.assign({ gap: 75, premier: 4, minPlay: 180, between: true }, C.defauts);
+    try { Object.assign(ADC, JSON.parse(localStorage.getItem(CLE + '.adc') || '{}')); PT = +localStorage.getItem(CLE + '.pt') || 0; } catch (e) {}
+    try {
+      fetch('https://zackvision-dotcom.github.io/zack-games-ios/ads/' + C.jeu + '.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+        if (!j || typeof j !== 'object') return; var k2 = {};
+        for (var n in j) if (typeof j[n] === 'number' || typeof j[n] === 'boolean') k2[n] = j[n];
+        Object.assign(ADC, k2); try { localStorage.setItem(CLE + '.adc', JSON.stringify(k2)); } catch (e) {}
+      }).catch(function () {});
+    } catch (e) {}
+    var go = function () { if (!NH('ads') || Z.lance) return; Z.lance = true;
+      natif('ads', { op: 'init' }).then(function (r) { Z.prets = !!r; if (Z.prets) Z.banniere(); return natif('ads', { op: 'status' }); })
+        .then(function (st) { Z.statut = st || null; if (C.statut) C.statut(st); }); };
+    W.addEventListener('pointerdown', go, { capture: true, once: true });
+    setTimeout(go, 1200);   // the shell also starts UMP + ATT at launch (iOS 7cac684)
+    W.addEventListener('resize', function () { if (Z.prets) Z.banniere(); });
+    return ADC;
+  };
+  Z.reglages = function () { return ADC; };
+  Z.ok = function () { return Z.prets; };
+  Z.jouer = function (dt) { PT += dt; if (Math.random() < 0.02) try { localStorage.setItem(CLE + '.pt', String(Math.round(PT))); } catch (e) {} };
+  function pause(on) {   /* tester 04/12: the game music must stop during the ad (it mixed with the ad sound) */
+    Z.occupe = on; try { C.pause(on); } catch (e) {}
+    try { var c = W.ZVK && W.ZVK.audio && W.ZVK.audio(); if (c) { if (on) c.suspend(); else c.resume(); } } catch (e) {}
+  }
+  Z.peutInter = function (n) {   // n = numéro de partie / niveau atteint
+    if (!Z.prets || C.estNouveau() || PT < ADC.minPlay || Date.now() - Z.dernier < ADC.gap * 1000) return false;
+    return (n || 0) >= ADC.premier;
+  };
+  Z.inter = function (n) {
+    if (!Z.peutInter(n)) return Promise.resolve(false);
+    pause(true);
+    return natif('ads', { op: 'interstitial' }).then(function (r) { pause(false); if (r) Z.dernier = Date.now(); return r; });
+  };
+  Z.video = function () {
+    if (!Z.prets || Z.occupe) return Promise.resolve(false);
+    pause(true);
+    return natif('ads', { op: 'rewarded' }).then(function (r) { pause(false); if (r === true) Z.dernier = Date.now(); return r === true; });
+  };
+  Z.choix = function () { return natif('ads', { op: 'consentForm' }); };
+  /* banner : the visible menu overlay must still fit above it, else no banner */
+  function menuVisible() { for (var i = 0; i < C.menus.length; i++) { var e = D.getElementById(C.menus[i]); if (e && !e.hidden) return e; } return null; }
+  function fits() { var m = menuVisible(); return !m || m.scrollHeight <= m.clientHeight + 1; }
+  function layout(h) {
+    DE.style.setProperty('--ban', h + 'px'); DE.classList.toggle('ban', h > 0); DE.classList.remove('tight');
+    if (h > 0 && !fits()) { DE.classList.add('tight'); if (!fits()) { DE.classList.remove('ban', 'tight'); DE.style.setProperty('--ban', '0px'); return false; } }
+    return true;
+  }
+  function check() { if (BAN && !(BANH > 0 && layout(BANH))) { layout(0); BAN = false; natif('ads', { op: 'banner', show: false }); } }
+  Z.banniere = function () {
+    if (!NH('ads') || !Z.prets) { if (DE.classList.contains('ban')) layout(0); return; }   // no SDK (web) or not ready yet: no reserved space
+    var show = !C.enJeu() && !!menuVisible() && W.innerHeight >= 600;
+    show = show && layout(BANH > 0 ? BANH : (W.innerWidth >= 728 ? 90 : 62));
+    if (!show) layout(0);
+    if (BAN === show) { if (BAN && show) check(); return; }
+    BAN = show; var t = ++tk;
+    natif('ads', { op: 'banner', show: show }).then(function (h) { if (!show || !BAN || t !== tk) return; BANH = h; check(); });
+  };
+  Z.recheck = check;
+})(window);
+</script><!-- build.py inlines games-kit/zvads.js into dist/index.html -->
 <script>
 (function () {
 "use strict";
@@ -715,8 +823,8 @@ var T = {
     zone1: "Zone 1 · Le potager", prochaine: "Prochaine parcelle :", the: "Tiens, un thé pour Escarpot !", theTx: "Mamie Rose t'offre le plein d'énergie, cette fois-ci.", theOk: "Merci Mamie !", restaure: "restaurées", cmdTitre: "Mamie Rose", livrer: "Livrer", composter: "Composter",
     plein: "Plus de place : fusionne ou composte un objet", vide: "Touche un objet pour le découvrir.", gen: "Touche pour faire apparaître", niv: "niveau",
     fusionne: "Fusionne 2 pour obtenir", max: "Niveau maximal : parfait pour les commandes !", panier: "Panier surprise : touche pour l'ouvrir",
-    enTitre: "Escarpot est à plat", enTexte: "L'énergie revient toute seule, 1 toutes les 45 s.", enPub: "Regarder une vidéo · +25", enAttente: "Prochaine énergie dans", enPlein: "Énergie au maximum !", fermer: "Plus tard",
-    pubFin: "Merci ! +25 énergie", pubKo: "Vidéo indisponible, réessaie plus tard", pasAssez: "Il te faut plus de pétales : livre des commandes !",
+    enTitre: "Escarpot est à plat", enTexte: "L'énergie revient toute seule, 1 toutes les 45 s.", enPub: "Regarder une vidéo · +{n}", enAttente: "Prochaine énergie dans", enPlein: "Énergie au maximum !", fermer: "Plus tard",
+    pubFin: "Merci ! +{n} énergie", pubKo: "Vidéo indisponible, réessaie plus tard", pasAssez: "Il te faut plus de pétales : livre des commandes !",
     restaurer: "Restaurer", cout: "Coût", restoTitre: "que c'est beau !", zoneFin: "Le potager revit !", zoneSous: "Zone 1 restaurée · Mamie Rose est ravie !",
     suite: "Zone 2 · Le verger : bientôt", continuer: "Continuer", merci: "Merci mon petit !",
     p1: "L'allée", p2: "Le banc", p3: "Les carrés de légumes", p4: "La tonnelle", p5: "Le bassin",
@@ -724,13 +832,14 @@ var T = {
     t4: "Des pétales ! Retourne au jardin.", t5: "Touche l'allée pour la restaurer.", t6: "Les ronces disparaissent quand tu fusionnes à côté. Il y a des paniers cachés dessous !",
     ronce: "Ronces", ronceTx: "Fusionne juste à côté pour les couper.",
     F: ["Graine", "Pousse", "Bouton", "Marguerite", "Rose", "Bouquet"], O: ["Ficelle", "Gant", "Truelle", "Râteau", "Brouette"], E: ["Goutte", "Gobelet", "Seau", "Arrosoir"],
-    GF: "Sachet de graines", GO: "Caisse à outils", GE: "Pompe à eau", energie: "énergie", petales: "pétales" },
+    GF: "Sachet de graines", GO: "Caisse à outils", GE: "Pompe à eau", energie: "énergie", petales: "pétales",
+    reglages: "Réglages", sonOn: "Son : activé", sonOff: "Son : coupé", choixPub: "Choix publicitaires", close: "Fermer", pubAttente: "Prochaine vidéo dans", pubDemain: "Nouvelles vidéos dans", popTitre: "+{n} énergie", popBtn: "Regarder une vidéo" },
   en: { sous: "Restore Grandma Rose's garden", jouer: "Play", hors: "Offline · no account", auTravail: "To the board", sousTitre: "Merge Garden", jardin: "Garden",
     zone1: "Zone 1 · The vegetable patch", prochaine: "Next plot:", the: "Here, a cup of tea for Escarpot!", theTx: "Grandma Rose refills your energy, just this once.", theOk: "Thank you, Grandma!", restaure: "restored", cmdTitre: "Grandma Rose", livrer: "Deliver", composter: "Compost",
     plein: "No room left: merge or compost an item", vide: "Tap an item to discover it.", gen: "Tap to make items appear", niv: "level",
     fusionne: "Merge 2 to get", max: "Top level: perfect for orders!", panier: "Surprise basket: tap to open",
-    enTitre: "Escarpot is worn out", enTexte: "Energy comes back by itself, 1 every 45 s.", enPub: "Watch a video · +25", enAttente: "Next energy in", enPlein: "Energy is full!", fermer: "Later",
-    pubFin: "Thanks! +25 energy", pubKo: "Video unavailable, try again later", pasAssez: "You need more petals: deliver orders!",
+    enTitre: "Escarpot is worn out", enTexte: "Energy comes back by itself, 1 every 45 s.", enPub: "Watch a video · +{n}", enAttente: "Next energy in", enPlein: "Energy is full!", fermer: "Later",
+    pubFin: "Thanks! +{n} energy", pubKo: "Video unavailable, try again later", pasAssez: "You need more petals: deliver orders!",
     restaurer: "Restore", cout: "Cost", restoTitre: "how lovely!", zoneFin: "The patch is alive again!", zoneSous: "Zone 1 restored · Grandma Rose is delighted!",
     suite: "Zone 2 · The orchard: coming soon", continuer: "Continue", merci: "Thank you, dear!",
     p1: "The path", p2: "The bench", p3: "The vegetable beds", p4: "The arbour", p5: "The pond",
@@ -738,15 +847,16 @@ var T = {
     t4: "Petals! Go back to the garden.", t5: "Tap the path to restore it.", t6: "Brambles vanish when you merge next to them. Baskets are hidden underneath!",
     ronce: "Brambles", ronceTx: "Merge right next to them to cut them.",
     F: ["Seed", "Sprout", "Bud", "Daisy", "Rose", "Bouquet"], O: ["Twine", "Glove", "Trowel", "Rake", "Wheelbarrow"], E: ["Drop", "Cup", "Bucket", "Watering can"],
-    GF: "Seed packet", GO: "Tool crate", GE: "Water pump", energie: "energy", petales: "petals" },
-  es: { sous: "Restaura el jardín de la abuela Rosa", jouer: "Jugar", hors: "Sin conexión · sin cuenta", auTravail: "Al tablero", sousTitre: "Jardín Fusión", jardin: "Jardín", zone1: "Zona 1 · El huerto", prochaine: "Siguiente parcela:", the: "¡Toma, un té para Escarpot!", theTx: "La abuela Rosa te llena la energía, solo por esta vez.", theOk: "¡Gracias, abuela!", restaure: "restauradas", cmdTitre: "Abuela Rosa", livrer: "Entregar", composter: "Compostar", plein: "No queda sitio: fusiona o composta un objeto", vide: "Toca un objeto para descubrirlo.", gen: "Toca para que aparezca", niv: "nivel", fusionne: "Fusiona 2 para obtener", max: "Nivel máximo: ¡perfecto para los pedidos!", panier: "Cesta sorpresa: tócala para abrirla", enTitre: "Escarpot está agotado", enTexte: "La energía vuelve sola, 1 cada 45 s.", enPub: "Ver un vídeo · +25", enAttente: "Próxima energía en", enPlein: "¡Energía al máximo!", fermer: "Más tarde", pubFin: "¡Gracias! +25 de energía", pubKo: "Vídeo no disponible, inténtalo más tarde", pasAssez: "Te faltan pétalos: ¡entrega pedidos!", restaurer: "Restaurar", cout: "Coste", restoTitre: "¡qué bonito!", zoneFin: "¡El huerto revive!", zoneSous: "Zona 1 restaurada · ¡La abuela Rosa está encantada!", suite: "Zona 2 · El huerto de frutales: muy pronto", continuer: "Continuar", merci: "¡Gracias, cariño!", p1: "El camino", p2: "El banco", p3: "Los bancales", p4: "La pérgola", p5: "El estanque", t1: "¡Toca el sobre de semillas!", t1b: "¡Otra vez!", t2: "Arrastra una semilla sobre la otra para fusionarlas.", t3: "¡Un brote! La abuela Rosa quería uno: toca «Entregar».", t4: "¡Pétalos! Vuelve al jardín.", t5: "Toca el camino para restaurarlo.", t6: "Las zarzas desaparecen cuando fusionas a su lado. ¡Debajo hay cestas escondidas!", ronce: "Zarzas", ronceTx: "Fusiona justo al lado para cortarlas.", F: ["Semilla", "Brote", "Capullo", "Margarita", "Rosa", "Ramo"], O: ["Cordel", "Guante", "Paleta", "Rastrillo", "Carretilla"], E: ["Gota", "Vaso", "Cubo", "Regadera"], GF: "Sobre de semillas", GO: "Caja de herramientas", GE: "Bomba de agua", energie: "energía", petales: "pétalos" },
-  pt: { sous: "Restaura o jardim da Vovó Rosa", jouer: "Jogar", hors: "Offline · sem conta", auTravail: "Ao tabuleiro", sousTitre: "Jardim Fusão", jardin: "Jardim", zone1: "Zona 1 · A horta", prochaine: "Próximo canteiro:", the: "Toma, um chá para o Escarpot!", theTx: "A Vovó Rosa enche a tua energia, só desta vez.", theOk: "Obrigado, Vovó!", restaure: "restauradas", cmdTitre: "Vovó Rosa", livrer: "Entregar", composter: "Compostar", plein: "Sem espaço: funde ou composta um objeto", vide: "Toca num objeto para o descobrir.", gen: "Toca para fazer aparecer", niv: "nível", fusionne: "Funde 2 para obter", max: "Nível máximo: perfeito para as encomendas!", panier: "Cesto surpresa: toca para abrir", enTitre: "O Escarpot está exausto", enTexte: "A energia volta sozinha, 1 a cada 45 s.", enPub: "Ver um vídeo · +25", enAttente: "Próxima energia em", enPlein: "Energia no máximo!", fermer: "Mais tarde", pubFin: "Obrigado! +25 de energia", pubKo: "Vídeo indisponível, tenta mais tarde", pasAssez: "Precisas de mais pétalas: entrega encomendas!", restaurer: "Restaurar", cout: "Custo", restoTitre: "que lindo!", zoneFin: "A horta renasce!", zoneSous: "Zona 1 restaurada · A Vovó Rosa está encantada!", suite: "Zona 2 · O pomar: em breve", continuer: "Continuar", merci: "Obrigada, querido!", p1: "O caminho", p2: "O banco", p3: "Os canteiros", p4: "A pérgula", p5: "O lago", t1: "Toca no pacote de sementes!", t1b: "Mais uma vez!", t2: "Arrasta uma semente para cima da outra para as fundir.", t3: "Um rebento! A Vovó Rosa queria um: toca em «Entregar».", t4: "Pétalas! Volta ao jardim.", t5: "Toca no caminho para o restaurar.", t6: "As silvas desaparecem quando fundes ao lado delas. Há cestos escondidos por baixo!", ronce: "Silvas", ronceTx: "Funde mesmo ao lado para as cortar.", F: ["Semente", "Rebento", "Botão", "Margarida", "Rosa", "Ramo"], O: ["Cordel", "Luva", "Pá de jardim", "Ancinho", "Carrinho de mão"], E: ["Gota", "Copo", "Balde", "Regador"], GF: "Pacote de sementes", GO: "Caixa de ferramentas", GE: "Bomba de água", energie: "energia", petales: "pétalas" },
-  de: { sous: "Bring den Garten von Oma Rosa wieder zum Blühen", jouer: "Spielen", hors: "Offline · ohne Konto", auTravail: "Zum Spielbrett", sousTitre: "Garten-Fusion", jardin: "Garten", zone1: "Zone 1 · Der Gemüsegarten", prochaine: "Nächstes Beet:", the: "Hier, ein Tee für Escarpot!", theTx: "Oma Rosa füllt deine Energie auf, nur dieses Mal.", theOk: "Danke, Oma!", restaure: "restauriert", cmdTitre: "Oma Rosa", livrer: "Liefern", composter: "Kompostieren", plein: "Kein Platz mehr: kombiniere oder kompostiere etwas", vide: "Tippe auf ein Objekt, um es zu entdecken.", gen: "Tippen, um etwas erscheinen zu lassen", niv: "Stufe", fusionne: "Kombiniere 2 und erhalte", max: "Höchste Stufe: perfekt für Bestellungen!", panier: "Überraschungskorb: zum Öffnen tippen", enTitre: "Escarpot ist erschöpft", enTexte: "Energie kommt von allein zurück, 1 alle 45 s.", enPub: "Video ansehen · +25", enAttente: "Nächste Energie in", enPlein: "Energie ist voll!", fermer: "Später", pubFin: "Danke! +25 Energie", pubKo: "Video nicht verfügbar, versuch es später", pasAssez: "Du brauchst mehr Blütenblätter: Bestellungen liefern!", restaurer: "Restaurieren", cout: "Kosten", restoTitre: "wie schön!", zoneFin: "Der Gemüsegarten lebt wieder!", zoneSous: "Zone 1 restauriert · Oma Rosa ist begeistert!", suite: "Zone 2 · Der Obstgarten: bald", continuer: "Weiter", merci: "Danke, mein Schatz!", p1: "Der Weg", p2: "Die Bank", p3: "Die Gemüsebeete", p4: "Die Laube", p5: "Der Teich", t1: "Tippe auf die Samentüte!", t1b: "Noch einmal!", t2: "Zieh ein Samenkorn auf das andere, um sie zu kombinieren.", t3: "Ein Spross! Oma Rosa wollte einen: tippe auf „Liefern“.", t4: "Blütenblätter! Zurück in den Garten.", t5: "Tippe auf den Weg, um ihn zu restaurieren.", t6: "Brombeeren verschwinden, wenn du daneben kombinierst. Darunter sind Körbe versteckt!", ronce: "Brombeeren", ronceTx: "Kombiniere direkt daneben, um sie zu schneiden.", F: ["Samen", "Spross", "Knospe", "Gänseblümchen", "Rose", "Strauß"], O: ["Schnur", "Handschuh", "Pflanzkelle", "Rechen", "Schubkarre"], E: ["Tropfen", "Becher", "Eimer", "Gießkanne"], GF: "Samentüte", GO: "Werkzeugkiste", GE: "Wasserpumpe", energie: "Energie", petales: "Blütenblätter" },
-  it: { sous: "Fai rinascere il giardino di Nonna Rosa", jouer: "Gioca", hors: "Offline · senza account", auTravail: "Al tabellone", sousTitre: "Giardino Fusione", jardin: "Giardino", zone1: "Zona 1 · L'orto", prochaine: "Prossima aiuola:", the: "Tieni, un tè per Escarpot!", theTx: "Nonna Rosa ti ricarica l'energia, solo per questa volta.", theOk: "Grazie, nonna!", restaure: "restaurate", cmdTitre: "Nonna Rosa", livrer: "Consegna", composter: "Composta", plein: "Niente spazio: unisci o composta un oggetto", vide: "Tocca un oggetto per scoprirlo.", gen: "Tocca per far apparire", niv: "livello", fusionne: "Unisci 2 per ottenere", max: "Livello massimo: perfetto per gli ordini!", panier: "Cesto sorpresa: tocca per aprirlo", enTitre: "Escarpot è sfinito", enTexte: "L'energia torna da sola, 1 ogni 45 s.", enPub: "Guarda un video · +25", enAttente: "Prossima energia tra", enPlein: "Energia al massimo!", fermer: "Più tardi", pubFin: "Grazie! +25 energia", pubKo: "Video non disponibile, riprova più tardi", pasAssez: "Ti servono più petali: consegna gli ordini!", restaurer: "Restaura", cout: "Costo", restoTitre: "che bello!", zoneFin: "L'orto rinasce!", zoneSous: "Zona 1 restaurata · Nonna Rosa è felicissima!", suite: "Zona 2 · Il frutteto: in arrivo", continuer: "Continua", merci: "Grazie, tesoro!", p1: "Il vialetto", p2: "La panchina", p3: "Le aiuole dell'orto", p4: "Il pergolato", p5: "Il laghetto", t1: "Tocca la bustina di semi!", t1b: "Ancora una volta!", t2: "Trascina un seme sull'altro per unirli.", t3: "Un germoglio! Nonna Rosa ne voleva uno: tocca «Consegna».", t4: "Petali! Torna in giardino.", t5: "Tocca il vialetto per restaurarlo.", t6: "I rovi spariscono quando unisci qualcosa accanto. Sotto ci sono cesti nascosti!", ronce: "Rovi", ronceTx: "Unisci proprio accanto per tagliarli.", F: ["Seme", "Germoglio", "Bocciolo", "Margherita", "Rosa", "Mazzo"], O: ["Spago", "Guanto", "Paletta", "Rastrello", "Carriola"], E: ["Goccia", "Bicchiere", "Secchio", "Annaffiatoio"], GF: "Bustina di semi", GO: "Cassetta degli attrezzi", GE: "Pompa dell'acqua", energie: "energia", petales: "petali" },
-  ja: { sous: "ローズおばあちゃんの庭をよみがえらせよう", jouer: "あそぶ", hors: "オフライン · アカウント不要", auTravail: "ボードへ", sousTitre: "ガーデンマージ", jardin: "庭", zone1: "ゾーン1 · 家庭菜園", prochaine: "次の区画:", the: "はい、エスカルポにお茶をどうぞ!", theTx: "今回だけ、ローズおばあちゃんがエネルギーを満タンにしてくれます。", theOk: "ありがとう、おばあちゃん!", restaure: "復活", cmdTitre: "ローズおばあちゃん", livrer: "届ける", composter: "たい肥にする", plein: "空きがありません: 合成するか、たい肥にしよう", vide: "アイテムをタップして調べよう。", gen: "タップしてアイテムを出す", niv: "レベル", fusionne: "2つ合成すると", max: "最大レベル: 注文にぴったり!", panier: "びっくりかご: タップで開く", enTitre: "エスカルポはへとへと", enTexte: "エネルギーは45秒ごとに1ずつ自然に回復します。", enPub: "動画を見る · +25", enAttente: "次の回復まで", enPlein: "エネルギー満タン!", fermer: "あとで", pubFin: "ありがとう! エネルギー+25", pubKo: "動画を再生できません。あとでもう一度お試しください", pasAssez: "花びらが足りません: 注文を届けよう!", restaurer: "復活させる", cout: "費用", restoTitre: "なんてきれい!", zoneFin: "菜園がよみがえった!", zoneSous: "ゾーン1 復活 · ローズおばあちゃん大喜び!", suite: "ゾーン2 · 果樹園: 近日公開", continuer: "つづける", merci: "ありがとうね!", p1: "小道", p2: "ベンチ", p3: "野菜の畑", p4: "バラのアーチ", p5: "池", t1: "種の袋をタップ!", t1b: "もう一回!", t2: "種をもう1つの種に重ねて合成しよう。", t3: "芽が出た! ローズおばあちゃんが欲しがっていたよ:「届ける」をタップ。", t4: "花びらだ! 庭に戻ろう。", t5: "小道をタップして復活させよう。", t6: "となりで合成するとイバラが消えるよ。下にかごが隠れているかも!", ronce: "イバラ", ronceTx: "すぐとなりで合成すると切れるよ。", F: ["種", "芽", "つぼみ", "デイジー", "バラ", "花束"], O: ["ひも", "手袋", "移植ごて", "熊手", "一輪車"], E: ["しずく", "コップ", "バケツ", "じょうろ"], GF: "種の袋", GO: "道具箱", GE: "井戸ポンプ", energie: "エネルギー", petales: "花びら" },
-  ko: { sous: "로즈 할머니의 정원을 되살려요", jouer: "플레이", hors: "오프라인 · 계정 없음", auTravail: "보드로", sousTitre: "정원 머지", jardin: "정원", zone1: "구역 1 · 텃밭", prochaine: "다음 구획:", the: "자, 에스카르포에게 차 한 잔!", theTx: "이번 한 번만 로즈 할머니가 에너지를 가득 채워 줘요.", theOk: "고마워요, 할머니!", restaure: "복원", cmdTitre: "로즈 할머니", livrer: "배달", composter: "퇴비로", plein: "자리가 없어요: 합치거나 퇴비로 만드세요", vide: "아이템을 눌러 알아보세요.", gen: "눌러서 아이템 만들기", niv: "레벨", fusionne: "2개를 합치면", max: "최고 레벨: 주문에 딱 좋아요!", panier: "깜짝 바구니: 눌러서 열기", enTitre: "에스카르포가 지쳤어요", enTexte: "에너지는 45초마다 1씩 저절로 회복돼요.", enPub: "영상 보기 · +25", enAttente: "다음 에너지까지", enPlein: "에너지가 가득해요!", fermer: "나중에", pubFin: "고마워요! 에너지 +25", pubKo: "영상을 볼 수 없어요. 나중에 다시 시도해 주세요", pasAssez: "꽃잎이 부족해요: 주문을 배달하세요!", restaurer: "복원", cout: "비용", restoTitre: "정말 예뻐요!", zoneFin: "텃밭이 되살아났어요!", zoneSous: "구역 1 복원 · 로즈 할머니가 정말 기뻐해요!", suite: "구역 2 · 과수원: 곧 공개", continuer: "계속", merci: "고맙구나!", p1: "오솔길", p2: "벤치", p3: "채소밭", p4: "장미 아치", p5: "연못", t1: "씨앗 봉투를 누르세요!", t1b: "한 번 더!", t2: "씨앗을 다른 씨앗 위로 끌어 합치세요.", t3: "새싹이에요! 로즈 할머니가 원하던 거예요: '배달'을 누르세요.", t4: "꽃잎이에요! 정원으로 돌아가요.", t5: "오솔길을 눌러 복원하세요.", t6: "옆에서 합치면 가시덤불이 사라져요. 아래에 바구니가 숨어 있어요!", ronce: "가시덤불", ronceTx: "바로 옆에서 합치면 잘려요.", F: ["씨앗", "새싹", "꽃봉오리", "데이지", "장미", "꽃다발"], O: ["노끈", "장갑", "모종삽", "갈퀴", "손수레"], E: ["물방울", "컵", "양동이", "물뿌리개"], GF: "씨앗 봉투", GO: "공구 상자", GE: "펌프", energie: "에너지", petales: "꽃잎" },
-  tr: { sous: "Gül Nine'nin bahçesini yeniden canlandır", jouer: "Oyna", hors: "Çevrimdışı · hesap yok", auTravail: "Tahtaya", sousTitre: "Bahçe Birleştirme", jardin: "Bahçe", zone1: "Bölge 1 · Sebze bahçesi", prochaine: "Sıradaki parsel:", the: "Al, Escarpot için bir çay!", theTx: "Gül Nine bu seferlik enerjini dolduruyor.", theOk: "Teşekkürler Nine!", restaure: "onarıldı", cmdTitre: "Gül Nine", livrer: "Teslim et", composter: "Kompost yap", plein: "Yer kalmadı: birleştir ya da bir eşyayı kompost yap", vide: "Keşfetmek için bir eşyaya dokun.", gen: "Eşya çıkarmak için dokun", niv: "seviye", fusionne: "2 tanesini birleştir, elde et", max: "En yüksek seviye: siparişler için harika!", panier: "Sürpriz sepet: açmak için dokun", enTitre: "Escarpot çok yorgun", enTexte: "Enerji kendiliğinden geri gelir, her 45 sn'de 1.", enPub: "Video izle · +25", enAttente: "Sonraki enerji", enPlein: "Enerji dolu!", fermer: "Sonra", pubFin: "Teşekkürler! +25 enerji", pubKo: "Video şu an yok, sonra tekrar dene", pasAssez: "Daha fazla taç yaprağı gerekiyor: sipariş teslim et!", restaurer: "Onar", cout: "Bedel", restoTitre: "ne güzel!", zoneFin: "Sebze bahçesi yeniden canlandı!", zoneSous: "Bölge 1 onarıldı · Gül Nine çok mutlu!", suite: "Bölge 2 · Meyve bahçesi: yakında", continuer: "Devam", merci: "Sağ ol yavrum!", p1: "Patika", p2: "Bank", p3: "Sebze tarhları", p4: "Gül kemeri", p5: "Havuz", t1: "Tohum paketine dokun!", t1b: "Bir kez daha!", t2: "Birleştirmek için bir tohumu diğerinin üstüne sürükle.", t3: "Bir filiz! Gül Nine bunu istiyordu: «Teslim et»e dokun.", t4: "Taç yaprakları! Bahçeye dön.", t5: "Onarmak için patikaya dokun.", t6: "Yanında birleştirince dikenler yok olur. Altlarında gizli sepetler var!", ronce: "Dikenler", ronceTx: "Kesmek için hemen yanında birleştir.", F: ["Tohum", "Filiz", "Tomurcuk", "Papatya", "Gül", "Buket"], O: ["İp", "Eldiven", "Mala", "Tırmık", "El arabası"], E: ["Damla", "Bardak", "Kova", "Sulama kabı"], GF: "Tohum paketi", GO: "Alet kutusu", GE: "Su pompası", energie: "enerji", petales: "taç yaprağı" },
-  pl: { sous: "Przywróć do życia ogród babci Róży", jouer: "Graj", hors: "Offline · bez konta", auTravail: "Na planszę", sousTitre: "Ogrodowe Łączenie", jardin: "Ogród", zone1: "Strefa 1 · Warzywnik", prochaine: "Następna grządka:", the: "Proszę, herbatka dla Escarpota!", theTx: "Babcia Róża uzupełnia ci energię, tylko ten jeden raz.", theOk: "Dziękuję, babciu!", restaure: "odnowione", cmdTitre: "Babcia Róża", livrer: "Dostarcz", composter: "Kompostuj", plein: "Brak miejsca: połącz lub skompostuj przedmiot", vide: "Dotknij przedmiotu, aby go poznać.", gen: "Dotknij, aby coś się pojawiło", niv: "poziom", fusionne: "Połącz 2, aby dostać", max: "Najwyższy poziom: idealny do zamówień!", panier: "Koszyk niespodzianka: dotknij, aby otworzyć", enTitre: "Escarpot jest wykończony", enTexte: "Energia wraca sama, 1 co 45 s.", enPub: "Obejrzyj wideo · +25", enAttente: "Następna energia za", enPlein: "Energia pełna!", fermer: "Później", pubFin: "Dzięki! +25 energii", pubKo: "Wideo niedostępne, spróbuj później", pasAssez: "Potrzebujesz więcej płatków: dostarczaj zamówienia!", restaurer: "Odnów", cout: "Koszt", restoTitre: "jak pięknie!", zoneFin: "Warzywnik znów żyje!", zoneSous: "Strefa 1 odnowiona · Babcia Róża jest zachwycona!", suite: "Strefa 2 · Sad: już wkrótce", continuer: "Dalej", merci: "Dziękuję, kochanie!", p1: "Ścieżka", p2: "Ławka", p3: "Grządki warzywne", p4: "Altana", p5: "Oczko wodne", t1: "Dotknij torebki z nasionami!", t1b: "Jeszcze raz!", t2: "Przeciągnij jedno nasionko na drugie, aby je połączyć.", t3: "Kiełek! Babcia Róża go chciała: dotknij „Dostarcz”.", t4: "Płatki! Wróć do ogrodu.", t5: "Dotknij ścieżki, aby ją odnowić.", t6: "Jeżyny znikają, gdy łączysz obok nich. Pod nimi kryją się koszyki!", ronce: "Jeżyny", ronceTx: "Połącz tuż obok, aby je wyciąć.", F: ["Nasionko", "Kiełek", "Pąk", "Stokrotka", "Róża", "Bukiet"], O: ["Sznurek", "Rękawica", "Łopatka", "Grabie", "Taczka"], E: ["Kropla", "Kubek", "Wiadro", "Konewka"], GF: "Torebka nasion", GO: "Skrzynka na narzędzia", GE: "Pompa wodna", energie: "energii", petales: "płatków" }
+    GF: "Seed packet", GO: "Tool crate", GE: "Water pump", energie: "energy", petales: "petals",
+    reglages: "Settings", sonOn: "Sound: on", sonOff: "Sound: off", choixPub: "Ad choices", close: "Close", pubAttente: "Next video in", pubDemain: "New videos in", popTitre: "+{n} energy", popBtn: "Watch a video" },
+  es: { sous: "Restaura el jardín de la abuela Rosa", jouer: "Jugar", hors: "Sin conexión · sin cuenta", auTravail: "Al tablero", sousTitre: "Jardín Fusión", jardin: "Jardín", zone1: "Zona 1 · El huerto", prochaine: "Siguiente parcela:", the: "¡Toma, un té para Escarpot!", theTx: "La abuela Rosa te llena la energía, solo por esta vez.", theOk: "¡Gracias, abuela!", restaure: "restauradas", cmdTitre: "Abuela Rosa", livrer: "Entregar", composter: "Compostar", plein: "No queda sitio: fusiona o composta un objeto", vide: "Toca un objeto para descubrirlo.", gen: "Toca para que aparezca", niv: "nivel", fusionne: "Fusiona 2 para obtener", max: "Nivel máximo: ¡perfecto para los pedidos!", panier: "Cesta sorpresa: tócala para abrirla", enTitre: "Escarpot está agotado", enTexte: "La energía vuelve sola, 1 cada 45 s.", enPub: "Ver un vídeo · +{n}", enAttente: "Próxima energía en", enPlein: "¡Energía al máximo!", fermer: "Más tarde", pubFin: "¡Gracias! +{n} de energía", pubKo: "Vídeo no disponible, inténtalo más tarde", pasAssez: "Te faltan pétalos: ¡entrega pedidos!", restaurer: "Restaurar", cout: "Coste", restoTitre: "¡qué bonito!", zoneFin: "¡El huerto revive!", zoneSous: "Zona 1 restaurada · ¡La abuela Rosa está encantada!", suite: "Zona 2 · El huerto de frutales: muy pronto", continuer: "Continuar", merci: "¡Gracias, cariño!", p1: "El camino", p2: "El banco", p3: "Los bancales", p4: "La pérgola", p5: "El estanque", t1: "¡Toca el sobre de semillas!", t1b: "¡Otra vez!", t2: "Arrastra una semilla sobre la otra para fusionarlas.", t3: "¡Un brote! La abuela Rosa quería uno: toca «Entregar».", t4: "¡Pétalos! Vuelve al jardín.", t5: "Toca el camino para restaurarlo.", t6: "Las zarzas desaparecen cuando fusionas a su lado. ¡Debajo hay cestas escondidas!", ronce: "Zarzas", ronceTx: "Fusiona justo al lado para cortarlas.", F: ["Semilla", "Brote", "Capullo", "Margarita", "Rosa", "Ramo"], O: ["Cordel", "Guante", "Paleta", "Rastrillo", "Carretilla"], E: ["Gota", "Vaso", "Cubo", "Regadera"], GF: "Sobre de semillas", GO: "Caja de herramientas", GE: "Bomba de agua", energie: "energía", petales: "pétalos", reglages: "Ajustes", sonOn: "Sonido: activado", sonOff: "Sonido: desactivado", choixPub: "Opciones de anuncios", close: "Cerrar", pubAttente: "Próximo vídeo en", pubDemain: "Nuevos vídeos en", popTitre: "+{n} de energía", popBtn: "Ver un vídeo" },
+  pt: { sous: "Restaura o jardim da Vovó Rosa", jouer: "Jogar", hors: "Offline · sem conta", auTravail: "Ao tabuleiro", sousTitre: "Jardim Fusão", jardin: "Jardim", zone1: "Zona 1 · A horta", prochaine: "Próximo canteiro:", the: "Toma, um chá para o Escarpot!", theTx: "A Vovó Rosa enche a tua energia, só desta vez.", theOk: "Obrigado, Vovó!", restaure: "restauradas", cmdTitre: "Vovó Rosa", livrer: "Entregar", composter: "Compostar", plein: "Sem espaço: funde ou composta um objeto", vide: "Toca num objeto para o descobrir.", gen: "Toca para fazer aparecer", niv: "nível", fusionne: "Funde 2 para obter", max: "Nível máximo: perfeito para as encomendas!", panier: "Cesto surpresa: toca para abrir", enTitre: "O Escarpot está exausto", enTexte: "A energia volta sozinha, 1 a cada 45 s.", enPub: "Ver um vídeo · +{n}", enAttente: "Próxima energia em", enPlein: "Energia no máximo!", fermer: "Mais tarde", pubFin: "Obrigado! +{n} de energia", pubKo: "Vídeo indisponível, tenta mais tarde", pasAssez: "Precisas de mais pétalas: entrega encomendas!", restaurer: "Restaurar", cout: "Custo", restoTitre: "que lindo!", zoneFin: "A horta renasce!", zoneSous: "Zona 1 restaurada · A Vovó Rosa está encantada!", suite: "Zona 2 · O pomar: em breve", continuer: "Continuar", merci: "Obrigada, querido!", p1: "O caminho", p2: "O banco", p3: "Os canteiros", p4: "A pérgula", p5: "O lago", t1: "Toca no pacote de sementes!", t1b: "Mais uma vez!", t2: "Arrasta uma semente para cima da outra para as fundir.", t3: "Um rebento! A Vovó Rosa queria um: toca em «Entregar».", t4: "Pétalas! Volta ao jardim.", t5: "Toca no caminho para o restaurar.", t6: "As silvas desaparecem quando fundes ao lado delas. Há cestos escondidos por baixo!", ronce: "Silvas", ronceTx: "Funde mesmo ao lado para as cortar.", F: ["Semente", "Rebento", "Botão", "Margarida", "Rosa", "Ramo"], O: ["Cordel", "Luva", "Pá de jardim", "Ancinho", "Carrinho de mão"], E: ["Gota", "Copo", "Balde", "Regador"], GF: "Pacote de sementes", GO: "Caixa de ferramentas", GE: "Bomba de água", energie: "energia", petales: "pétalas", reglages: "Definições", sonOn: "Som: ligado", sonOff: "Som: desligado", choixPub: "Opções de anúncios", close: "Fechar", pubAttente: "Próximo vídeo em", pubDemain: "Novos vídeos em", popTitre: "+{n} de energia", popBtn: "Ver um vídeo" },
+  de: { sous: "Bring den Garten von Oma Rosa wieder zum Blühen", jouer: "Spielen", hors: "Offline · ohne Konto", auTravail: "Zum Spielbrett", sousTitre: "Garten-Fusion", jardin: "Garten", zone1: "Zone 1 · Der Gemüsegarten", prochaine: "Nächstes Beet:", the: "Hier, ein Tee für Escarpot!", theTx: "Oma Rosa füllt deine Energie auf, nur dieses Mal.", theOk: "Danke, Oma!", restaure: "restauriert", cmdTitre: "Oma Rosa", livrer: "Liefern", composter: "Kompostieren", plein: "Kein Platz mehr: kombiniere oder kompostiere etwas", vide: "Tippe auf ein Objekt, um es zu entdecken.", gen: "Tippen, um etwas erscheinen zu lassen", niv: "Stufe", fusionne: "Kombiniere 2 und erhalte", max: "Höchste Stufe: perfekt für Bestellungen!", panier: "Überraschungskorb: zum Öffnen tippen", enTitre: "Escarpot ist erschöpft", enTexte: "Energie kommt von allein zurück, 1 alle 45 s.", enPub: "Video ansehen · +{n}", enAttente: "Nächste Energie in", enPlein: "Energie ist voll!", fermer: "Später", pubFin: "Danke! +{n} Energie", pubKo: "Video nicht verfügbar, versuch es später", pasAssez: "Du brauchst mehr Blütenblätter: Bestellungen liefern!", restaurer: "Restaurieren", cout: "Kosten", restoTitre: "wie schön!", zoneFin: "Der Gemüsegarten lebt wieder!", zoneSous: "Zone 1 restauriert · Oma Rosa ist begeistert!", suite: "Zone 2 · Der Obstgarten: bald", continuer: "Weiter", merci: "Danke, mein Schatz!", p1: "Der Weg", p2: "Die Bank", p3: "Die Gemüsebeete", p4: "Die Laube", p5: "Der Teich", t1: "Tippe auf die Samentüte!", t1b: "Noch einmal!", t2: "Zieh ein Samenkorn auf das andere, um sie zu kombinieren.", t3: "Ein Spross! Oma Rosa wollte einen: tippe auf „Liefern“.", t4: "Blütenblätter! Zurück in den Garten.", t5: "Tippe auf den Weg, um ihn zu restaurieren.", t6: "Brombeeren verschwinden, wenn du daneben kombinierst. Darunter sind Körbe versteckt!", ronce: "Brombeeren", ronceTx: "Kombiniere direkt daneben, um sie zu schneiden.", F: ["Samen", "Spross", "Knospe", "Gänseblümchen", "Rose", "Strauß"], O: ["Schnur", "Handschuh", "Pflanzkelle", "Rechen", "Schubkarre"], E: ["Tropfen", "Becher", "Eimer", "Gießkanne"], GF: "Samentüte", GO: "Werkzeugkiste", GE: "Wasserpumpe", energie: "Energie", petales: "Blütenblätter", reglages: "Einstellungen", sonOn: "Ton: an", sonOff: "Ton: aus", choixPub: "Werbeoptionen", close: "Schließen", pubAttente: "Nächstes Video in", pubDemain: "Neue Videos in", popTitre: "+{n} Energie", popBtn: "Video ansehen" },
+  it: { sous: "Fai rinascere il giardino di Nonna Rosa", jouer: "Gioca", hors: "Offline · senza account", auTravail: "Al tabellone", sousTitre: "Giardino Fusione", jardin: "Giardino", zone1: "Zona 1 · L'orto", prochaine: "Prossima aiuola:", the: "Tieni, un tè per Escarpot!", theTx: "Nonna Rosa ti ricarica l'energia, solo per questa volta.", theOk: "Grazie, nonna!", restaure: "restaurate", cmdTitre: "Nonna Rosa", livrer: "Consegna", composter: "Composta", plein: "Niente spazio: unisci o composta un oggetto", vide: "Tocca un oggetto per scoprirlo.", gen: "Tocca per far apparire", niv: "livello", fusionne: "Unisci 2 per ottenere", max: "Livello massimo: perfetto per gli ordini!", panier: "Cesto sorpresa: tocca per aprirlo", enTitre: "Escarpot è sfinito", enTexte: "L'energia torna da sola, 1 ogni 45 s.", enPub: "Guarda un video · +{n}", enAttente: "Prossima energia tra", enPlein: "Energia al massimo!", fermer: "Più tardi", pubFin: "Grazie! +{n} energia", pubKo: "Video non disponibile, riprova più tardi", pasAssez: "Ti servono più petali: consegna gli ordini!", restaurer: "Restaura", cout: "Costo", restoTitre: "che bello!", zoneFin: "L'orto rinasce!", zoneSous: "Zona 1 restaurata · Nonna Rosa è felicissima!", suite: "Zona 2 · Il frutteto: in arrivo", continuer: "Continua", merci: "Grazie, tesoro!", p1: "Il vialetto", p2: "La panchina", p3: "Le aiuole dell'orto", p4: "Il pergolato", p5: "Il laghetto", t1: "Tocca la bustina di semi!", t1b: "Ancora una volta!", t2: "Trascina un seme sull'altro per unirli.", t3: "Un germoglio! Nonna Rosa ne voleva uno: tocca «Consegna».", t4: "Petali! Torna in giardino.", t5: "Tocca il vialetto per restaurarlo.", t6: "I rovi spariscono quando unisci qualcosa accanto. Sotto ci sono cesti nascosti!", ronce: "Rovi", ronceTx: "Unisci proprio accanto per tagliarli.", F: ["Seme", "Germoglio", "Bocciolo", "Margherita", "Rosa", "Mazzo"], O: ["Spago", "Guanto", "Paletta", "Rastrello", "Carriola"], E: ["Goccia", "Bicchiere", "Secchio", "Annaffiatoio"], GF: "Bustina di semi", GO: "Cassetta degli attrezzi", GE: "Pompa dell'acqua", energie: "energia", petales: "petali", reglages: "Impostazioni", sonOn: "Audio: attivo", sonOff: "Audio: disattivato", choixPub: "Scelte pubblicitarie", close: "Chiudi", pubAttente: "Prossimo video tra", pubDemain: "Nuovi video tra", popTitre: "+{n} energia", popBtn: "Guarda un video" },
+  ja: { sous: "ローズおばあちゃんの庭をよみがえらせよう", jouer: "あそぶ", hors: "オフライン · アカウント不要", auTravail: "ボードへ", sousTitre: "ガーデンマージ", jardin: "庭", zone1: "ゾーン1 · 家庭菜園", prochaine: "次の区画:", the: "はい、エスカルポにお茶をどうぞ!", theTx: "今回だけ、ローズおばあちゃんがエネルギーを満タンにしてくれます。", theOk: "ありがとう、おばあちゃん!", restaure: "復活", cmdTitre: "ローズおばあちゃん", livrer: "届ける", composter: "たい肥にする", plein: "空きがありません: 合成するか、たい肥にしよう", vide: "アイテムをタップして調べよう。", gen: "タップしてアイテムを出す", niv: "レベル", fusionne: "2つ合成すると", max: "最大レベル: 注文にぴったり!", panier: "びっくりかご: タップで開く", enTitre: "エスカルポはへとへと", enTexte: "エネルギーは45秒ごとに1ずつ自然に回復します。", enPub: "動画を見る · +{n}", enAttente: "次の回復まで", enPlein: "エネルギー満タン!", fermer: "あとで", pubFin: "ありがとう! エネルギー+{n}", pubKo: "動画を再生できません。あとでもう一度お試しください", pasAssez: "花びらが足りません: 注文を届けよう!", restaurer: "復活させる", cout: "費用", restoTitre: "なんてきれい!", zoneFin: "菜園がよみがえった!", zoneSous: "ゾーン1 復活 · ローズおばあちゃん大喜び!", suite: "ゾーン2 · 果樹園: 近日公開", continuer: "つづける", merci: "ありがとうね!", p1: "小道", p2: "ベンチ", p3: "野菜の畑", p4: "バラのアーチ", p5: "池", t1: "種の袋をタップ!", t1b: "もう一回!", t2: "種をもう1つの種に重ねて合成しよう。", t3: "芽が出た! ローズおばあちゃんが欲しがっていたよ:「届ける」をタップ。", t4: "花びらだ! 庭に戻ろう。", t5: "小道をタップして復活させよう。", t6: "となりで合成するとイバラが消えるよ。下にかごが隠れているかも!", ronce: "イバラ", ronceTx: "すぐとなりで合成すると切れるよ。", F: ["種", "芽", "つぼみ", "デイジー", "バラ", "花束"], O: ["ひも", "手袋", "移植ごて", "熊手", "一輪車"], E: ["しずく", "コップ", "バケツ", "じょうろ"], GF: "種の袋", GO: "道具箱", GE: "井戸ポンプ", energie: "エネルギー", petales: "花びら", reglages: "設定", sonOn: "サウンド: オン", sonOff: "サウンド: オフ", choixPub: "広告の設定", close: "閉じる", pubAttente: "次の動画まで", pubDemain: "新しい動画まで", popTitre: "エネルギー+{n}", popBtn: "動画を見る" },
+  ko: { sous: "로즈 할머니의 정원을 되살려요", jouer: "플레이", hors: "오프라인 · 계정 없음", auTravail: "보드로", sousTitre: "정원 머지", jardin: "정원", zone1: "구역 1 · 텃밭", prochaine: "다음 구획:", the: "자, 에스카르포에게 차 한 잔!", theTx: "이번 한 번만 로즈 할머니가 에너지를 가득 채워 줘요.", theOk: "고마워요, 할머니!", restaure: "복원", cmdTitre: "로즈 할머니", livrer: "배달", composter: "퇴비로", plein: "자리가 없어요: 합치거나 퇴비로 만드세요", vide: "아이템을 눌러 알아보세요.", gen: "눌러서 아이템 만들기", niv: "레벨", fusionne: "2개를 합치면", max: "최고 레벨: 주문에 딱 좋아요!", panier: "깜짝 바구니: 눌러서 열기", enTitre: "에스카르포가 지쳤어요", enTexte: "에너지는 45초마다 1씩 저절로 회복돼요.", enPub: "영상 보기 · +{n}", enAttente: "다음 에너지까지", enPlein: "에너지가 가득해요!", fermer: "나중에", pubFin: "고마워요! 에너지 +{n}", pubKo: "영상을 볼 수 없어요. 나중에 다시 시도해 주세요", pasAssez: "꽃잎이 부족해요: 주문을 배달하세요!", restaurer: "복원", cout: "비용", restoTitre: "정말 예뻐요!", zoneFin: "텃밭이 되살아났어요!", zoneSous: "구역 1 복원 · 로즈 할머니가 정말 기뻐해요!", suite: "구역 2 · 과수원: 곧 공개", continuer: "계속", merci: "고맙구나!", p1: "오솔길", p2: "벤치", p3: "채소밭", p4: "장미 아치", p5: "연못", t1: "씨앗 봉투를 누르세요!", t1b: "한 번 더!", t2: "씨앗을 다른 씨앗 위로 끌어 합치세요.", t3: "새싹이에요! 로즈 할머니가 원하던 거예요: '배달'을 누르세요.", t4: "꽃잎이에요! 정원으로 돌아가요.", t5: "오솔길을 눌러 복원하세요.", t6: "옆에서 합치면 가시덤불이 사라져요. 아래에 바구니가 숨어 있어요!", ronce: "가시덤불", ronceTx: "바로 옆에서 합치면 잘려요.", F: ["씨앗", "새싹", "꽃봉오리", "데이지", "장미", "꽃다발"], O: ["노끈", "장갑", "모종삽", "갈퀴", "손수레"], E: ["물방울", "컵", "양동이", "물뿌리개"], GF: "씨앗 봉투", GO: "공구 상자", GE: "펌프", energie: "에너지", petales: "꽃잎", reglages: "설정", sonOn: "소리: 켜짐", sonOff: "소리: 꺼짐", choixPub: "광고 선택", close: "닫기", pubAttente: "다음 동영상까지", pubDemain: "새 동영상까지", popTitre: "에너지 +{n}", popBtn: "영상 보기" },
+  tr: { sous: "Gül Nine'nin bahçesini yeniden canlandır", jouer: "Oyna", hors: "Çevrimdışı · hesap yok", auTravail: "Tahtaya", sousTitre: "Bahçe Birleştirme", jardin: "Bahçe", zone1: "Bölge 1 · Sebze bahçesi", prochaine: "Sıradaki parsel:", the: "Al, Escarpot için bir çay!", theTx: "Gül Nine bu seferlik enerjini dolduruyor.", theOk: "Teşekkürler Nine!", restaure: "onarıldı", cmdTitre: "Gül Nine", livrer: "Teslim et", composter: "Kompost yap", plein: "Yer kalmadı: birleştir ya da bir eşyayı kompost yap", vide: "Keşfetmek için bir eşyaya dokun.", gen: "Eşya çıkarmak için dokun", niv: "seviye", fusionne: "2 tanesini birleştir, elde et", max: "En yüksek seviye: siparişler için harika!", panier: "Sürpriz sepet: açmak için dokun", enTitre: "Escarpot çok yorgun", enTexte: "Enerji kendiliğinden geri gelir, her 45 sn'de 1.", enPub: "Video izle · +{n}", enAttente: "Sonraki enerji", enPlein: "Enerji dolu!", fermer: "Sonra", pubFin: "Teşekkürler! +{n} enerji", pubKo: "Video şu an yok, sonra tekrar dene", pasAssez: "Daha fazla taç yaprağı gerekiyor: sipariş teslim et!", restaurer: "Onar", cout: "Bedel", restoTitre: "ne güzel!", zoneFin: "Sebze bahçesi yeniden canlandı!", zoneSous: "Bölge 1 onarıldı · Gül Nine çok mutlu!", suite: "Bölge 2 · Meyve bahçesi: yakında", continuer: "Devam", merci: "Sağ ol yavrum!", p1: "Patika", p2: "Bank", p3: "Sebze tarhları", p4: "Gül kemeri", p5: "Havuz", t1: "Tohum paketine dokun!", t1b: "Bir kez daha!", t2: "Birleştirmek için bir tohumu diğerinin üstüne sürükle.", t3: "Bir filiz! Gül Nine bunu istiyordu: «Teslim et»e dokun.", t4: "Taç yaprakları! Bahçeye dön.", t5: "Onarmak için patikaya dokun.", t6: "Yanında birleştirince dikenler yok olur. Altlarında gizli sepetler var!", ronce: "Dikenler", ronceTx: "Kesmek için hemen yanında birleştir.", F: ["Tohum", "Filiz", "Tomurcuk", "Papatya", "Gül", "Buket"], O: ["İp", "Eldiven", "Mala", "Tırmık", "El arabası"], E: ["Damla", "Bardak", "Kova", "Sulama kabı"], GF: "Tohum paketi", GO: "Alet kutusu", GE: "Su pompası", energie: "enerji", petales: "taç yaprağı", reglages: "Ayarlar", sonOn: "Ses: açık", sonOff: "Ses: kapalı", choixPub: "Reklam seçenekleri", close: "Kapat", pubAttente: "Sonraki videoya kalan:", pubDemain: "Yeni videolara kalan:", popTitre: "+{n} enerji", popBtn: "Video izle" },
+  pl: { sous: "Przywróć do życia ogród babci Róży", jouer: "Graj", hors: "Offline · bez konta", auTravail: "Na planszę", sousTitre: "Ogrodowe Łączenie", jardin: "Ogród", zone1: "Strefa 1 · Warzywnik", prochaine: "Następna grządka:", the: "Proszę, herbatka dla Escarpota!", theTx: "Babcia Róża uzupełnia ci energię, tylko ten jeden raz.", theOk: "Dziękuję, babciu!", restaure: "odnowione", cmdTitre: "Babcia Róża", livrer: "Dostarcz", composter: "Kompostuj", plein: "Brak miejsca: połącz lub skompostuj przedmiot", vide: "Dotknij przedmiotu, aby go poznać.", gen: "Dotknij, aby coś się pojawiło", niv: "poziom", fusionne: "Połącz 2, aby dostać", max: "Najwyższy poziom: idealny do zamówień!", panier: "Koszyk niespodzianka: dotknij, aby otworzyć", enTitre: "Escarpot jest wykończony", enTexte: "Energia wraca sama, 1 co 45 s.", enPub: "Obejrzyj wideo · +{n}", enAttente: "Następna energia za", enPlein: "Energia pełna!", fermer: "Później", pubFin: "Dzięki! +{n} energii", pubKo: "Wideo niedostępne, spróbuj później", pasAssez: "Potrzebujesz więcej płatków: dostarczaj zamówienia!", restaurer: "Odnów", cout: "Koszt", restoTitre: "jak pięknie!", zoneFin: "Warzywnik znów żyje!", zoneSous: "Strefa 1 odnowiona · Babcia Róża jest zachwycona!", suite: "Strefa 2 · Sad: już wkrótce", continuer: "Dalej", merci: "Dziękuję, kochanie!", p1: "Ścieżka", p2: "Ławka", p3: "Grządki warzywne", p4: "Altana", p5: "Oczko wodne", t1: "Dotknij torebki z nasionami!", t1b: "Jeszcze raz!", t2: "Przeciągnij jedno nasionko na drugie, aby je połączyć.", t3: "Kiełek! Babcia Róża go chciała: dotknij „Dostarcz”.", t4: "Płatki! Wróć do ogrodu.", t5: "Dotknij ścieżki, aby ją odnowić.", t6: "Jeżyny znikają, gdy łączysz obok nich. Pod nimi kryją się koszyki!", ronce: "Jeżyny", ronceTx: "Połącz tuż obok, aby je wyciąć.", F: ["Nasionko", "Kiełek", "Pąk", "Stokrotka", "Róża", "Bukiet"], O: ["Sznurek", "Rękawica", "Łopatka", "Grabie", "Taczka"], E: ["Kropla", "Kubek", "Wiadro", "Konewka"], GF: "Torebka nasion", GO: "Skrzynka na narzędzia", GE: "Pompa wodna", energie: "energii", petales: "płatków", reglages: "Ustawienia", sonOn: "Dźwięk: wł.", sonOff: "Dźwięk: wył.", choixPub: "Opcje reklam", close: "Zamknij", pubAttente: "Następne wideo za", pubDemain: "Nowe wideo za", popTitre: "+{n} energii", popBtn: "Obejrzyj wideo" }
 };
 var LANGS = ["fr", "en", "es", "pt", "de", "it", "ja", "ko", "tr", "pl"], NAV = (navigator.language || "en").slice(0, 2).toLowerCase();
 var LG = LANGS.indexOf(NAV) >= 0 ? NAV : "en", QL = (location.search.match(/[?&]lang=([a-z]{2})/) || [])[1];
@@ -755,16 +865,39 @@ D.documentElement.lang = LG;
 function t(k) { return T[LG][k] != null ? T[LG][k] : T.en[k]; }
 
 /* ======================================================= Pont natif / pub ===== */
+// games-kit/zvads.js (ZVADS, règles jarvis-kb/modele-pubs-jeux.md) sur le gestionnaire natif `ads` de la coque iOS (unités de test sauf
+// ADS_TEST=0 ; l'invite ATT est déjà faite au lancement par la coque, pas ici). Réglages à distance : ads/escarpot.json.
+// Sur le web (pas de gestionnaire) : ni interstitielle ni bannière, la pub de test étiquetée remplace la vidéo récompensée.
 var H = function (n) { return W.webkit && W.webkit.messageHandlers && W.webkit.messageHandlers[n]; };
-var natif = function (n, m) { var h = H(n); return h ? Promise.resolve(h.postMessage(m)).catch(function () { return false; }) : Promise.resolve(null); };
+var ZA = W.ZVADS || { occupe: false, dernier: 0, setup: function () {}, reglages: function () { return { between: false }; }, ok: function () { return false; },
+  peutInter: function () { return false; }, inter: function () { return Promise.resolve(false); }, video: function () { return Promise.resolve(false); },
+  banniere: function () {}, choix: function () { return Promise.resolve(null); }, jouer: function () {} };   /* index.html opened without build.py: no ads, the game still runs */
+var NADS = function () { return H("ads"); };
+function videoPrete() { return !NADS() || ZA.ok(); }   /* a video button only when a video can really play */
 function pubTest() { return new Promise(function (res) { var el = D.createElement("div"); el.className = "pub"; el.innerHTML = "<div>Publicité (test)<b>3</b></div>"; D.body.appendChild(el); var n = 3;
   var iv = setInterval(function () { n--; el.querySelector("b").textContent = n > 0 ? n : "OK"; if (n <= 0) { clearInterval(iv); setTimeout(function () { el.remove(); res(true); }, 300); } }, 1000); }); }
-function pubRecompense() { return H("ads") ? natif("ads", { op: "rewarded" }).then(function (r) { return r === true; }) : pubTest(); }
-function interstitiel() {
-  if (S.noads || Date.now() - S.derPub < 240000) return Promise.resolve();
-  S.derPub = Date.now(); sauver();
-  return H("ads") ? natif("ads", { op: "interstitial" }) : pubTest();
+function pubRecompense() { return NADS() ? ZA.video() : pubTest(); }   /* true only if the reward was earned */
+/* the free energy video, first in the energy sheet (our "shop") and in the energy-out popup on the board: +PUB.bonus, then 5 min of wait, 10 a day, both counted down live.
+   Escarpot sells nothing (no paid pack), so the "40 % of the smallest pack" cap has no pack to measure against: tune here. */
+var PUB = { bonus: 11, attente: 300, parJour: 10 };   /* Expert 13/12: 10 a day, 5 min apart, +11 = 27.5 % of the 40 energy gauge */
+function tn(k) { return t(k).replace("{n}", PUB.bonus); }
+// G = this session: board visits with at least one delivery (G.visites), the count at the last interstitial (G.adVisites), deliveries in the
+// current visit (G.livres), the last new item level made (G.deblo, a "big unlock"), an interstitial on its way out of the board (G.quitte)
+var G = { visites: 0, adVisites: 0, livres: 0, deblo: 0, quitte: false, touche: 0 };
+var enJeu = function () { return !D.getElementById("plateau").hidden && !G.quitte; };   /* in play = on the board */
+// interstitial: only when leaving the board for the garden (or, behind the remote switch "between", when closing a sheet in the garden),
+// never in play, never with No ads, at least one board visit with a delivery since the last ad, never within 60 s of a new item level;
+// ZVADS adds the rest: tutorial done + 3 min of real play, from the 2nd visit (S.visites >= premier), 75 s apart. No ad after a restored plot.
+function inter(raison) {
+  if ((raison !== "sortie" && enJeu()) || S.noads || !NADS() || G.visites <= G.adVisites || (G.deblo && Date.now() - G.deblo < 60000) || !ZA.peutInter(S.visites || 0)) return Promise.resolve(false);
+  if (raison === "sortie") G.quitte = true;
+  return ZA.inter(S.visites || 0).then(function (r) {
+    G.quitte = false; G.adVisites = G.visites;
+    if (!r && W.ZV && W.ZV.available && W.ZV.houseAd) { ZA.dernier = Date.now(); return Promise.resolve(W.ZV.houseAd(LG)).then(function () { return false; }); }   /* no AdMob fill: our own house ad, same spacing */
+    return r;
+  });
 }
+function entre() { if (ZA.reglages().between && D.getElementById("plateau").hidden) inter("entre"); }   /* "between": off unless ads/escarpot.json turns it on */
 
 /* ============================================================== Sauvegarde ===== */
 var CLE = "mergemeadow_v1", COLS = 7, ROWS = 8, MAXE = 40, REGEN = 36000;
@@ -776,9 +909,11 @@ function nouvellePartie() {
   var cadeaux = { 3: { p: 2 }, 9: { e: 10 }, 15: { p: 2 }, 19: { e: 10 }, 27: { e: 8 }, 22: { e: 8 }, 1: { e: 12 }, 12: { p: 3 } };
   ron.forEach(function (i) { b[i] = { ron: 1, gift: cadeaux[i] || null }; });
   b[50] = { c: "G", g: "F" }; b[52] = { c: "G", g: "O" }; b[54] = { c: "G", g: "E" };
-  return { v: 1, b: b, e: MAXE, eT: Date.now(), p: 0, ord: 0, cmds: null, resto: [], tuto: 0, son: true, noads: false, derPub: 0, pubsJour: 0, jour: "" };
+  return { v: 1, b: b, e: MAXE, eT: Date.now(), p: 0, ord: 0, cmds: null, resto: [], tuto: 0, son: true, noads: false, pubsJour: 0, jour: "", pubA: 0, visites: 0, top: { F: 1, O: 1, E: 1 } };
 }
 if (!S || S.v !== 1) S = nouvellePartie();
+if (!S.top) { S.top = { F: 1, O: 1, E: 1 }; S.b.forEach(function (x) { if (x && x.l && S.top[x.c] < x.l) S.top[x.c] = x.l; }); }   /* 1.0 saves: best levels from the board */
+delete S.derPub;
 
 /* ================================================= Images ChatGPT (riso) ===== */
 /* ASSET (script id="assets", made by KunaiGaiden/art/escarpot/build_assets.py) = base64 WebP ; each one becomes a blob: URL once */
@@ -825,6 +960,7 @@ var ICO = {
   son: '<path d="M5 12h5l7-6v20l-7-6H5z" fill="#2c3e75"/><path d="M21 11q3 5 0 10M24 8q6 8 0 16" fill="none" stroke-width="2.4"/>',
   muet: '<path d="M5 12h5l7-6v20l-7-6H5z" fill="#2c3e75"/><path d="M21 12l7 8M28 12l-7 8" fill="none" stroke-width="2.4"/>',
   video: '<rect x="3" y="8" width="18" height="16" rx="3" fill="#fffdf6"/><path d="M21 14l8-5v14l-8-5z" fill="#fffdf6"/>',
+  regl: '<circle cx="16" cy="16" r="9.5" fill="#fffaf0"/><path d="M16 3v5M16 24v5M3 16h5M24 16h5M6.8 6.8l3.5 3.5M21.7 21.7l3.5 3.5M6.8 25.2l3.5-3.5M21.7 10.3l3.5-3.5" fill="none" stroke-width="3.4"/><circle cx="16" cy="16" r="9.5" fill="none"/><circle cx="16" cy="16" r="3.6" fill="#0f8b8d"/>',
   compost: '<path d="M8 10h16l-2 18H10z" fill="#8a5a3b"/><path d="M6 10h20M13 6h6" fill="none" stroke-width="2.4"/><path d="M13 15v8M19 15v8" fill="none" stroke="#f4ecdc" stroke-width="2"/>'
 };
 function ico(k, cls) { return '<svg viewBox="0 0 32 32" ' + STK + (cls ? ' class="' + cls + '"' : "") + ' aria-hidden="true">' + ICO[k] + "</svg>"; }
@@ -940,17 +1076,17 @@ function restaurer(id) {
       dire(t("p" + id) + (LG === "fr" ? " : " : ": ") + t("restoTitre") + " " + t("merci"), 2600, "mamie");
       setTimeout(function () {
         if (S.resto.length >= 5) { afficherJardin(); return finZone(); }
-        afficherJardin();
-        if (S.resto.length >= 2) interstitiel();
+        afficherJardin();   /* no interstitial here: a restored plot is a big unlock (Expert) */
       }, 2800);
     }, 1400);
   }, 640);
 }
 function finZone() {
-  ZVK.victory({ title: t("zoneFin"), subtitle: t("zoneSous"), stars: 3, big: true, image: imageJardin(), theme: { card: "#f4ecdc", fg: "#2c3e75", accent: "#0f8b8d", star: "#f9b21b" },
+  var v = ZVK.victory({ title: t("zoneFin"), subtitle: t("zoneSous"), stars: 3, big: true, image: imageJardin(), theme: { card: "#f4ecdc", fg: "#2c3e75", accent: "#0f8b8d", star: "#f9b21b" },
     confettiColors: ["#ff4fa3", "#f9b21b", "#0f8b8d", "#fffdf6", "#7fbf4d"],
     stats: [{ label: t("restaure"), value: "5/5" }, { label: "Zone 2", value: t("suite").split("·")[1].split(":")[0].trim() }],
-    buttons: [{ label: t("continuer"), primary: true, action: function () { afficherJardin(); toast(t("suite")); } }] });
+    buttons: [{ label: t("continuer"), primary: true, action: function () { afficherJardin(); toast(t("suite")); setTimeout(ZA.banniere, 200); } }] });
+  var c = v && v.el && v.el.querySelector(".zvk-card"); if (c) c.id = "finCarte"; ZA.banniere();
 }
 function imageJardin() { return IMG.jardinNeuf; }
 
@@ -1012,7 +1148,7 @@ function videProche(i0) {
 }
 function generer(i) {
   var g = S.b[i]; majEnergie();
-  if (S.e <= 0) { if (!S.theOffert) return theOffert(); ZVK.sfx("error", { vol: .5 }); ZVK.shake(noeud(i)); feuilleEnergie(); return; }
+  if (S.e <= 0) { if (!S.theOffert) return theOffert(); ZVK.sfx("error", { vol: .5 }); ZVK.shake(noeud(i)); energieVide(); return; }
   var j = videProche(i);
   if (j < 0) { ZVK.sfx("error", { vol: .5 }); ZVK.haptic("error"); ZVK.shake(noeud(i)); toast(t("plein")); return; }
   if (S.e >= MAXE) S.eT = Date.now();
@@ -1028,6 +1164,7 @@ function generer(i) {
 function fusion(src, dst) {
   var x = S.b[dst], nl = x.l + 1;
   S.b[dst] = { c: x.c, l: nl }; S.b[src] = null;
+  if (nl > (S.top[x.c] || 1)) { S.top[x.c] = nl; G.deblo = Date.now(); }
   var coupe = [], cx = dst % COLS, cy = Math.floor(dst / COLS);
   [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) { var nx = cx + d[0], ny = cy + d[1]; if (nx < 0 || ny < 0 || nx >= COLS || ny >= ROWS) return; var k = ny * COLS + nx, v = S.b[k];
     if (v && v.ron) { S.b[k] = v.gift ? { c: "B", r: v.gift } : null; coupe.push(k); } });
@@ -1053,7 +1190,7 @@ function livrer(k) {
   var carte = D.querySelector('.cmd[data-k="' + k + '"]');
   pris.forEach(function (i) { var n = noeud(i); if (n) ZVK.flyTo(n, carte, { scale: .5, ms: 480 }); S.b[i] = null; });
   if (pris.indexOf(sel) >= 0) sel = -1;
-  S.p += o.r; S.e = Math.min(MAXE + 20, S.e + 2); S.cmds[k] = null; var etait = S.tuto;   /* +2 energy per delivery (Expert 30/11) */ if (S.tuto === 2) S.tuto = 3; sauver(); rendreGrille(); rendreInfo();
+  S.p += o.r; S.e = Math.min(MAXE + 20, S.e + 2); S.cmds[k] = null; G.livres++; var etait = S.tuto;   /* +2 energy per delivery (Expert 30/11) */ if (S.tuto === 2) S.tuto = 3; sauver(); rendreGrille(); rendreInfo();
   ZVK.sfx("valid"); ZVK.haptic("success");
   setTimeout(function () {
     var r = carte.getBoundingClientRect(); ZVK.stars(r.left + r.width / 2, r.top + r.height / 2, { count: 10, color: "#ff4fa3" });
@@ -1145,11 +1282,15 @@ function tutoApres(ev) {
 /* =============================================================== Feuilles ===== */
 var feuilleOuverte = null, feuilleTick = 0;
 function feuille(html, onReady) {
-  fermerFeuille(); var v = D.createElement("div"); v.className = "voile"; v.innerHTML = '<div class="feuille">' + html + "</div>"; D.body.appendChild(v); feuilleOuverte = v;
-  v.addEventListener("click", function (e) { if (e.target === v) fermerFeuille(); });
-  requestAnimationFrame(function () { v.classList.add("on"); }); if (onReady) onReady(v);
+  fermerFeuille(); var v = D.createElement("div"); v.className = "voile"; v.innerHTML = '<div class="feuille" id="feuille">' + html + "</div>"; D.body.appendChild(v); feuilleOuverte = v;
+  v.addEventListener("click", function (e) { if (e.target === v) fermerFeuille(true); });
+  requestAnimationFrame(function () { v.classList.add("on"); }); if (onReady) onReady(v); ZA.banniere();
 }
-function fermerFeuille() { clearInterval(feuilleTick); if (!feuilleOuverte) return; var v = feuilleOuverte; feuilleOuverte = null; v.classList.remove("on"); setTimeout(function () { v.remove(); }, 220); }
+function fermerFeuille(parJoueur) {
+  clearInterval(feuilleTick); if (!feuilleOuverte) return; var v = feuilleOuverte; feuilleOuverte = null; v.classList.remove("on");
+  var f = v.querySelector("#feuille"); if (f) f.removeAttribute("id"); setTimeout(function () { v.remove(); }, 220); ZA.banniere();
+  if (parJoueur === true) entre();
+}
 function theOffert() {   /* first time energy runs out: Grandma Rose's tea, a free full refill; the video only from the 2nd time */
   ZVK.hand.hide();
   feuille('<div class="art" style="width:110px;height:110px">' + mamieRose("the") + "</div><h3>" + t("the") + "</h3><p>" + t("theTx") + '</p><div class="pile"><button class="btn sun zvk-btn" id="theOk">' + ico("en") + t("theOk") + "</button></div>", function (v) {
@@ -1157,21 +1298,51 @@ function theOffert() {   /* first time energy runs out: Grandma Rose's tea, a fr
       var pill = D.getElementById("pEnP"); ZVK.pop(pill); var r = pill.getBoundingClientRect(); ZVK.stars(r.left + 30, r.top + r.height / 2, { count: 16 }); ZVK.sfx("reward"); ZVK.haptic("success"); };
   });
 }
+function hms(ms) { var x = Math.max(0, Math.ceil(ms / 1000)), h = Math.floor(x / 3600), m = Math.floor(x % 3600 / 60), sec = x % 60; return (h ? h + ":" + ("0" + m).slice(-2) : m) + ":" + ("0" + sec).slice(-2); }
+function bonusEtat() {
+  var jour = new Date().toDateString(); if (S.jour !== jour) { S.jour = jour; S.pubsJour = 0; }
+  if (S.pubsJour >= PUB.parJour) { var m = new Date(); m.setHours(24, 0, 0, 0); return { ok: false, txt: t("pubDemain") + " " + hms(m - Date.now()) }; }
+  var r = (S.pubA || 0) + PUB.attente * 1000 - Date.now(); if (r > 0) return { ok: false, txt: t("pubAttente") + " " + hms(r) };
+  return { ok: true, txt: tn("enPub") };
+}
+function majBonus(v) { var b = v.querySelector("#pubE"); if (!b || b.dataset.encours) return; var e = bonusEtat(); b.disabled = !e.ok; b.classList.toggle("off", !e.ok); b.querySelector("span").textContent = e.txt; }
 function feuilleEnergie() {
   majEnergie(); ZVK.hand.hide();
-  var jour = new Date().toDateString(); if (S.jour !== jour) { S.jour = jour; S.pubsJour = 0; }
   var plein = S.e >= MAXE, h = '<div class="art escarpot" style="position:relative">' + escarpot(plein ? "" : "dort") + "</div><h3>" + (plein ? t("enPlein") : t("enTitre")) + "</h3><p>" + t("enTexte") + "</p>";
-  h += '<div class="pile">' + (!plein && S.pubsJour < 6 ? '<button class="btn zvk-btn" id="pubE">' + ico("video") + t("enPub") + "</button>" : "") +
+  h += '<div class="pile">' + (videoPrete() ? '<button class="btn zvk-btn bonus" id="pubE" data-bonus>' + ico("video") + "<span></span></button>" : "") +
     (!plein ? '<div class="compte">' + t("enAttente") + ' <span id="cpt">' + resteRegen() + "</span></div>" : "") + '<button class="btn clair zvk-btn" id="ferme">' + t("fermer") + "</button></div>";
   feuille(h, function (v) {
-    v.querySelector("#ferme").onclick = fermerFeuille;
+    v.querySelector("#ferme").onclick = function () { fermerFeuille(true); };
     var b = v.querySelector("#pubE");
-    if (b) b.onclick = function () { b.disabled = true; pubRecompense().then(function (ok) {
-      if (!ok) { toast(t("pubKo")); b.disabled = false; return; }
-      S.pubsJour++; S.e += 25; sauver(); fermerFeuille(); hud(); toast(t("pubFin"));
-      var pill = D.querySelector(D.getElementById("plateau").hidden ? "#pEnJ" : "#pEnP"); ZVK.pop(pill); var r = pill.getBoundingClientRect(); ZVK.stars(r.left + 30, r.top + r.height / 2, { count: 14 }); ZVK.sfx("reward"); ZVK.haptic("success");
-    }); };
-    feuilleTick = setInterval(function () { majEnergie(); var c = v.querySelector("#cpt"); if (c) c.textContent = resteRegen(); hud(); }, 1000);
+    if (b) { majBonus(v); b.onclick = function () { regarderBonus(b, function () { majBonus(v); }); }; }
+    feuilleTick = setInterval(function () { majEnergie(); var c = v.querySelector("#cpt"); if (c) c.textContent = resteRegen(); majBonus(v); hud(); }, 1000);
+  });
+}
+function regarderBonus(b, ko) {   /* the free energy video (sheet or energy-out popup): same cap, same wait */
+  if (!bonusEtat().ok) return; b.disabled = true; b.dataset.encours = "1";
+  pubRecompense().then(function (ok) {
+    delete b.dataset.encours;
+    if (!ok) { toast(t("pubKo")); ko(); return; }
+    S.pubsJour++; S.pubA = Date.now(); S.e += PUB.bonus; sauver(); fermerFeuille(); hud(); toast(tn("pubFin"));
+    var pill = D.querySelector(D.getElementById("plateau").hidden ? "#pEnJ" : "#pEnP"); ZVK.pop(pill); var r = pill.getBoundingClientRect(); ZVK.stars(r.left + 30, r.top + r.height / 2, { count: 14 }); ZVK.sfx("reward"); ZVK.haptic("success");
+  });
+}
+function energieVide() {   /* energy at 0 on the board (Expert 13/12): "+11 energy, watch a video", only when a video is allowed; else the countdown */
+  majEnergie(); ZVK.hand.hide(); var e = bonusEtat();
+  if (!e.ok || !videoPrete()) { toast(videoPrete() ? e.txt : t("enAttente") + " " + resteRegen()); return; }
+  feuille('<div class="art escarpot" style="position:relative">' + escarpot("dort") + '</div><h3 id="popTitre">' + tn("popTitre") + "</h3><p>" + t("enTitre") + '</p><div class="pile"><button class="btn sun zvk-btn bonus" id="popPub" data-bonus>' + ico("video") + "<span>" + t("popBtn") + '</span></button><button class="btn clair zvk-btn" id="ferme">' + t("fermer") + "</button></div>", function (v) {
+    v.querySelector("#ferme").onclick = function () { fermerFeuille(true); };
+    var b = v.querySelector("#popPub"); b.onclick = function () { regarderBonus(b, function () { b.disabled = false; }); };
+  });
+}
+function feuilleReglages() {   /* settings: sound, "Ad choices" (Google's consent form, through the shell) */
+  ZVK.hand.hide();
+  var h = "<h3>" + t("reglages") + '</h3><div class="pile"><button class="btn clair zvk-btn" id="rSon">' + ico(S.son ? "son" : "muet") + "<span>" + t(S.son ? "sonOn" : "sonOff") + "</span></button>" +
+    (NADS() ? '<button class="btn clair zvk-btn" id="rChoix" data-consent>' + t("choixPub") + "</button>" : "") + '<button class="btn zvk-btn" id="ferme">' + t("close") + "</button></div>";
+  feuille(h, function (v) {
+    v.querySelector("#ferme").onclick = function () { fermerFeuille(true); };
+    v.querySelector("#rSon").onclick = function () { S.son = !S.son; sauver(); majSon(); this.innerHTML = ico(S.son ? "son" : "muet") + "<span>" + t(S.son ? "sonOn" : "sonOff") + "</span>"; };
+    var c = v.querySelector("#rChoix"); if (c) c.onclick = function () { ZA.choix(); };
   });
 }
 
@@ -1189,7 +1360,8 @@ function volerVers(svg, r, cible, n) { var b = cible.getBoundingClientRect(); fo
 
 /* =============================================================== Écrans ===== */
 var EC = ["accueil", "jardin", "plateau"];
-function ecran(nom) { ZVK.hand.hide(); taire(); fermerFeuille(); EC.forEach(function (e) { D.getElementById(e).hidden = e !== nom; }); if (nom === "jardin") afficherJardin(); if (nom === "plateau") afficherPlateau(); }
+function ecran(nom) { ZVK.hand.hide(); taire(); fermerFeuille(); EC.forEach(function (e) { D.getElementById(e).hidden = e !== nom; }); if (nom === "jardin") afficherJardin(); if (nom === "plateau") { G.livres = 0; afficherPlateau(); } ZA.banniere(); }
+function finVisite() { if (G.livres > 0) { S.visites = (S.visites || 0) + 1; G.visites++; sauver(); } G.livres = 0; return inter("sortie"); }
 function aller(nom) { ZVK.transition(function () { ecran(nom); }, { color: "rgba(244,236,220,.96)" }); }
 D.querySelectorAll("[data-t]").forEach(function (e) { e.textContent = t(e.getAttribute("data-t")); });
 D.getElementById("jouer").textContent = t("jouer");
@@ -1197,16 +1369,26 @@ D.getElementById("logo").src = IMG.logo;
 D.getElementById("sceneAccueil").innerHTML = '<img class="fond" src="' + IMG.jardinNeuf + '" alt="">';
 D.getElementById("jouer").onclick = function () { aller(S.tuto < 4 && S.tuto !== 3 ? "plateau" : "jardin"); };
 D.getElementById("versPlateau").onclick = function () { aller("plateau"); };
-D.getElementById("versJardin").onclick = function () { if (S.tuto === 3) { S.tuto = 4; sauver(); } aller("jardin"); };
+D.getElementById("versJardin").onclick = function () { if (G.quitte || ZA.occupe) return; if (S.tuto === 3) { S.tuto = 4; sauver(); } finVisite().then(function () { aller("jardin"); }); };
+D.getElementById("regl").innerHTML = ico("regl"); D.getElementById("regl").onclick = feuilleReglages;
 var bSon = D.getElementById("son");
-function majSon() { bSon.innerHTML = ico(S.son ? "son" : "muet"); ZVK.sfx.mute = !S.son; }
+function majSon() { bSon.innerHTML = ico(S.son ? "son" : "muet"); ZVK.sfx.mute(!S.son); }
 bSon.onclick = function () { S.son = !S.son; sauver(); majSon(); };
 majSon(); ZVK.buttons(); ZVK.sfx.preload(["pop", "pose", "combo", "pickup", "coin", "valid", "unlock", "star", "reward", "error", "select", "whoosh", "win_big", "tap", "back", "card_slide", "undo"]);
 W.addEventListener("resize", function () { if (!D.getElementById("plateau").hidden) { taille(); rendreGrille(); } });
 setInterval(function () { var e0 = S.e; majEnergie(); if (S.e !== e0) { sauver(); hud(); } }, 1000);
 D.addEventListener("visibilitychange", function () { if (D.hidden) sauver(); });
 majEnergie(); hud();
-W.MM = { S: function () { return S; }, reset: function () { S = nouvellePartie(); sauver(); location.reload(); }, ecran: ecran, give: function (p, e) { S.p += p || 0; S.e += e || 0; sauver(); hud(); } };
+// ads: interstitial when leaving the board from the 2nd visit, 75 s apart, after the tutorial and 3 min of play; banner on the title,
+// the garden and its sheets and the zone result only; the game stands still and silent under an ad
+ZA.setup({ jeu: "escarpot", defauts: { gap: 75, premier: 2, minPlay: 180, between: false }, menus: ["feuille", "finCarte", "accueil", "jardin"],
+  pause: function (on) { ZVK.silence = on; D.documentElement.classList.toggle("pubon", on); if (on) { ZVK.hand.hide(); if (glisse) { retour(glisse); glisse = null; } } },
+  estNouveau: function () { return S.tuto < 5; }, enJeu: function () { return !D.getElementById("plateau").hidden || !!S.noads; } });
+D.addEventListener("pointerdown", function () { G.touche = Date.now(); }, true);
+setInterval(function () { if (!D.getElementById("plateau").hidden && !D.hidden && !ZA.occupe && Date.now() - G.touche < 20000) ZA.jouer(1); }, 1000);   /* real play only: on the board, touched in the last 20 s */
+W.MM = { S: function () { return S; }, G: G, PUB: PUB, reset: function () { S = nouvellePartie(); sauver(); location.reload(); }, ecran: ecran, give: function (p, e) { S.p += p || 0; S.e += e || 0; sauver(); hud(); },
+  inter: inter, fusion: fusion, livrer: livrer, restaurer: restaurer, finZone: finZone, feuilleEnergie: feuilleEnergie, feuilleReglages: feuilleReglages, bonusEtat: bonusEtat, energieVide: energieVide, MAXE: MAXE, generer: generer,
+  mode: function () { if (D.querySelector(".zvk-win")) return "fin"; if (!D.getElementById("plateau").hidden) return G.quitte ? "sortie" : "play"; return D.getElementById("accueil").hidden ? "jardin" : "accueil"; } };
 })();
 </script>
 </body>
