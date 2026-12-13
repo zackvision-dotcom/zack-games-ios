@@ -1,8 +1,9 @@
-SETBUILD lanternhold version 1.1 PREPARE_FOR_SUBMISSION -> build 1101 VALID
-  notes 1346 chars, UMP/ATT sentence: True | attachments []
-  appInfo READY_FOR_SALE lootBox False advertising True
-  privacy en-US https://zackvision.fr/jeux/confidentialite/
-  privacy fr-FR https://zackvision.fr/jeux/confidentialite/
-  appInfo PREPARE_FOR_SUBMISSION lootBox False advertising True
-  privacy en-US https://zackvision.fr/jeux/confidentialite/
-  privacy fr-FR https://zackvision.fr/jeux/confidentialite/
+SUBMIT lanternhold marketingUrl https://zackvision.fr on every locale
+SUBMIT lanternhold version item added
+SUBMIT lanternhold iap acorns APPROVED skipped
+SUBMIT lanternhold iap festival APPROVED skipped
+SUBMIT lanternhold iap starter APPROVED skipped
+SUBMIT lanternhold iap pass_hiver_2026 APPROVED skipped
+SUBMIT lanternhold iap noads APPROVED skipped
+SUBMIT lanternhold submission WAITING_FOR_REVIEW
+SUBMIT lanternhold version 1.1 WAITING_FOR_REVIEW
