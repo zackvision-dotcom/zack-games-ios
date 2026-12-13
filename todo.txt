@@ -1,2 +1,2 @@
-setbuild 1104
+submit
 nimbuscatch
