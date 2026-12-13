@@ -79,6 +79,7 @@ targets:
         GADUseTestAds: $(ADS_TEST)
         GADInterstitialUnit: ca-app-pub-3447270747554208/3043342481
         GADRewardedUnit: ca-app-pub-3447270747554208/1173399606
+        GADBannerUnit: ca-app-pub-3447270747554208/6064610112
         NSUserTrackingUsageDescription: Your permission lets us show more relevant ads. The game stays fully playable without it.
         SKAdNetworkItems: &skadnetworks   # Google's list for AdMob (developers.google.com/admob/ios/3p-skadnetworks)
           - SKAdNetworkIdentifier: cstr6suwn9.skadnetwork
