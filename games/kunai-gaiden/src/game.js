@@ -30,8 +30,18 @@ window.KGAME = (() => {
   function adPause(on) { document.documentElement.classList.toggle('pubon', on);
     try { const c = window.KAMB && KAMB.ctx(); if (c) { if (on) c.suspend(); else c.resume(); } } catch (e) {} }
   const enJeu = () => enLigne() || (started && !panel && !creatorOpen);
+  /* the app runs in landscape: a banner from 360 px of height (zvads opt-in minH, default 600). On a landscape phone (under 600 px of
+     height) a menu gets it only if every button and text of it stays on screen, 44 px above the banner, without scrolling; else no
+     banner on that menu. Portrait and iPad: the menu panel stops above the banner and scrolls inside, as before */
+  const BANSEL = 'button,h1,h2,h3,p,em,b,small,span,label,input,.item,.quest,.card,.ach,.help,#k-mapview';
+  function adTient(m) { if (m.scrollHeight > m.clientHeight + 1) return false; if (innerHeight >= innerWidth || innerHeight >= 600) return true;
+    const lim = innerHeight - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ban')) || 0) - 44;
+    for (const sc of m.querySelectorAll('.scr')) if (sc.scrollHeight > sc.clientHeight + 1 && !sc.closest('.mapP')) return false;
+    for (const e of m.querySelectorAll(BANSEL)) { if (e.closest('#k-mapview') && e.id !== 'k-mapview' && !e.closest('.mz')) continue; const r = e.getBoundingClientRect();
+      if (!r.width && !r.height) continue; if (r.top < -1 || r.bottom > lim + 1 || r.left < -1 || r.right > innerWidth + 1) return false; }
+    return true; }
   function adsSetup() { ZA.setup({ jeu: 'kunaigaiden', defauts: { gap: 75, premier: 2, minPlay: 180, between: false }, pause: adPause, menus: ['k-title', 'k-panel'],
-    estNouveau: () => !S.tutoDone, enJeu, statut: () => { if (panel === 'shop' || panel === 'opts') openPanel(panel, true); } }); }
+    minH: 360, tient: adTient, estNouveau: () => !S.tutoDone, enJeu, statut: () => { if (panel === 'shop' || panel === 'opts') openPanel(panel, true); } }); }
   function adPeut(raison) { veille();
     if (!NADS() || !started || enLigne() || traveling || (A && A.hero.dead > 0) || inCombat() || (window.KINTRO && KINTRO.active())) return false;
     if (raison === 'entre' ? !!panel : (panel || dlg)) return false;
@@ -330,8 +340,8 @@ window.KGAME = (() => {
   #k-pubryo span{font:600 12px system-ui,sans-serif;font-variant-numeric:tabular-nums;opacity:.9}
   html.ban #k-title{padding-bottom:calc(var(--ban) + 44px)}
   html.ban body.tcine #k-title .box{bottom:calc(var(--ban) + 44px)}
-  html.ban #k-panel{top:calc(50% - (var(--ban) + 44px) / 2);max-height:calc(100vh - 70px - var(--ban) - 44px)}
-  html.ban #k-panel .scr{max-height:calc(100vh - 170px - var(--ban) - 44px)}
+  @media (min-width:701px) and (min-height:501px){html.ban body #k-panel{top:calc((100vh - var(--ban) - 44px) / 2)!important;max-height:calc(100vh - var(--ban) - 44px - 76px)!important;min-height:min(520px,calc(100vh - var(--ban) - 44px - 76px))!important}
+    html.ban body #k-panel.v2p{height:min(560px,calc(100vh - var(--ban) - 44px - 76px))!important}html.ban body #k-panel:not(.v2p) .scr{max-height:calc(100vh - var(--ban) - 44px - 176px)!important}}
   @media (max-width:700px),(max-height:500px){html.ban #k-panel{top:6px;bottom:calc(var(--ban) + 44px);max-height:none}html.ban #k-panel .scr{max-height:none!important}}
   html.ban.tight #k-pubryo{min-height:44px;margin-bottom:6px}
   html.ban.tight #k-panel h2{margin-bottom:4px}
@@ -1236,5 +1246,5 @@ window.KGAME = (() => {
   Object.assign(EXT, { netApi: NETAPI, Q, DLG, ETYPE, enemies, NPCS, S: () => S, qStep, kill, startQuest, finishQuest, spawn, toast, gainXp, refresh, save, sfx, fx, region: () => A.region, hero: () => A.hero,
     free: (x, y, r) => { for (let a = 0; a < 6; a += .7) if (A.blocked(x + Math.cos(a) * r, y + Math.sin(a) * r)) return false; return !A.blocked(x, y); },
     end: html => setTimeout(() => { openPanel('quests'); $('#k-panel .scr').insertAdjacentHTML('afterbegin', html); }, 400) });
-  return { warmCreatures, ext: EXT, adInter, pubs: { AG, PUB, pubBonus, veille, enJeu, S: () => S, panel: () => panel, dlg: () => !!dlg, openPanel, closePanel, finishQuest, closeDlg, say }, travel, intro, init, onReady, update, sortItems, timeScale, setPrompt, say, openChest, speedMul, pickAt, slashOn, slashWants, tap, slashStart, slashMove, slashEnd, drawItem, drawOverlay, miniMarks, blockInput, canWaterWalk, drainCk, inCombat, sinkHint, isStarted: () => started, dbg: () => ({ enemies, NPCS, S, Q, openPanel, closePanel, openDlg, closeDlg, toast }) };
+  return { warmCreatures, ext: EXT, adInter, pubs: { adTient, AG, PUB, pubBonus, veille, enJeu, S: () => S, panel: () => panel, dlg: () => !!dlg, openPanel, closePanel, finishQuest, closeDlg, say }, travel, intro, init, onReady, update, sortItems, timeScale, setPrompt, say, openChest, speedMul, pickAt, slashOn, slashWants, tap, slashStart, slashMove, slashEnd, drawItem, drawOverlay, miniMarks, blockInput, canWaterWalk, drainCk, inCombat, sinkHint, isStarted: () => started, dbg: () => ({ enemies, NPCS, S, Q, openPanel, closePanel, openDlg, closeDlg, toast }) };
 })();

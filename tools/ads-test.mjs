@@ -7,7 +7,9 @@
 // promotion), never before the tutorial is done nor before 3 min of real play, 75 s apart; "between" (closing a menu) only behind the
 // remote switch; the free ryō video first in Aiko's shop, capped (40 % of the cheapest weapon), 10 a day, 5 min apart, counted down live;
 // "Choix publicitaires" in the menu; the world frozen and silent under an ad; no ATT request from the web.
-// Then a contact sheet (planche) of the screens with the banner.
+// Landscape phone 844x390 (the app's real orientation, zvads opt-in minH 360): a 50 px banner on the title and the paused menus only if
+// every button and text stays 44 px above it without scrolling, else none on that menu; never in exploration, fight or dialogue.
+// Then contact sheets (planches) of the screens with the banner, 390x844 and 844x390.
 // Usage: python build.py kunai && node tools/ads-test.mjs [outDir]
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
@@ -23,22 +25,24 @@ const WEB = join(ROOT, 'ios', 'KunaiGaiden', 'Web'), MIME = { '.html': 'text/htm
 const server = createServer((q, r) => { const p = normalize(join(WEB, decodeURIComponent(q.url.split('?')[0]))); if (!p.startsWith(WEB) || !existsSync(p)) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'content-type': MIME[extname(p)] || 'application/octet-stream' }); r.end(readFileSync(p)); });
 await new Promise((ok, ko) => { server.once('error', ko); server.listen(HTTP, '127.0.0.1', ok); });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+// waits on a condition (up to ms) instead of a fixed sleep: a loaded machine only makes it slower, never wrong
+const until = async (fn, ms = 3000) => { const t = Date.now() + ms; for (;;) { if (await fn()) return true; if (Date.now() > t) return false; await sleep(100); } };
 const prof = mkdtempSync(join(tmpdir(), 'kunai-ads-'));
 const chrome = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', `--remote-debugging-port=${PORT}`, `--user-data-dir=${prof}`, '--hide-scrollbars', '--mute-audio', '--no-first-run', '--disable-component-update', '--disable-background-networking', '--autoplay-policy=no-user-gesture-required', 'about:blank'], { stdio: 'ignore' });
-let ws, id = 0; const pending = new Map(), logs = [], fails = [], shots = []; let oks = 0;
+let ws, id = 0; const pending = new Map(), logs = [], fails = [], shots = [], shotsL = [], landRes = []; let oks = 0;
 const cmd = (method, params = {}, ms = 60000) => new Promise((res, rej) => { const i = ++id; pending.set(i, { res, rej }); ws.send(JSON.stringify({ id: i, method, params })); setTimeout(() => { if (pending.has(i)) { pending.delete(i); rej(new Error('timeout ' + method)); } }, ms); });
 const js = async expr => { const r = await cmd('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.text + ' ' + (r.exceptionDetails.exception?.description || '')); return r.result.value; };
 // screenshots are for the eye, not checks
-async function shot(name, banner = true) { let r; try { r = await cmd('Page.captureScreenshot', { format: 'png' }, 30000); } catch (e) { console.log('shot skipped', name, e.message); return; } mkdirSync(OUT, { recursive: true }); const p = join(OUT, name + '.png'); writeFileSync(p, Buffer.from(r.data, 'base64')); if (banner) shots.push({ name, data: r.data }); console.log('shot', p); }
+async function shot(name, banner = true, list = shots) { let r; try { r = await cmd('Page.captureScreenshot', { format: 'png' }, 30000); } catch (e) { console.log('shot skipped', name, e.message); return; } mkdirSync(OUT, { recursive: true }); const p = join(OUT, name + '.png'); writeFileSync(p, Buffer.from(r.data, 'base64')); if (banner) list.push({ name, data: r.data }); console.log('shot', p); }
 const check = (ok, what) => { console.log(ok ? 'ok  ' : 'FAIL', what); if (ok) oks++; else fails.push(what); };
 // every op is logged with the game state: "ad" = the game is under an ad (frozen), "combat" = an enemy chasing, "play" = the world runs,
 // "menu" = title or a menu (world paused)
 const MOCK = `(() => { window.__ads = []; let ban = null; const f0 = window.fetch; window.fetch = (u, o) => String(u).includes('/ads/') ? Promise.resolve(new Response('', { status: 404 })) : f0(u, o);
-  const strip = on => { if (!document.body) return; if (!ban) { ban = document.createElement('div'); ban.id = 'mockban'; ban.style.cssText = 'position:fixed;left:0;right:0;bottom:0;height:62px;background:#888;z-index:2147483647;color:#fff;font:700 14px sans-serif;display:grid;place-items:center'; ban.textContent = 'BANNER 320x50'; document.documentElement.appendChild(ban); } ban.style.display = on ? 'grid' : 'none'; };
+  const strip = on => { if (!document.body) return; if (!ban) { ban = document.createElement('div'); ban.id = 'mockban'; ban.style.cssText = 'position:fixed;left:0;right:0;bottom:0;height:' + (innerHeight < 600 ? 50 : 62) + 'px;background:#888;z-index:2147483647;color:#fff;font:700 14px sans-serif;display:grid;place-items:center'; ban.textContent = 'BANNER 320x50'; document.documentElement.appendChild(ban); } ban.style.display = on ? 'grid' : 'none'; ban.style.height = (innerHeight < 600 ? 50 : 62) + 'px'; };
   const mode = () => { try { const P = KGAME.pubs; return (window.ZVADS && ZVADS.occupe ? 'ad-' : '') + (KGAME.inCombat && KGAME.inCombat() ? 'combat-' : '') + (P.enJeu() ? 'play' : 'menu'); } catch (e) { return '?'; } };
   window.webkit = { messageHandlers: { ads: { postMessage: async m => { window.__ads.push(m.op + (m.op === 'banner' ? ':' + m.show : '') + '@' + mode());
     if (m.op === 'init') return true; if (m.op === 'status') return { privacyOptions: true };
-    if (m.op === 'banner') { strip(m.show); return m.show ? 62 : 0; }
+    if (m.op === 'banner') { strip(m.show); return m.show ? (innerHeight < 600 ? 50 : 62) : 0; }
     if (m.op === 'interstitial' || m.op === 'rewarded') { await new Promise(r => setTimeout(r, window.__adMs || 400)); return true; }
     if (m.op === 'consentForm') return true; return false; } } } }; })();`;
 async function connect() {
@@ -57,13 +61,35 @@ const nRew = async () => (await ops()).filter(o => o.startsWith('rewarded')).len
 const lastBanner = async () => { const o = (await ops()).filter(x => x.startsWith('banner:')); return o.length ? o[o.length - 1].split('@')[0] : 'none'; };
 const banned = () => js('document.documentElement.classList.contains("ban")');
 // the element's bottom (and, for a panel, the panel's own bottom) stays 44 px above the 62 px banner
-const fitsAbove = sel => js(`(() => { const e = document.querySelector(${JSON.stringify(sel)}); if (!e) return 'no ' + ${JSON.stringify(sel)}; const b = e.getBoundingClientRect(); return b.bottom <= innerHeight - 62 - 40 ? true : 'bottom ' + Math.round(b.bottom) + ' > ' + (innerHeight - 102); })()`);
+const fitsAbove = sel => js(`(() => { const e = document.querySelector(${JSON.stringify(sel)}); if (!e) return 'no ' + ${JSON.stringify(sel)}; const b = e.getBoundingClientRect(); return b.bottom <= innerHeight - 62 - 44 ? true : 'bottom ' + Math.round(b.bottom) + ' > ' + (innerHeight - 106); })()`);
 const click = sel => js(`(() => { const e = document.querySelector(${JSON.stringify(sel)}); if (!e) throw new Error('no ' + ${JSON.stringify(sel)}); e.click(); return 1; })()`);
 const waitFor = async (expr, n = 60) => { for (let i = 0; i < n && !await js(expr); i++) await sleep(100); };
 const noBanner = async () => await lastBanner() !== 'banner:true' && !await banned();
 const P = 'KGAME.pubs';
+// independent of the game's own rule: every button and text of the open menu 44 px above the mock banner, inside the screen, none scrolled away
+const allAbove = sel => js(`(() => { const m = document.querySelector(${JSON.stringify(sel)}); const b = document.getElementById('mockban'); const lim = (b && getComputedStyle(b).display !== 'none' ? b.getBoundingClientRect().top : innerHeight) - 44; const bad = [];
+  for (const e of m.querySelectorAll('button,h1,h2,h3,p,em,b,small,span,label,.item,.quest')) { if (e.closest('#k-mapview') && !e.closest('.mz')) continue; const r = e.getBoundingClientRect(); if (!r.width && !r.height) continue;
+    if (r.top < -1 || r.bottom > lim + 1 || r.left < -1 || r.right > innerWidth + 1) bad.push((e.id || e.tagName) + ':' + Math.round(r.top) + '-' + Math.round(r.bottom)); } return bad.slice(0, 4).join(' '); })()`);
+async function land(name, sel) {
+  await js('ZVADS.banniere(); 1');
+  await until(async () => await banned() && await lastBanner() === 'banner:true' && await js('(() => { const b = document.getElementById("mockban"); return !!b && getComputedStyle(b).display !== "none" && Math.round(b.getBoundingClientRect().height) === 50; })()'), 2500);
+  const on = await banned() && await lastBanner() === 'banner:true';
+  const h = await js('(() => { const b = document.getElementById("mockban"); return b ? Math.round(b.getBoundingClientRect().height) : 0; })()');
+  if (on) { const bad = await allAbove(sel); check(bad === '' && h === 50, `landscape 844x390 ${name}: ${h} px banner, every button and text 44 px above it ${bad}`); }
+  else check(await noBanner(), `landscape 844x390 ${name}: no banner (the menu does not fit above it)`);
+  landRes.push(name + ': ' + (on ? 'bannière' : 'sans bannière')); await shot('L-' + name.replace(/[^a-z0-9]+/gi, '-') + (on ? '' : '-sans-banniere'), true, shotsL);
+}
+async function planche(list, w, h, file, cols) {
+  const rows = Math.ceil(list.length / cols), PW = cols * w + (cols + 1) * 16, PH = rows * (h + 40) + 16;
+  await cmd('Emulation.setDeviceMetricsOverride', { width: PW, height: PH, deviceScaleFactor: 1, mobile: false });
+  const tree = await cmd('Page.getFrameTree');
+  const cells = list.map(s => `<figure style="margin:0;width:${w}px"><img style="width:${w}px;height:${h}px;display:block;border-radius:6px" src="data:image/png;base64,${s.data}"><figcaption style="padding-top:4px">${s.name}</figcaption></figure>`).join('');
+  await cmd('Page.setDocumentContent', { frameId: tree.frameTree.frame.id, html: `<!doctype html><html><body style="margin:0;background:#2a2230;display:grid;grid-template-columns:repeat(${cols},${w}px);gap:16px;padding:16px;font:700 14px sans-serif;color:#fff">${cells}</body></html>` });
+  await sleep(1000);
+  const r = await cmd('Page.captureScreenshot', { format: 'png' }, 30000); const p = join(OUT, file); writeFileSync(p, Buffer.from(r.data, 'base64')); console.log('planche', p);
+}
 async function menuOk(what, ...sels) {
-  await sleep(250);
+  await until(async () => await banned() && await lastBanner() === 'banner:true' && (await Promise.all(sels.map(fitsAbove))).every(f => f === true), 3000);
   const b = await banned(), lb = await lastBanner(); const fit = []; for (const s of sels) fit.push(await fitsAbove(s));
   check(b && lb === 'banner:true' && fit.every(f => f === true), what + ': banner, ' + sels.join(' + ') + ' above it ' + fit.join(',') + ' [' + await js('document.documentElement.className') + ']');
 }
@@ -90,6 +116,7 @@ try {
   check(!(await ops()).some(o => /att|tracking/i.test(o)) && !/requestTrackingAuthorization|trackingAuthorization/.test(readFileSync(join(WEB, 'index.html'), 'utf-8')), 'no ATT request from the web (the iOS shell asks at launch)');
   check(await js('!document.querySelector("#k-max") || getComputedStyle(document.querySelector("#k-max")).display === "none"'), 'title: the hidden max-level account button stays hidden');
   await menuOk('title', '#k-cont', '#k-new'); await shot('a1-titre');
+  await size(844, 390); await sleep(500); await land('titre', '#k-title'); await size(W, H); await sleep(500); await js('ZVADS.banniere(); 1'); await sleep(300);
   // into the village: in play, no banner
   await click('#k-cont'); await waitFor('KGAME.isStarted()', 300); await sleep(1500);
   // the wolves near the gate put to sleep (a wolf chasing the hero is a fight: no interstitial, checked on its own below)
@@ -173,39 +200,41 @@ try {
   await js('window.__adMs = 1600; window.__p = ZVADS.video(); 1'); await sleep(120);
   const during = await js('({ occ: ZVADS.occupe, st: KAMB.ctx() && KAMB.ctx().state, pe: getComputedStyle(document.body).pointerEvents, ts: KGAME.timeScale(.016), x: KGAME.ext.enemies.reduce((a, e) => a + e.t, 0) })');
   await sleep(200); const x2 = await js('KGAME.ext.enemies.reduce((a, e) => a + e.t, 0)');
-  await js('window.__p.then(() => 1)'); await js('window.__adMs = 0; 1'); await sleep(250); const x3 = await js('KGAME.ext.enemies.reduce((a, e) => a + e.t, 0)');
+  await js('window.__p.then(() => 1)'); await js('window.__adMs = 0; 1'); await until(() => js('!ZVADS.occupe && !!KAMB.ctx() && KAMB.ctx().state === "running"'), 3000); await sleep(150); const x3 = await js('KGAME.ext.enemies.reduce((a, e) => a + e.t, 0)');
   const after = await js('({ occ: ZVADS.occupe, st: KAMB.ctx() && KAMB.ctx().state, pe: getComputedStyle(document.body).pointerEvents, ts: KGAME.timeScale(.016) })');
   console.log('pause', JSON.stringify({ during, x2, after }));
   check(during.occ && during.st === 'suspended', 'sound cut under an ad (AudioContext ' + st0 + ' -> ' + during.st + ')');
   check(during.pe === 'none' && during.ts === 0 && x2 === during.x && x3 !== x2 && after.pe !== 'none' && after.ts > 0, 'game frozen under an ad (no input, time scale 0, enemies still), back after');
   check(!after.occ && after.st === 'running', 'sound back after the ad (' + after.st + ')');
   // KO screen: the video keeps your ryō; no banner there
-  await js('(() => { const h = KMAP.hero; h.dead = 5; document.getElementById("k-dead").hidden = false; document.getElementById("k-keepryo").hidden = false; return 1; })()');
+  await js('(() => { const h = KMAP.hero; h.dead = 60; document.getElementById("k-dead").hidden = false; document.getElementById("k-keepryo").hidden = false; return 1; })()');
   check(await noBanner(), 'KO screen: no banner'); await shot('b2-ko', false);
-  const r3 = await nRew(); await click('#k-keepryo'); await sleep(900);
+  const r3 = await nRew(); await click('#k-keepryo'); await until(async () => await nRew() === r3 + 1 && !await js('ZVADS.occupe'), 3000); await until(() => js('!KMAP.hero.dead'), 3000);
   check(await nRew() === r3 + 1, 'KO screen: the "keep your ryō" video plays (ZVADS.video)');
   await sleep(800);
   // never in play
   const bad = (await ops()).filter(o => (/^banner:true/.test(o) && /play$/.test(o)) || (/^interstitial/.test(o) && !/^interstitial@ad-(play|menu)$/.test(o)));
   check(!bad.length, 'no banner in play, no interstitial outside a frozen transition or in a fight ' + bad.join(' '));
-  // other sizes: the landscape phone the app really runs on (no banner: zvads wants 600 px of height), an iPad (banner, menu above it)
-  await panel('shop'); await size(844, 390); await sleep(300); await js('ZVADS.banniere(); 1'); await sleep(300);
-  check(await noBanner(), 'landscape phone 844x390: no banner on the shop (zvads needs 600 px of height)'); await shot('c1-paysage-844x390', false);
-  await size(1024, 768); await sleep(300); await js('ZVADS.banniere(); 1');
+  // the landscape phone the app really runs on: a banner on a paused menu only if it all fits above it; none in exploration, fight, dialogue
+  await size(844, 390); await sleep(600); await js('ZVADS.banniere(); 1'); await sleep(300);
+  check(await noBanner(), 'landscape 844x390 exploration: no banner'); await shot('L-exploration', false);
+  for (const [k, n] of [['shop', 'boutique'], ['opts', 'menu'], ['quests', 'missions'], ['bag', 'sac'], ['jutsu', 'jutsus'], ['map', 'carte']]) { await panel(k); await land(n, '#k-panel'); }
+  await closeP(); await js('ZVADS.banniere(); 1'); await sleep(300);
+  check(await noBanner(), 'landscape 844x390: menu closed, back in exploration, no banner');
+  await js(`(() => { const e = KGAME.ext.enemies[0]; e.dead = 0; e.state = "chase"; ZVADS.banniere(); return 1; })()`); await sleep(100);
+  check(await noBanner(), 'landscape 844x390 fight: no banner'); await js('(() => { const e = KGAME.ext.enemies[0]; e.state = "idle"; e.dead = 1e9; return 1; })()');
+  await js(`${P}.say('Mei', null, ['Bonjour !', 'Encore un mot.']); ZVADS.banniere(); 1`); await sleep(400);
+  check(await js(`${P}.dlg()`) && await noBanner(), 'landscape 844x390 dialogue: no banner'); await shot('L-dialogue', false); await js(`${P}.closeDlg(); 1`); await sleep(300);
+  await panel('shop'); await size(1024, 768); await sleep(300); await js('ZVADS.banniere(); 1');
   await menuOk('iPad 1024x768 shop', '#k-panel'); await shot('c2-ipad-1024x768', false);
   await size(W, H); await sleep(300); await js('ZVADS.banniere(); 1'); await closeP();
   console.log('ops', (await ops()).join(' '));
   check(!logs.length, 'no page errors ' + logs.join('\n'));
-  // contact sheet: the screens with the banner, 390x844 each
-  if (shots.length) {
-    const PW = shots.length * 390 + (shots.length + 1) * 16, PH = 844 + 56;
-    await cmd('Emulation.setDeviceMetricsOverride', { width: PW, height: PH, deviceScaleFactor: 1, mobile: false });
-    const tree = await cmd('Page.getFrameTree');
-    const cells = shots.map(s => `<figure style="margin:0;width:390px"><img style="width:390px;height:844px;display:block;border-radius:6px" src="data:image/png;base64,${s.data}"><figcaption style="padding-top:6px">${s.name}</figcaption></figure>`).join('');
-    await cmd('Page.setDocumentContent', { frameId: tree.frameTree.frame.id, html: `<!doctype html><html><body style="margin:0;background:#2a2230;display:flex;gap:16px;padding:16px;font:700 14px sans-serif;color:#fff">${cells}</body></html>` });
-    await sleep(1000);
-    const r = await cmd('Page.captureScreenshot', { format: 'png' }, 30000); const p = join(OUT, 'planche-390x844.png'); writeFileSync(p, Buffer.from(r.data, 'base64')); console.log('planche', p);
-  }
+  console.log('landscape 844x390: ' + landRes.join(', '));
+  check(landRes.some(r => r.endsWith(': bannière')), 'landscape 844x390: the banner shows on at least one menu');
+  // contact sheets: the screens with the banner, 390x844 and 844x390 (every landscape menu, with or without its banner)
+  if (shots.length) await planche(shots, 390, 844, 'planche-390x844.png', shots.length);
+  if (shotsL.length) await planche(shotsL, 844, 390, 'planche-844x390.png', 2);
 } catch (e) { fails.push(e.message); console.log('FAIL', e.message, logs.join('\n')); }
 console.log(`${oks} ok, ${fails.length} FAIL`);
 console.log(fails.length ? 'FAILED: ' + fails.length : 'ALL OK');
