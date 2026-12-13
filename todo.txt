@@ -1,2 +1,2 @@
-testflight
-lanternhold:1100
+setbuild 1101
+lanternhold
