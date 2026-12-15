@@ -1,6 +1,2 @@
-STATUS kunaigaiden 1.0 PREPARE_FOR_SUBMISSION release AFTER_APPROVAL created 2026-11-16
-STATUS escarpot 1.0 PREPARE_FOR_SUBMISSION release AFTER_APPROVAL created 2026-11-30
-STATUS clockpawsquad 1.1 READY_FOR_SALE release AFTER_APPROVAL created 2026-12-13
-STATUS clockpawsquad 1.0 READY_FOR_SALE release MANUAL created 2026-11-22
-STATUS nimbuscatch 1.1 READY_FOR_SALE release AFTER_APPROVAL created 2026-12-13
-STATUS nimbuscatch 1.0 READY_FOR_SALE release MANUAL created 2026-11-24
+SUBMIT kunaigaiden marketingUrl https://zackvision.fr on every locale
+SUBMIT kunaigaiden ITEM ERR STATE_ERROR.ENTITY_STATE_INVALID | appStoreVersions with id '895424039' is not in valid state. | This resource cannot be reviewed, please check associated errors to see why. | STATE_ERROR.ITEM_PART_OF_ANOTHER_SUBMISSION | Item is already present in another reviewSubmission | appStoreVersions with id 895424039 was already added to another reviewSubmission with id 138d5ab0-fd3c-4b21-acd0-dac10d36eaf7
