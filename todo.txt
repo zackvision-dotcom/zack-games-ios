@@ -1,5 +1,2 @@
-status
+submit
 kunaigaiden
-escarpot
-clockpawsquad
-nimbuscatch
