@@ -100,4 +100,6 @@
 # 18/12 ASO version (Expert: name/subtitle/keywords, same web bundle)
 # DungeonDash ADS_TEST=0 VERSION=1.1.1
 # 18/12 ASO version (Expert: name/subtitle/keywords, same web bundle)
-VanVoyage ADS_TEST=0 VERSION=1.1.1
+# VanVoyage ADS_TEST=0 VERSION=1.1.1
+# 18/12 ASO version (Expert: name/subtitle/keywords, same web bundle)
+CoralStack ADS_TEST=0 VERSION=1.1.1
