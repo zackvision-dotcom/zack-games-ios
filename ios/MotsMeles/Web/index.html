@@ -54,6 +54,7 @@
   .noads{margin:16px auto 4px;text-align:center;max-width:340px;width:100%}.noads .na-buy{border:0;border-radius:999px;min-height:44px;padding:10px 20px;font:inherit;font-weight:800;background:rgba(40,28,18,.85);color:#fff;cursor:pointer}.noads small{display:block;opacity:.75;margin:6px 0 0;font-size:13px}.noads .na-link{background:none;border:0;color:inherit;text-decoration:underline;font:inherit;font-size:14px;min-height:44px;padding:8px 14px;cursor:pointer}.noads .na-ok{margin:6px 0;font-weight:700}
 
   /* small screens (320 px) and long languages: keep pills on one line, title shrinks before wrapping */
+  .zvg-more{display:flex;margin:10px auto 4px;min-height:44px;border:0;cursor:pointer;color:inherit}
   .pill,.langp{white-space:nowrap}h1#ttl,#ttl{font-size:clamp(15px,5.2vw,22px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
   .bar>#info{min-width:0;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis}.bar>#hint,.bar>#timer{flex:none}
   @media (max-width:360px){.pill{padding:7px 8px;font-size:12px}footer button{font-size:12px;padding:12px 4px;white-space:nowrap}}
@@ -814,6 +815,68 @@ if (STORE) {
 noadsBox();
 if (ADS) try { ADS.postMessage({ op: 'init' }); } catch (e) {}
 
+// ---------- growth kit (iOS app only: window.ZV from ios/Shared/NativeKit.swift); nothing of it shows on the web ----------
+const ZVG = (() => {
+  const on = () => !!(window.ZV && window.ZV.available);
+  const TX = { fr: ['Partager mon résultat', 'Nos autres jeux'], en: ['Share my result', 'Our other games'], es: ['Compartir mi resultado', 'Nuestros otros juegos'],
+    pt: ['Compartilhar meu resultado', 'Nossos outros jogos'], de: ['Ergebnis teilen', 'Unsere anderen Spiele'], it: ['Condividi il risultato', 'I nostri altri giochi'],
+    ja: ['結果をシェア', 'ほかのゲーム'], ko: ['결과 공유하기', '다른 게임'], tr: ['Sonucumu paylaş', 'Diğer oyunlarımız'], pl: ['Udostępnij wynik', 'Nasze inne gry'] };
+  const lg = () => lang;
+  const kitLang = () => lg() === 'fr' ? 'fr' : 'en';
+  const tx = i => (TX[lg()] || TX.en)[i];
+  const day = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
+  return {
+    on,
+    // a puzzle solved (never after a failure or a give-up): a joy from the 2nd win of the day on; the kit asks for a rating
+    // at its 2nd joy of a session, so the ask lands on the 3rd puzzle solved today
+    won() {
+      if (!on()) return;
+      let o = {};
+      try { o = JSON.parse(localStorage.getItem('zvg.wins') || '{}') || {}; } catch (e) {}
+      o = o.d === day() ? { d: o.d, n: (o.n || 0) + 1 } : { d: day(), n: 1 };
+      try { localStorage.setItem('zvg.wins', JSON.stringify(o)); } catch (e) {}
+      if (o.n >= 2) window.ZV.joy('win');
+    },
+    // "Share my result" on the victory panel (ZVK.victory's return); it does not close the panel; the kit adds the App Store link
+    share(v, text) {
+      if (!on() || !v || !v.el) return;
+      const act = v.el.querySelector('.zvk-actions');
+      if (!act) return;
+      const b = document.createElement('button');
+      b.className = 'zvk-b zvg-share'; b.type = 'button'; b.textContent = tx(0);
+      b.addEventListener('click', () => { try { ZVK.sfx('tap'); } catch (e) {} window.ZV.share(typeof text === 'function' ? text() : text); });
+      act.appendChild(b);
+    },
+    // "Our other games" button (created once in parent, before `before` or last, relabelled on each call); hidden when no other game is live
+    more(parent, cls, before) {
+      let b = document.getElementById('zvgMore');
+      if (!b) {
+        if (!parent || !on()) return;
+        b = document.createElement('button');
+        b.id = 'zvgMore'; b.type = 'button'; b.className = cls || '';
+        b.addEventListener('click', () => { try { ZVK.sfx('tap'); } catch (e) {} window.ZV.moreGames(kitLang()); });
+        parent.insertBefore(b, before || null);
+      }
+      b.style.display = on() && (+window.ZV.others || 0) > 0 ? '' : 'none';
+      b.textContent = tx(1);
+    },
+    // an existing interstitial moment: the AdMob ad first; our house ad only when none was ready (never with "No ads")
+    async inter(ad, noads) {
+      if (await ad('interstitial')) return true;
+      if (noads || !on()) return false;
+      try { return !!(await window.ZV.houseAd(kitLang())); } catch (e) { return false; }
+    },
+    clock: s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'),
+  };
+})();
+const mmShare = s => {
+  const fr = lang === 'fr', n = G.words.length, d = new Date(), tl = fr ? L.fr : L.en;
+  const head = tl.title + ' \u2014 ' + (G.daily ? tl.daily + ' ' + (fr ? d.getDate() + '/' + (d.getMonth() + 1) : (d.getMonth() + 1) + '/' + d.getDate()) : tl.themes[G.theme][1] + ' #' + (G.lv + 1));
+  const line = n + '/' + n + ' ' + (fr ? 'mots en ' : 'words in ') + ZVG.clock(s) + (G.hints ? ' \u00b7 ' + G.hints + ' ' + (fr ? 'indice' : 'hint') + (G.hints > 1 ? 's' : '') : '');
+  const h = Math.min(n, G.hints);
+  return head + '\n' + line + '\n' + '\u{1F7E8}'.repeat(h) + '\u{1F7E9}'.repeat(n - h) + (G.bonus && G.bonus.found ? ' \u2B50' : '');
+};
+
 // ---------- sound ----------
 ZVK.sfx.mute(!!S.muted); ZVK.sfx.preload(['tap', 'select', 'word', 'coin', 'error', 'win', 'star', 'whoosh']);
 
@@ -910,12 +973,13 @@ function win() {
   clearInterval(tick); const s = Math.floor((Date.now() - t0) / 1000), par = [90, 180, 300][G.size], stars = G.hints === 0 && s <= par ? 3 : s <= par * 2 ? 2 : 1;
   if (G.daily) { if (S.daily !== today()) { S.streak = S.daily === yesterday() ? S.streak + 1 : 1; S.daily = today(); S.hints++; } } else S.levels[G.theme + G.size] = G.lv + 1;
   S.plays++; save(); toast(); ZVK.hand.hide(); const t = T(), th = t.themes[G.theme];
-  ZVK.victory({ title: t.win, subtitle: G.daily ? t.daily : th[1] + ' · ' + fmt(t.level, { n: G.lv + 1 }), stars, big: !G.daily && (G.lv + 1) % 20 === 0,
+  const zv = ZVK.victory({ title: t.win, subtitle: G.daily ? t.daily : th[1] + ' · ' + fmt(t.level, { n: G.lv + 1 }), stars, big: !G.daily && (G.lv + 1) % 20 === 0,
     stats: [{ label: t.timeL, value: $('timer').textContent.replace(/[^0-9:]/g, '') }, { label: t.wordsL, value: G.words.length + (G.bonus && G.bonus.found ? 1 : 0) }].concat(G.daily ? [{ label: t.streakL, value: S.streak }] : []),
     theme: { card: '#fffdf8', fg: '#3b2a1a', accent: '#e8663c' },
-    buttons: G.daily ? [{ label: t.home, primary: true, action: home }] : [{ label: t.next, primary: true, action: async () => { if (S.plays % 3 === 0) await ad('interstitial'); start(G.theme, false); } }, { label: t.home, action: home }] });
+    buttons: G.daily ? [{ label: t.home, primary: true, action: home }] : [{ label: t.next, primary: true, action: async () => { if (S.plays % 3 === 0) await ZVG.inter(ad, S.noads); start(G.theme, false); } }, { label: t.home, action: home }] });
+  ZVG.won(); ZVG.share(zv, mmShare(s));
 }
-$('next').onclick = async () => { if (S.plays % 3 === 0) await ad('interstitial'); start(G.theme, false); };
+$('next').onclick = async () => { if (S.plays % 3 === 0) await ZVG.inter(ad, S.noads); start(G.theme, false); };
 $('home2').onclick = () => home();
 // ---------- home ----------
 function home() {
@@ -930,7 +994,7 @@ function home() {
 }
 $('sizes').onclick = e => { const b = e.target.closest('[data-s]'); if (b) { S.size = +b.dataset.s; save(); home(); } };
 $('themes').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; if (b.classList.contains('lock')) { ZVK.shake(b); ZVK.sfx('error', { vol: 0.4 }); return; } ZVK.sfx('select'); ZVK.haptic('light'); ZVK.transition(() => start(b.dataset.t, false), { color: 'rgba(255,247,232,.95)', silent: true }); };
-function texts() { const t = T(); $('ttl').textContent = t.title; $('lang').innerHTML = I('globe') + lang.toUpperCase(); $('langSel').value = lang; $('snd').innerHTML = I(S.muted ? 'mute' : 'sound'); $('back').innerHTML = I('back'); }
+function texts() { const t = T(); $('ttl').textContent = t.title; $('lang').innerHTML = I('globe') + lang.toUpperCase(); $('langSel').value = lang; $('snd').innerHTML = I(S.muted ? 'mute' : 'sound'); $('back').innerHTML = I('back'); ZVG.more($('home'), 'pill zvg-more'); }
 $('daily').onclick = () => { if (S.daily === today()) { ZVK.pop($('daily')); ZVK.sfx('back'); return; } ZVK.sfx('select'); start(null, true); };
 $('back').onclick = () => { ZVK.sfx('back'); ZVK.hand.hide(); toast(); home(); };
 $('langSel').onchange = e => { lang = e.target.value; S.lang = lang; noadsBox(); save(); home(); };

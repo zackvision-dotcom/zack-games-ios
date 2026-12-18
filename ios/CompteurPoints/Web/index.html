@@ -1040,6 +1040,60 @@ function interstitiel() {
   S.derPub = Date.now(); sauver();
   return H("ads") ? natif("ads", { op: "interstitial" }) : pubTest();
 }
+// ---------- growth kit (iOS app only: window.ZV from ios/Shared/NativeKit.swift); nothing of it shows on the web ----------
+const ZVG = (() => {
+  const on = () => !!(window.ZV && window.ZV.available);
+  const TX = { fr: ['Partager mon résultat', 'Nos autres jeux'], en: ['Share my result', 'Our other games'], es: ['Compartir mi resultado', 'Nuestros otros juegos'],
+    pt: ['Compartilhar meu resultado', 'Nossos outros jogos'], de: ['Ergebnis teilen', 'Unsere anderen Spiele'], it: ['Condividi il risultato', 'I nostri altri giochi'],
+    ja: ['結果をシェア', 'ほかのゲーム'], ko: ['결과 공유하기', '다른 게임'], tr: ['Sonucumu paylaş', 'Diğer oyunlarımız'], pl: ['Udostępnij wynik', 'Nasze inne gry'] };
+  const lg = () => "fr";
+  const kitLang = () => lg() === 'fr' ? 'fr' : 'en';
+  const tx = i => (TX[lg()] || TX.en)[i];
+  const day = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
+  return {
+    on,
+    // a puzzle solved (never after a failure or a give-up): a joy from the 2nd win of the day on; the kit asks for a rating
+    // at its 2nd joy of a session, so the ask lands on the 3rd puzzle solved today
+    won() {
+      if (!on()) return;
+      let o = {};
+      try { o = JSON.parse(localStorage.getItem('zvg.wins') || '{}') || {}; } catch (e) {}
+      o = o.d === day() ? { d: o.d, n: (o.n || 0) + 1 } : { d: day(), n: 1 };
+      try { localStorage.setItem('zvg.wins', JSON.stringify(o)); } catch (e) {}
+      if (o.n >= 2) window.ZV.joy('win');
+    },
+    // "Share my result" on the victory panel (ZVK.victory's return); it does not close the panel; the kit adds the App Store link
+    share(v, text) {
+      if (!on() || !v || !v.el) return;
+      const act = v.el.querySelector('.zvk-actions');
+      if (!act) return;
+      const b = document.createElement('button');
+      b.className = 'zvk-b zvg-share'; b.type = 'button'; b.textContent = tx(0);
+      b.addEventListener('click', () => { try { ZVK.sfx('tap'); } catch (e) {} window.ZV.share(typeof text === 'function' ? text() : text); });
+      act.appendChild(b);
+    },
+    // "Our other games" button (created once in parent, before `before` or last, relabelled on each call); hidden when no other game is live
+    more(parent, cls, before) {
+      let b = document.getElementById('zvgMore');
+      if (!b) {
+        if (!parent || !on()) return;
+        b = document.createElement('button');
+        b.id = 'zvgMore'; b.type = 'button'; b.className = cls || '';
+        b.addEventListener('click', () => { try { ZVK.sfx('tap'); } catch (e) {} window.ZV.moreGames(kitLang()); });
+        parent.insertBefore(b, before || null);
+      }
+      b.style.display = on() && (+window.ZV.others || 0) > 0 ? '' : 'none';
+      b.textContent = tx(1);
+    },
+    // an existing interstitial moment: the AdMob ad first; our house ad only when none was ready (never with "No ads")
+    async inter(ad, noads) {
+      if (await ad('interstitial')) return true;
+      if (noads || !on()) return false;
+      try { return !!(await window.ZV.houseAd(kitLang())); } catch (e) { return false; }
+    },
+    clock: s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'),
+  };
+})();
 function reglages() {
   feuille("<h3>Réglages</h3>" +
     (BOUTIQUE ? '<div class="carte" style="margin-top:10px"><b>Sans pub</b><p class="aide">Retire la petite pub de fin de partie, pour toujours.</p>' + (S.noads ? '<p style="margin-top:8px;font-weight:700;color:var(--vert2)">' + I("check") + ' Activé, merci !</p>' : '<button class="btn or" style="margin-top:10px" data-acheter>Acheter « Sans pub »</button>') + "</div>" : "") +
@@ -1053,6 +1107,7 @@ function reglages() {
     var c = v.querySelector("[data-consent]"); if (c) c.onclick = function () { natif("ads", { op: "consentForm" }); };
     v.querySelector("[data-joueurs]").onclick = function () { if (confirm("Effacer tous les joueurs enregistrés ?")) { S.joueurs = []; sauver(); v.remove(); accueil(); } };
     v.querySelector("[data-fermer]").onclick = function () { v.remove(); };
+    ZVG.more(v.querySelector(".pile"), "btn", v.querySelector("[data-fermer]"));
   });
 }
 window.nativeStoreUpdate = function (pid) { if (pid === PID) { S.noads = true; sauver(); } };

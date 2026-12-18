@@ -709,6 +709,67 @@ if (STORE) {
 noadsBox();
 if (ADS) try { ADS.postMessage({ op: 'init' }); } catch (e) {}
 
+// ---------- growth kit (iOS app only: window.ZV from ios/Shared/NativeKit.swift); nothing of it shows on the web ----------
+const ZVG = (() => {
+  const on = () => !!(window.ZV && window.ZV.available);
+  const TX = { fr: ['Partager mon résultat', 'Nos autres jeux'], en: ['Share my result', 'Our other games'], es: ['Compartir mi resultado', 'Nuestros otros juegos'],
+    pt: ['Compartilhar meu resultado', 'Nossos outros jogos'], de: ['Ergebnis teilen', 'Unsere anderen Spiele'], it: ['Condividi il risultato', 'I nostri altri giochi'],
+    ja: ['結果をシェア', 'ほかのゲーム'], ko: ['결과 공유하기', '다른 게임'], tr: ['Sonucumu paylaş', 'Diğer oyunlarımız'], pl: ['Udostępnij wynik', 'Nasze inne gry'] };
+  const lg = () => lang;
+  const kitLang = () => lg() === 'fr' ? 'fr' : 'en';
+  const tx = i => (TX[lg()] || TX.en)[i];
+  const day = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
+  return {
+    on,
+    // a puzzle solved (never after a failure or a give-up): a joy from the 2nd win of the day on; the kit asks for a rating
+    // at its 2nd joy of a session, so the ask lands on the 3rd puzzle solved today
+    won() {
+      if (!on()) return;
+      let o = {};
+      try { o = JSON.parse(localStorage.getItem('zvg.wins') || '{}') || {}; } catch (e) {}
+      o = o.d === day() ? { d: o.d, n: (o.n || 0) + 1 } : { d: day(), n: 1 };
+      try { localStorage.setItem('zvg.wins', JSON.stringify(o)); } catch (e) {}
+      if (o.n >= 2) window.ZV.joy('win');
+    },
+    // "Share my result" on the victory panel (ZVK.victory's return); it does not close the panel; the kit adds the App Store link
+    share(v, text) {
+      if (!on() || !v || !v.el) return;
+      const act = v.el.querySelector('.zvk-actions');
+      if (!act) return;
+      const b = document.createElement('button');
+      b.className = 'zvk-b zvg-share'; b.type = 'button'; b.textContent = tx(0);
+      b.addEventListener('click', () => { try { ZVK.sfx('tap'); } catch (e) {} window.ZV.share(typeof text === 'function' ? text() : text); });
+      act.appendChild(b);
+    },
+    // "Our other games" button (created once in parent, before `before` or last, relabelled on each call); hidden when no other game is live
+    more(parent, cls, before) {
+      let b = document.getElementById('zvgMore');
+      if (!b) {
+        if (!parent || !on()) return;
+        b = document.createElement('button');
+        b.id = 'zvgMore'; b.type = 'button'; b.className = cls || '';
+        b.addEventListener('click', () => { try { ZVK.sfx('tap'); } catch (e) {} window.ZV.moreGames(kitLang()); });
+        parent.insertBefore(b, before || null);
+      }
+      b.style.display = on() && (+window.ZV.others || 0) > 0 ? '' : 'none';
+      b.textContent = tx(1);
+    },
+    // an existing interstitial moment: the AdMob ad first; our house ad only when none was ready (never with "No ads")
+    async inter(ad, noads) {
+      if (await ad('interstitial')) return true;
+      if (noads || !on()) return false;
+      try { return !!(await window.ZV.houseAd(kitLang())); } catch (e) { return false; }
+    },
+    clock: s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'),
+  };
+})();
+const solShare = m => {
+  const fr = lang === 'fr', d = new Date(), tl = fr ? L.fr : L.en;
+  const head = tl.title + ' \u2014 ' + (G.daily ? (fr ? 'D\u00e9fi du jour ' + d.getDate() + '/' + (d.getMonth() + 1) : 'Daily challenge ' + (d.getMonth() + 1) + '/' + d.getDate()) : (fr ? 'Partie gagn\u00e9e' : 'Game won'));
+  const medal = { g: '\u{1F947}', s: '\u{1F948}', b: '\u{1F949}' }[m];
+  return head + '\n' + medal + ' ' + ZVG.clock(tBase) + ' \u00b7 ' + G.moves + (fr ? ' coups' : ' moves') + '\n' + '\u2660\uFE0F\u2665\uFE0F\u2666\uFE0F\u2663\uFE0F ' + '\u{1F7E9}'.repeat(4);
+};
+
 // ---------- game rules (unchanged from 1.0: same deals, same save format) ----------
 const SUIT = ['♠', '♥', '♦', '♣'], RANK = ['', 'A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'V', 'D', 'R'], RANK_EN = ['', 'A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'], RANK_DE = ['', 'A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'B', 'D', 'K'];
 const red = c => c.s === 1 || c.s === 2;
@@ -801,10 +862,11 @@ function win() {
 }
 function victory(m) {
   const t = T(), stars = { g: 3, s: 2, b: 1 }[m], st = S.daily === dayKey(Date.now()) || S.daily === dayKey(Date.now() - 864e5) ? S.streak : 0;
-  ZVK.victory({ title: t.win, subtitle: [G.daily ? t[{ g: 'gold', s: 'silver', b: 'bronze' }[m]] : '', G.unlocked ? t.unl : ''].filter(Boolean).join(' · '), stars, big: m === 'g',
+  const zv = ZVK.victory({ title: t.win, subtitle: [G.daily ? t[{ g: 'gold', s: 'silver', b: 'bronze' }[m]] : '', G.unlocked ? t.unl : ''].filter(Boolean).join(' · '), stars, big: m === 'g',
     stats: [{ label: t.time, value: clockStr(tBase) }, { label: t.movesL, value: G.moves }, { label: t.streak, value: st }],
     theme: { card: '#FFFDF6', fg: '#1f2933', accent: '#c8362f' },
     buttons: [{ label: t.next, primary: true, action: () => begin(false) }, { label: t.cal, action: () => menu(true) }] });
+  ZVG.won(); ZVG.share(zv, solShare(m));
 }
 
 // ---------- drawing: 52 persistent cards, moved with transforms (no teleport) ----------
@@ -957,6 +1019,7 @@ function menu(won, stuck) {
   $('mS').textContent = fmt(t.stats, { w: S.wins, s: S.daily === dayKey(Date.now()) || S.daily === dayKey(Date.now() - 864e5) ? S.streak : 0 });
   const done = S.daily === dayKey(Date.now());
   $('dailyB').innerHTML = I(done ? 'check' : 'calendar') + esc(t.daily); $('randB').innerHTML = I('shuffle') + esc(t.rand); $('closeB').textContent = t.close; $('closeB').hidden = !!won;
+  ZVG.more(document.querySelector('#menu .box'), 'cta alt', $('closeB').nextSibling);
   $('calT').textContent = t.cal; $('backT').textContent = t.back; $('feltT').textContent = t.felt;
   const now = new Date(), y = now.getFullYear(), mo = now.getMonth(), first = (new Date(y, mo, 1).getDay() + 6) % 7, days = new Date(y, mo + 1, 0).getDate();
   let h = ''; for (let i = 0; i < first; i++) h += '<div class="e"></div>';
@@ -972,7 +1035,7 @@ $('backs').onclick = e => { const b = e.target.closest('[data-b]'); if (!b) retu
 $('felts').onclick = e => { const b = e.target.closest('[data-f]'); if (!b) return; S.felt = +b.dataset.f; save(); applyFelt(); ZVK.sfx('tap'); menu(G && G.won); };
 const applyFelt = () => { document.body.className = S.felt ? 'felt-' + S.felt : ''; };
 $('newB').onclick = () => { ZVK.sfx('tap'); menu(false); }; $('closeB').onclick = () => { ZVK.sfx('back'); $('menu').hidden = true; };
-const begin = async daily => { ZVK.clearFx(); $('menu').hidden = true; if (S.plays > 0 && S.plays % 2 === 0) await ad('interstitial'); deal(daily ? hash('daily' + dayKey(Date.now())) : (Math.random() * 4294967296) >>> 0, daily); };
+const begin = async daily => { ZVK.clearFx(); $('menu').hidden = true; if (S.plays > 0 && S.plays % 2 === 0) await ZVG.inter(ad, S.noads); deal(daily ? hash('daily' + dayKey(Date.now())) : (Math.random() * 4294967296) >>> 0, daily); };
 $('dailyB').onclick = () => begin(true); $('randB').onclick = () => begin(false);
 function texts() {
   const t = T(); document.title = t.title; document.documentElement.lang = lang; $('ttl').textContent = t.title;

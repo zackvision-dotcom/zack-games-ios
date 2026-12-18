@@ -35,6 +35,7 @@
   .mystery{display:flex;gap:10px}
   .mystery button{flex:1;background:var(--soft);border-radius:14px;padding:12px;font-weight:800;font-size:14px;text-align:left}
   .mystery small{display:block;font-weight:700;opacity:.6}
+  .zvg-more{display:flex;margin:10px auto 4px;min-height:44px;border:0;cursor:pointer;color:inherit}
   .how{background:var(--soft);border-radius:14px;padding:10px 12px;font-weight:600;font-size:13px;line-height:1.45}
   .gbar{display:flex;gap:8px;align-items:center;justify-content:space-between}
   #lives{display:inline-flex;gap:2px;color:var(--heart)}#lives .zvk-ico{width:20px;height:20px}#lives .lost{color:#c4cbe0}
@@ -779,6 +780,67 @@ if (STORE) {
 }
 noadsBox();
 if (ADS) try { ADS.postMessage({ op: 'init' }); } catch (e) {}
+
+// ---------- growth kit (iOS app only: window.ZV from ios/Shared/NativeKit.swift); nothing of it shows on the web ----------
+const ZVG = (() => {
+  const on = () => !!(window.ZV && window.ZV.available);
+  const TX = { fr: ['Partager mon résultat', 'Nos autres jeux'], en: ['Share my result', 'Our other games'], es: ['Compartir mi resultado', 'Nuestros otros juegos'],
+    pt: ['Compartilhar meu resultado', 'Nossos outros jogos'], de: ['Ergebnis teilen', 'Unsere anderen Spiele'], it: ['Condividi il risultato', 'I nostri altri giochi'],
+    ja: ['結果をシェア', 'ほかのゲーム'], ko: ['결과 공유하기', '다른 게임'], tr: ['Sonucumu paylaş', 'Diğer oyunlarımız'], pl: ['Udostępnij wynik', 'Nasze inne gry'] };
+  const lg = () => lang;
+  const kitLang = () => lg() === 'fr' ? 'fr' : 'en';
+  const tx = i => (TX[lg()] || TX.en)[i];
+  const day = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
+  return {
+    on,
+    // a puzzle solved (never after a failure or a give-up): a joy from the 2nd win of the day on; the kit asks for a rating
+    // at its 2nd joy of a session, so the ask lands on the 3rd puzzle solved today
+    won() {
+      if (!on()) return;
+      let o = {};
+      try { o = JSON.parse(localStorage.getItem('zvg.wins') || '{}') || {}; } catch (e) {}
+      o = o.d === day() ? { d: o.d, n: (o.n || 0) + 1 } : { d: day(), n: 1 };
+      try { localStorage.setItem('zvg.wins', JSON.stringify(o)); } catch (e) {}
+      if (o.n >= 2) window.ZV.joy('win');
+    },
+    // "Share my result" on the victory panel (ZVK.victory's return); it does not close the panel; the kit adds the App Store link
+    share(v, text) {
+      if (!on() || !v || !v.el) return;
+      const act = v.el.querySelector('.zvk-actions');
+      if (!act) return;
+      const b = document.createElement('button');
+      b.className = 'zvk-b zvg-share'; b.type = 'button'; b.textContent = tx(0);
+      b.addEventListener('click', () => { try { ZVK.sfx('tap'); } catch (e) {} window.ZV.share(typeof text === 'function' ? text() : text); });
+      act.appendChild(b);
+    },
+    // "Our other games" button (created once in parent, before `before` or last, relabelled on each call); hidden when no other game is live
+    more(parent, cls, before) {
+      let b = document.getElementById('zvgMore');
+      if (!b) {
+        if (!parent || !on()) return;
+        b = document.createElement('button');
+        b.id = 'zvgMore'; b.type = 'button'; b.className = cls || '';
+        b.addEventListener('click', () => { try { ZVK.sfx('tap'); } catch (e) {} window.ZV.moreGames(kitLang()); });
+        parent.insertBefore(b, before || null);
+      }
+      b.style.display = on() && (+window.ZV.others || 0) > 0 ? '' : 'none';
+      b.textContent = tx(1);
+    },
+    // an existing interstitial moment: the AdMob ad first; our house ad only when none was ready (never with "No ads")
+    async inter(ad, noads) {
+      if (await ad('interstitial')) return true;
+      if (noads || !on()) return false;
+      try { return !!(await window.ZV.houseAd(kitLang())); } catch (e) { return false; }
+    },
+    clock: s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'),
+  };
+})();
+const lgShare = secs => {
+  const fr = lang === 'fr', d = new Date(), tl = fr ? L.fr : L.en, lv = Math.max(0, Math.min(3, G.lives));
+  const head = tl.title + ' \u2014 ' + (G.daily ? tl.daily + ' ' + (fr ? d.getDate() + '/' + (d.getMonth() + 1) : (d.getMonth() + 1) + '/' + d.getDate()) : G.n + '\u00d7' + G.n);
+  const line = (G.daily ? G.n + '\u00d7' + G.n + ' ' : '') + (fr ? 'r\u00e9solu en ' : 'solved in ') + ZVG.clock(secs) + ' \u00b7 ' + G.errs + (fr ? ' erreur' : ' mistake') + ((fr ? G.errs > 1 : G.errs !== 1) ? 's' : '');
+  return head + '\n' + line + '\n' + '\u2764\uFE0F'.repeat(lv) + '\u{1F90D}'.repeat(3 - lv) + ' \u{1F5BC}\uFE0F';
+};
 function rng(seed) { let s = seed >>> 0 || 1; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; }
 const hash = str => { let h = 2166136261; for (const c of str) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
 
@@ -938,17 +1000,18 @@ function won() {
   const stars = Math.max(1, 3 - G.errs - (G.hints ? 1 : 0)), st = S.daily === dayKey(Date.now()) || S.daily === dayKey(Date.now() - 864e5) ? S.streak : 0;
   setTimeout(() => { $('reveal').hidden = true;
     const nx = G.a != null ? nextOf(G.a) : -1, albumDone = G.a != null && nx < 0;
-    ZVK.victory({ title: t.win, subtitle: fmt(t.its, { x: t.names[G.name] || t.names.rnd }), stars, big: albumDone, image: big, pixelated: true,
+    const zv = ZVK.victory({ title: t.win, subtitle: fmt(t.its, { x: t.names[G.name] || t.names.rnd }), stars, big: albumDone, image: big, pixelated: true,
       stats: [{ label: t.time, value: Math.floor(secs / 60) + ':' + String(secs % 60).padStart(2, '0') }, { label: t.errs, value: G.errs }].concat(G.daily ? [{ label: t.streak.split(':')[0].split('：')[0], value: st }] : []),
       theme: { card: '#ffffff', fg: '#22304a', accent: '#f0683c' },
       buttons: [{ label: G.daily ? t.home : t.next, primary: true, action: nextPicture }, { label: t.home, action: home }].filter((x, i) => !(G.daily && i === 1)) });
+    ZVG.won(); ZVG.share(zv, lgShare(secs));
   }, wave + 1500);
 }
 function artCanvas(px) { // le dessin en couleur, une case = px pixels, fond blanc
   const n = G.n, c = document.createElement('canvas'); c.width = c.height = n * px; const x = c.getContext('2d'); x.fillStyle = '#ffffff'; x.fillRect(0, 0, n * px, n * px);
   for (let yy = 0; yy < n; yy++) for (let xx = 0; xx < n; xx++) if (G.sol[yy][xx]) { x.fillStyle = G.col[yy][xx] || '#2f4b8a'; x.fillRect(xx * px, yy * px, px, px); } return c; }
 async function nextPicture() {
-  if (!G || G.daily) return home(); if (S.plays % 3 === 0 && !G.tutDone) await ad('interstitial');
+  if (!G || G.daily) return home(); if (S.plays % 3 === 0 && !G.tutDone) await ZVG.inter(ad, S.noads);
   if (G.mys) return begin({ mys: G.mys });
   let a = G.a, i = nextOf(a); if (i < 0) { a = ALBUMS.findIndex((_, k) => nextOf(k) >= 0); if (a < 0) return begin({ mys: 10 }); i = nextOf(a); }
   begin({ a, i });
@@ -975,6 +1038,7 @@ function home() {
   $('mT').textContent = t.mystery;
   $('mystery').innerHTML = [10, 12].map(n => `<button data-m="${n}"><b>${n}×${n}</b><small>${fmt(t.solved, { n: S.lv[n] || 0 })}</small></button>`).join('');
   $('how').textContent = t.how;
+  ZVG.more($('home'), 'pill zvg-more');
 }
 $('albums').onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; const a = +b.dataset.a, i = +b.dataset.i;
   if (b.classList.contains('lock')) { ZVK.shake(b); ZVK.sfx('error', { vol: 0.4 }); const nx = b.parentNode.querySelector('.next'); if (nx) ZVK.pop(nx); return; }

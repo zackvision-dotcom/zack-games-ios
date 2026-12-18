@@ -893,9 +893,10 @@ function verifierFin() {
   var sombre = !!S.reg.sombre, etoiles = err === 0 ? 3 : err <= 2 ? 2 : 1, stats = [{ label: T.temps, value: fmt(t) }, { label: T.erreurs, value: err }];
   if (defi) stats.push({ label: T.serie, value: serieDefi() + T.jours });
   setTimeout(function () {
-    ZVK.victory({ title: T.bravo, subtitle: record ? T.record : T.niveaux[niv], stars: etoiles, big: record || defi, image: fini.img || imageGrille(fini),
+    var zv = ZVK.victory({ title: T.bravo, subtitle: record ? T.record : T.niveaux[niv], stars: etoiles, big: record || defi, image: fini.img || imageGrille(fini),
       theme: sombre ? { card: "#1d2924", fg: "#e6efe9", accent: "#8fc1a5" } : { card: "#fffdf8", fg: "#2f3a35", accent: "#6f9a83" }, stats: stats,
       buttons: [{ label: T.rejouer, primary: true, action: function () { interstitiel().then(function () { lancer(niv, false); }); } }, { label: T.menu, action: function () { interstitiel().then(function () { accueil(); if (proposerRappel) demanderRappel(); }); } }] });
+    ZVG.won(); ZVG.share(zv, sdShare(t, err, niv, defi));
   }, 1200);
 }
 function imageGrille(p) { // la grille terminée, pour l'écran de victoire
@@ -916,7 +917,8 @@ function pubRecompensee() { if (H("ads")) return natif("ads", { op: "rewarded" }
 function interstitiel() {
   if (S.noads || S.parties < 3 || Date.now() - S.derPub < 240000) return Promise.resolve();
   S.derPub = Date.now(); sauver();
-  return H("ads") ? natif("ads", { op: "interstitial" }) : pubTest();
+  if (!H("ads")) return pubTest();
+  return ZVG.inter(function (k) { return natif("ads", { op: k }).then(function (r) { return r === true; }); }, S.noads);
 }
 function acheter() {
   if (!H("store")) { S.noads = true; sauver(); toast(T.achatOk + " (test)"); return reglages(); }
@@ -926,6 +928,68 @@ function restaurer() { natif("store", { op: "restore" }).then(function (l) { if 
 window.nativeStoreUpdate = function (pid) { if (pid === PID) { S.noads = true; sauver(); } };
 if (H("ads")) natif("ads", { op: "init" });
 if (H("store")) natif("store", { op: "owned" }).then(function (l) { if (Array.isArray(l) && l.indexOf(PID) >= 0) { S.noads = true; sauver(); } });
+
+// ---------- growth kit (iOS app only: window.ZV from ios/Shared/NativeKit.swift); nothing of it shows on the web ----------
+const ZVG = (() => {
+  const on = () => !!(window.ZV && window.ZV.available);
+  const TX = { fr: ['Partager mon résultat', 'Nos autres jeux'], en: ['Share my result', 'Our other games'], es: ['Compartir mi resultado', 'Nuestros otros juegos'],
+    pt: ['Compartilhar meu resultado', 'Nossos outros jogos'], de: ['Ergebnis teilen', 'Unsere anderen Spiele'], it: ['Condividi il risultato', 'I nostri altri giochi'],
+    ja: ['結果をシェア', 'ほかのゲーム'], ko: ['결과 공유하기', '다른 게임'], tr: ['Sonucumu paylaş', 'Diğer oyunlarımız'], pl: ['Udostępnij wynik', 'Nasze inne gry'] };
+  const lg = () => LANG;
+  const kitLang = () => lg() === 'fr' ? 'fr' : 'en';
+  const tx = i => (TX[lg()] || TX.en)[i];
+  const day = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
+  return {
+    on,
+    // a puzzle solved (never after a failure or a give-up): a joy from the 2nd win of the day on; the kit asks for a rating
+    // at its 2nd joy of a session, so the ask lands on the 3rd puzzle solved today
+    won() {
+      if (!on()) return;
+      let o = {};
+      try { o = JSON.parse(localStorage.getItem('zvg.wins') || '{}') || {}; } catch (e) {}
+      o = o.d === day() ? { d: o.d, n: (o.n || 0) + 1 } : { d: day(), n: 1 };
+      try { localStorage.setItem('zvg.wins', JSON.stringify(o)); } catch (e) {}
+      if (o.n >= 2) window.ZV.joy('win');
+    },
+    // "Share my result" on the victory panel (ZVK.victory's return); it does not close the panel; the kit adds the App Store link
+    share(v, text) {
+      if (!on() || !v || !v.el) return;
+      const act = v.el.querySelector('.zvk-actions');
+      if (!act) return;
+      const b = document.createElement('button');
+      b.className = 'zvk-b zvg-share'; b.type = 'button'; b.textContent = tx(0);
+      b.addEventListener('click', () => { try { ZVK.sfx('tap'); } catch (e) {} window.ZV.share(typeof text === 'function' ? text() : text); });
+      act.appendChild(b);
+    },
+    // "Our other games" button (created once in parent, before `before` or last, relabelled on each call); hidden when no other game is live
+    more(parent, cls, before) {
+      let b = document.getElementById('zvgMore');
+      if (!b) {
+        if (!parent || !on()) return;
+        b = document.createElement('button');
+        b.id = 'zvgMore'; b.type = 'button'; b.className = cls || '';
+        b.addEventListener('click', () => { try { ZVK.sfx('tap'); } catch (e) {} window.ZV.moreGames(kitLang()); });
+        parent.insertBefore(b, before || null);
+      }
+      b.style.display = on() && (+window.ZV.others || 0) > 0 ? '' : 'none';
+      b.textContent = tx(1);
+    },
+    // an existing interstitial moment: the AdMob ad first; our house ad only when none was ready (never with "No ads")
+    async inter(ad, noads) {
+      if (await ad('interstitial')) return true;
+      if (noads || !on()) return false;
+      try { return !!(await window.ZV.houseAd(kitLang())); } catch (e) { return false; }
+    },
+    clock: s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'),
+  };
+})();
+function sdShare(t, err, niv, defi) {
+  var fr = LANG === "fr", d = new Date(), tl = fr ? LANGUES.fr : LANGUES.en, e = Math.min(9, err), sq = "";
+  for (var k = 0; k < 9; k++) sq += (k < e ? "\u{1F7E7}" : "\u{1F7E9}") + (k % 3 === 2 && k < 8 ? "\n" : "");
+  var head = "Sudoku Zen \u2014 " + (defi ? tl.defi + " " + (fr ? d.getDate() + "/" + (d.getMonth() + 1) : (d.getMonth() + 1) + "/" + d.getDate()) : tl.niveaux[niv]);
+  var line = (defi ? tl.niveaux[niv] + " \u00b7 " : "") + (fr ? "r\u00e9solu en " : "solved in ") + fmt(t) + " \u00b7 " + err + (fr ? " erreur" : " mistake") + ((fr ? err > 1 : err !== 1) ? "s" : "");
+  return head + "\n" + line + "\n" + sq;
+}
 
 // ---------- Rappel quotidien « grille du jour » (notification locale, avec l'accord du joueur) ----------
 // Appel natif : kit.postMessage({op:"remind", heure:"HH:MM", titre, texte}) pour programmer, {op:"remindOff"} pour annuler.
@@ -959,6 +1023,7 @@ function reglages() {
   var rs = v.querySelector("[data-restaurer]"); if (rs) rs.onclick = function () { v.remove(); restaurer(); };
   var c = v.querySelector("[data-consent]"); if (c) c.onclick = function () { natif("ads", { op: "consentForm" }); };
   v.querySelector("[data-fermer]").onclick = function () { v.remove(); };
+  ZVG.more(v.querySelector(".pile"), "btn", v.querySelector("[data-fermer]"));
 }
 function toast(t) { var el = document.createElement("div"); el.className = "toast"; el.textContent = t; document.body.appendChild(el); setTimeout(function () { el.remove(); }, 2200); }
 function vibrer(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
