@@ -1,2 +1,2 @@
-status
-bloomlink braise brickbreeze bubblegarden circuitcaper clockpawsquad compteurpoints coralstack crumblecrew dungeondash escarpot ferryjam girouette gullstreet hivesort jamline knotloose kunaigaiden lanternhold logimages marblejars motsmeles nimbuscatch pebblepets pipespring pulsepost sceneexpress shelfsort silkhop solitaire sudokuzen tidyblocks tiledrop tossbistro tuckstill vanvoyage wordbloom
+newver 1.1.1
+dungeondash vanvoyage coralstack lanternhold crumblecrew
