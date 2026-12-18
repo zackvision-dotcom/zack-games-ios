@@ -1,2 +1,2 @@
-setbuild 1115
-coralstack
+testflight
+coralstack:1115
