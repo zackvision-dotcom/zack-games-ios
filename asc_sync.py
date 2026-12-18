@@ -382,6 +382,33 @@ if __name__ == '__main__':
             r = call('PATCH', f'/ageRatingDeclarations/{aid}', {'data': {'type': 'ageRatingDeclarations', 'id': aid, 'attributes': {'lootBox': False}}})
             print('LOOTBOX_OFF', g, r['data']['attributes'].get('lootBox'))
         sys.exit(0)
+    if os.environ.get('ASO'):
+        # aso.json {suffix: {locale: {name, subtitle, keywords}, _marketingUrl?}}: name + subtitle on the editable app info,
+        # keywords (+ marketing URL) on the editable version; locales not listed are untouched (18/12, Expert ASO)
+        data = json.load(open(os.path.join(HERE, 'aso.json'), encoding='utf-8'))
+        import re as _re
+        for g in sys.argv[1:]:
+            d = data[g]; app = find_app(g); ver = edit_version(app['id'])
+            infos = call('GET', f"/apps/{app['id']}/appInfos")['data']
+            info = next((i for i in infos if i['attributes'].get('appStoreState') not in ('READY_FOR_SALE', 'READY_FOR_DISTRIBUTION')), None)
+            if not info:
+                print('ASO', g, 'ERR no editable app info'); continue
+            for l in call('GET', f"/appInfos/{info['id']}/appInfoLocalizations?limit=50")['data']:
+                f = d.get(l['attributes']['locale'])
+                if not f: continue
+                try:
+                    call('PATCH', f"/appInfoLocalizations/{l['id']}", {'data': {'type': 'appInfoLocalizations', 'id': l['id'], 'attributes': {'name': f['name'], 'subtitle': f['subtitle']}}})
+                    print('ASO', g, l['attributes']['locale'], 'name/subtitle ok', f['name'])
+                except Exception as e:
+                    print('ASO', g, l['attributes']['locale'], 'name ERR', ' | '.join(_re.findall(r'"(?:code|detail)" : "([^"]+)"', str(e)))[:300])
+            for l in call('GET', f"/appStoreVersions/{ver['id']}/appStoreVersionLocalizations?limit=50")['data']:
+                f = d.get(l['attributes']['locale']); attrs = {}
+                if f: attrs['keywords'] = f['keywords']
+                if d.get('_marketingUrl'): attrs['marketingUrl'] = d['_marketingUrl']
+                if attrs:
+                    call('PATCH', f"/appStoreVersionLocalizations/{l['id']}", {'data': {'type': 'appStoreVersionLocalizations', 'id': l['id'], 'attributes': attrs}})
+                    print('ASO', g, l['attributes']['locale'], 'version', ','.join(attrs))
+        sys.exit(0)
     if os.environ.get('SETKW'):
         # setkw.json: {suffix: {locale: keywords}}; other locales untouched
         data = json.load(open(os.path.join(HERE, 'setkw.json'), encoding='utf-8'))

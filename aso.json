@@ -1,0 +1,195 @@
+{
+ "dungeondash": {
+  "fr-FR": {
+   "name": "RPG Roguelite : Dungeon Dash",
+   "subtitle": "Donjons rapides, loot et boss",
+   "keywords": "héros,chevalière,archer,monstres,cartes,taverne,aventure,action,salles,épée,magie,arcade,quête"
+  },
+  "fr-CA": {
+   "name": "RPG Roguelite : Dungeon Dash",
+   "subtitle": "Donjons rapides, loot et boss",
+   "keywords": "héros,chevalière,archer,monstres,cartes,taverne,aventure,action,salles,épée,magie,arcade,quête"
+  },
+  "en-US": {
+   "name": "Roguelite RPG: Dungeon Dash",
+   "subtitle": "Loot, bosses, quick dungeons",
+   "keywords": "hero,knight,archer,monsters,cards,tavern,adventure,action,rooms,sword,magic,arcade,crawler,quest"
+  },
+  "en-GB": {
+   "name": "Roguelite RPG: Dungeon Dash",
+   "subtitle": "Loot, bosses, quick dungeons",
+   "keywords": "hero,knight,archer,monsters,cards,tavern,adventure,action,rooms,sword,magic,arcade,crawler,quest"
+  },
+  "en-AU": {
+   "name": "Roguelite RPG: Dungeon Dash",
+   "subtitle": "Loot, bosses, quick dungeons",
+   "keywords": "hero,knight,archer,monsters,cards,tavern,adventure,action,rooms,sword,magic,arcade,crawler,quest"
+  },
+  "en-CA": {
+   "name": "Roguelite RPG: Dungeon Dash",
+   "subtitle": "Loot, bosses, quick dungeons",
+   "keywords": "hero,knight,archer,monsters,cards,tavern,adventure,action,rooms,sword,magic,arcade,crawler,quest"
+  }
+ },
+ "vanvoyage": {
+  "fr-FR": {
+   "name": "Jeu de voiture : Van Voyage",
+   "subtitle": "Road trip, routes et passagers",
+   "keywords": "conduite,chien,garage,cartes postales,arcade,vacances,mer,balade,course,trajet,auto,conduire,pièces"
+  },
+  "fr-CA": {
+   "name": "Jeu de voiture : Van Voyage",
+   "subtitle": "Road trip, routes et passagers",
+   "keywords": "conduite,chien,garage,cartes postales,arcade,vacances,mer,balade,course,trajet,auto,conduire,pièces"
+  },
+  "en-US": {
+   "name": "Road Trip Game: Van Voyage",
+   "subtitle": "Drive, explore and upgrade",
+   "keywords": "car,driving,dog,garage,postcards,arcade,holiday,sea,passengers,racing,coins,travel,vacation"
+  },
+  "en-GB": {
+   "name": "Road Trip Game: Van Voyage",
+   "subtitle": "Drive, explore and upgrade",
+   "keywords": "car,driving,dog,garage,postcards,arcade,holiday,sea,passengers,racing,coins,travel,vacation"
+  },
+  "en-AU": {
+   "name": "Road Trip Game: Van Voyage",
+   "subtitle": "Drive, explore and upgrade",
+   "keywords": "car,driving,dog,garage,postcards,arcade,holiday,sea,passengers,racing,coins,travel,vacation"
+  },
+  "en-CA": {
+   "name": "Road Trip Game: Van Voyage",
+   "subtitle": "Drive, explore and upgrade",
+   "keywords": "car,driving,dog,garage,postcards,arcade,holiday,sea,passengers,racing,coins,travel,vacation"
+  }
+ },
+ "coralstack": {
+  "fr-FR": {
+   "name": "Jeu de cartes : Coral Stack",
+   "subtitle": "Cartes à empiler sous la mer",
+   "keywords": "colonie,océan,sous-marin,construire,recettes,fabriquer,survie,corail,plongeur,stratégie,récif"
+  },
+  "fr-CA": {
+   "name": "Jeu de cartes : Coral Stack",
+   "subtitle": "Cartes à empiler sous la mer",
+   "keywords": "colonie,océan,sous-marin,construire,recettes,fabriquer,survie,corail,plongeur,stratégie,récif"
+  },
+  "en-US": {
+   "name": "Card Game: Coral Stack",
+   "subtitle": "Stack cards, grow a reef",
+   "keywords": "colony,ocean,underwater,build,recipes,survival,diver,strategy,crafting,tide,sea,solitaire"
+  },
+  "en-GB": {
+   "name": "Card Game: Coral Stack",
+   "subtitle": "Stack cards, grow a reef",
+   "keywords": "colony,ocean,underwater,build,recipes,survival,diver,strategy,crafting,tide,sea,solitaire"
+  },
+  "en-AU": {
+   "name": "Card Game: Coral Stack",
+   "subtitle": "Stack cards, grow a reef",
+   "keywords": "colony,ocean,underwater,build,recipes,survival,diver,strategy,crafting,tide,sea,solitaire"
+  },
+  "en-CA": {
+   "name": "Card Game: Coral Stack",
+   "subtitle": "Stack cards, grow a reef",
+   "keywords": "colony,ocean,underwater,build,recipes,survival,diver,strategy,crafting,tide,sea,solitaire"
+  }
+ },
+ "lanternhold": {
+  "fr-FR": {
+   "name": "Tower Defense : Lantern Hold",
+   "subtitle": "Défends le village chaque nuit",
+   "keywords": "tour,lanterne,sorts,stratégie,lucioles,vagues,boss,construire,tactique,magie,TD,château,tours"
+  },
+  "fr-CA": {
+   "name": "Tower Defense : Lantern Hold",
+   "subtitle": "Défends le village chaque nuit",
+   "keywords": "tour,lanterne,sorts,stratégie,lucioles,vagues,boss,construire,tactique,magie,TD,château,tours"
+  },
+  "en-US": {
+   "name": "Tower Defense: Lantern Hold",
+   "subtitle": "Defend the village every night",
+   "keywords": "spells,strategy,fireflies,waves,boss,build,tactics,magic,TD,castle,towers,lights,dark"
+  },
+  "en-GB": {
+   "name": "Tower Defense: Lantern Hold",
+   "subtitle": "Defend the village every night",
+   "keywords": "spells,strategy,fireflies,waves,boss,build,tactics,magic,TD,castle,towers,lights,dark"
+  },
+  "en-AU": {
+   "name": "Tower Defense: Lantern Hold",
+   "subtitle": "Defend the village every night",
+   "keywords": "spells,strategy,fireflies,waves,boss,build,tactics,magic,TD,castle,towers,lights,dark"
+  },
+  "en-CA": {
+   "name": "Tower Defense: Lantern Hold",
+   "subtitle": "Defend the village every night",
+   "keywords": "spells,strategy,fireflies,waves,boss,build,tactics,magic,TD,castle,towers,lights,dark"
+  }
+ },
+ "braise": {
+  "fr-FR": {
+   "name": "Survie préhistorique : Braise",
+   "subtitle": "Garde le feu, chasse, survis",
+   "keywords": "préhistoire,âge de pierre,tribu,savane,clan,héritier,époques,civilisation,histoire,aventure,primitif"
+  },
+  "fr-CA": {
+   "name": "Survie préhistorique : Braise",
+   "subtitle": "Garde le feu, chasse, survis",
+   "keywords": "préhistoire,âge de pierre,tribu,savane,clan,héritier,époques,civilisation,histoire,aventure,primitif"
+  },
+  "en-US": {
+   "name": "Survival Game: Braise",
+   "subtitle": "Stone Age fire, hunt, survive",
+   "keywords": "prehistoric,tribe,savanna,clan,heir,eras,civilization,history,adventure,primitive,ember,caveman"
+  },
+  "en-GB": {
+   "name": "Survival Game: Braise",
+   "subtitle": "Stone Age fire, hunt, survive",
+   "keywords": "prehistoric,tribe,savanna,clan,heir,eras,civilization,history,adventure,primitive,ember,caveman"
+  },
+  "en-AU": {
+   "name": "Survival Game: Braise",
+   "subtitle": "Stone Age fire, hunt, survive",
+   "keywords": "prehistoric,tribe,savanna,clan,heir,eras,civilization,history,adventure,primitive,ember,caveman"
+  },
+  "en-CA": {
+   "name": "Survival Game: Braise",
+   "subtitle": "Stone Age fire, hunt, survive",
+   "keywords": "prehistoric,tribe,savanna,clan,heir,eras,civilization,history,adventure,primitive,ember,caveman"
+  },
+  "_marketingUrl": "https://zackvision.fr"
+ },
+ "crumblecrew": {
+  "fr-FR": {
+   "name": "Idle Clicker : Crumble Crew",
+   "subtitle": "Mine de taupes et gains auto",
+   "keywords": "rocher,incrémental,tap,équipe,machines,pépites,creuser,gestion,tycoon,mineur,pioche,or"
+  },
+  "fr-CA": {
+   "name": "Idle Clicker : Crumble Crew",
+   "subtitle": "Mine de taupes et gains auto",
+   "keywords": "rocher,incrémental,tap,équipe,machines,pépites,creuser,gestion,tycoon,mineur,pioche,or"
+  },
+  "en-US": {
+   "name": "Idle Clicker: Crumble Crew",
+   "subtitle": "Mole mine with offline gains",
+   "keywords": "boulder,incremental,tap,team,machines,nuggets,dig,tycoon,miner,pickaxe,gold"
+  },
+  "en-GB": {
+   "name": "Idle Clicker: Crumble Crew",
+   "subtitle": "Mole mine with offline gains",
+   "keywords": "boulder,incremental,tap,team,machines,nuggets,dig,tycoon,miner,pickaxe,gold"
+  },
+  "en-AU": {
+   "name": "Idle Clicker: Crumble Crew",
+   "subtitle": "Mole mine with offline gains",
+   "keywords": "boulder,incremental,tap,team,machines,nuggets,dig,tycoon,miner,pickaxe,gold"
+  },
+  "en-CA": {
+   "name": "Idle Clicker: Crumble Crew",
+   "subtitle": "Mole mine with offline gains",
+   "keywords": "boulder,incremental,tap,team,machines,nuggets,dig,tycoon,miner,pickaxe,gold"
+  }
+ }
+}

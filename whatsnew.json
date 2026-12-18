@@ -1,58 +1,62 @@
 {
-  "_default": {
-    "fr-FR": "Nouveau : l'écran « Nos autres jeux » dans les réglages pour découvrir les autres jeux du studio, un bouton pour partager le jeu, et des corrections de stabilité.",
-    "en-US": "New: an \"Our other games\" screen in Settings to discover the studio's other games, a button to share the game, and stability fixes."
-  },
-  "pulsepost": {
-    "fr-FR": "Nouveau : des timbres gratuits à gagner en regardant une courte vidéo (jusqu'à 5 fois par jour), un bouton « Choix publicitaires » dans les réglages, et des corrections.",
-    "en-US": "New: earn free stamps by watching a short video (up to 5 times a day), an \"Ad choices\" button in Settings, and fixes."
-  },
-  "jamline": {
-    "fr-FR": "Nouveau : double tes pièces pendant 5 minutes en regardant une courte vidéo (3 fois par jour), un bouton « Choix publicitaires » dans les réglages, et des corrections.",
-    "en-US": "New: double your coins for 5 minutes by watching a short video (3 times a day), an \"Ad choices\" button in Settings, and fixes."
-  },
-  "dungeondash": {
-    "fr-FR": "Nouveau : de l'or gratuit dans la boutique en regardant une courte vidéo (jusqu'à 5 fois par jour), un bouton « Choix publicitaires » dans les réglages, et des corrections.",
-    "en-US": "New: free gold in the shop by watching a short video (up to 5 times a day), an \"Ad choices\" button in Settings, and fixes."
-  },
-  "coralstack": {
-    "fr-FR": "Nouveau : des coquillages gratuits dans la boutique en regardant une courte vidéo (jusqu'à 5 fois par jour), un bouton « Choix publicitaires » dans les réglages, et des corrections.",
-    "en-US": "New: free shells in the shop by watching a short video (up to 5 times a day), an \"Ad choices\" button in Settings, and fixes."
-  },
-  "gullstreet": {
-    "fr-FR": "Nouveau : des pièces gratuites dans la boutique en regardant une courte vidéo (jusqu'à 5 fois par jour), un bouton « Choix publicitaires » dans les réglages, et des corrections.",
-    "en-US": "New: free coins in the shop by watching a short video (up to 5 times a day), an \"Ad choices\" button in Settings, and fixes."
-  },
-  "circuitcaper": {
-    "fr-FR": "Nouveau : du butin gratuit dans la Planque en regardant une courte vidéo (jusqu'à 5 fois par jour), un bouton « Choix publicitaires » dans les réglages, et des corrections.",
-    "en-US": "New: free loot in the hideout by watching a short video (up to 5 times a day), an \"Ad choices\" button in Settings, and fixes."
-  },
-  "vanvoyage": {
-    "fr-FR": "Nouveau : des pièces gratuites dans la boutique en regardant une courte vidéo (jusqu'à 5 fois par jour), un bouton « Choix publicitaires » dans les réglages, et des corrections.",
-    "en-US": "New: free coins in the shop by watching a short video (up to 5 times a day), an \"Ad choices\" button in Settings, and fixes."
-  },
-  "crumblecrew": {
-    "fr-FR": "Nouveau : des pièces gratuites dans la boutique en regardant une courte vidéo (jusqu'à 5 fois par jour), un boost x2 cumulable jusqu'à 30 min, un bouton « Choix publicitaires » dans les réglages, et des corrections.",
-    "en-US": "New: free coins in the shop by watching a short video (up to 5 times a day), an x2 boost that stacks up to 30 min, an \"Ad choices\" button in Settings, and fixes."
-  },
-  "lanternhold": {
-    "fr-FR": "Nouveau : des glands dorés gratuits dans la boutique en regardant une courte vidéo (jusqu'à 5 fois par jour), un bouton « Choix publicitaires » dans les réglages, et des corrections.",
-    "en-US": "New: free golden acorns in the shop by watching a short video (up to 5 times a day), an \"Ad choices\" button in Settings, and fixes."
-  },
-  "clockpawsquad": {
-    "fr-FR": "Nouveau : des clés dorées gratuites en tête de boutique en regardant une courte vidéo (jusqu'à 8 par jour), un bouton « Choix publicitaires » dans les réglages, et des corrections.",
-    "en-US": "New: free golden keys at the top of the shop by watching a short video (up to 8 a day), an \"Ad choices\" button in Settings, and fixes."
-  },
-  "nimbuscatch": {
-    "fr-FR": "Nouveau : des perles gratuites en tête de boutique en regardant une courte vidéo (jusqu'à 8 par jour), un bouton « Choix publicitaires » dans les réglages, et des corrections.",
-    "en-US": "New: free pearls at the top of the shop by watching a short video (up to 8 a day), an \"Ad choices\" button in Settings, and fixes."
-  },
-  "escarpot": {
-    "fr-FR": "Nouveau : de l'énergie gratuite en regardant une courte vidéo (jusqu'à 10 fois par jour), proposée aussi quand Escarpot est à plat, une page Réglages avec le son et les « Choix publicitaires », et des corrections.",
-    "en-US": "New: free energy by watching a short video (up to 10 times a day), also offered when Escarpot runs out, a Settings page with sound and \"Ad choices\", and fixes."
-  },
-  "kunaigaiden": {
-    "fr-FR": "Nouveau : des ryō gratuits dans la boutique d'Aiko en regardant une courte vidéo (jusqu'à 10 par jour), un bouton « Choix publicitaires » dans le menu, et des corrections.",
-    "en-US": "New: free ryō in Aiko's shop by watching a short video (up to 10 a day), an \"Ad choices\" button in the menu, and fixes."
-  }
+ "_default": {
+  "fr-FR": "Nouveau : l'écran « Nos autres jeux » dans les réglages pour découvrir les autres jeux du studio, un bouton pour partager le jeu, et des corrections de stabilité.",
+  "en-US": "New: an \"Our other games\" screen in Settings to discover the studio's other games, a button to share the game, and stability fixes."
+ },
+ "pulsepost": {
+  "fr-FR": "Nouveau : des timbres gratuits à gagner en regardant une courte vidéo (jusqu'à 5 fois par jour), un bouton « Choix publicitaires » dans les réglages, et des corrections.",
+  "en-US": "New: earn free stamps by watching a short video (up to 5 times a day), an \"Ad choices\" button in Settings, and fixes."
+ },
+ "jamline": {
+  "fr-FR": "Nouveau : double tes pièces pendant 5 minutes en regardant une courte vidéo (3 fois par jour), un bouton « Choix publicitaires » dans les réglages, et des corrections.",
+  "en-US": "New: double your coins for 5 minutes by watching a short video (3 times a day), an \"Ad choices\" button in Settings, and fixes."
+ },
+ "dungeondash": {
+  "fr-FR": "Petites améliorations et corrections.",
+  "en-US": "Minor improvements and fixes."
+ },
+ "coralstack": {
+  "fr-FR": "Petites améliorations et corrections.",
+  "en-US": "Minor improvements and fixes."
+ },
+ "gullstreet": {
+  "fr-FR": "Nouveau : des pièces gratuites dans la boutique en regardant une courte vidéo (jusqu'à 5 fois par jour), un bouton « Choix publicitaires » dans les réglages, et des corrections.",
+  "en-US": "New: free coins in the shop by watching a short video (up to 5 times a day), an \"Ad choices\" button in Settings, and fixes."
+ },
+ "circuitcaper": {
+  "fr-FR": "Nouveau : du butin gratuit dans la Planque en regardant une courte vidéo (jusqu'à 5 fois par jour), un bouton « Choix publicitaires » dans les réglages, et des corrections.",
+  "en-US": "New: free loot in the hideout by watching a short video (up to 5 times a day), an \"Ad choices\" button in Settings, and fixes."
+ },
+ "vanvoyage": {
+  "fr-FR": "Petites améliorations et corrections.",
+  "en-US": "Minor improvements and fixes."
+ },
+ "crumblecrew": {
+  "fr-FR": "Petites améliorations et corrections.",
+  "en-US": "Minor improvements and fixes."
+ },
+ "lanternhold": {
+  "fr-FR": "Petites améliorations et corrections.",
+  "en-US": "Minor improvements and fixes."
+ },
+ "clockpawsquad": {
+  "fr-FR": "Nouveau : des clés dorées gratuites en tête de boutique en regardant une courte vidéo (jusqu'à 8 par jour), un bouton « Choix publicitaires » dans les réglages, et des corrections.",
+  "en-US": "New: free golden keys at the top of the shop by watching a short video (up to 8 a day), an \"Ad choices\" button in Settings, and fixes."
+ },
+ "nimbuscatch": {
+  "fr-FR": "Nouveau : des perles gratuites en tête de boutique en regardant une courte vidéo (jusqu'à 8 par jour), un bouton « Choix publicitaires » dans les réglages, et des corrections.",
+  "en-US": "New: free pearls at the top of the shop by watching a short video (up to 8 a day), an \"Ad choices\" button in Settings, and fixes."
+ },
+ "escarpot": {
+  "fr-FR": "Nouveau : de l'énergie gratuite en regardant une courte vidéo (jusqu'à 10 fois par jour), proposée aussi quand Escarpot est à plat, une page Réglages avec le son et les « Choix publicitaires », et des corrections.",
+  "en-US": "New: free energy by watching a short video (up to 10 times a day), also offered when Escarpot runs out, a Settings page with sound and \"Ad choices\", and fixes."
+ },
+ "kunaigaiden": {
+  "fr-FR": "Nouveau : des ryō gratuits dans la boutique d'Aiko en regardant une courte vidéo (jusqu'à 10 par jour), un bouton « Choix publicitaires » dans le menu, et des corrections.",
+  "en-US": "New: free ryō in Aiko's shop by watching a short video (up to 10 a day), an \"Ad choices\" button in the menu, and fixes."
+ },
+ "braise": {
+  "fr-FR": "Petites améliorations et corrections.",
+  "en-US": "Minor improvements and fixes."
+ }
 }
