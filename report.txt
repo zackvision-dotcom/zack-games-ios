@@ -1,15 +1,26 @@
-NEWVER dungeondash 1.1.1 created PREPARE_FOR_SUBMISSION
-NEWVER dungeondash 1.1.1 fr-FR whatsNew set
-NEWVER dungeondash 1.1.1 en-US whatsNew set
-NEWVER vanvoyage 1.1.1 created PREPARE_FOR_SUBMISSION
-NEWVER vanvoyage 1.1.1 en-US whatsNew set
-NEWVER vanvoyage 1.1.1 fr-FR whatsNew set
-NEWVER coralstack 1.1.1 created PREPARE_FOR_SUBMISSION
-NEWVER coralstack 1.1.1 en-US whatsNew set
-NEWVER coralstack 1.1.1 fr-FR whatsNew set
-NEWVER lanternhold 1.1.1 created PREPARE_FOR_SUBMISSION
-NEWVER lanternhold 1.1.1 fr-FR whatsNew set
-NEWVER lanternhold 1.1.1 en-US whatsNew set
-NEWVER crumblecrew 1.1.1 created PREPARE_FOR_SUBMISSION
-NEWVER crumblecrew 1.1.1 en-US whatsNew set
-NEWVER crumblecrew 1.1.1 fr-FR whatsNew set
+NEWVER braise 1.0.1 created PREPARE_FOR_SUBMISSION
+NEWVER braise 1.0.1 en-GB whatsNew set
+NEWVER braise 1.0.1 tr whatsNew set
+NEWVER braise 1.0.1 ar-SA whatsNew set
+NEWVER braise 1.0.1 es-ES whatsNew set
+NEWVER braise 1.0.1 en-US whatsNew set
+NEWVER braise 1.0.1 th whatsNew set
+NEWVER braise 1.0.1 ru whatsNew set
+NEWVER braise 1.0.1 ms whatsNew set
+NEWVER braise 1.0.1 de-DE whatsNew set
+NEWVER braise 1.0.1 id whatsNew set
+NEWVER braise 1.0.1 nl-NL whatsNew set
+NEWVER braise 1.0.1 es-MX whatsNew set
+NEWVER braise 1.0.1 ko whatsNew set
+NEWVER braise 1.0.1 zh-Hans whatsNew set
+NEWVER braise 1.0.1 ja whatsNew set
+NEWVER braise 1.0.1 vi whatsNew set
+NEWVER braise 1.0.1 fr-FR whatsNew set
+NEWVER braise 1.0.1 uk whatsNew set
+NEWVER braise 1.0.1 fr-CA whatsNew set
+NEWVER braise 1.0.1 pl whatsNew set
+NEWVER braise 1.0.1 pt-PT whatsNew set
+NEWVER braise 1.0.1 hi whatsNew set
+NEWVER braise 1.0.1 pt-BR whatsNew set
+NEWVER braise 1.0.1 zh-Hant whatsNew set
+NEWVER braise 1.0.1 it whatsNew set
