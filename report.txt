@@ -1,9 +1,10 @@
-SUBMIT vanvoyage marketingUrl https://zackvision.fr on every locale
-SUBMIT vanvoyage release type AFTER_APPROVAL
-SUBMIT vanvoyage version item added
-SUBMIT vanvoyage iap starter APPROVED skipped
-SUBMIT vanvoyage iap paint APPROVED skipped
-SUBMIT vanvoyage iap noads APPROVED skipped
-SUBMIT vanvoyage iap coins APPROVED skipped
-SUBMIT vanvoyage submission WAITING_FOR_REVIEW
-SUBMIT vanvoyage version 1.1.1 WAITING_FOR_REVIEW
+SUBMIT lanternhold marketingUrl https://zackvision.fr on every locale
+SUBMIT lanternhold release type AFTER_APPROVAL
+SUBMIT lanternhold version item added
+SUBMIT lanternhold iap acorns APPROVED skipped
+SUBMIT lanternhold iap festival APPROVED skipped
+SUBMIT lanternhold iap starter APPROVED skipped
+SUBMIT lanternhold iap pass_hiver_2026 APPROVED skipped
+SUBMIT lanternhold iap noads APPROVED skipped
+SUBMIT lanternhold submission WAITING_FOR_REVIEW
+SUBMIT lanternhold version 1.1.1 WAITING_FOR_REVIEW
