@@ -1,7 +1,8 @@
-TESTFLIGHT coralstack ERROR POST /betaAppReviewSubmissions -> 422 {
-  "errors" : [ {
-    "id" : "bb3612de-a0bc-48c4-964e-b7520995be1f",
-    "status" : "422",
-    "code" : "ENTITY_UNPROCESSABLE.ANOTHER_BUILD_IN_REVIEW",
-    "title" : "Another build is in review.",
-    "detail" : "Another build in the same train is already in be
+SETBUILD dungeondash version 1.1.1 PREPARE_FOR_SUBMISSION -> build 1116 VALID
+  notes 1245 chars, UMP/ATT sentence: True | attachments []
+  appInfo READY_FOR_SALE lootBox False advertising True
+  privacy fr-FR https://zackvision.fr/jeux/confidentialite/
+  privacy en-US https://zackvision.fr/jeux/confidentialite/
+  appInfo PREPARE_FOR_SUBMISSION lootBox False advertising True
+  privacy en-US https://zackvision.fr/jeux/confidentialite/
+  privacy fr-FR https://zackvision.fr/jeux/confidentialite/
