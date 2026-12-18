@@ -1,8 +1,1 @@
-SETBUILD dungeondash version 1.1.1 PREPARE_FOR_SUBMISSION -> build 1109 VALID
-  notes 1245 chars, UMP/ATT sentence: True | attachments []
-  appInfo READY_FOR_SALE lootBox False advertising True
-  privacy fr-FR https://zackvision.fr/jeux/confidentialite/
-  privacy en-US https://zackvision.fr/jeux/confidentialite/
-  appInfo PREPARE_FOR_SUBMISSION lootBox False advertising True
-  privacy en-US https://zackvision.fr/jeux/confidentialite/
-  privacy fr-FR https://zackvision.fr/jeux/confidentialite/
+TESTFLIGHT dungeondash build 1109 | tester linked | beta review submitted
