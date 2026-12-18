@@ -1,26 +1,49 @@
-NEWVER braise 1.0.1 created PREPARE_FOR_SUBMISSION
-NEWVER braise 1.0.1 en-GB whatsNew set
-NEWVER braise 1.0.1 tr whatsNew set
-NEWVER braise 1.0.1 ar-SA whatsNew set
-NEWVER braise 1.0.1 es-ES whatsNew set
-NEWVER braise 1.0.1 en-US whatsNew set
-NEWVER braise 1.0.1 th whatsNew set
-NEWVER braise 1.0.1 ru whatsNew set
-NEWVER braise 1.0.1 ms whatsNew set
-NEWVER braise 1.0.1 de-DE whatsNew set
-NEWVER braise 1.0.1 id whatsNew set
-NEWVER braise 1.0.1 nl-NL whatsNew set
-NEWVER braise 1.0.1 es-MX whatsNew set
-NEWVER braise 1.0.1 ko whatsNew set
-NEWVER braise 1.0.1 zh-Hans whatsNew set
-NEWVER braise 1.0.1 ja whatsNew set
-NEWVER braise 1.0.1 vi whatsNew set
-NEWVER braise 1.0.1 fr-FR whatsNew set
-NEWVER braise 1.0.1 uk whatsNew set
-NEWVER braise 1.0.1 fr-CA whatsNew set
-NEWVER braise 1.0.1 pl whatsNew set
-NEWVER braise 1.0.1 pt-PT whatsNew set
-NEWVER braise 1.0.1 hi whatsNew set
-NEWVER braise 1.0.1 pt-BR whatsNew set
-NEWVER braise 1.0.1 zh-Hant whatsNew set
-NEWVER braise 1.0.1 it whatsNew set
+ASO dungeondash en-US name/subtitle ok Roguelite RPG: Dungeon Dash
+ASO dungeondash fr-FR name/subtitle ok RPG Roguelite : Dungeon Dash
+ASO dungeondash fr-FR version keywords
+ASO dungeondash en-US version keywords
+ASO vanvoyage en-US name/subtitle ok Road Trip Game: Van Voyage
+ASO vanvoyage fr-FR name/subtitle ok Jeu de voiture : Van Voyage
+ASO vanvoyage en-US version keywords
+ASO vanvoyage fr-FR version keywords
+ASO coralstack en-US name/subtitle ok Card Game: Coral Stack
+ASO coralstack fr-FR name/subtitle ok Jeu de cartes : Coral Stack
+ASO coralstack en-US version keywords
+ASO coralstack fr-FR version keywords
+ASO lanternhold fr-FR name/subtitle ok Tower Defense : Lantern Hold
+ASO lanternhold en-US name/subtitle ok Tower Defense: Lantern Hold
+ASO lanternhold fr-FR version keywords
+ASO lanternhold en-US version keywords
+ASO crumblecrew fr-FR name/subtitle ok Idle Clicker : Crumble Crew
+ASO crumblecrew en-US name/subtitle ok Idle Clicker: Crumble Crew
+ASO crumblecrew en-US version keywords
+ASO crumblecrew fr-FR version keywords
+ASO braise en-GB name/subtitle ok Survival Game: Braise
+ASO braise en-US name/subtitle ok Survival Game: Braise
+ASO braise fr-FR name/subtitle ok Survie préhistorique : Braise
+ASO braise fr-CA name/subtitle ok Survie préhistorique : Braise
+ASO braise en-GB version keywords,marketingUrl
+ASO braise tr version marketingUrl
+ASO braise ar-SA version marketingUrl
+ASO braise es-ES version marketingUrl
+ASO braise en-US version keywords,marketingUrl
+ASO braise th version marketingUrl
+ASO braise ru version marketingUrl
+ASO braise ms version marketingUrl
+ASO braise de-DE version marketingUrl
+ASO braise id version marketingUrl
+ASO braise nl-NL version marketingUrl
+ASO braise es-MX version marketingUrl
+ASO braise ko version marketingUrl
+ASO braise zh-Hans version marketingUrl
+ASO braise ja version marketingUrl
+ASO braise vi version marketingUrl
+ASO braise fr-FR version keywords,marketingUrl
+ASO braise uk version marketingUrl
+ASO braise fr-CA version keywords,marketingUrl
+ASO braise pl version marketingUrl
+ASO braise pt-PT version marketingUrl
+ASO braise hi version marketingUrl
+ASO braise pt-BR version marketingUrl
+ASO braise zh-Hant version marketingUrl
+ASO braise it version marketingUrl
