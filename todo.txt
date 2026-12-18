@@ -1,2 +1,2 @@
-setbuild 1116
-dungeondash
+testflight
+dungeondash:1116
