@@ -1,2 +1,2 @@
-setbuild 1111
-coralstack
+testflight
+coralstack:1111
