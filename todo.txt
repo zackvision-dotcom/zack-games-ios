@@ -1,2 +1,2 @@
-setbuild 1113
-crumblecrew
+testflight
+crumblecrew:1113
