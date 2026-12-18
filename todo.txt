@@ -1,2 +1,2 @@
-setbuild 1110
-vanvoyage
+testflight
+vanvoyage:1110
