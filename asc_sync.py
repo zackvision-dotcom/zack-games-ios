@@ -292,7 +292,10 @@ if __name__ == '__main__':
         # STATUS: review state of every version + the release type, to watch Apple's answers.
         import re as _re
         for g in sys.argv[1:]:
-            app = find_app(g)
+            try:
+                app = find_app(g)
+            except Exception as e:
+                print('STATUS', g, 'NO APP', str(e)[:80]); continue
             for v in call('GET', f"/apps/{app['id']}/appStoreVersions?filter[platform]=IOS&limit=3")['data']:
                 a = v['attributes']; st = a['appStoreState']
                 if os.environ.get('MANUAL') and st not in ('READY_FOR_SALE', 'REPLACED_WITH_NEW_VERSION', 'REMOVED_FROM_SALE') and a.get('releaseType') != 'MANUAL':
