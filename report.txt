@@ -1,49 +1,8 @@
-ASO dungeondash en-US name/subtitle ok Roguelite RPG: Dungeon Dash
-ASO dungeondash fr-FR name/subtitle ok RPG Roguelite : Dungeon Dash
-ASO dungeondash fr-FR version keywords
-ASO dungeondash en-US version keywords
-ASO vanvoyage en-US name/subtitle ok Road Trip Game: Van Voyage
-ASO vanvoyage fr-FR name/subtitle ok Jeu de voiture : Van Voyage
-ASO vanvoyage en-US version keywords
-ASO vanvoyage fr-FR version keywords
-ASO coralstack en-US name/subtitle ok Card Game: Coral Stack
-ASO coralstack fr-FR name/subtitle ok Jeu de cartes : Coral Stack
-ASO coralstack en-US version keywords
-ASO coralstack fr-FR version keywords
-ASO lanternhold fr-FR name/subtitle ok Tower Defense : Lantern Hold
-ASO lanternhold en-US name/subtitle ok Tower Defense: Lantern Hold
-ASO lanternhold fr-FR version keywords
-ASO lanternhold en-US version keywords
-ASO crumblecrew fr-FR name/subtitle ok Idle Clicker : Crumble Crew
-ASO crumblecrew en-US name/subtitle ok Idle Clicker: Crumble Crew
-ASO crumblecrew en-US version keywords
-ASO crumblecrew fr-FR version keywords
-ASO braise en-GB name/subtitle ok Survival Game: Braise
-ASO braise en-US name/subtitle ok Survival Game: Braise
-ASO braise fr-FR name/subtitle ok Survie préhistorique : Braise
-ASO braise fr-CA name/subtitle ok Survie préhistorique : Braise
-ASO braise en-GB version keywords,marketingUrl
-ASO braise tr version marketingUrl
-ASO braise ar-SA version marketingUrl
-ASO braise es-ES version marketingUrl
-ASO braise en-US version keywords,marketingUrl
-ASO braise th version marketingUrl
-ASO braise ru version marketingUrl
-ASO braise ms version marketingUrl
-ASO braise de-DE version marketingUrl
-ASO braise id version marketingUrl
-ASO braise nl-NL version marketingUrl
-ASO braise es-MX version marketingUrl
-ASO braise ko version marketingUrl
-ASO braise zh-Hans version marketingUrl
-ASO braise ja version marketingUrl
-ASO braise vi version marketingUrl
-ASO braise fr-FR version keywords,marketingUrl
-ASO braise uk version marketingUrl
-ASO braise fr-CA version keywords,marketingUrl
-ASO braise pl version marketingUrl
-ASO braise pt-PT version marketingUrl
-ASO braise hi version marketingUrl
-ASO braise pt-BR version marketingUrl
-ASO braise zh-Hant version marketingUrl
-ASO braise it version marketingUrl
+SETBUILD dungeondash version 1.1.1 PREPARE_FOR_SUBMISSION -> build 1109 VALID
+  notes 1245 chars, UMP/ATT sentence: True | attachments []
+  appInfo READY_FOR_SALE lootBox False advertising True
+  privacy fr-FR https://zackvision.fr/jeux/confidentialite/
+  privacy en-US https://zackvision.fr/jeux/confidentialite/
+  appInfo PREPARE_FOR_SUBMISSION lootBox False advertising True
+  privacy en-US https://zackvision.fr/jeux/confidentialite/
+  privacy fr-FR https://zackvision.fr/jeux/confidentialite/
