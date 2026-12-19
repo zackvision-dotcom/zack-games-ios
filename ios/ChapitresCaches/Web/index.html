@@ -10,6 +10,9 @@
     --serif:ui-serif,'New York','Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Times New Roman',serif;--ui:var(--zv-text,ui-rounded,system-ui,sans-serif)}
   body.th-voisine{--bg:#121826;--bg2:#1a2234;--ink:#e9e4da;--muted:#8d9ab0;--paper:#ece6da;--pink:#d9d1c2;--accent:#c2343c;--accent2:#7d93b5;--chip:#232d43;--chipInk:#cfd7e6;--line:rgba(233,228,218,.14);--pinkInk:#1d2433}
   body.th-lysdor{--bg:#3b0b1a;--bg2:#4e1124;--ink:#f6ead6;--muted:#d4b48c;--paper:#f8f0e1;--pink:#eadcc4;--accent:#c9a24b;--onAccent:#2b0a14;--accent2:#e7c879;--chip:#5a1a2e;--chipInk:#f3dfbd;--line:rgba(246,234,214,.16);--pinkInk:#3a1420}
+  body.th-neige{--bg:#0e2830;--bg2:#143844;--ink:#e6f1f3;--muted:#8fb0ba;--paper:#eef4f5;--pink:#dbe7ea;--accent:#4fb3c8;--onAccent:#06222a;--accent2:#f0b54a;--chip:#1a4250;--chipInk:#d3e8ed;--line:rgba(230,241,243,.15);--pinkInk:#15303a}
+  body.th-neige #story h3 small,body.th-neige .chl .n,body.th-neige .rbadge,body.th-neige .rtext .end{color:#1f6f82}
+  body.th-neige .kw.on{background:linear-gradient(transparent 58%,rgba(79,179,200,.4) 58%)}
   *{box-sizing:border-box}
   html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(--ui);user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;overflow:hidden;transition:background-color .5s}
   body{background-image:radial-gradient(120% 60% at 50% -10%,rgba(255,255,255,.07),transparent 60%),radial-gradient(90% 50% at 50% 110%,rgba(0,0,0,.12),transparent 60%)}
@@ -59,6 +62,24 @@
   .cv-voisine .cg{color:#e35b5b}.cv-voisine .cn{color:#efe8dc}
   .cv-lysdor{background:radial-gradient(90% 60% at 50% 35%,#7a1a36 0%,#4b0f22 60%,#2a0612 100%)}
   .cv-lysdor .cg{color:#e7c879}.cv-lysdor .cn{color:#f1d58e;font-style:italic}
+  .cv-neige{background:linear-gradient(175deg,#1d5a6d 0%,#0e3442 52%,#061a22 100%)}
+  .cv-neige .cg{color:#8fd3e0}.cv-neige .cn{color:#eef8fa}
+  .cv-neige .ct{text-shadow:0 1px 6px rgba(4,20,26,.85)}.big .cv-neige .cn{font-size:16.5px}
+  .cover .cpb{position:absolute;left:9%;right:9%;bottom:4.5%;height:5px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+  .cover .cpb i{display:block;height:100%;border-radius:3px;background:#fff;transition:width .6s}
+  .cv-voisine .cpb i{background:#ff6b5e}.cv-lysdor .cpb i{background:#f1d58e}.cv-neige .cpb i{background:#8fd3e0}
+  .mini .cover .cpb{height:3px;bottom:5%}
+  .daily{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border-radius:18px;padding:11px 12px;background:linear-gradient(120deg,#2a2320,#4a3326);color:#f8eedd;box-shadow:0 10px 26px -16px rgba(40,20,10,.8)}
+  .daily .fl{position:relative;width:52px;height:52px;flex:none;border-radius:16px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;color:#8d7f72}
+  .daily .fl .zvk-ico{width:30px;height:30px}
+  .daily .fl b{position:absolute;right:-4px;bottom:-4px;min-width:22px;height:22px;border-radius:11px;background:#f8eedd;color:#2a2320;font:800 12.5px/22px var(--ui);text-align:center;padding:0 5px}
+  .daily.hot .fl{color:#ff9a3c;background:rgba(255,154,60,.16)}.daily.hot .fl .zvk-ico{filter:drop-shadow(0 0 6px rgba(255,140,40,.7));animation:flick 1.6s ease-in-out infinite}
+  @keyframes flick{0%,100%{transform:scale(1) rotate(-2deg)}50%{transform:scale(1.08) rotate(2deg)}}
+  .daily .k{font:800 11px var(--ui);letter-spacing:.12em;text-transform:uppercase;color:#e7c879}
+  .daily b{display:block;font-family:var(--serif);font-size:17px;margin:2px 0}
+  .daily small{color:#d4c3ad;font-size:12.5px;font-weight:700}
+  .daily .go{margin-left:auto;width:40px;height:40px;border-radius:50%;background:#e7c879;color:#2a2320;display:flex;align-items:center;justify-content:center;flex:none}
+  .daily.dn .go{background:rgba(255,255,255,.14);color:#f8eedd}
   .cv-soon{background:repeating-linear-gradient(135deg,var(--bg2) 0 10px,transparent 10px 20px);border:2px dashed var(--line);box-shadow:none;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;color:var(--muted);font-family:var(--serif);font-style:italic;font-size:15px}
   .bk.soon{grid-column:1/-1}.bk.soon .cover{aspect-ratio:auto;height:84px;flex-direction:row;gap:10px}.bk.soon .cover span{display:flex;align-items:center;gap:10px}.bk.soon .zvk-ico{margin:0}
   .cv-soon .zvk-ico{display:block;margin:0 auto 6px;width:22px;height:22px}
@@ -88,6 +109,10 @@
   .gbar{display:flex;align-items:center;gap:8px;min-height:20px}
   .gbar .lbl{flex:1;min-width:0;font:800 11.5px var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .dots{display:flex;gap:4px;flex:none}.dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--accent)}
+  .rbar{position:relative;height:16px;flex:none;display:flex;align-items:center;gap:8px}
+  .rbar::before{content:'';position:absolute;left:0;right:62px;top:6px;height:5px;border-radius:3px;background:var(--line)}
+  .rbar i{position:absolute;left:0;top:6px;height:5px;border-radius:3px;background:var(--accent);max-width:calc(100% - 62px);transition:width .8s cubic-bezier(.2,.9,.3,1)}
+  .rbar span{margin-left:auto;font:800 11px var(--ui);color:var(--muted);letter-spacing:.04em;white-space:nowrap}
   #story{flex:1 1 auto;min-height:120px;overflow:auto;background:var(--paper);color:var(--pinkInk,var(--ink));border-radius:16px;padding:14px 18px 18px;font-family:var(--serif);font-size:16.5px;line-height:1.5;position:relative;box-shadow:inset 0 0 0 1px rgba(0,0,0,.04),0 12px 26px -18px rgba(0,0,0,.6);scroll-behavior:smooth;-webkit-user-select:text;user-select:text}
   #story h3{margin:0 0 8px;font-size:19px;font-weight:700;text-align:center}
   #story h3 small{display:block;font:800 10.5px var(--ui);letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:3px}
@@ -130,6 +155,10 @@
   .rtext p{margin:0 0 .7em;text-indent:1.1em}.rtext p.dl{text-indent:0}
   .rtext .end{text-align:center;color:var(--accent);margin:12px 0 4px;letter-spacing:.4em}
   body.th-lysdor .rtext .end{color:#9a2a46}
+  .rew{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 auto 10px;width:max-content;max-width:100%;padding:7px 14px;border-radius:999px;background:#f6d77a;color:#3a2a08;font:800 14px var(--ui);opacity:0;transform:scale(.4) translateY(10px)}
+  .rew .zvk-ico{width:18px;height:18px}
+  .rew.go{animation:rewp .9s cubic-bezier(.2,1.6,.4,1) forwards}
+  @keyframes rewp{0%{opacity:0;transform:scale(.4) translateY(10px)}55%{opacity:1;transform:scale(1.15) translateY(-4px)}100%{opacity:1;transform:none;box-shadow:0 6px 18px -8px rgba(180,130,20,.9)}}
   .ract{display:flex;flex-direction:column;gap:8px;padding:10px 18px 16px;border-top:1px solid rgba(0,0,0,.08)}
   .ract .row{display:flex;gap:8px}
   .sec{flex:1;min-height:46px;border-radius:14px;background:rgba(0,0,0,.06);font:800 15px var(--ui);color:inherit}
@@ -149,6 +178,7 @@
   <header><button id="back" class="ib" hidden aria-label="Retour"></button><label class="ib langp" id="langBox"><span id="lang"></span><select id="langSel" aria-label="Langue"></select></label><h1 id="ttl"></h1><div class="hl"><button id="hint" class="ib" hidden aria-label="Indice"></button><button id="snd" class="ib" aria-label="Son"></button></div></header>
   <div id="lib" class="screen">
     <div class="brand"><h1 id="brandT"></h1><svg class="orn" viewBox="0 0 150 14" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 7h52M96 7h52"/><path d="M75 1.5l5.5 5.5-5.5 5.5L69.5 7z"/><circle cx="61" cy="7" r="1.6" fill="currentColor"/><circle cx="89" cy="7" r="1.6" fill="currentColor"/></svg><p id="brandS"></p></div>
+    <button id="daily" class="daily"></button>
     <button id="cont" class="cont" hidden></button>
     <div class="shelfT" id="shelfT"></div>
     <div class="shelf" id="shelf"></div>
@@ -156,6 +186,7 @@
   <div id="book" class="screen" hidden></div>
   <div id="game" class="screen" hidden>
     <div class="gbar"><span class="lbl" id="glbl"></span><span class="dots" id="dots"></span></div>
+    <div class="rbar" id="rbar" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i></i><span></span></div>
     <div id="story"></div>
     <div id="gridWrap"><svg id="lines"></svg><div id="grid"></div></div>
     <div id="words"></div>
@@ -886,6 +917,95 @@
 })(window);
 
 </script>
+<script id="zvads">
+/* zvads.js : module de pubs commun aux jeux ZVision (04/12/2026), repris de Girouette v1204-1030 (validé testeur + Expert).
+ * Modèle : jarvis-kb/modele-pubs-jeux.md. Pont natif : window.webkit.messageHandlers.ads (iOS NativeAds.swift, Android AdsBridge.kt).
+ *
+ *   ZVADS.setup({ jeu:'shelfsort', defauts:{...}, pause:on=>{}, menus:['title','end'], estNouveau:()=>bool, enJeu:()=>bool })
+ *     options (opt-in, 13/12) : minH = hauteur mini de la fenêtre pour une bannière (défaut 600 ; ex. 360 pour un jeu en paysage),
+ *     tient:(menu)=>bool = le menu visible tient-il au-dessus de la bannière (défaut : pas de défilement du menu lui-même)
+ *   ZVADS.inter(raison)        -> Promise<bool> interstitielle si les règles l'autorisent (sinon false, sans attendre)
+ *   ZVADS.video()              -> Promise<bool> vidéo récompensée, true seulement si la récompense est gagnée
+ *   ZVADS.ok()                 -> le SDK est prêt (sinon cacher les boutons vidéo)
+ *   ZVADS.banniere()           -> à appeler à chaque changement d'écran : bannière sur les menus seulement, zone sûre, jamais en jeu
+ *   ZVADS.choix()              -> formulaire « choix publicitaires » (réglages)
+ *   ZVADS.jouer(dt)            -> compteur de temps de jeu (protection du nouveau joueur)
+ * Règles (Expert 04/12) : interstitielle seulement si le tutoriel est fini, 3 min de jeu cumulées, partie/niveau >= premier,
+ * 75 s entre deux pubs (remis à zéro par une vidéo), jamais pendant le jeu. Réglages à distance : docs/ads/<jeu>.json.
+ * La bannière : les menus s'arrêtent au-dessus (html.ban + --ban), marge 44 px, compacte (html.tight) puis rien si ça ne tient pas. */
+(function (W) {
+  'use strict';
+  var D = W.document, DE = D.documentElement;
+  var Z = W.ZVADS = { prets: false, occupe: false, dernier: 0 };
+  var C = { jeu: 'jeu', defauts: {}, pause: function () {}, menus: [], estNouveau: function () { return false; }, enJeu: function () { return false; }, minH: 600, tient: null };
+  var ADC = {}, CLE = '', PT = 0, BAN = false, BANH = 0, tk = 0;
+  function NH(n) { return W.webkit && W.webkit.messageHandlers && W.webkit.messageHandlers[n]; }
+  function natif(n, m) { var h = NH(n); return h ? Promise.resolve(h.postMessage(m)).catch(function () { return false; }) : Promise.resolve(null); }
+  Z.natif = natif; Z.NH = NH;
+  Z.setup = function (cfg) {
+    for (var k in cfg) C[k] = cfg[k];
+    CLE = 'zvads.' + C.jeu;
+    ADC = Object.assign({ gap: 75, premier: 4, minPlay: 180, between: true }, C.defauts);
+    try { Object.assign(ADC, JSON.parse(localStorage.getItem(CLE + '.adc') || '{}')); PT = +localStorage.getItem(CLE + '.pt') || 0; } catch (e) {}
+    try {
+      fetch('https://zackvision-dotcom.github.io/zack-games-ios/ads/' + C.jeu + '.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+        if (!j || typeof j !== 'object') return; var k2 = {};
+        for (var n in j) if (typeof j[n] === 'number' || typeof j[n] === 'boolean') k2[n] = j[n];
+        Object.assign(ADC, k2); try { localStorage.setItem(CLE + '.adc', JSON.stringify(k2)); } catch (e) {}
+      }).catch(function () {});
+    } catch (e) {}
+    var go = function () { if (!NH('ads') || Z.lance) return; Z.lance = true;
+      natif('ads', { op: 'init' }).then(function (r) { Z.prets = !!r; if (Z.prets) Z.banniere(); return natif('ads', { op: 'status' }); })
+        .then(function (st) { Z.statut = st || null; if (C.statut) C.statut(st); }); };
+    W.addEventListener('pointerdown', go, { capture: true, once: true });
+    setTimeout(go, 1200);   // the shell also starts UMP + ATT at launch (iOS 7cac684)
+    W.addEventListener('resize', function () { if (Z.prets) Z.banniere(); });
+    return ADC;
+  };
+  Z.reglages = function () { return ADC; };
+  Z.ok = function () { return Z.prets; };
+  Z.jouer = function (dt) { PT += dt; if (Math.random() < 0.02) try { localStorage.setItem(CLE + '.pt', String(Math.round(PT))); } catch (e) {} };
+  function pause(on) {   /* tester 04/12: the game music must stop during the ad (it mixed with the ad sound) */
+    Z.occupe = on; try { C.pause(on); } catch (e) {}
+    try { var c = W.ZVK && W.ZVK.audio && W.ZVK.audio(); if (c) { if (on) c.suspend(); else c.resume(); } } catch (e) {}
+  }
+  Z.peutInter = function (n) {   // n = numéro de partie / niveau atteint
+    if (!Z.prets || C.estNouveau() || PT < ADC.minPlay || Date.now() - Z.dernier < ADC.gap * 1000) return false;
+    return (n || 0) >= ADC.premier;
+  };
+  Z.inter = function (n) {
+    if (!Z.peutInter(n)) return Promise.resolve(false);
+    pause(true);
+    return natif('ads', { op: 'interstitial' }).then(function (r) { pause(false); if (r) Z.dernier = Date.now(); return r; });
+  };
+  Z.video = function () {
+    if (!Z.prets || Z.occupe) return Promise.resolve(false);
+    pause(true);
+    return natif('ads', { op: 'rewarded' }).then(function (r) { pause(false); if (r === true) Z.dernier = Date.now(); return r === true; });
+  };
+  Z.choix = function () { return natif('ads', { op: 'consentForm' }); };
+  /* banner : the visible menu overlay must still fit above it, else no banner */
+  function menuVisible() { for (var i = 0; i < C.menus.length; i++) { var e = D.getElementById(C.menus[i]); if (e && !e.hidden) return e; } return null; }
+  function fits() { var m = menuVisible(); if (!m) return true; if (C.tient) { try { return !!C.tient(m); } catch (e) { return false; } } return m.scrollHeight <= m.clientHeight + 1; }
+  function layout(h) {
+    DE.style.setProperty('--ban', h + 'px'); DE.classList.toggle('ban', h > 0); DE.classList.remove('tight');
+    if (h > 0 && !fits()) { DE.classList.add('tight'); if (!fits()) { DE.classList.remove('ban', 'tight'); DE.style.setProperty('--ban', '0px'); return false; } }
+    return true;
+  }
+  function check() { if (BAN && !(BANH > 0 && layout(BANH))) { layout(0); BAN = false; natif('ads', { op: 'banner', show: false }); } }
+  Z.banniere = function () {
+    if (!NH('ads') || !Z.prets) { if (DE.classList.contains('ban')) layout(0); return; }   // no SDK (web) or not ready yet: no reserved space
+    var show = !C.enJeu() && !!menuVisible() && W.innerHeight >= (C.minH || 600);
+    show = show && layout(BANH > 0 ? BANH : (W.innerWidth >= 728 ? 90 : 62));
+    if (!show) layout(0);
+    if (BAN === show) { if (BAN && show) check(); return; }
+    BAN = show; var t = ++tk;
+    natif('ads', { op: 'banner', show: show }).then(function (h) { if (!show || !BAN || t !== tk) return; BANH = h; check(); });
+  };
+  Z.recheck = check;
+})(window);
+
+</script>
 <script id="stories">
 /* Chapitres Cachés : histoires originales (FR). Les mots entre [crochets] sont les mots cachés de la grille du chapitre.
    Une ligne vide = nouveau paragraphe. Textes écrits pour ce jeu (aucun personnage, titre ni intrigue repris). */
@@ -953,7 +1073,7 @@ Un [message], d'un numéro sans nom :
 « Elle ne dort pas. Elle me regarde. Ferme la porte de la chambre. »
 
 Quand je suis revenue à la fenêtre, le 14 était plongé dans le noir.` },
-{ t: 'Ce que Julien cache', x: `Le lendemain matin, Julien beurrait ses tartines comme si de rien n'était. Le message avait disparu de son téléphone. J'avais vérifié pendant qu'il était sous la douche.
+{ t: 'Ce que Julien cache', twist: true, x: `Le lendemain matin, Julien beurrait ses tartines comme si de rien n'était. Le message avait disparu de son téléphone. J'avais vérifié pendant qu'il était sous la douche.
 
 — Qui t'écrit à deux heures du matin ?
 
@@ -989,7 +1109,7 @@ J'ai ouvert un [tiroir]. Des vêtements neufs, avec les étiquettes. Taille sept
 Sur la porte, une petite plaque en bois peinte à la main :
 
 « Chambre de Zoé ».` },
-{ t: 'Les preuves', x: `Le [gendarme] m'a écoutée jusqu'au bout. Il avait des yeux gentils et un stylo qui n'écrivait rien.
+{ t: 'Les preuves', twist: true, x: `Le [gendarme] m'a écoutée jusqu'au bout. Il avait des yeux gentils et un stylo qui n'écrivait rien.
 
 — Une voisine trop aimable, une écharpe, une chambre décorée. Madame, je ne peux pas enregistrer de [plainte] pour ça. Il me faut des [preuves].
 
@@ -1004,7 +1124,7 @@ Une [ordonnance] était pliée dans la boîte. Je l'ai dépliée, les mains trem
 Je ne connaissais pas le médecin. Mais je connaissais la signature, ronde et appliquée, la même que sur la carte d'anniversaire de Zoé.
 
 Docteure Inès Valadier, [psychiatre].` },
-{ t: 'Le grenier du 14', x: `Inès m'avait donné un double de ses clés, le premier jour, « en cas d'[urgence] ». C'était une urgence.
+{ t: 'Le grenier du 14', twist: true, x: `Inès m'avait donné un double de ses clés, le premier jour, « en cas d'[urgence] ». C'était une urgence.
 
 J'ai attendu que sa voiture tourne au bout de la rue. Le 14 était silencieux et parfaitement rangé. Trop rangé. Pas une photo aux murs.
 
@@ -1023,7 +1143,7 @@ En bas, la porte d'entrée s'est ouverte. Des pas, deux voix. Celle d'Inès. Et 
 — Elle est là-haut ?
 
 — Oui. Laisse-la chercher.` },
-{ t: 'Le bleu des volets', x: `Ils m'attendaient dans le salon, assis côte à côte comme un couple qui reçoit.
+{ t: 'Le bleu des volets', twist: true, x: `Ils m'attendaient dans le salon, assis côte à côte comme un couple qui reçoit.
 
 Inès m'a servi un thé. Sa main ne tremblait pas.
 
@@ -1144,7 +1264,7 @@ Mon cœur a fait un bond qui n'avait rien à voir avec la [peur]. Puis la peur e
 Elio a souri au serveur, calme, comme si de rien n'était.
 
 — Quelqu'un qui croit que vous êtes ma [faiblesse].` },
-{ t: 'La boîte à gants', x: `Cette nuit-là, Elio a refusé que je rentre en taxi. Sa [voiture] attendait devant l'hôtel, noire, silencieuse, avec un chauffeur qui ne m'a pas dit bonsoir.
+{ t: 'La boîte à gants', twist: true, x: `Cette nuit-là, Elio a refusé que je rentre en taxi. Sa [voiture] attendait devant l'hôtel, noire, silencieuse, avec un chauffeur qui ne m'a pas dit bonsoir.
 
 — Où allons-nous ?
 
@@ -1184,7 +1304,7 @@ Noé. Sa voix était cassée, il chuchotait.
 — Alba, écoute-moi. Ne le crois pas. C'est lui qui a…
 
 La [ligne] a coupé.` },
-{ t: 'Livia', x: `Noé ne répondait plus. Ni le lendemain, ni le jour d'après. Son appartement était vide, la porte entrouverte.
+{ t: 'Livia', twist: true, x: `Noé ne répondait plus. Ni le lendemain, ni le jour d'après. Son appartement était vide, la porte entrouverte.
 
 Elio a juré qu'il le [protégeait]. Qu'il l'avait mis à l'abri, loin du port, loin des hommes en manteau gris. Il a juré, et je l'ai cru à moitié. C'était déjà trop.
 
@@ -1205,7 +1325,7 @@ Une jeune femme brune descendait d'une voiture rouge, un [sourire] tranchant aux
 Elle m'a détaillée de haut en bas.
 
 — Il ne t'a pas dit pour qui ta mère est vraiment partie ?` },
-{ t: 'Ce que savait Elio', x: `Livia n'a pas attendu de réponse. Elle est remontée dans sa voiture, et la nuit l'a avalée.
+{ t: 'Ce que savait Elio', twist: true, x: `Livia n'a pas attendu de réponse. Elle est remontée dans sa voiture, et la nuit l'a avalée.
 
 Elio m'a ramenée sur le bateau. Il a allumé la lanterne, puis il a sorti une [lettre] d'un tiroir fermé à clé.
 
@@ -1227,7 +1347,159 @@ Elio a pris ma main. Dehors, le [jour] se levait sur le port.
 
 Au [loin], une voiture rouge attendait sur la jetée, phares éteints.` },
   ]
+},
+{
+  id: 'neige', tag: 'Mystère', genre: 'Mystère · secret de famille', title: `L'Hôtel des Aiguilles`, short: 'Les Aiguilles',
+  blurb: `Une tempête enferme la famille Varenne dans son vieil hôtel de montagne, pour les quatre-vingts ans de la grand-mère. Au matin, la cousine de Maëlle a disparu. Ses bottes, elles, sont restées au pied du lit.`,
+  ch: [
+{ t: 'La route des Aiguilles', x: `La [tempête] nous a rattrapés au dernier virage. Quand la voiture s'est arrêtée devant les Aiguilles, on ne voyait plus que la lanterne du perron et les sapins courbés sous le poids du ciel.
+
+Grand-mère Odile fêtait ses quatre-vingts ans. Toute la famille Varenne était là, dans ce vieil [hôtel] de montagne qu'elle dirigeait depuis toujours, comme on dirige un pays.
+
+Ma [cousine] Adèle m'a sauté au cou dans le hall.
+
+— Tu dors avec moi, chambre 12. J'ai un truc énorme à te montrer.
+
+Au dîner, elle n'a presque rien mangé. Elle fixait grand-mère par-dessus les [bougies], une enveloppe pliée dans la poche de son gilet.
+
+Vers une heure du matin, on a frappé trois petits coups à notre porte. Adèle s'est levée sans allumer.
+
+— Dors. Je reviens.
+
+Au [matin], son lit était froid. Ses [bottes] attendaient au pied du lit, son téléphone sur l'oreiller.
+
+Sur le miroir de la salle de bain, quelqu'un avait écrit dans la buée, en lettres tremblées : « ELLE SAIT. »` },
+{ t: `Partie avant l'aube`, x: `Au petit-déjeuner, grand-mère a beurré sa tartine sans lever les yeux.
+
+— Adèle est partie avant l'aube. Une urgence à Lyon. Elle m'a laissé un mot.
+
+Elle a posé une [carte] sur la nappe. Trois lignes, une signature. Ce n'était pas l'écriture d'Adèle. Je la connaissais depuis l'école : elle dessinait des ronds sur ses i.
+
+— Partie comment ? La route est fermée.
+
+Mon oncle a haussé les épaules. Ma mère a tourné sa [cuillère] dans son café, longtemps, beaucoup trop longtemps.
+
+Je suis sortie. Le [parking] n'était plus qu'un champ blanc. Sous la neige, j'ai reconnu la forme de la petite [voiture] jaune d'Adèle. Personne ne l'avait déplacée depuis la veille.
+
+En remontant, j'ai croisé Rose, la femme de chambre. Cinquante ans, des gestes silencieux, un trousseau de [clés] à la ceinture. Elle a ralenti à ma hauteur sans me regarder.
+
+— Ne la cherchez pas dans les [étages], mademoiselle.
+
+Elle a jeté un coup d'œil vers la salle à manger, vers grand-mère.
+
+— Cherchez plus bas.` },
+{ t: 'Le registre de 1994', x: `Plus bas, il y avait la cuisine, la réception, et derrière, le bureau de grand-mère. Fermé à clé, comme toujours.
+
+J'ai attendu qu'elle monte faire sa sieste. Bastien, le veilleur de nuit, dormait sur sa chaise. Sa [lampe] de poche dépassait de son blouson.
+
+Dans le bureau, le [téléphone] fixe ne donnait plus de tonalité. Le fil avait été coupé net, aux ciseaux.
+
+Sur l'étagère s'alignaient des dizaines de [registres] reliés de cuir, un par hiver. Il en manquait un seul : 1994. Je l'ai trouvé au fond d'un [tiroir], sous des factures.
+
+Les pages de février sentaient la poussière et le [parfum] de grand-mère. Une seule ligne avait été barrée au feutre noir, mais l'encre avait pâli avec les années.
+
+J'ai approché la lampe.
+
+« Hélène Varenne, [chambre] 12. Partie sans laisser d'[adresse]. »
+
+Varenne. Notre nom. Chambre 12. Ma chambre.
+
+Ma mère m'a toujours juré qu'elle était fille unique.` },
+{ t: 'Hélène', x: `J'ai trouvé ma mère dans le [salon], seule devant la cheminée, une tisane froide entre les mains.
+
+J'ai posé le registre ouvert sur ses genoux. Elle n'a pas eu besoin de lire. Ses doigts ont trouvé la ligne barrée tout seuls.
+
+— Hélène était ma [jumelle], a-t-elle dit enfin. Un matin de février, sa chambre était vide. Maman a dit qu'elle avait fait une [fugue]. Qu'elle nous avait abandonnées.
+
+— Et vous l'avez crue ?
+
+— On n'avait pas le droit de ne pas la croire. Son nom est devenu [interdit] dans cette maison. Ses [photos] ont brûlé dans cette cheminée. J'avais dix-sept ans, Maëlle. J'ai obéi.
+
+Elle a levé vers moi des yeux pleins de [larmes].
+
+— Adèle m'a posé les mêmes questions hier soir. Exactement les mêmes.
+
+Derrière nous, le plancher a craqué. Grand-mère se tenait sur le seuil, appuyée sur sa canne, très droite.
+
+— Il y a des [portes] qu'on n'ouvre pas deux fois, a-t-elle dit doucement.
+
+Puis elle a souri, et c'était pire que tout.` },
+{ t: 'Plus bas', x: `Cette nuit-là, je n'ai pas fermé l'œil. À une heure, j'ai pris la lampe de Bastien et j'ai descendu l'escalier de service, celui que Rose empruntait.
+
+La [cave] sentait la terre et le vin. Des [tonneaux], des skis cassés, des malles empilées jusqu'au plafond. Au fond, derrière une [étagère] de bocaux, un courant d'air froid.
+
+L'étagère pivotait. Derrière, un [passage] étroit menait à une petite pièce.
+
+Une chambre de jeune fille, figée dans le temps. Des [affiches] de concerts aux murs, un baladeur à [cassettes], un calendrier arrêté sur février 1994. Tout était propre. Quelqu'un faisait la poussière ici depuis trente ans.
+
+Sur le lit, j'ai reconnu le gilet d'Adèle. Je l'ai touché : la [laine] était encore tiède.
+
+— Ne criez pas.
+
+La [voix] venait de derrière moi. Rose tenait une bougie, et pour la première fois, elle me regardait droit dans les yeux.
+
+— Votre cousine a dormi ici. Ce matin, elle est montée parler à votre grand-mère. Elle n'est jamais redescendue.` },
+{ t: 'Rose', twist: true, x: `Rose m'a fait asseoir sur le lit étroit.
+
+— Adèle a frappé chez moi la première nuit. Trois coups, comme je le lui avais appris cet été. Elle faisait l'arbre de la famille. À la [mairie] du village, dans les [archives], elle a trouvé un acte de [naissance]. Un bébé né ici, aux Aiguilles, en mars 1994.
+
+— Le bébé de qui ?
+
+— D'une fille de dix-sept ans que tout le monde croyait partie. Adèle est arrivée avec une [enveloppe] pleine de [preuves]. Je l'ai cachée ici. Ce matin, elle a voulu les montrer à Odile.
+
+Rose a posé la bougie. Elle a retiré lentement son [bonnet] de laine, puis ses lunettes épaisses.
+
+Sur sa tempe gauche, sous les cheveux gris, il y avait une petite [tache] brune en forme de croissant de lune.
+
+J'ai porté la main à ma propre tempe. Au même endroit, la même [marque]. Celle que ma mère appelait, quand j'étais petite, mon « bisou de la lune ».
+
+— Je ne m'appelle pas Rose, a-t-elle murmuré. Je m'appelle Hélène.` },
+{ t: 'Février 1994', twist: true, x: `Hélène a parlé à voix basse, comme si les murs pouvaient encore la dénoncer.
+
+— J'étais [enceinte]. Dix-sept ans, et un garçon de la station qui était reparti à la fin de la saison. Ta grand-mère a eu peur du [scandale]. Pour elle, l'hôtel et le nom passaient avant tout.
+
+Elle m'a cachée ici tout l'hiver. Quand le bébé est né, elle me l'a pris. Elle l'a confié à ma sœur, qui venait de se [marier]. Un enfant de plus chez les Varenne : personne n'a posé de questions.
+
+— Et toi ?
+
+— Moi, j'ai eu une [valise] et un billet de train. « Disparais, ou tu ne la reverras jamais. » J'ai disparu. Dix ans plus tard, je suis revenue sous un autre nom. Odile m'a reconnue tout de suite. Elle m'a gardée quand même, comme [domestique]. C'était ma [punition]. Et mon seul moyen de voir grandir ma [fille], un été sur deux.
+
+Elle a pris mes doigts dans ses [mains]. Elles tremblaient.
+
+— Ce bébé, Maëlle… c'était toi.` },
+{ t: 'Le troisième étage', twist: true, x: `Le troisième étage était fermé depuis l'hiver 1994. Hélène avait le double de toutes les [serrures] de l'hôtel, sauf celle-là. Alors j'ai pris la [hache] à incendie du couloir.
+
+Au troisième coup, la porte a cédé.
+
+Adèle était assise par terre, pâle, la voix cassée d'avoir trop appelé. Grand-mère se tenait devant la [cheminée], dans sa robe de fête. Elle jetait des feuilles une à une dans les [flammes].
+
+— Ce sont des photocopies, a soufflé Adèle. Les originaux sont à la mairie.
+
+Grand-mère s'est retournée. Elle a regardé Hélène, puis moi, puis la marque sur nos tempes. Elle n'a pas eu l'air surprise. Juste fatiguée.
+
+Dehors, un chasse-neige montait enfin la route. Des [gyrophares] bleus coloraient la [neige].
+
+— Tu crois connaître la vérité, Maëlle. Tu n'en connais que la moitié.
+
+Elle a ouvert la main. Dans sa paume, une vieille [clé] de laiton, avec une [étiquette] jaunie : « Chambre 13 ».
+
+Il n'y a pas de chambre 13 aux Aiguilles. Il n'y en a jamais eu.` },
+  ]
 }
+];
+
+/* Grille du jour : énigmes et pensées originales (7 phrases, 6 mots cachés, la dernière phrase se dévoile en dernier). */
+window.DAILY_FR = [
+{ t: 'Qui suis-je ?', x: `Je garde vos [secrets] sans jamais les lire. On me ferme à [clé], on me cache sous le [lit]. Certains me remplissent d'[encre], d'autres de [larmes]. Je vieillis avec vous, [page] après page. Le jour où l'on me trouve, plus rien n'est pareil. Qui suis-je ? Réponse : le journal intime.` },
+{ t: 'Qui suis-je ?', x: `Je suis petite et froide. J'ouvre les [portes] et les [coffres]. On me cache sous un [pot] de fleurs ou au fond d'une [poche]. Si l'on me perd, la [maison] devient une forteresse. Je n'ai qu'une dent, mais elle connaît tous les [secrets]. Qui suis-je ? Réponse : la clé.` },
+{ t: 'Qui suis-je ?', x: `Je tombe sans bruit et sans me faire mal. J'efface les [routes] et les [chemins]. Je garde les [traces] de ceux qui fuient. Les [enfants] m'aiment, les [voyageurs] me craignent. Au [printemps], je pleure puis je disparais. Qui suis-je ? Réponse : la neige.` },
+{ t: 'Qui suis-je ?', x: `Je montre tout et je ne dis rien. Le matin, je reçois les [visages] encore endormis. Le soir, la [buée] écrit sur moi des [messages]. Je ne sais pas [mentir], mais je mets tout à l'[envers]. Si l'on me [brise], on dit que le malheur dure sept ans. Qui suis-je ? Réponse : le miroir.` },
+{ t: 'Pensée du soir', x: `Un secret est une [lettre] qu'on n'envoie jamais. On la [plie], on la [cache], on l'oublie presque. Puis un soir, quelqu'un la [trouve]. Et l'[encre] n'a pas [pâli] d'un seul jour. Les secrets ne vieillissent pas. Ils attendent, patients. Ils savent qu'on finit toujours par revenir.` },
+{ t: 'Qui suis-je ?', x: `Je dors dans votre [poche] et je me réveille en [vibrant]. Je connais vos amis, vos [photos], vos [mensonges]. La nuit, mon [écran] éclaire les visages inquiets. Un seul [message] de moi peut tout changer. Je n'ai pas de cœur, mais je vous fais battre le vôtre. Qui suis-je ? Réponse : le téléphone.` },
+{ t: 'Qui suis-je ?', x: `Je relie la [cave] au [grenier]. Je grince la [nuit] quand quelqu'un ne veut pas être entendu. Chaque [marche] garde le poids d'un pas. Les [enfants] me descendent en courant, les [anciens] en se tenant. Je ne bouge jamais, et pourtant je vous emmène partout. Qui suis-je ? Réponse : l'escalier.` },
+{ t: 'Pensée du soir', x: `Il existe deux sortes de [silences]. Celui des gens qui n'ont rien à [dire]. Et celui des gens qui en savent [trop]. Le premier est [paisible] comme un lac. Le second est [lourd] comme une [porte] fermée. Apprends à les distinguer. Un jour, cela comptera.` },
+{ t: 'Qui suis-je ?', x: `Je pleure en [silence] tout en éclairant les [visages]. Plus je [brille], plus je raccourcis. Un [souffle] suffit à me faire taire. On m'allume pour les [fêtes] et quand le [courant] saute. À la fin, il ne reste de moi qu'un peu de cire froide. Qui suis-je ? Réponse : la bougie.` },
+{ t: 'Qui suis-je ?', x: `Je suis ouverte aux uns, fermée aux autres. On me [claque] dans la colère, on me [pousse] dans la [peur]. J'ai une [poignée], mais je ne serre la main de personne. Derrière moi, il y a toujours une [histoire]. Certains [frappent] trois coups avant d'entrer. Qui suis-je ? Réponse : la porte.` },
 ];
 
 </script>
@@ -1242,31 +1514,54 @@ const UI = {
     cont: 'Reprendre', start: 'Commencer', chap: 'Chapitre {n}', chapOf: 'Chapitre {n} sur {t}', prog: '{a}/{t} chapitres', read: 'Lire le chapitre {n}', reread: 'Relire', done: 'Lu',
     locked: 'Verrouillé', cur: 'À découvrir', unlocked: 'Chapitre {n} débloqué', next: 'Chapitre suivant', lib: 'Bibliothèque', close: 'Fermer', more: 'Trouve un mot pour lire la suite',
     tut: 'Glisse le doigt sur les lettres pour entourer un mot. Chaque mot révèle la suite du texte.', hint: 'Indice', endT: 'Fin du premier tome. La suite arrive bientôt.',
-    share: 'J\'ai débloqué le chapitre {n} de « {s} » dans Chapitres Cachés.', back: 'Retour', snd: 'Son', finished: 'Terminé' },
+    share: 'J\'ai débloqué le chapitre {n} de « {s} » dans Chapitres Cachés.', back: 'Retour', snd: 'Son', finished: 'Terminé',
+    daily: 'Grille du jour', dailySub: 'Une énigme à dévoiler', dailyDone: 'Énigme du jour résolue', dailyAgain: 'Résolue · reviens demain', streak: 'Série : {n} j', streak0: 'Commence ta série',
+    giftNext: 'À {n} jours : +1 indice', gift: 'Série de {n} jours : +1 indice offert !', reward: '+1 indice', readPct: '{p} % lu' },
   en: { title: 'Hidden Chapters', brand: 'Hidden <i>Chapters</i>', tagline: 'Every puzzle unlocks a chapter.', shelf: 'Your library', soon: 'New story soon',
     cont: 'Continue', start: 'Start', chap: 'Chapter {n}', chapOf: 'Chapter {n} of {t}', prog: '{a}/{t} chapters', read: 'Read chapter {n}', reread: 'Read again', done: 'Read',
     locked: 'Locked', cur: 'Up next', unlocked: 'Chapter {n} unlocked', next: 'Next chapter', lib: 'Library', close: 'Close', more: 'Find a word to keep reading',
     tut: 'Drag your finger over the letters to circle a word. Each word reveals more of the story.', hint: 'Hint', endT: 'End of book one. More is coming soon.',
-    share: 'I unlocked chapter {n} of "{s}" in Hidden Chapters.', back: 'Back', snd: 'Sound', finished: 'Finished' },
+    share: 'I unlocked chapter {n} of "{s}" in Hidden Chapters.', back: 'Back', snd: 'Sound', finished: 'Finished',
+    daily: 'Daily puzzle', dailySub: 'A riddle to reveal', dailyDone: 'Daily riddle solved', dailyAgain: 'Solved · come back tomorrow', streak: 'Streak: {n} d', streak0: 'Start your streak',
+    giftNext: 'Day {n}: +1 free hint', gift: '{n}-day streak: +1 free hint!', reward: '+1 hint', readPct: '{p}% read' },
 };
-const STORIES = { fr: window.STORIES_FR };
+const STORIES = { fr: window.STORIES_FR }, DAILY = { fr: window.DAILY_FR };
 const NAV = (navigator.language || 'fr').slice(0, 2).toLowerCase();
 const KEY = 'chapitrescaches.save.v1';
-let S = { lang: null, muted: false, prog: {}, hints: 3, hintDay: '', plays: 0, tut: 0, last: null, cur: null };
+let S = { lang: null, muted: false, prog: {}, hints: 3, hintDay: '', plays: 0, tut: 0, last: null, cur: null, daily: { last: '', n: 0, best: 0 } };
 try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
 let lang = S.lang && STORIES[S.lang] ? S.lang : STORIES[NAV] ? NAV : 'fr';
 const T = () => UI[lang] || UI.en, BOOKS = () => STORIES[lang] || STORIES.fr;
 const fmt = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]), $ = id => document.getElementById(id), I = (n, o) => ZVK.icon(n, o);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const today = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
+const dkey = d => d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(), today = () => dkey(new Date());
+const yday = () => { const d = new Date(); d.setDate(d.getDate() - 1); return dkey(d); };
 if (S.hintDay !== today()) { S.hintDay = today(); S.hints = Math.max(S.hints, 3); }
-const save = () => { try { if (G) S.cur = !G.words.every(w => w.found) ? { sid: G.sid, ci: G.ci, f: G.words.map(w => w.found), hints: G.hints } : null; localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
-const book = id => BOOKS().find(b => b.id === id);
+const save = () => { try { if (G) S.cur = !G.words.every(w => w.found) ? { sid: G.sid, ci: G.ci, f: G.words.map(w => w.found), hints: G.hints, day: today() } : null; localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+/* grille du jour : une énigme par jour (même pour tous), série de jours consécutifs, indice offert à 3 et 7 jours */
+const dayNum = () => { const d = new Date(); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); };
+const dailyBook = () => { const L = DAILY[lang] || DAILY.fr, c = L[dayNum() % L.length], t = T(); return { id: 'daily', title: t.daily, short: t.daily, genre: t.daily, ch: [c] }; };
+const streak = () => { const D = S.daily || {}; return D.last === today() || D.last === yday() ? (D.n || 0) : 0; };
+const dailyDoneToday = () => (S.daily || {}).last === today();
+const GIFT = n => n === 3 || (n > 0 && n % 7 === 0);
+function dailyWin() { const D = S.daily = Object.assign({ last: '', n: 0, best: 0 }, S.daily); if (D.last === today()) return 0; D.n = D.last === yday() ? (D.n || 0) + 1 : 1; D.last = today(); D.best = Math.max(D.best || 0, D.n); const g = GIFT(D.n) ? 1 : 0; S.hints += g; save(); return g; }
+const book = id => id === 'daily' ? dailyBook() : BOOKS().find(b => b.id === id);
 const done = id => S.prog[id] || 0;
 
-/* ---------- pont pubs (apps et portails seulement), mêmes règles que Mots Mêlés : interstitielle toutes les 3 grilles, vidéo pour un indice ---------- */
+/* ---------- pubs : games-kit/zvads.js (ZVADS) sur le pont natif « ads ». Règles Expert 19/12 : interstitielle seulement en passant au chapitre suivant,
+   après la fin du 3e chapitre (premier: 3), 180 s de jeu cumulé (minPlay), 75 s entre deux (gap), tutoriel fini ; jamais après le dernier chapitre
+   d'une histoire, ni après un retournement (twist), ni au retour à la bibliothèque, ni pendant une grille. « Sans pub » coupe toutes les interstitielles
+   (et la pub maison) ; la vidéo volontaire pour un indice reste. ---------- */
 const ADS = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.ads;
-const ad = kind => kind === 'interstitial' && S.noads ? Promise.resolve(false) : ADS ? Promise.resolve().then(() => ADS.postMessage({ op: kind })).then(ok => !!ok, () => false) : Promise.resolve(false);
+ZVADS.setup({ jeu: 'chapitrescaches', defauts: { gap: 75, premier: 3, minPlay: 180, between: false }, menus: [], estNouveau: () => !S.tut, enJeu: () => screen === 'game' });
+const adRules = () => { const p = ZVADS.prets; ZVADS.prets = true; try { return ZVADS.peutInter(S.plays); } finally { ZVADS.prets = p; } };
+async function chapterAd(b, ci) {
+  if (S.noads || !b || b.id === 'daily' || ci >= b.ch.length - 1 || b.ch[ci].twist || !adRules()) return false;
+  if (ZVADS.prets && await ZVADS.inter(S.plays)) return true;
+  if (!ZVG.on()) return false;
+  ZVADS.dernier = Date.now(); return ZVG.house();
+}
+setInterval(() => { if (screen === 'game' && G && !G.over && !document.hidden && $('reader').hidden) ZVADS.jouer(1); }, 1000);
 
 /* ---------- achat « Sans pub » (pont StoreKit de l'app iOS). Pas de pont = pas de ligne boutique ---------- */
 const STORE = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.store, NOADS_ID = 'com.zvisionclub.chapitrescaches.noads';
@@ -1288,7 +1583,6 @@ if (STORE) {
   storeCall({ op: 'drain' }).then(ids => { if ((ids || []).includes(NOADS_ID)) grantNoads(); }).catch(() => {});
   storeCall({ op: 'products', ids: [NOADS_ID] }).then(l => { if (l && l[0]) { naPrice = l[0].price; noadsBox(); } }).catch(() => {});
 }
-if (ADS) try { ADS.postMessage({ op: 'init' }); } catch (e) {}
 
 /* ---------- kit de croissance (app iOS seulement : window.ZV) ; rien ne s'affiche sur le web ---------- */
 const ZVG = (() => {
@@ -1317,12 +1611,8 @@ const ZVG = (() => {
         b.addEventListener('click', () => { try { ZVK.sfx('tap'); } catch (e) {} window.ZV.moreGames(kitLang()); }); parent.appendChild(b); }
       b.style.display = on() && (+window.ZV.others || 0) > 0 ? '' : 'none'; b.textContent = tx(1);
     },
-    /* moment d'interstitielle existant : AdMob d'abord ; pub maison seulement si aucune n'était prête (jamais avec « Sans pub ») */
-    async inter(ad, noads) {
-      if (await ad('interstitial')) return true;
-      if (noads || !on()) return false;
-      try { return !!(await window.ZV.houseAd(kitLang())); } catch (e) { return false; }
-    },
+    /* pub maison : seulement au moment d'une interstitielle qui n'était pas prête (voir chapterAd) */
+    async house() { try { return !!(await window.ZV.houseAd(kitLang())); } catch (e) { return false; } },
   };
 })();
 
@@ -1331,13 +1621,14 @@ const MUSIC = {
   lib: { bpm: 66, root: 60, prog: 'calm', vol: 0.5 },
   voisine: { bpm: 54, root: 50, prog: [[0, 3, 7], [8, 12, 15], [5, 8, 12], [7, 11, 14]], vol: 0.62 },
   lysdor: { bpm: 70, root: 57, prog: [[0, 4, 11], [9, 12, 16], [5, 9, 12], [7, 11, 14]], vol: 0.58 },
+  neige: { bpm: 60, root: 52, prog: [[0, 3, 10], [5, 8, 12], [-2, 2, 5], [7, 10, 14]], vol: 0.62 },
 };
 let musicKey = '';
 const music = k => { if (k === musicKey) return; musicKey = k; ZVK.music.play(MUSIC[k] || MUSIC.lib); };
-ZVK.sfx.mute(!!S.muted); ZVK.sfx.preload(['tap', 'select', 'word', 'unlock', 'error', 'whoosh', 'back', 'card_slide']);
+ZVK.sfx.mute(!!S.muted); ZVK.sfx.preload(['tap', 'select', 'word', 'unlock', 'error', 'whoosh', 'back', 'card_slide', 'coin']);
 
 /* ---------- texte : phrases, fragments révélés mot après mot ---------- */
-const typo = s => s.replace(/'/g, '’');
+const typo = s => s.replace(/'/g, '’').replace(/ ([?!:;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
 function parse(c) {
   const words = [...c.x.matchAll(/\[([^\]]+)\]/g)].map(m => m[1]), K = words.length;
   const paras = c.x.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean), units = [];
@@ -1395,8 +1686,17 @@ const ART = {
     + '<path d="M150 112a13 13 0 1 0 7 23a10.5 10.5 0 1 1-7-23z" fill="#f1d58e" opacity=".85"/>'
     + '<g transform="translate(100 178)" fill="#e2bf6a" stroke="#8a6a24" stroke-width=".8"><path d="M0 46C-3 22-2 6 0-38C2 6 3 22 0 46z"/><path d="M0 18C-10 4-30-6-40-30C-22-26-8-14 0 0z"/><path d="M0 18C10 4 30-6 40-30C22-26 8-14 0 0z"/><path d="M-3 26C-14 22-26 26-34 36C-20 36-10 34-2 30z"/><path d="M3 26C14 22 26 26 34 36C20 36 10 34 2 30z"/><circle r="2.6" cy="-42" fill="#f6dc96"/><circle r="2" cx="-9" cy="-30" fill="#f6dc96"/><circle r="2" cx="9" cy="-30" fill="#f6dc96"/></g>'
     + '<path d="M100 224v40" stroke="#c9a24b" stroke-width="1.6"/><g transform="translate(24 262)"><rect width="152" height="16" fill="#f3e6c8" rx="1"/>' + Array.from({ length: 13 }, (_, i) => '<path d="M' + (i * 11.7 + 11.7) + ' 0v16" stroke="#3b0b1a" stroke-width=".8"/>' + ([0, 1, 3, 4, 5, 7, 8, 10, 11].includes(i) ? '<rect x="' + (i * 11.7 + 8) + '" width="7" height="10" fill="#2a0612"/>' : '')).join('') + '</g></svg>',
+  neige: '<svg class="art" viewBox="0 0 200 300" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="gn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2fafc"/><stop offset="1" stop-color="#a9cfd9"/></linearGradient><radialGradient id="gm" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffcf6e" stop-opacity=".65"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient></defs>'
+    + '<path d="M-10 200L26 128l12 18 22-54 16 34 18-26 24 48 20-42 14 22 22-40 36 80v112H-10z" fill="#2c6475"/><path d="M-10 214L40 160l20 18 30-30 26 40 30-26 26 22 38-20v136H-10z" fill="#1b4655"/>'
+    + '<path d="M60 92l-9 22 6-3 5 7 4-9 6 5zM176 96l-8 18 6-2 4 6 5-7 5 3zM140 110l-7 15 5-2 4 5 3-6 4 2zM26 128l-6 12 5-1 3 4 3-5 2 1zM94 104l-5 10 4-1 3 4 2-4 3 1z" fill="url(#gn)"/>'
+    + '<path d="M-10 252Q60 234 110 246T210 240V300H-10z" fill="url(#gn)"/>'
+    + '<circle cx="113" cy="184" r="22" fill="url(#gm)"/><path d="M62 248V172h76v76z" fill="#0a1d25"/><path d="M54 174l46-34 46 34z" fill="#0a1d25"/><path d="M54 174l46-34 46 34h-8l-38-27-38 27z" fill="url(#gn)"/>'
+    + [178, 199, 220].map((y, r) => [69, 86, 104, 121].map(x => '<rect x="' + x + '" y="' + y + '" width="10" height="12" rx="1" fill="' + (r === 0 && x === 104 ? '#ffc861' : '#1f3d49') + '"/>').join('')).join('')
+    + '<path d="M94 248v-14a6 6 0 0 1 12 0v14z" fill="#1f3d49"/><circle cx="100" cy="236" r="1.6" fill="#ffc861"/>'
+    + '<g fill="#07161c"><path d="M14 262l11-40 11 40z"/><path d="M34 258l8-30 8 30z"/><path d="M152 260l10-38 10 38z"/><path d="M170 266l12-44 12 44z"/></g>'
+    + '<g fill="#fff">' + Array.from({ length: 34 }, (_, i) => '<circle cx="' + ((i * 47 + 13) % 200) + '" cy="' + ((i * 71 + 29) % 290) + '" r="' + (0.8 + (i % 3) * 0.45) + '" opacity="' + (0.45 + (i % 4) * 0.12) + '"/>').join('') + '</g></svg>',
 };
-const coverHTML = (b, cls) => '<div class="' + (cls || '') + '"><div class="cover cv-' + b.id + '">' + (ART[b.id] || '') + '<div class="ct cg">' + esc(b.tag || b.genre) + '</div><div class="ct cn">' + esc(b.title) + '</div></div></div>';
+const coverHTML = (b, cls) => { const pc = Math.round(done(b.id) / b.ch.length * 100); return '<div class="' + (cls || '') + '"><div class="cover cv-' + b.id + '">' + (ART[b.id] || '') + '<div class="ct cg">' + esc(b.tag || b.genre) + '</div><div class="ct cn">' + esc(b.title) + '</div><div class="cpb" role="progressbar" aria-valuenow="' + pc + '" aria-valuemin="0" aria-valuemax="100" aria-label="' + esc(fmt(T().readPct, { p: pc })) + '"><i style="width:' + pc + '%"></i></div></div></div>'; };
 
 /* ---------- écrans ---------- */
 let G = null, P = null, sel = null, hintCell = null, screen = 'lib', curBook = null;
@@ -1417,9 +1717,16 @@ function home() {
     c.innerHTML = coverHTML(last, 'mini') + '<span><span class="k">' + esc(t.cont) + '</span><b>' + esc(last.ch[n].t) + '</b><small>' + esc(last.short) + ' · ' + esc(fmt(t.chapOf, { n: n + 1, t: last.ch.length })) + '</small></span><span class="go">' + I('next') + '</span>';
     c.onclick = () => { ZVK.sfx('select'); ZVK.haptic('light'); curBook = last.id; ZVK.transition(() => start(last.id, n), { color: 'rgba(20,16,14,.9)', silent: true }); };
   } else c.hidden = true;
-  $('shelf').innerHTML = BOOKS().map(b => { const d = done(b.id), tt = b.ch.length; return '<button class="bk" data-b="' + b.id + '">' + coverHTML(b) + '<span class="meta"><b>' + esc(b.title) + '</b><small>' + esc(d >= tt ? t.finished : fmt(t.prog, { a: d, t: tt })) + '</small><span class="pb"><i style="width:' + Math.round(d / tt * 100) + '%"></i></span></span></button>'; }).join('')
+  dailyCard();
+  $('shelf').innerHTML = BOOKS().map(b => { const d = done(b.id), tt = b.ch.length; return '<button class="bk" data-b="' + b.id + '">' + coverHTML(b) + '<span class="meta"><b>' + esc(b.title) + '</b><small>' + esc(d >= tt ? t.finished : fmt(t.prog, { a: d, t: tt })) + '</small></span></button>'; }).join('')
     + '<div class="bk soon"><div class="cover cv-soon"><span>' + I('lock') + esc(t.soon) + '</span></div></div>';
   noadsBox(); ZVG.more($('lib'), 'zvg-more');
+}
+function dailyCard() {
+  const t = T(), n = streak(), dn = dailyDoneToday(), nx = n < 3 ? 3 : n < 7 ? 7 : (Math.floor(n / 7) + 1) * 7, el = $('daily');
+  el.className = 'daily' + (dn ? ' dn' : '') + (n ? ' hot' : '');
+  el.innerHTML = '<span class="fl">' + I('flame') + '<b id="streakN">' + n + '</b></span><span class="dt"><span class="k">' + esc(t.daily) + '</span><b>' + esc(dn ? t.dailyAgain : t.dailySub) + '</b><small>' + esc(n ? fmt(t.streak, { n }) : t.streak0) + ' · ' + esc(fmt(t.giftNext, { n: nx })) + '</small></span><span class="go">' + I(dn ? 'check' : 'next') + '</span>';
+  el.onclick = () => { ZVK.sfx('select'); ZVK.haptic('light'); if (dn) { curBook = null; openReader('daily', 0, false); } else ZVK.transition(() => start('daily', 0), { color: 'rgba(20,16,14,.9)', silent: true }); };
 }
 $('shelf').onclick = e => { const b = e.target.closest('[data-b]'); if (!b) return; ZVK.sfx('select'); ZVK.haptic('light'); openBook(b.dataset.b); };
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
@@ -1437,8 +1744,8 @@ function openBook(id) {
 /* ---------- partie ---------- */
 function start(sid, ci, restore) {
   ZVK.clearFx(); ZVK.hand.hide(); closeReader(true); const b = book(sid); if (!b || !b.ch[ci]) return home();
-  curBook = sid; S.last = sid; const c = b.ch[ci]; P = parse(c); if (!restore && S.cur && S.cur.sid === sid && S.cur.ci === ci) restore = S.cur;
-  G = Object.assign(make(P.words, SIZE[ci], DIRS(ci), hash(sid + ':' + ci)), { sid, ci, hints: 0 });
+  const dy = sid === 'daily'; curBook = sid; if (!dy) S.last = sid; const c = b.ch[ci]; P = parse(c); if (!restore && S.cur && S.cur.sid === sid && S.cur.ci === ci && (!dy || S.cur.day === today())) restore = S.cur;
+  G = Object.assign(make(P.words, dy ? 9 : SIZE[ci], DIRS(dy ? 3 : ci), hash(sid + ':' + ci + (dy ? ':' + today() : ''))), { sid, ci, hints: 0 });
   if (restore && restore.f) { restore.f.forEach((f, i) => { if (G.words[i]) G.words[i].found = !!f; }); G.hints = restore.hints || 0; }
   hintCell = null; sel = null; show('game'); texts(); $('ttl').textContent = b.short; save(); draw(); storyRender(true);
   if (!S.tut) setTimeout(tutorial, 600);
@@ -1446,14 +1753,16 @@ function start(sid, ci, restore) {
 const nFound = () => G.words.filter(w => w.found).length;
 function storyRender(first) {
   const b = book(G.sid), c = b.ch[G.ci], t = T(), r = nFound();
-  $('glbl').textContent = fmt(t.chapOf, { n: G.ci + 1, t: b.ch.length }); $('dots').innerHTML = G.words.map(w => '<i class="' + (w.found ? 'on' : '') + '"></i>').join('');
-  $('story').innerHTML = '<h3><small>' + esc(fmt(t.chap, { n: G.ci + 1 })) + '</small>' + typo(esc(c.t)) + '</h3>' + textHTML(c, P, r, G.words.map(w => w.found)) + (r < P.K ? '<div class="more">' + esc(t.more) + '</div>' : '');
+  $('glbl').textContent = G.sid === 'daily' ? b.ch[0].t + ' · ' + t.daily : fmt(t.chapOf, { n: G.ci + 1, t: b.ch.length }); readBar(); $('dots').innerHTML = G.words.map(w => '<i class="' + (w.found ? 'on' : '') + '"></i>').join('');
+  $('story').innerHTML = '<h3><small>' + esc(G.sid === 'daily' ? t.daily : fmt(t.chap, { n: G.ci + 1 })) + '</small>' + typo(esc(c.t)) + '</h3>' + textHTML(c, P, r, G.words.map(w => w.found)) + (r < P.K ? '<div class="more">' + esc(t.more) + '</div>' : '');
   if (first) $('story').scrollTop = 0;
 }
+function readBar() { const b = book(G.sid), r = $('rbar'); r.hidden = G.sid === 'daily'; if (r.hidden) return; const pc = Math.round((G.ci + nFound() / G.words.length) / b.ch.length * 100);
+  r.querySelector('i').style.width = pc + '%'; r.querySelector('span').textContent = fmt(T().readPct, { p: pc }); r.setAttribute('aria-valuenow', pc); }
 function reveal(idx, wi) {
   const st = $('story'); st.querySelectorAll('.fr.f' + idx).forEach(e => { e.classList.remove('veil'); e.classList.add('new'); });
   const kw = st.querySelector('.kw[data-k="' + wi + '"]'); if (kw) kw.classList.add('on');
-  $('dots').innerHTML = G.words.map(w => '<i class="' + (w.found ? 'on' : '') + '"></i>').join('');
+  $('dots').innerHTML = G.words.map(w => '<i class="' + (w.found ? 'on' : '') + '"></i>').join(''); readBar();
   if (idx >= P.K) { const m = st.querySelector('.more'); if (m) m.remove(); }
   const first = st.querySelector('.fr.f' + idx); if (first) st.scrollTop = Math.max(0, first.offsetTop - 64);
   ZVK.sfx('card_slide', { delay: 0.25, vol: 0.5 });
@@ -1472,8 +1781,8 @@ function draw() {
   $('words').innerHTML = G.words.map((w, i) => '<span id="w' + i + '" class="' + (w.found ? 'done' : '') + '">' + (w.found ? I('check') : '') + esc(w.p) + '</span>').join('');
   fit(); lines(); hintBtn();
 }
-function hintBtn() { $('hint').innerHTML = I(S.hints <= 0 && ADS ? 'video' : 'hint') + '<b class="hn">' + Math.max(0, S.hints) + '</b>'; $('hint').style.opacity = S.hints > 0 || ADS ? 1 : 0.4; $('hint').setAttribute('aria-label', T().hint); }
-const HL = { voisine: ['#c2343c', '#6f8ab8', '#a64b6a', '#4f7d7a', '#b0763a', '#7a63a8', '#5d8f5b', '#c25b3c'], lysdor: ['#c9a24b', '#d4677e', '#b48ad0', '#e09a5a', '#7fb2a0', '#e2c26e', '#cf7f9a', '#9fb3d4'] };
+function hintBtn() { const v = ADS && ZVADS.ok(); $('hint').innerHTML = I(S.hints <= 0 && v ? 'video' : 'hint') + '<b class="hn">' + Math.max(0, S.hints) + '</b>'; $('hint').style.opacity = S.hints > 0 || v ? 1 : 0.4; $('hint').setAttribute('aria-label', T().hint); }
+const HL = { neige: ['#3a9bb3', '#e0a43a', '#7a8fc4', '#5fae8f', '#c46a6a', '#9a7cc0', '#d08a4c', '#4f8fa8'], daily: ['#8c1d3a', '#c9a24b', '#4f7d7a', '#7a63a8', '#b0763a', '#6f8ab8', '#a64b6a', '#5d8f5b'], voisine: ['#c2343c', '#6f8ab8', '#a64b6a', '#4f7d7a', '#b0763a', '#7a63a8', '#5d8f5b', '#c25b3c'], lysdor: ['#c9a24b', '#d4677e', '#b48ad0', '#e09a5a', '#7fb2a0', '#e2c26e', '#cf7f9a', '#9fb3d4'] };
 function lines() {
   const n = G.n, u = 100 / n, c = v => (v + 0.5) * u, pal = HL[G.sid] || HL.voisine; let h = '';
   G.words.forEach((w, i) => { if (w.found) h += '<line class="' + (G.fresh === i ? 'new' : '') + '" x1="' + c(w.x0) + '%" y1="' + c(w.y0) + '%" x2="' + c(w.x1) + '%" y2="' + c(w.y1) + '%" stroke="' + pal[i % pal.length] + '" stroke-opacity=".55" stroke-width="' + u * 0.78 + '%" stroke-linecap="round"/>'; });
@@ -1499,44 +1808,50 @@ const endSel = () => { if (!sel) return; const s = sel; sel = null;
   else if (len > 1) ZVK.sfx('error', { vol: 0.3 });
   lines(); };
 function found(s, w, target, cb) {
-  const a = cellCenter(s.x0, s.y0), b = cellCenter(s.x1, s.y1), cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2; ZVK.sparkle(cx, cy, { count: 12, color: G.sid === 'lysdor' ? '#e7c879' : '#ff8a8a' });
+  const a = cellCenter(s.x0, s.y0), b = cellCenter(s.x1, s.y1), cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2; ZVK.sparkle(cx, cy, { count: 12, color: ({ lysdor: '#e7c879', neige: '#bfe9f2', daily: '#c9a24b' })[G.sid] || '#ff8a8a' });
   const tag = document.createElement('span'); tag.textContent = w.p;
   tag.style.cssText = 'position:fixed;left:' + cx + 'px;top:' + cy + 'px;transform:translate(-50%,-50%);background:var(--accent);color:var(--onAccent);font:800 15px var(--ui);letter-spacing:.06em;padding:4px 10px;border-radius:999px;z-index:60;pointer-events:none';
   document.body.appendChild(tag); setTimeout(() => { ZVK.flyTo(tag, target, { ms: 520, scale: 0.7 }).then(cb); tag.style.visibility = 'hidden'; setTimeout(() => tag.remove(), 30); }, 160);
 }
 wrap.addEventListener('pointerup', endSel); wrap.addEventListener('pointercancel', endSel);
-$('hint').onclick = async () => { if (!G || G.over) return; if (S.hints <= 0) { if (!ADS || !(await ad('rewarded'))) { ZVK.shake($('hint')); return; } S.hints = 1; }
+$('hint').onclick = async () => { if (!G || G.over) return; if (S.hints <= 0) { if (!ADS || !(await ZVADS.video())) { ZVK.shake($('hint')); return; } S.hints = 1; }
   const w = G.words.find(w => !w.found); if (!w) return; S.hints--; G.hints++; hintCell = { x: w.x0, y: w.y0 }; const i = G.words.indexOf(w); $('w' + i).className = 'hint'; save(); hintBtn(); lines(); ZVK.sfx('select'); ZVK.hand.tap(cellCenter(w.x0, w.y0)); setTimeout(() => ZVK.hand.hide(), 2600); };
 
 /* ---------- chapitre terminé : texte complet + chapitre suivant ---------- */
 function complete() {
-  if (!G) return; const b = book(G.sid); S.prog[G.sid] = Math.max(done(G.sid), G.ci + 1); S.plays++; S.cur = null; const sid = G.sid, ci = G.ci; G = null; save();
+  if (!G) return; const sid = G.sid, ci = G.ci, dy = sid === 'daily'; let gift = 0;
+  if (dy) gift = dailyWin(); else { S.prog[sid] = Math.max(done(sid), ci + 1); S.plays++; S.hints++; }
+  S.cur = null; G = null; save();
   ZVK.sfx('unlock'); ZVK.haptic('success'); ZVG.won();
-  const r = $('story').getBoundingClientRect(); ZVK.confetti({ x: r.left + r.width / 2, y: r.top + 40, colors: sid === 'lysdor' ? ['#c9a24b', '#f1d58e', '#8c1d3a', '#f8f0e1'] : ['#c2343c', '#7d93b5', '#ece6da', '#4f6d9c'] });
-  setTimeout(() => openReader(sid, ci, true), 650);
+  const CF = { lysdor: ['#c9a24b', '#f1d58e', '#8c1d3a', '#f8f0e1'], neige: ['#bfe9f2', '#ffffff', '#3a9bb3', '#ffc861'], daily: ['#8c1d3a', '#c9a24b', '#f3ece0', '#4f7d7a'] };
+  const r = $('story').getBoundingClientRect(); ZVK.confetti({ x: r.left + r.width / 2, y: r.top + 40, colors: CF[sid] || ['#c2343c', '#7d93b5', '#ece6da', '#4f6d9c'] });
+  setTimeout(() => openReader(sid, ci, true, dy ? gift : 1), 650);
 }
-function openReader(sid, ci, fresh) {
-  const b = book(sid), c = b.ch[ci], t = T(), Pc = parse(c), last = ci === b.ch.length - 1, rd = $('reader');
-  $('rbadge').innerHTML = fresh ? I('book') + esc(fmt(t.unlocked, { n: ci + 1 })) : esc(fmt(t.chapOf, { n: ci + 1, t: b.ch.length }));
-  $('rtext').innerHTML = '<h3>' + typo(esc(c.t)) + '</h3>' + textHTML(c, Pc, 99, Pc.words.map(() => true)) + '<div class="end">◆ ◆ ◆</div>' + (last && fresh ? '<p class="dl" style="text-align:center;font-style:italic">' + esc(t.endT) + '</p>' : '');
+function openReader(sid, ci, fresh, reward) {
+  const b = book(sid), c = b.ch[ci], t = T(), Pc = parse(c), dy = sid === 'daily', last = ci === b.ch.length - 1, rd = $('reader');
+  $('rbadge').innerHTML = dy ? I('flame') + esc(t.dailyDone) + ' · ' + esc(fmt(t.streak, { n: streak() })) : fresh ? I('book') + esc(fmt(t.unlocked, { n: ci + 1 })) : esc(fmt(t.chapOf, { n: ci + 1, t: b.ch.length }));
+  const rw = fresh && reward ? '<div class="rew" id="rew">' + I('hint') + '<b>' + esc(dy ? fmt(t.gift, { n: streak() }) : t.reward) + '</b></div>' : '';
+  $('rtext').innerHTML = rw + '<h3>' + typo(esc(c.t)) + '</h3>' + textHTML(c, Pc, 99, Pc.words.map(() => true)) + '<div class="end">◆ ◆ ◆</div>' + (last && fresh && !dy ? '<p class="dl" style="text-align:center;font-style:italic">' + esc(t.endT) + '</p>' : '');
+  if (rw) setTimeout(() => { const e = $('rew'); if (!e || rd.hidden) return; e.classList.add('go'); ZVK.sfx('coin', { vol: 0.9 }); ZVK.haptic('light'); const q = e.getBoundingClientRect(); ZVK.sparkle(q.left + q.width / 2, q.top + q.height / 2, { count: 10, color: '#f1c75b' }); }, 520);
   const a = $('ract'); a.innerHTML = '';
-  const mk = (label, cls, fn) => { const e = document.createElement('button'); e.className = cls; e.innerHTML = label; e.onclick = fn; return e; };
-  if (fresh && !last) a.appendChild(mk(esc(t.next) + I('next'), 'cta', async () => { ZVK.sfx('card_slide'); ZVK.haptic('light'); if (S.plays % 3 === 0) await ZVG.inter(ad, S.noads); start(sid, ci + 1); }));
+  const mk = (label, cls, fn, id) => { const e = document.createElement('button'); e.className = cls; e.innerHTML = label; e.onclick = fn; if (id) e.id = id; return e; };
+  if (fresh && !last) a.appendChild(mk(esc(t.next) + I('next'), 'cta', async e => { if (e.currentTarget.disabled) return; e.currentTarget.disabled = true; ZVK.sfx('card_slide'); ZVK.haptic('light'); await chapterAd(b, ci); start(sid, ci + 1); }, 'rnext'));
   const row = document.createElement('div'); row.className = 'row'; a.appendChild(row);
-  if (fresh) ZVG.shareBtn(row, fmt(t.share, { n: ci + 1, s: b.title }));
-  if (fresh) row.appendChild(mk(esc(t.lib), last ? 'cta' : 'sec', () => { ZVK.sfx('back'); home(); }));
+  if (fresh && !dy) ZVG.shareBtn(row, fmt(t.share, { n: ci + 1, s: b.title }));
+  if (fresh) row.appendChild(mk(esc(t.lib), last ? 'cta' : 'sec', () => { ZVK.sfx('back'); home(); }, 'rlib'));
   else row.appendChild(mk(esc(t.close), 'sec', () => { ZVK.sfx('back'); closeReader(); }));
   rd.hidden = false; $('rtext').scrollTop = 0; requestAnimationFrame(() => requestAnimationFrame(() => rd.classList.add('on')));
 }
 function closeReader(now) { const rd = $('reader'); if (rd.hidden) return; rd.classList.remove('on'); if (now) rd.hidden = true; else setTimeout(() => { rd.hidden = true; }, 350); }
 
 /* ---------- barre du haut ---------- */
-$('back').onclick = () => { ZVK.sfx('back'); ZVK.hand.hide(); toast(); if (screen === 'game') openBook(curBook); else home(); };
+$('back').onclick = () => { ZVK.sfx('back'); ZVK.hand.hide(); toast(); if (screen === 'game' && curBook !== 'daily') openBook(curBook); else home(); };
 $('langSel').onchange = e => { lang = e.target.value; S.lang = lang; save(); home(); };
 $('snd').onclick = () => { S.muted = !S.muted; ZVK.sfx.mute(S.muted); save(); texts(); ZVK.sfx('tap'); };
 addEventListener('resize', () => { if (G && screen === 'game') { fit(); lines(); } });
 home();
-window.CC = { get G() { return G; }, S, start, home, openBook, cellCenter, endSel: () => endSel() };
+window.CC = { get G() { return G; }, get S() { return S; }, start, home, openBook, cellCenter, endSel: () => endSel(), streak, dailyBook,
+  pick(x0, y0, x1, y1) { sel = { x0, y0, x1, y1 }; endSel(); }, solve() { if (G) G.words.filter(w => !w.found).forEach(w => CC.pick(w.x0, w.y0, w.x1, w.y1)); } };
 
 </script>
 </body>
