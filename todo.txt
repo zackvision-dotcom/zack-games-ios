@@ -1,2 +1,1 @@
-setbuild 1118
-chapitrescaches
+testflight chapitrescaches:1118
