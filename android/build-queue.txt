@@ -54,3 +54,4 @@
 # lanternhold ADS_TEST=0 VERSION=1.1 (built 41)
 clockpawsquad ADS_TEST=0 VERSION=1.1
 nimbuscatch ADS_TEST=0 VERSION=1.1
+chapitrescaches ADS_TEST=0 VERSION=1.0

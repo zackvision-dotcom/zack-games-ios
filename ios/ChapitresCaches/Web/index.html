@@ -68,6 +68,20 @@
   .cover .cpb{position:absolute;left:9%;right:9%;bottom:4.5%;height:5px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
   .cover .cpb i{display:block;height:100%;border-radius:3px;background:#fff;transition:width .6s}
   .cv-voisine .cpb i{background:#ff6b5e}.cv-lysdor .cpb i{background:#f1d58e}.cv-neige .cpb i{background:#8fd3e0}
+  .cv-mariage{background:linear-gradient(170deg,#fbe3df 0%,#f1b9bd 55%,#dc8c9c 100%)}
+  .cv-mariage .cg{color:#b2365a}.cv-mariage .cn{color:#5a1a2c;font-style:italic}.cv-mariage .cpb{background:rgba(90,26,44,.18)}.cv-mariage .cpb i{background:#b2365a}
+  .cv-chalet{background:linear-gradient(175deg,#2e3646 0%,#181d28 55%,#0b0e14 100%)}
+  .cv-chalet .cg{color:#d9545c}.cv-chalet .cn{color:#eef1f6}.big .cv-chalet .cn{font-size:17.5px}.cv-chalet .cpb i{background:#d9545c}
+  .cv-appli{background:linear-gradient(165deg,#2c1244 0%,#150a26 55%,#07040e 100%)}
+  .cv-appli .cg{color:#3ff0e0}.cv-appli .cn{color:#ffe9f4}.cv-appli .cpb i{background:#ff4f9a}
+  .cv-jumelle{background:linear-gradient(180deg,#6f6373 0%,#3f3545 55%,#1f1a24 100%)}
+  .cv-jumelle .cg{color:#e7c98b}.cv-jumelle .cn{color:#f4ede6}.cv-jumelle .ct{text-shadow:0 1px 6px rgba(20,14,24,.7)}.cv-jumelle .cpb i{background:#e7c98b}
+  .cv-pacte{background:radial-gradient(90% 60% at 50% 65%,#3d0b15 0%,#1a0509 60%,#080204 100%)}
+  .cv-pacte .cg{color:#d9b25e}.cv-pacte .cn{color:#f3e3c3;font-style:italic}.cv-pacte .cpb i{background:#c2343c}
+  .cv-phare{background:linear-gradient(180deg,#16294a 0%,#0c1a2e 55%,#06101c 100%)}
+  .cv-phare .cg{color:#ffd36e}.cv-phare .cn{color:#eef3f8}.cv-phare .cpb i{background:#ffd36e}
+  .cv-lettres{background:linear-gradient(170deg,#efe4cb 0%,#dbc8a3 55%,#bba275 100%)}
+  .cv-lettres .cg{color:#9c3b2e}.cv-lettres .cn{color:#3b2a1c;font-style:italic}.cv-lettres .cpb{background:rgba(59,42,28,.18)}.cv-lettres .cpb i{background:#9c3b2e}
   .mini .cover .cpb{height:3px;bottom:5%}
   .daily{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border-radius:18px;padding:11px 12px;background:linear-gradient(120deg,#2a2320,#4a3326);color:#f8eedd;box-shadow:0 10px 26px -16px rgba(40,20,10,.8)}
   .daily .fl{position:relative;width:52px;height:52px;flex:none;border-radius:16px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;color:#8d7f72}
@@ -1502,6 +1516,1148 @@ window.DAILY_FR = [
 { t: 'Qui suis-je ?', x: `Je suis ouverte aux uns, fermée aux autres. On me [claque] dans la colère, on me [pousse] dans la [peur]. J'ai une [poignée], mais je ne serre la main de personne. Derrière moi, il y a toujours une [histoire]. Certains [frappent] trois coups avant d'entrer. Qui suis-je ? Réponse : la porte.` },
 ];
 
+/* Chapitres Cachés : histoires originales (FR), lot 2. Même format que stories.fr.js : les mots entre [crochets] sont les mots cachés de la grille.
+   Textes écrits pour ce jeu (aucun personnage, titre ni intrigue repris). */
+window.STORIES_FR.push(
+{
+  id: 'jumelle', tag: 'Thriller', genre: 'Thriller domestique', title: `Deux gouttes d'eau`, short: 'La Jumelle',
+  blurb: `Mathilde, la jumelle de Nora, avait disparu depuis dix ans. Un soir de pluie, elle sonne à la porte, avec la même coupe, le même sourire, le même manteau. Antoine, le mari de Nora, ne voit pas la différence. Ou il fait semblant.`,
+  ch: [
+{ t: 'Dix ans', x: `Il pleuvait depuis le matin quand la [sonnette] a retenti. Huit heures du soir. Antoine n'était pas encore rentré.
+
+J'ai ouvert, un torchon à la main, et je me suis vue.
+
+Même visage. Même [frange] coupée au ras des sourcils, celle que j'avais adoptée au printemps. Même manteau vert, trempé. Seule la [valise] usée, à ses pieds, n'était pas à moi.
+
+— Bonsoir, Nora.
+
+Mathilde. Ma jumelle. Partie sans un mot après l'enterrement de maman, il y a dix ans. Je l'avais pleurée, puis je l'avais rangée quelque part, comme une photo trop douloureuse.
+
+Elle s'est regardée longtemps dans le [miroir] de l'entrée, comme on vérifie un costume. Je suis retournée à la cuisine éteindre le feu.
+
+La porte a claqué. Antoine, ruisselant de [pluie]. Il a vu Mathilde dans le couloir et l'a embrassée sur la tempe.
+
+— Bonsoir, ma chérie.
+
+Elle n'a pas reculé. Elle a souri, de mon sourire exact.
+
+Cette nuit-là, en passant devant la chambre d'amis, j'ai entendu sa [voix] derrière la porte, très bas :
+
+— Il n'a rien vu. Ce sera plus facile que prévu.` },
+{ t: 'Biscuit', x: `Mathilde devait rester « quelques jours ». Au bout d'une semaine, elle portait mes pulls, mes boucles d'oreilles, mon parfum.
+
+— On a toujours tout partagé, non ?
+
+Le soir, elle cuisinait. La [recette] du gratin de maman, au détail près, jusqu'à la pincée de muscade. Antoine se resservait trois fois.
+
+— Tu devrais lui demander des cours, Nora.
+
+Puis il y a eu Biscuit. Notre vieux [chien] grognait contre tout le monde, Antoine le premier. Il ne se laissait approcher que par moi. Le premier soir, il s'est couché aux pieds de Mathilde, la tête sur sa chaussure. Le lendemain, c'est elle qui tenait sa [laisse].
+
+Je me suis dit que nous avions la même odeur. Je me suis dit beaucoup de choses.
+
+Un mardi, je suis rentrée plus tôt du [travail]. La maison était silencieuse. Dans mon [bureau], la lampe était allumée.
+
+Mathilde était assise à ma place, penchée sur mon carnet de [chèques]. Elle s'entraînait, page après page, avec une application d'écolière.
+
+Elle signait mon nom. Mieux que moi.` },
+{ t: 'Le carnet noir', x: `Le lendemain, j'ai attendu qu'elle sorte promener Biscuit. Ma propre sœur, et je fouillais ses affaires comme une voleuse.
+
+Sous la doublure de sa valise, il y avait un [carnet] noir à élastique. Je l'ai ouvert sur le lit. Ma vie, en colonnes, d'une écriture serrée.
+
+« Café sans sucre. [Allergie] aux noisettes. Dort à gauche. Code de l'[alarme] : 1903. Appelle Antoine par son deuxième prénom quand elle est fâchée. »
+
+Entre les pages, des [photos] de moi. Au marché, devant le collège où j'enseigne, à la [terrasse] du café d'en bas. Prises de loin, au téléobjectif. Au dos, des dates du printemps dernier. Mathilde n'était pas revenue il y a dix jours. Elle me suivait depuis des mois.
+
+J'ai tourné les pages, la gorge sèche. Les dernières n'étaient pas de sa main. Une écriture penchée, nerveuse, que je connaissais par cœur : celle des listes de [courses] sur le frigo, des mots doux de nos débuts.
+
+Celle d'Antoine.
+
+Une seule phrase, soulignée deux fois :
+
+« Samedi 14, elle ne reviendra pas de la [falaise]. »` },
+{ t: `Le bureau d'Antoine`, twist: true, x: `Je n'ai rien dit. J'ai remis le carnet sous la doublure, j'ai préparé le dîner, j'ai souri. J'apprenais vite.
+
+Pendant sa douche, je suis descendue dans son bureau. Le code de son [portable] n'avait pas changé : la date de notre mariage. Quelle [ironie].
+
+Les [messages] remontaient à six mois. Antoine avait retrouvé Mathilde à Montréal. C'est lui qui avait écrit le premier.
+
+« Elle ne voudra jamais divorcer. Et sans elle, je n'ai rien. »
+
+C'était vrai. La maison, les [comptes], l'entreprise de maman : tout était à mon nom. Notre [contrat] de mariage, il l'avait signé sans le lire, amoureux et pressé.
+
+Le plan tenait en trois lignes. Une [promenade] sur la falaise. Un faux pas. Le soir, une seule sœur rentrerait à la maison, en manteau vert. Le corps, on l'identifierait comme celui de Mathilde, la jumelle qui disparaissait toujours.
+
+Moi.
+
+La porte s'est ouverte dans mon dos. Antoine, une serviette autour du cou. Il a regardé l'[écran], puis mon visage.
+
+— Mathilde ? Tu es folle de venir ici. Elle pourrait te voir.
+
+Il ne m'avait pas reconnue.` },
+{ t: 'Dans la peau de ma sœur', x: `J'aurais dû hurler. J'ai baissé les yeux, et je suis devenue ma sœur.
+
+— Je voulais vérifier l'heure, pour [samedi].
+
+Antoine a refermé l'écran, agacé, presque tendre. Il a pris mon visage entre ses mains. Jamais il ne m'avait touchée avec cette [hâte].
+
+— Dix heures. Le [sentier] des Goélands, après le second banc. Elle aime marcher au bord. Tu attendras derrière la [cabane] du garde.
+
+— Et si elle ne tombe pas ?
+
+Il a haussé les épaules.
+
+— Elle tombera.
+
+Je suis remontée, une main sur la [rampe] pour ne pas tomber moi-même. Douze ans avec cet homme. J'avais repassé ses [chemises], soigné ses grippes.
+
+Devant la chambre d'amis, je me suis arrêtée. Je voulais voir ses yeux à elle. Comprendre comment on vend sa sœur.
+
+J'ai poussé la porte sans frapper.
+
+Mathilde était assise sur le lit, tout habillée, Biscuit couché contre sa [jambe]. Sur ses genoux, un petit [appareil] noir, au voyant rouge allumé.
+
+Elle a levé vers moi un regard calme.
+
+— Je sais que c'est toi, Nora. Lui ne le sait pas. Ferme la porte, on a très peu de temps.` },
+{ t: 'Ce que savait Mathilde', twist: true, x: `Mathilde parlait vite, à voix basse, une main posée sur l'appareil.
+
+— Il y a dix ans, ce n'est pas maman que j'ai fuie. C'est lui.
+
+Avant de te connaître, Antoine était sorti avec elle. Trois mois de [jalousie], de portes fermées à clé, de colères qui montaient sans prévenir. Le jour où elle avait voulu partir, il avait juré de faire payer la personne qu'elle aimait le plus au monde.
+
+— Toi, Nora. Six mois plus tard, il t'épousait.
+
+— Tu aurais pu me prévenir.
+
+— Je t'ai écrit. Des dizaines de [lettres].
+
+Je n'en avais jamais reçu une seule. Depuis douze ans, c'est Antoine qui relevait le [courrier].
+
+Au printemps, quand il l'avait contactée, elle avait dit oui à tout. Pour s'approcher de moi. Pour garder une [trace] de chaque mot.
+
+— J'ai des heures de [preuves]. Il manque une seule chose : qu'il avoue devant un [témoin].
+
+Elle a eu un petit sourire triste. Le mien.
+
+— Samedi, c'est moi qui irai sur la [falaise]. À ta place.
+
+Dans le couloir, Biscuit s'est mis à [grogner], le poil hérissé, tourné vers la porte. Il ne grognait comme ça que pour une seule personne.` },
+{ t: 'Samedi, dix heures', twist: true, x: `Le samedi, il y avait du [brouillard] sur la falaise. En bas, la mer cognait, invisible.
+
+Mathilde marchait devant, dans mon manteau vert. Antoine lui tenait la main comme un mari attentionné. Moi, j'étais cachée derrière la cabane du garde, le cœur dans la gorge, avec le téléphone de ma sœur qui [filmait] tout.
+
+Au second banc, Antoine s'est arrêté. Il a lâché la main de Mathilde et s'est tourné vers la cabane.
+
+— Tu peux sortir, Nora. Les murs sont minces, chez nous. Hier soir, j'étais dans le couloir. J'ai tout entendu.
+
+Mon sang s'est glacé. Il connaissait le plan. Il nous avait laissées le jouer.
+
+Il a sorti de sa poche un deuxième [appareil]. Le sien.
+
+— Deux sœurs [jalouses]. Une dispute au bord du vide. Une seule rentre à la maison. Les [gendarmes] me croiront : je serai le pauvre [veuf] qui a tout vu.
+
+Il s'est avancé vers Mathilde, la [main] tendue. Elle a reculé d'un pas. Puis d'un autre. Ses talons ont trouvé le [rebord].
+
+Alors j'ai couru, dans le brouillard, droit sur eux.` },
+{ t: `Deux gouttes d'eau`, x: `Je n'ai jamais couru aussi vite. J'ai attrapé le manteau vert à deux mains, et nous sommes tombées ensemble, du bon côté, dans l'herbe mouillée.
+
+Antoine s'est penché sur nous. Deux visages identiques, la même [peur] dans les yeux.
+
+— Laquelle de vous deux est ma femme ?
+
+Il ne savait pas. Douze ans de mariage, et il ne savait pas.
+
+Une voix a répondu derrière lui :
+
+— Aucune, monsieur.
+
+Le [capitaine] Rivière sortait du brouillard avec deux gendarmes. Mathilde l'avait prévenu dès son arrivée. Le téléphone que je tenais ne faisait pas que filmer : il envoyait tout en [direct]. Le vrai témoin, c'était lui.
+
+Antoine a tendu ses poignets sans un mot, comme un joueur qui a perdu une partie d'[échecs].
+
+Au printemps, Mathilde a défait sa [valise] pour de bon. Biscuit dort au pied de son lit, dans l'ancien bureau d'Antoine.
+
+Un matin, devant le [café], je lui ai demandé comment elle m'avait reconnue, ce soir-là, dans la chambre d'amis. Elle a désigné ma [tasse].
+
+— Tu la tiens à deux mains. Depuis qu'on a quatre ans.
+
+Antoine, lui, ne l'avait jamais [remarqué].` },
+  ]
+},
+{
+  id: 'pacte', tag: 'Romance', genre: 'Dark romance', title: 'Le Pacte de la villa Ombreuse', short: 'Le Pacte',
+  blurb: `Iris a vu ce qu'elle n'aurait jamais dû voir. Raphaël Kessler, l'homme le plus craint de la ville, lui propose un pacte : trois mois sous son toit, trois règles à respecter. En échange, il la garde en vie.`,
+  ch: [
+{ t: 'La ruelle', x: `Je restaure des tableaux. Des visages abîmés par le temps, que je soigne au pinceau, la nuit, quand l'[atelier] est enfin calme.
+
+Ce soir-là, il était presque minuit quand j'ai fermé la grille. J'ai pris le raccourci, par la [ruelle] derrière les quais.
+
+Il y avait des hommes. Trois, qui s'enfuyaient en courant. Un quatrième, à terre, qui ne bougeait plus. Et debout au-dessus de lui, un homme en [manteau] noir, immobile dans la [lumière] jaune d'un réverbère.
+
+Il s'est retourné. Des yeux gris, très clairs. À son doigt, une [bague] à pierre noire.
+
+— Vous n'avez rien vu.
+
+C'était une phrase douce. C'était un ordre.
+
+J'ai couru. Je ne me suis arrêtée qu'à ma porte, trois étages plus haut, le souffle déchiré. C'est là que j'ai compris que mon [carnet] de croquis n'était plus dans ma poche. Mon nom était écrit sur la première page. Mon adresse aussi.
+
+Le lendemain matin, en ouvrant l'atelier, je l'ai trouvé posé sur ma table de travail, bien au centre. Personne n'avait forcé la serrure.
+
+Entre deux pages, une carte noire : « Ce soir, 21 heures. Villa Ombreuse. Venez seule. R. K. »` },
+{ t: 'Trois règles', x: `En ville, tout le monde connaissait le nom de Raphaël Kessler. Les galeries, les hôtels, la moitié du port. Et des rumeurs qu'on ne répétait qu'à voix basse.
+
+Je ne suis pas allée à la villa. Je suis allée au commissariat. Un [policier] fatigué a cherché dans son ordinateur : aucun blessé, aucune plainte, aucune ruelle.
+
+— Vous avez dû rêver, mademoiselle.
+
+En rentrant, j'ai trouvé ma porte ouverte. Mes toiles lacérées. Mes [tiroirs] vidés sur le sol. Sur le [miroir] de la salle de bain, quelqu'un avait écrit un seul mot au rouge à lèvres : « Témoin ».
+
+Mon téléphone a vibré. Un numéro inconnu.
+
+— Ce ne sont pas mes hommes, Iris. Ce sont les siens. Ils ont vu votre [visage]. Pas le mien.
+
+Je tremblais si fort que j'ai dû m'asseoir par terre.
+
+— Que voulez-vous ?
+
+— Vous proposer un [pacte]. Trois mois chez moi, sous ma [garde]. Trois règles. Vous ne sortez jamais sans moi. Vous n'entrez jamais dans l'aile nord. Et vous ne me mentez jamais.
+
+— Et si je refuse ?
+
+— Alors je ne pourrai plus rien pour vous.
+
+Dans l'escalier, des pas montaient.
+
+— J'accepte.` },
+{ t: 'Le portrait voilé', x: `La villa Ombreuse se dressait au bord du lac, blanche dans la nuit, toutes [fenêtres] éteintes sauf une. Une gouvernante silencieuse m'a conduite à une chambre plus grande que mon appartement.
+
+Raphaël m'attendait chaque soir à neuf heures pour le [dîner]. Il parlait peu, écoutait beaucoup, ne me touchait jamais. Parfois, sa main frôlait la mienne en me tendant le sel, et je passais le reste du repas à y penser. Je me détestais pour ça.
+
+Le troisième jour, il m'a menée dans une pièce vitrée qui sentait le [vernis] et la cire. Sur un [chevalet], un portrait de femme, voilée de dentelle. La toile avait été [lacérée] d'un coup de couteau, de l'épaule jusqu'au cœur.
+
+— Réparez-la. C'est la seule chose que je vous demanderai jamais.
+
+— Qui est-ce ?
+
+Il est sorti sans répondre.
+
+Je travaillais tard. Le silence de la villa était si profond qu'on entendait le lac respirer.
+
+Cette nuit-là, à deux heures, une voix a traversé les [murs]. Une plainte longue, étouffée, presque un [sanglot].
+
+Elle venait de l'aile nord.` },
+{ t: `L'aile nord`, twist: true, x: `J'ai tenu trois nuits. La quatrième, la plainte est revenue, et j'ai désobéi.
+
+Le couloir de l'aile nord était glacé. Sous une seule porte passait un filet de [lumière]. Je l'ai poussée.
+
+Une chambre d'hôpital, au milieu d'un salon ancien. Des [moniteurs], une perfusion. Dans le lit, un jeune homme au visage couvert de [bandages].
+
+Je l'ai reconnu. C'était l'homme de la ruelle. Celui qui ne bougeait plus.
+
+— C'est mon [frère], a dit une voix derrière moi. Théo.
+
+Raphaël se tenait sur le seuil. Il ne criait pas. C'était pire.
+
+— Cette nuit-là, je suis arrivé trop tard. J'ai seulement fait fuir ceux qui le frappaient.
+
+Ce n'était pas un meurtrier que j'avais vu sous le réverbère. C'était un frère.
+
+— Vous avez enfreint une règle, Iris.
+
+— Vous aussi. Vous m'avez laissée croire le [pire].
+
+Un long [silence]. Puis, pour la première fois, il a souri.
+
+Dans le lit, Théo a ouvert les yeux. Son regard a glissé sur moi, s'est arrêté, s'est rempli de [terreur].
+
+— C'est elle, a-t-il murmuré. La fille de l'atelier. C'est chez elle qu'ils cachent les tableaux.` },
+{ t: 'Sous le vernis', twist: true, x: `Raphaël m'a ramenée dans la pièce vitrée. Il n'a pas fermé la porte à clé. Il n'en avait pas besoin.
+
+— Expliquez-moi.
+
+Je n'avais rien à expliquer. Depuis six ans, je travaillais pour Maître [Aubrac], le meilleur restaurateur de la ville. Mon [patron], presque un père. Il me confiait des toiles, je les nettoyais. Je ne posais pas de questions.
+
+— Vous auriez dû.
+
+Il a éteint la lumière et allumé une [lampe] ultraviolette au-dessus du portrait voilé. Sous le vernis, d'anciennes retouches sont apparues, violettes, comme des [veines].
+
+Dans un coin, presque invisible, il y avait un [signe] que je connaissais trop bien. Une minuscule [spirale]. Ma signature secrète, celle que je cache sous chaque retouche depuis l'école.
+
+J'avais déjà restauré ce tableau.
+
+— Il a été [volé] chez ma mère il y a deux ans. Le soir où elle est morte.
+
+Le sol s'est dérobé sous moi. Il s'est approché et m'a relevé le menton du bout des doigts.
+
+— Je sais que vous n'étiez au courant de rien.
+
+— Alors pourquoi ce [pacte] ?
+
+— Parce que votre maître a déjà choisi qui accuser, Iris. Et c'est vous.` },
+{ t: 'Le gala', x: `Le vendredi, Raphaël m'a fait porter une [robe] noire. Il m'emmenait au gala de la fondation Aubrac.
+
+— C'est de la folie.
+
+— C'est le seul endroit où il n'osera rien tenter.
+
+Dans la voiture, il a remonté la [fermeture] de ma robe, lentement. Ses doigts se sont arrêtés sur ma nuque une seconde de trop. Je n'ai pas respiré. Lui non plus.
+
+La salle brillait de [lustres] et de mensonges. Aubrac est venu vers moi, les bras ouverts, comme un grand-père.
+
+— Iris, ma chérie ! On s'inquiétait tellement.
+
+Pendant l'[étreinte], sa bouche a frôlé mon oreille.
+
+— Demain, sept heures, à l'atelier. Seule. Sinon, la prochaine fois, ton protecteur ne retrouvera pas son frère dans une ruelle. Il le repêchera dans le [lac].
+
+Il s'est écarté en souriant et a levé sa [coupe] vers Raphaël.
+
+Au retour, aucun de nous n'a parlé. Devant ma chambre, Raphaël s'est arrêté. Il a posé son front contre le mien, les yeux fermés.
+
+— Vous tremblez.
+
+— J'ai froid.
+
+C'était mon premier [mensonge]. La règle numéro trois venait de [tomber].` },
+{ t: 'Sept heures', twist: true, x: `À six heures, j'ai quitté la villa par le jardin. Règle numéro un.
+
+L'atelier sentait le solvant et le café froid. Aubrac m'attendait, assis à ma table, en manteau.
+
+— Je t'ai appris tout ce que tu sais, Iris. Et voilà comment tu me remercies.
+
+Il a ouvert un [dossier]. Des photos de moi devant des toiles volées. Des factures à mon nom. Des [virements] sur un compte que je n'avais jamais ouvert.
+
+— Si la police s'en mêle, c'est toi qu'elle trouvera. Personne ne te [croira].
+
+Puis il a souri, d'un sourire que je ne lui connaissais pas.
+
+— Tu crois que Kessler te protège ? Demande-lui qui m'a appris le [métier]. Son père a bâti sa fortune sur le [recel], ma petite. Et pendant dix ans, c'est Raphaël qui a dirigé l'[affaire]. Théo voulait tout raconter. Devine qui avait le plus à perdre.
+
+Je me suis souvenue des rumeurs à voix basse. Des yeux gris qui ne cillaient jamais.
+
+La porte s'est ouverte. Raphaël, seul, sans [manteau], trempé de pluie.
+
+— Il a raison, Iris, a-t-il dit doucement. Sur presque tout.
+
+Derrière lui, sur le quai, se sont allumés les [phares] de trois voitures.` },
+{ t: 'Le nouveau pacte', x: `Les voitures n'étaient pas celles d'Aubrac. C'était la police. Raphaël l'avait appelée lui-même, avant de venir.
+
+— J'ai longtemps obéi à mon père, m'a-t-il dit. Puis ma mère est morte pour une toile. Théo a failli mourir pour une autre. J'ai décidé que ça suffisait.
+
+Dans la poche de son manteau, il y avait tout : des [carnets], des noms, des dates. Assez pour faire tomber Aubrac. Assez pour le faire tomber, lui aussi.
+
+Il a tout remis au [juge]. Il a signé sans trembler.
+
+Le [procès] a duré tout l'hiver. Mon nom n'y a jamais figuré. Raphaël a passé dix-huit mois en [prison].
+
+Le jour de sa sortie, je l'attendais devant la [grille], sous la pluie.
+
+— Notre pacte a expiré, Iris. Vous êtes [libre].
+
+— Je sais.
+
+Je lui ai tendu une [feuille] pliée en quatre. Trois lignes, de ma main.
+
+« Vous ne sortez jamais sans moi. Vous ne retournez jamais dans l'ombre. Et vous ne me mentez jamais. »
+
+Il l'a lue deux fois. Ses yeux gris, pour la première fois, ont cillé.
+
+— Et en [échange] ?
+
+J'ai pris sa main, celle de la bague noire.
+
+— En échange, je reste.` },
+  ]
+},
+{
+  id: 'phare', tag: 'Mystère', genre: 'Mystère côtier', title: 'Le Phare de Pen-Ruz', short: 'Le Phare',
+  blurb: `Elsa devient gardienne d'un vieux phare, sur une île battue par les vents. Une nuit, une lumière clignote sur l'îlot désert d'en face. Le vieux gardien l'a prévenue : ne jamais répondre. Pas depuis la nuit de 1987 où Lou Kerhervé, dix-sept ans, a disparu dans la tempête.`,
+  ch: [
+{ t: 'La relève', x: `Le [bateau] m'a déposée sur l'île un soir de novembre, avec deux sacs et un contrat d'un an. Gardienne du phare de Pen-Ruz. Une association cherchait quelqu'un d'assez fou pour vivre au bout du monde.
+
+Yves Le Bihan m'attendait sur le quai. Soixante ans, une barbe blanche, des mains comme des cordages. Il avait gardé le phare pendant trente-sept ans.
+
+Il m'a fait monter les cent douze marches jusqu'à la [lanterne]. Il m'a montré la [lentille], les cahiers, le [moteur] de secours. Puis il m'a tendu les clés et s'est tourné vers la mer.
+
+En face, à un mille, il y avait un îlot noir, sans arbre ni maison.
+
+— Une chose encore. Si vous voyez une lumière, là-bas, la nuit, ne répondez pas. Jamais.
+
+Il est reparti sans rien expliquer.
+
+À deux heures du matin, je ne dormais pas. Le [vent] faisait chanter les vitres.
+
+Sur l'îlot, une lumière s'est allumée. Elle clignotait, régulière, patiente. Des éclats courts, des éclats longs. Mon grand-père m'avait appris le [morse].
+
+Trois lettres, encore et encore.
+
+L. O. U.` },
+{ t: 'Le cahier de 1987', x: `Dans la salle de veille, les cahiers de quart s'alignaient par année, reliés de toile bleue. J'ai cherché 1987.
+
+Le gardien, à l'époque, s'appelait Hervé Kerhervé. Une écriture sèche, sans un mot de trop : la météo, la [houle], les heures d'allumage.
+
+Le 12 novembre, la page était presque vide. « Tempête. Ma fille Lou, dix-sept ans, n'est pas rentrée. »
+
+Le lendemain : « On a retrouvé sa [barque] retournée sur les rochers. »
+
+Au bourg, la boulangère m'a raconté le reste à voix basse. Lou était une fille [sauvage], qui ramait seule jusqu'à l'îlot. La mer l'avait prise. Son père en était mort de chagrin, deux ans plus tard. Son petit [frère], Gaël, était aujourd'hui le maire de l'île.
+
+Le soir, j'ai rouvert les cahiers. Chaque [année], à la date du 12 novembre, il y avait la même ligne. Une écriture ronde, à l'[encre] bleue, qui n'était pas celle de Kerhervé :
+
+« Lumière sur l'îlot. Je n'ai pas répondu. »
+
+Trente-sept fois. Toujours signé des mêmes initiales : Y. L. B.
+
+Sur le calendrier de la cuisine, j'ai regardé la date du jour. Nous étions le 10 novembre.` },
+{ t: `L'îlot`, x: `Yves a refusé de m'en parler. Il a fermé sa porte au nez de mes questions.
+
+Alors, le 11 au matin, à marée basse, j'ai pris le [canot] de l'association et j'ai ramé jusqu'à l'îlot.
+
+En apparence, il n'y avait rien. Des rochers, des [goélands], l'écume. Puis, derrière un bloc de granit, une ancienne [cabane] de pêcheur, à moitié enterrée dans la lande.
+
+À l'intérieur, tout était sec et propre. Une [lampe] tempête, le verre encore noirci. De la cire de bougie, récente. Une couverture pliée.
+
+Sous une pierre plate, j'ai trouvé une [boîte] en fer. Je l'ai ouverte avec les ongles.
+
+Un [bracelet] de perles bleues, avec un prénom : Lou. Et une photo Polaroid, décolorée par les années.
+
+Une jeune fille, assise sur des rochers, les cheveux pleins de vent. Elle riait. Une main posée sur son ventre arrondi.
+
+Au dos, au feutre, d'une écriture penchée de jeune fille :
+
+« [Noël] 1987. Nous allons bien. »
+
+Six semaines plus tôt, tout le monde l'avait crue noyée.` },
+{ t: 'Ce que savait Yves', twist: true, x: `J'ai posé la photo sur la table d'Yves. Il l'a regardée longtemps. Ses grandes mains tremblaient.
+
+— Je n'avais jamais vu celle-là.
+
+Alors il a parlé. En 1987, il avait vingt et un ans. Il aidait Kerhervé au phare. Et il aimait Lou, en [secret].
+
+— La nuit du 12, elle est montée me chercher, en larmes. Elle avait vu son père éteindre le phare. Exprès. Un chalutier arrivait dans la [tempête], le Marie-Gwen. Sans lumière, il s'est jeté sur les récifs. Trois [marins] sont morts. À l'aube, Kerhervé et des hommes du bourg ramassaient la [cargaison] sur la grève.
+
+Des [pilleurs] d'épaves. Comme dans les vieilles histoires.
+
+— Il l'a menacée. Elle avait peur pour sa vie. Je l'ai aidée à partir, et nous avons retourné sa barque sur les rochers. Elle m'a fait promettre de ne jamais répondre à ses [signaux]. Si quelqu'un répondait, c'est qu'il savait.
+
+— Et le bébé ?
+
+Il m'a regardée sans comprendre. Il ne savait pas.
+
+Par la fenêtre, j'ai vu le faisceau du phare [trembler]. Une fois. Deux fois.
+
+Puis Pen-Ruz s'est éteint. Et dans le brouillard, tout près des récifs, j'ai entendu un moteur.` },
+{ t: 'Nuit noire', x: `J'ai couru. Les cent douze marches, dans le noir, la [torche] entre les dents.
+
+Dans la salle des machines, quelqu'un avait coupé le [câble] d'alimentation, net, à la pince. Le moteur de secours ne démarrait pas : le réservoir était vide.
+
+Dehors, la sirène d'un bateau a hurlé, beaucoup trop près.
+
+Yves m'a rejointe, essoufflé. Il a ouvert une trappe que je n'avais jamais vue et en a sorti un vieux [bidon] de pétrole et une lampe à [mèche]. La lampe d'avant l'électricité, prête, comme si elle attendait cette nuit.
+
+À deux, nous l'avons hissée dans la lanterne. Quand la flamme a pris, la lentille l'a rendue cent fois plus grande. Un éclat blanc a balayé la mer.
+
+En bas, le chalutier a viré de bord, juste à temps. Ses [feux] se sont éloignés vers le port.
+
+Je me suis assise sur les marches, les jambes coupées. Près du câble, il y avait un [trousseau] tombé dans la précipitation. Une dizaine de clés, et un porte-clés en cuir aux armes de la [mairie].
+
+Dans l'escalier, un pas lourd montait. Un [homme], à contre-jour.
+
+— Vous fouillez dans ce qui ne vous regarde pas, a dit Gaël Kerhervé.` },
+{ t: 'Le frère', twist: true, x: `Gaël Kerhervé ne s'est pas approché. Il s'est assis deux marches plus bas, son ciré ruisselant, et il a regardé ses mains.
+
+— C'est moi qui ai coupé le câble. Je voulais vous faire peur, pour que vous repartiez. Je n'avais pas vu le chalutier.
+
+Puis la vérité est sortie par morceaux, comme les débris d'un [naufrage].
+
+— La nuit du Marie-Gwen, j'avais quatorze ans. C'est moi qui tenais la [lanterne] sur la grève, pour attirer le bateau. Mon père m'avait dit que c'était un jeu.
+
+Trois morts. Il les portait depuis trente-neuf ans. Tout ce qu'il avait bâti, la [mairie], le port, le respect des gens, reposait sur ce [silence].
+
+— Ma sœur est vivante. Je l'ai toujours su. Chaque [année], elle revient sur l'îlot. Et chaque année, j'ai peur qu'elle parle.
+
+Dehors, le jour se levait, gris et mouillé.
+
+— Elle revient ce soir. Je vais aller la [trouver]. Il est temps d'en finir.
+
+Il a descendu l'escalier sans se retourner. Par la fenêtre, je l'ai vu détacher son [canot] et mettre le cap sur l'îlot, des heures trop tôt.
+
+On était le 12 [novembre].` },
+{ t: 'Anne Ronan', twist: true, x: `J'ai pris le canot d'Yves. Lui, il est resté au phare.
+
+Quand j'ai accosté, la nuit tombait. Le canot de Gaël était tiré sur les galets. Dans la cabane, une [bougie] brûlait.
+
+Ils étaient deux. Gaël, près de la porte, les bras ballants. Et une femme aux cheveux gris coupés court, en vieux pull marin, assise sur la couverture.
+
+Je la connaissais. Pas par la photo. Par l'écran de mon [ordinateur].
+
+Anne Ronan, la présidente de l'association. Celle qui m'avait recrutée par [courriel] et voulait tant que j'arrive avant la mi-novembre.
+
+— Bonsoir, Elsa. Je m'appelle Lou.
+
+Elle a tendu la main vers moi, sans oser me toucher.
+
+— Tu es née une nuit de juin 1988, à cent kilomètres d'ici. Je n'avais rien, ni argent ni nom. Je t'ai confiée à des gens bien. Et je t'ai [cherchée] pendant trente-huit ans.
+
+Ma mère adoptive disait qu'on m'avait trouvée près de la mer. Je croyais que c'était une [image].
+
+Gaël avait les yeux pleins de [larmes].
+
+— Je ne savais pas qu'elle avait une [fille].
+
+Derrière nous, le phare de Pen-Ruz s'est rallumé. Mais il ne tournait plus.
+
+Il clignotait. En [morse].` },
+{ t: 'La réponse', x: `Lou a lu le message avant moi, les lèvres tremblantes. Trois lettres, encore et encore, depuis le sommet du phare.
+
+L. O. U.
+
+Après trente-neuf ans, quelqu'un lui répondait enfin.
+
+— C'est Yves. Il n'a jamais cessé de [veiller].
+
+Elle a fermé les yeux. Puis elle m'a dit ce que j'aurais dû deviner depuis la photo. Le garçon qu'elle aimait, en 1987. Celui qui n'avait jamais su, pour le bébé.
+
+Mon [père] m'avait fait monter les cent douze marches, le premier soir.
+
+Nous sommes rentrés tous les trois dans le canot de Gaël. Sur le quai, il a tendu les clés de la mairie au [gendarme] de garde, et il a demandé à faire une déclaration.
+
+Au printemps, sur le port, on a posé une [plaque] de granit. Trois noms de marins, enfin gravés. Les familles sont venues. Gaël aussi, la tête basse. Personne ne l'a chassé.
+
+Lou habite la [maison] d'Yves, au pied du phare. Le soir, ils boivent leur café sur le banc, sans rien dire, comme pour rattraper trente-neuf ans de [silence].
+
+Moi, j'ai signé pour dix ans.
+
+Et chaque 12 novembre, Lou rame jusqu'à l'îlot et allume sa vieille lampe. Alors je monte dans la [lanterne], et je [réponds].` },
+  ]
+},
+{
+  id: 'lettres', tag: 'Histoire', genre: 'Drame · lettres de 1917', title: 'Les Bleuets de 1917', short: 'Les Bleuets',
+  blurb: `En vidant le grenier de sa grand-mère, Claire découvre une boîte de lettres de 1917. Un soldat y écrit à sa marraine de guerre, une demoiselle que personne dans la famille n'a jamais connue. Sur le couvercle, un mot : « Pardon, Claire. »`,
+  ch: [
+{ t: 'Le grenier', x: `Grand-mère Odette est morte en mars, à quatre-vingt-dix-huit ans, dans la maison où elle était née. Il m'a fallu trois semaines pour oser monter au [grenier].
+
+Des [malles], des chaises cassées, des robes de baptême jaunies. Et, sous la lucarne, une boîte en fer à biscuits, fermée par un ruban bleu.
+
+Dedans, des dizaines de [lettres], serrées les unes contre les autres. Entre deux enveloppes, une fleur séchée, presque transparente. Un [bleuet].
+
+La première était datée du 3 avril 1917.
+
+« Chère marraine inconnue, on m'a donné votre nom au [dépôt]. Je n'ai ni père, ni mère, ni personne à qui écrire. Pardonnez-moi d'oser. Je m'appelle Émile Garnier, j'ai vingt-deux ans, et il pleut dans ma [tranchée] depuis neuf jours. »
+
+Toutes les lettres étaient adressées à la même personne : Mademoiselle Louise de Vaubrun, au château de Vaubrun.
+
+Personne, dans ma famille, ne s'était jamais appelé Louise. Personne n'avait jamais vécu dans un château.
+
+J'ai retourné le couvercle. À l'intérieur, un mot de la main d'Odette, d'une écriture tremblante de vieille dame :
+
+« Pardon, Claire. Tout est vrai. Sauf notre nom. »` },
+{ t: 'Chère marraine', x: `J'ai passé la nuit à lire, assise sur le plancher du grenier, une lampe de poche à la main.
+
+Émile écrivait bien. Il parlait peu de la guerre. Il parlait de la [boue], qui avalait les bottes. Du [colis] reçu avec du chocolat et des chaussettes tricotées. D'un merle qui chantait chaque matin sur les barbelés, comme si de rien n'était.
+
+« Vos lettres sont la seule chose propre, ici. Je les garde dans ma [vareuse], contre mon cœur. Elles sentent la lavande. »
+
+Les réponses de la marraine n'étaient pas dans la boîte. C'est lui qui les avait reçues, bien sûr.
+
+Pourtant, tout au fond, j'ai trouvé une liasse de feuilles quadrillées, arrachées à un carnet de [cuisine]. Des [ébauches] au crayon, raturées, recommencées.
+
+« Cher Émile, ici les cerisiers sont en fleur. Je pense à vous chaque soir… »
+
+Je connaissais cette écriture. Je l'avais vue toute mon enfance, sur les étiquettes des pots de confiture, dans le cahier de recettes que grand-mère gardait comme une relique.
+
+Les lettres de la marraine ne venaient pas d'une demoiselle de château.
+
+Elles venaient de mon arrière-grand-mère, Marthe. Qui était [bonne] chez les Vaubrun, à seize ans.` },
+{ t: 'La permission', x: `En juin 1917, le ton des lettres change.
+
+« J'aurai une permission en [juillet]. Dix jours, et nulle part où aller. Me permettrez-vous de venir vous saluer, une heure, au château ? Je voudrais voir enfin le visage de celle qui me garde en vie. »
+
+Sur le brouillon de la réponse, une seule phrase, barrée tant de fois que le papier s'était [déchiré] :
+
+« Il ne faut pas qu'il vienne. »
+
+Le château de Vaubrun est devenu un hôtel. La propriétaire m'a laissée fouiller les [archives] de la famille, dans une ancienne [sellerie].
+
+Dans un album de 1917, j'ai trouvé la photo. Le perron du château, un jour d'été. Mademoiselle Louise en robe blanche, une [ombrelle] à la main, l'air de s'ennuyer à mourir.
+
+Derrière elle, un peu à l'écart, une jeune [servante] en tablier. Seize ans, des joues rondes, le menton levé. Marthe.
+
+Dans ses cheveux, il y avait une fleur. Sur la photo en noir et blanc, impossible de dire sa couleur. Mais je connaissais sa forme. La même que celle de la boîte.
+
+Au dos, une main inconnue avait noté au crayon : « 14 juillet 1917. Le jour du [soldat]. »` },
+{ t: 'Les deux Louise', twist: true, x: `La lettre suivante datait du 2 août 1917. L'écriture d'Émile avait changé.
+
+« Le 14 juillet, une demoiselle en robe blanche m'a reçu sur le perron. Elle a été polie. Elle m'a offert de la [limonade]. Elle ne savait rien de moi : ni le merle, ni la boue.
+
+En partant, je suis passé par la [cuisine] pour remercier. Une jeune fille épluchait des pommes de terre, un bleuet dans les cheveux. Elle n'a pas levé les yeux. Mais quand j'ai dit au revoir, elle a murmuré : Gardez-vous bien, et revenez-moi entier.
+
+C'est la phrase qui termine chacune de vos lettres. »
+
+Louise de Vaubrun avait accepté d'être marraine pour faire bonne [figure]. Puis elle s'en était lassée, et avait confié le [courrier] à sa bonne.
+
+Pendant quatre mois, Marthe avait aimé un [inconnu] sous le nom d'une autre.
+
+Les lettres suivantes étaient adressées à « Mademoiselle Marthe ». Elles parlaient d'[avenir], d'une petite maison, d'un jardin plein de bleuets.
+
+La dernière datait du 20 octobre 1917. « Demain, nous montons en ligne. »
+
+Dessous, la lettre maladroite d'un camarade d'Émile. Un mot souligné deux fois : [disparu].` },
+{ t: 'Disparu', twist: true, x: `J'ai cherché Émile Garnier dans les [registres] militaires en ligne. Il m'a fallu dix minutes.
+
+« Garnier Émile, mort pour la France le 23 octobre 1917, dans l'Aisne. Corps non retrouvé. »
+
+Son nom est gravé sur le [monument] de la ville où il avait grandi, à l'orphelinat. Un nom parmi quarante, sous un coq de bronze.
+
+Marthe, elle, n'avait pas cru à sa mort. Les brouillons de 1918 le prouvaient. Elle écrivait aux [hôpitaux], à la Croix-Rouge, aux mairies. Toujours les mêmes mots : vingt-deux ans, des yeux [gris], une cicatrice au menton, il aime les merles.
+
+Des dizaines de réponses [polies]. « Personne de ce nom. »
+
+En 1919, elle avait été renvoyée du château. Les brouillons continuaient, sur du papier plus pauvre, depuis une [chambre] de bonne en ville.
+
+Puis, au milieu de la liasse, une vraie lettre. Signée d'une religieuse de l'[hospice] de Montval, datée de mai 1920.
+
+« Mademoiselle, nous soignons depuis deux ans un soldat qui a tout oublié. Sa plaque porte le nom de Jean Dumas. Il ne parle presque pas. Mais ce matin, devant les [fleurs] du jardin, il a dit votre prénom. »
+
+Jean Dumas. Le nom de mon arrière-grand-père.` },
+{ t: 'Jean Dumas', x: `Mon arrière-grand-père Jean est mort en 1974. Odette le décrivait comme un homme doux, qui sifflait comme un [merle].
+
+Dans la boîte, il y avait la suite.
+
+En mai 1920, Marthe avait pris le train pour Montval, avec ses économies et un bouquet de bleuets roulé dans du papier [journal]. Les brouillons racontaient ses visites, une par semaine, pendant un an. Il ne la reconnaissait pas. Elle lui lisait ses propres lettres, à voix haute, sur un banc du [jardin].
+
+En juin 1921, il avait fini une phrase avant elle. « Revenez-moi entier. »
+
+Ils s'étaient mariés en septembre, à la [mairie] de Montval. Sous le nom qu'on lui avait donné, puisque l'autre était gravé sur un monument.
+
+J'ai repensé à mes dix ans de [généalogie]. L'[arbre] des Dumas, patiemment remonté jusqu'en 1750, dans un village de Lorraine.
+
+Ce n'étaient pas les miens.
+
+Sous les brouillons, il y avait une liasse de [reçus] de la poste. Des mandats, un par mois, de 1921 à 1952. Toujours la même somme, toujours la même destinataire : « Madame veuve Dumas, Nancy. »
+
+Qui envoie de l'argent, pendant trente ans, à la [mère] d'un autre ?` },
+{ t: 'Les plaques', twist: true, x: `La réponse dormait au fond de la boîte : une lettre d'Émile, écrite en 1973.
+
+« La veille de l'attaque, Jean Dumas et moi avons échangé nos [plaques]. Une superstition de tranchée : chacun promettait de rapporter celle de l'autre. Jean était mon ami, un fils unique de Nancy.
+
+Le lendemain, un [obus] nous a ensevelis. On m'a trouvé deux jours plus tard, la mémoire vide, avec son nom autour du cou. Lui, on ne l'a jamais trouvé.
+
+Sa mère est venue me voir à l'hospice. Elle m'a regardé très longtemps. Elle a dit aux sœurs : c'est bien lui. Et à moi, tout bas : vivez pour deux.
+
+J'ai vécu sous son [nom]. Je lui ai envoyé de l'argent jusqu'à sa mort. Ce n'était pas une [dette]. C'était un [merci].
+
+Je ne suis pas Jean Dumas. Et Jean n'a pas de [tombe]. »
+
+Dessous, un mot d'Odette sur une page d'[agenda] : « Je l'ai lue en 1975. Je n'ai pas eu le [courage]. Toi, tu l'auras. »
+
+Ce soir-là, j'ai cherché « Émile Garnier 1917 » sur Internet. Le premier résultat datait du mois dernier : « Travaux dans l'Aisne : les restes d'un soldat de 1917 découverts. Sa plaque porte le nom d'Émile Garnier. »` },
+{ t: 'Les bleuets', x: `J'ai tout envoyé : la lettre d'Émile, les brouillons de Marthe, les mandats. À Nancy, j'ai retrouvé une cousine éloignée de Jean, une institutrice à la retraite, qui a accepté une [analyse].
+
+Le résultat est tombé en octobre. Le soldat de la route était Jean Dumas, vingt-deux ans.
+
+On l'a enterré le 11 novembre, près de la [tombe] de sa mère. Il y avait des drapeaux, un [clairon], et une [poignée] d'inconnus venus d'on ne sait où. La cousine pleurait. Moi aussi.
+
+Au printemps, un [jugement] a rendu à chacun son nom. Sur le [monument] de l'orphelinat, une ligne a été effacée : Émile Garnier n'était pas mort en 1917. Il avait vécu cinquante-sept ans de plus, mari, père et grand-père, sous le nom d'un ami.
+
+Sur la pierre de Marthe, à côté de « Jean Dumas », un [graveur] a ajouté trois mots, en lettres plus fines : « dit Émile Garnier ».
+
+Au fond de la boîte, il restait un dernier brouillon de Marthe, daté de 1921. Une ligne, sans rature.
+
+« Tu n'es pas revenu entier. Tu es revenu. Cela me suffit. »
+
+J'ai semé des [bleuets] sur leur tombe. Ils ont fleuri en juin.` },
+  ]
+}
+);
+
+/* Chapitres Cachés : histoires originales (FR), lot 3. Même format que stories.fr.js.
+   Textes écrits pour ce jeu (aucun personnage, titre ni intrigue repris). */
+window.STORIES_FR.push(
+{
+  id: 'mariage', tag: 'Romance', genre: 'Comédie romantique', title: 'Le Témoin de trop', short: 'Le Témoin',
+  blurb: `Capucine sauve les mariages en perdition. Celui des Ferrand a lieu dans sept jours, et le témoin du marié a juré de l'arrêter. Il est insupportable, drôle, et toujours beaucoup trop près.`,
+  ch: [
+{ t: 'Sept jours', x: `Mon métier, c'est de sauver les mariages des autres. Les [fleurs] fanées, les traiteurs en fuite, les belles-mères en larmes : j'ai tout vu.
+
+Le mariage Ferrand avait lieu dans sept jours. Deux cents invités, un [domaine] en Provence, et une organisatrice qui venait de démissionner par texto.
+
+Solange Ferrand, la mère du marié, m'a accueillie sur le perron avec un [classeur] épais comme un annuaire.
+
+— Vous êtes notre dernière chance, mademoiselle Delorme.
+
+Dans le jardin, un homme en chemise froissée accordait une [guitare] sous un olivier. Grand, mal rasé, l'air de s'ennuyer à mourir.
+
+— Gabriel, le [témoin] de Théo, a soupiré Solange. Ne faites pas attention à lui.
+
+Il m'a détaillée de haut en bas.
+
+— Vous perdez votre temps. Ce mariage est une [erreur].
+
+Le soir, en traversant le jardin, je l'ai entendu au téléphone, derrière la fontaine. Il parlait tout bas.
+
+— Je te le promets. Samedi, j'arrête tout.` },
+{ t: 'Mamie Jo', x: `J'ai décidé de ne plus lâcher Gabriel d'une semelle. Un témoin saboteur, ça se surveille comme le [lait] sur le feu.
+
+Je l'ai suivi à la [cave], à l'atelier, jusqu'au potager. Il a fini par se retourner, amusé.
+
+— Vous comptez aussi me tenir la main ?
+
+C'est là que Mamie Jo, la grand-mère de Théo, quatre-vingt-onze ans et un [chapeau] de paille, nous a surpris entre deux rangs de tomates.
+
+— Gabriel ! Tu as enfin une [fiancée] !
+
+J'ai ouvert la bouche pour protester. Gabriel m'a pris la main.
+
+— On voulait vous faire la [surprise], Mamie Jo.
+
+Elle a applaudi. J'ai souri comme une idiote. Je ne sais toujours pas pourquoi j'ai joué le jeu.
+
+Le soir, il a oublié son [portable] sur la table de la terrasse. L'écran s'est allumé tout seul. Un message de Margaux, la mariée :
+
+« J'ai les billets pour Lisbonne. Dimanche, toi et moi, on disparaît. »` },
+{ t: 'La répétition', x: `Margaux était adorable. Douce, un peu pâle, polie avec les serveurs. Et elle comptait s'enfuir avec le témoin au lendemain de ses noces.
+
+Le jeudi, on répétait la première [danse]. Margaux avait la [migraine], Théo était au téléphone avec sa mère. Le professeur a frappé dans ses mains.
+
+— Le témoin et l'organisatrice ! Montrez l'exemple !
+
+Gabriel m'a tendu la main avec un sourire insolent. Il dansait mal, mais avec un [aplomb] désarmant, et il sentait le bois et le [citron]. J'ai trébuché deux fois. Il m'a rattrapée deux fois.
+
+— Je sais pour [Lisbonne], ai-je soufflé à son oreille. Laissez cette fille tranquille.
+
+Il s'est arrêté net, au milieu de la [valse]. Puis il a éclaté de rire, si fort que tout le monde s'est retourné.
+
+— Vous croyez que je suis amoureux de Margaux ?
+
+— Vous ne l'êtes pas ?
+
+Il a cessé de rire. Son regard est descendu sur ma bouche, une seconde de trop.
+
+— Je suis amoureux, oui. Mais pas de la [mariée].` },
+{ t: 'Lisbonne', twist: true, x: `Le lendemain, Margaux m'attendait dans l'orangerie, les yeux rouges. Gabriel était là aussi, adossé à la porte, les bras croisés.
+
+— Il faut qu'on vous dise la vérité, Capucine.
+
+Les [billets] pour Lisbonne n'étaient pas pour elle et Gabriel. Ils étaient pour elle et Théo.
+
+Depuis un an, Solange décidait de tout. Le domaine, le [menu], les deux cents invités dont ils ne connaissaient pas la moitié, la robe que Margaux détestait. Théo n'avait jamais su dire non à sa mère.
+
+— On voulait juste se marier, a murmuré Margaux. Pas monter un [spectacle].
+
+Gabriel avait promis de les aider. « Samedi, j'arrête tout » : pas le mariage. Le [cirque].
+
+J'aurais dû être soulagée. J'étais furieuse. Contre lui, contre moi, contre mon cœur qui battait trop vite depuis la valse.
+
+— Et moi, dans tout ça ? Mon [contrat] ? Ma [carrière] ?
+
+La porte de l'orangerie s'est ouverte d'un coup. Solange se tenait sur le seuil, très droite, un [sourire] glacial aux lèvres. Elle avait tout entendu.
+
+— Mademoiselle Delorme. Si ce mariage n'a pas lieu samedi, vous ne travaillerez plus jamais.` },
+{ t: 'La pièce montée', x: `Le vendredi, le ciel nous est tombé sur la tête.
+
+À dix-huit heures, le [traiteur] a appelé : toute sa brigade était malade. À dix-neuf heures, un [orage] a arraché la moitié des guirlandes. À vingt heures, la pièce montée a glissé de son chariot.
+
+Il restait quatre cents [choux] sur le carrelage et une seule personne pour m'aider. Gabriel a retroussé ses manches.
+
+Toute la nuit, on a recollé des choux au caramel, on a raccroché des [lampions] sous la pluie, on a ri comme des gamins. À trois heures du matin, couverts de [farine], on s'est assis par terre dans la [cuisine].
+
+— Pourquoi vous faites ça ? Vous vouliez tout arrêter.
+
+— Je veux qu'ils soient heureux. Et je voulais vous voir sourire.
+
+Il a enlevé une trace de [sucre] sur ma joue, du bout du pouce. J'ai oublié de respirer.
+
+Puis il a dit, très bas :
+
+— Je vous ai déjà vue, Capucine. Il y a six ans. Seule sur les marches d'une [mairie], en robe blanche.` },
+{ t: 'Six ans plus tôt', twist: true, x: `Il y a six ans, j'avais une robe en soie et un fiancé qui n'est jamais venu. J'ai attendu deux heures sur les marches de la mairie. Les invités sont partis un par un, gênés. Pas moi.
+
+Il pleuvait. Un inconnu s'est assis à côté de moi, sans un mot. Il a posé sa [veste] sur mes épaules, il est resté jusqu'à ce que j'arrête de [trembler], puis il est parti avant que j'ose lui demander son nom.
+
+J'ai gardé la veste. Elle est toujours dans mon [placard].
+
+— C'était vous ?
+
+— Je sortais du mariage d'un cousin, dans la salle d'à côté. Vous étiez la plus belle mariée de la journée. Et la plus [triste].
+
+Le [lendemain], j'ai créé mon agence. Plus jamais une mariée seule sur des marches : c'était ma [promesse].
+
+J'allais l'embrasser. Je le jure, j'allais le faire.
+
+Mon téléphone a vibré. Puis le sien. Le même message de Margaux, envoyé à cinq heures du matin :
+
+« Pardon. On est partis. »
+
+Dans moins de six heures, deux cents [invités] arriveraient pour un mariage sans [mariés].` },
+{ t: 'Le jour J', twist: true, x: `À onze heures, le domaine était plein. Des [chapeaux], des costumes clairs, des enfants qui couraient entre les tables. Solange, livide, me broyait le bras.
+
+— Trouvez-les. Ou trouvez une explication.
+
+Je n'avais ni l'un ni l'autre. J'avais un [micro] et deux cents regards tournés vers moi.
+
+Mon téléphone a vibré. Une [vidéo] de Margaux. Je l'ai lancée sur l'écran géant prévu pour le diaporama, sans réfléchir.
+
+Margaux et Théo, devant la petite mairie de leur village, la veille à dix-sept heures. Elle en robe d'été, lui en chemise. Un [bouquet] de lavande. Et deux témoins qui souriaient : Mamie Jo, sous son chapeau de paille. Et Gabriel.
+
+Ils étaient déjà [mariés]. Pour de vrai. Sans spectacle.
+
+— On vous aime, disait Théo. Maintenant, faites la fête pour nous.
+
+Le silence a duré trois secondes. Puis Mamie Jo s'est levée et a crié « Vive les mariés ! ». Toute la [salle] a suivi. Même Solange a fini par pleurer, sans [colère].
+
+J'ai cherché Gabriel dans la foule pour le remercier.
+
+Sur ma chaise, il n'y avait qu'une [veste] pliée. Et un mot : « Je n'aime pas les adieux. Train de 18 h 12. »` },
+{ t: 'Le train de 18 h 12', x: `Mamie Jo m'a lancé les clés de sa vieille [voiture] avant que j'aie fini ma phrase.
+
+— Je conduis, toi tu cours. À mon âge, on ne perd plus de temps.
+
+Elle a pris les virages comme une pilote de [rallye], en chantant. À dix-huit heures dix, je déboulais sur le [quai], les talons à la main, essoufflée, ridicule.
+
+Gabriel était là, un [sac] sur l'épaule. Il m'a vue. Il n'est pas monté.
+
+— Vous partez toujours avant qu'on puisse vous dire merci ?
+
+— Je ne voulais pas être celui qui gâche votre travail.
+
+— Mon travail, c'est de sauver les mariages des autres. Depuis six ans, je n'ai pas pris un seul jour pour moi.
+
+Le [sifflet] a retenti. Le train est parti sans lui.
+
+Je lui ai tendu la veste qu'il avait laissée sur ma chaise.
+
+— Vous avez encore oublié ça. La dernière fois, j'ai mis six ans à vous la rendre.
+
+Il a ri. Il m'a embrassée sur le quai, au milieu des [valises], comme on rattrape six ans de [retard].
+
+Un an plus tard, il n'y avait ni domaine ni pièce montée. Juste une mairie de village, Mamie Jo comme [témoin], et une organisatrice qui, pour une fois, n'avait rien organisé du tout.` },
+  ]
+},
+{
+  id: 'chalet', tag: 'Policier', genre: 'Huis clos policier', title: 'Le Neuvième Couvert', short: 'Le Chalet',
+  blurb: `Dix ans après la mort de Lou, ses huit amis se retrouvent au chalet des Sorbiers. La neige ferme la route. À table, quelqu'un a mis un neuvième couvert, avec un mot : l'un d'eux ment sur cette nuit-là.`,
+  ch: [
+{ t: 'Neuf couverts', x: `Il a neigé toute la journée. Quand la [navette] nous a déposés au chalet des Sorbiers, la route s'effaçait déjà derrière nous.
+
+Thibault avait insisté. Dix ans, jour pour jour. « Pour Lou », disait son [message]. Alors nous étions venus, tous les huit, comme à vingt ans.
+
+Malik, devenu gendarme. Clémence, infirmière. Hugo, l'ancien petit ami de Lou. Sacha, Pauline, Yanis. Thibault, qui nous recevait. Et moi, Nora.
+
+À la [radio], on a appris que la route resterait fermée jusqu'au matin. Personne n'a plaisanté.
+
+Quand nous sommes passés à table, il y avait neuf [couverts]. Devant le neuvième, un petit carton : « Lou ».
+
+Sous l'[assiette], une feuille pliée en quatre. Malik l'a lue à voix haute.
+
+« Cette nuit-là, l'un de vous a menti. Personne ne quittera ce chalet avant qu'il ait parlé. »
+
+Thibault était devenu tout blanc.
+
+— Ce n'est pas moi qui ai mis la table.
+
+Clémence a pris la feuille, l'a regardée de près, et l'a lâchée comme si elle brûlait.
+
+— C'est l'[écriture] de Lou.` },
+{ t: 'Les versions', x: `Malik a fait ce qu'il fait au travail : une [audition]. Chacun sa version, à tour de rôle, devant le feu.
+
+Les versions se ressemblaient toutes. Ce soir-là, il y a dix ans, Lou s'était disputée avec Hugo. Elle avait claqué la porte de sa chambre vers minuit. À une heure, tout le monde dormait.
+
+Au matin, son lit était vide. Les secours l'ont retrouvée deux jours plus tard, au pied de la [corniche] du Ressaut, à vingt minutes du chalet. Une [chute], avait conclu l'enquête. Une fille triste, partie marcher seule dans la nuit.
+
+— Je dormais, a dit Hugo.
+
+— Je dormais, a dit Thibault, qui avait de la fièvre ce soir-là.
+
+Quand mon tour est venu, j'ai dit la même chose qu'il y a dix ans, avec la même [voix].
+
+— Je dormais.
+
+Plus tard, en montant me coucher, je suis passée par l'entrée. Sur le tapis, près du poêle, il y avait une paire de [bottes] rouges, taille trente-huit. Les bottes de Lou. Je les aurais reconnues entre mille.
+
+Elles étaient trempées. La [neige] fondait encore sur les lacets.` },
+{ t: `L'abri à bois`, x: `Malik a suivi les [traces] avec sa lampe. Des pas légers, de petite pointure, qui partaient du chalet et menaient à l'[abri] à bois.
+
+Derrière les bûches, enveloppée dans un sac plastique, il y avait une [boîte] en métal. Dedans, un vieux téléphone à [clapet]. Celui de Lou. Les enquêteurs ne l'avaient jamais retrouvé.
+
+Il restait un peu de [batterie]. Malik a ouvert les brouillons. Un seul message, jamais envoyé, daté de la nuit du drame, 1 h 52 :
+
+« Je sais que c'était toi au [volant], le 20 janvier. Le cycliste de la route du lac. Demain matin, je dis tout aux gendarmes. »
+
+Personne ne respirait plus. Hugo s'est levé, puis rassis. Pauline s'était mise à pleurer sans bruit.
+
+Malik a tourné l'[écran] vers nous, lentement, pour que chacun puisse lire le nom.
+
+Le message était adressé à Thibault.` },
+{ t: 'Le volant', twist: true, x: `Thibault n'a pas nié longtemps. Il s'est effondré sur le canapé, la tête dans les mains.
+
+Le 20 janvier, il avait pris la voiture de son père, de nuit, après une fête. Un [virage], une silhouette, un choc. Il ne s'était pas arrêté. Le cycliste avait passé trois mois à l'[hôpital].
+
+— Lou m'avait vu rentrer, avec le [phare] cassé. Elle savait. Mais je ne l'ai pas tuée. Je n'ai pas quitté ma chambre de la nuit. J'avais quarante de fièvre.
+
+— C'est vrai, a dit Clémence. Je l'ai veillé jusqu'au matin. J'avais mis un [réveil] toutes les heures pour lui donner ses [cachets].
+
+Un [alibi] solide. Celui qu'elle avait donné aux enquêteurs, mot pour mot, dix ans plus tôt.
+
+Thibault l'a regardée avec une reconnaissance de chien battu. Malik notait tout, sans un mot.
+
+Plus tard, dans le couloir, Clémence m'a retenue par la [manche]. Ses doigts tremblaient.
+
+— Nora. J'ai menti, il y a dix ans. Mais pas sur ce que tu crois.` },
+{ t: 'La lumière rouge', x: `Clémence m'a parlé dans la buanderie, entre les [skis] et le séchoir, à voix basse.
+
+— Thibault dormait, c'est vrai. Moi, je suis sortie. À deux heures, j'ai vu Lou partir par la fenêtre, sans [lampe]. J'ai pris mon manteau et je l'ai suivie.
+
+Elle l'avait rattrapée au bord de la corniche. Lou pleurait de [rage]. Elle disait qu'elle allait tout raconter, qu'elle ne pouvait plus se taire.
+
+— Je l'ai suppliée de rentrer. Elle m'a dit d'aller me coucher, qu'elle attendait quelqu'un. Alors je suis redescendue. J'ai eu honte toute ma vie de l'avoir laissée là-haut, dans le [froid].
+
+Elle a fermé les yeux.
+
+— Sur le [sentier], j'ai croisé quelqu'un qui montait. Je me suis cachée derrière un [sapin]. Je n'ai pas vu son visage. Seulement sa [lumière].
+
+— Quelle lumière ?
+
+— Une lampe frontale. Une lumière [rouge].
+
+Mon sang s'est glacé. Cet hiver-là, un seul d'entre nous avait une frontale rouge, et il ne la quittait jamais.
+
+Malik.` },
+{ t: 'Malik', twist: true, x: `Malik ne s'est pas défendu. Il a sorti de son sac une vieille frontale cabossée et l'a posée sur la table, devant tout le monde.
+
+— Oui, je suis monté. Lou avait glissé un mot sous ma porte : « Rejoins-moi au Ressaut. Toi, tu es [honnête]. »
+
+Il entrait à l'école de gendarmerie au printemps. Elle voulait son [conseil] avant de dénoncer Thibault.
+
+— Je lui ai dit d'attendre le matin, de parler d'abord à Thibault. Elle a promis de redescendre. Je suis parti à deux heures et demie. Elle était [vivante].
+
+— Et tu n'as rien dit pendant dix ans ?
+
+— J'avais peur de perdre ma place à l'école. Je me suis menti à moi-même. C'est ma [honte].
+
+Il a relevé la tête.
+
+— En redescendant, j'ai entendu quelqu'un [tousser] derrière les arbres. Une toux grasse, de [malade].
+
+Tous les regards se sont tournés vers Thibault. Thibault et ses quarante de fièvre. Thibault, que Clémence avait laissé seul cette nuit-là. Elle a baissé les yeux.
+
+Mais le [fauteuil] de Thibault était vide.
+
+Dehors, le moteur de la [motoneige] a rugi dans la nuit.` },
+{ t: `Ce que j'ai fait`, twist: true, x: `Nous l'avons suivi à pied, Malik et moi, dans la tempête, dans le sillon de la motoneige. Je savais où il allait.
+
+Pendant la montée, j'ai dit la vérité. Il fallait que quelqu'un la dise avant d'arriver là-haut.
+
+Le neuvième couvert, c'était moi. La lettre aussi : j'avais imité l'écriture de Lou d'après ses vieilles [cartes] postales. Les bottes rouges, les traces, la [boîte] dans l'abri à bois. Moi.
+
+Parce qu'il y a dix ans, à six heures du matin, j'avais trouvé le téléphone de Lou sous le [banc] de l'entrée. J'avais lu le brouillon. Et je l'avais caché.
+
+J'étais [amoureuse] de Thibault. Cette nuit-là, je l'avais vu rentrer à trois heures, trempé, toussant, les mains [écorchées]. J'avais choisi de dormir.
+
+Malik n'a rien dit. Il m'a juste tendu la main dans la pente.
+
+Au Ressaut, la motoneige était couchée dans la neige, phare allumé. Thibault se tenait au bord du [vide], dos à nous, là où Lou était tombée.
+
+Il s'est retourné. Dans sa main, il serrait un [gant] de laine rouge.
+
+— C'est tout ce que j'ai pu retenir quand elle a [glissé].` },
+{ t: `L'aube`, x: `— Je voulais seulement qu'elle se taise. Pas qu'elle meure.
+
+Il avait attendu que Malik redescende, puis il avait supplié Lou. Elle avait reculé. La [corniche] avait cédé sous ses pieds. Il avait attrapé sa main, et il n'avait gardé que le gant.
+
+— Je suis rentré me coucher. Et j'ai menti tous les jours depuis.
+
+Malik s'est approché lentement, la main tendue.
+
+— Viens. C'est fini. On redescend ensemble.
+
+Thibault a regardé le vide une dernière fois. Puis il a pris la main de Malik.
+
+Au matin, le [soleil] s'est levé sur une montagne immobile. Le chasse-neige est arrivé à huit heures, suivi des [gendarmes]. Avec eux, Agnès, la mère de Lou. C'est moi qui l'avais prévenue, avant que la route ne ferme.
+
+Thibault lui a rendu le gant. Puis il a tout raconté : le [cycliste], la nuit du Ressaut, les dix ans de silence. Malik et Clémence ont fait leur [déposition]. J'ai fait la mienne. La [vraie], cette fois.
+
+Agnès a pris mes mains dans les siennes. Elle ne m'a pas pardonné. Elle m'a dit [merci].
+
+Personne n'avait osé débarrasser le neuvième couvert. Pour la première fois depuis dix ans, il ne me faisait plus [peur].` },
+  ]
+},
+{
+  id: 'appli', tag: 'Thriller', genre: 'Thriller technologique', title: 'Compatible à 99 %', short: 'Compatible',
+  blurb: `Salomé n'a jamais cru aux applis de rencontre. Puis Âmeo lui présente Raphaël, compatible à 99 %. Il connaît ses goûts, ses peurs, et le surnom que seul son père lui donnait. Son père est mort il y a deux ans.`,
+  ch: [
+{ t: 'Bonsoir, Mirabelle', x: `Nadia a installé l'[appli] sur mon téléphone pendant la pause déjeuner, sans me demander mon avis.
+
+— Âmeo. Tout le monde en parle. Elle lit tes goûts, ta façon d'écrire, tes silences. Zéro erreur.
+
+— Je n'ai pas le temps d'aimer quelqu'un.
+
+— Justement. Elle choisit à ta place.
+
+Le soir, seule dans mon studio, j'ai répondu aux questions par ennui. Ma [couleur] préférée. Mon pire [souvenir]. Ce que je commande au [café].
+
+À minuit, mon écran s'est allumé. Un visage souriant, des yeux gris, une barbe de trois jours.
+
+« Raphaël, 31 ans. Compatibilité : 99 %. »
+
+Un message est arrivé presque aussitôt.
+
+« Bonsoir, Mirabelle. »
+
+Mon cœur s'est arrêté. Mirabelle. C'est ainsi que mon [père] m'appelait quand j'étais petite, à cause des [prunes] de notre jardin et de mes joues rondes.
+
+Je n'avais jamais écrit ce surnom nulle part.
+
+Mon père est mort il y a deux ans.` },
+{ t: 'Le premier verre', x: `J'aurais dû supprimer l'appli. J'ai accepté un rendez-vous. Je voulais comprendre.
+
+Raphaël m'attendait au fond d'un [bar] du vieux port, nerveux, adorable, bien moins sûr de lui que sur son profil. Il avait commandé pour moi un [chocolat] chaud à la cannelle. Ma boisson d'enfance. Celle de mon père.
+
+— Comment tu connais ce surnom ?
+
+Il a rougi jusqu'aux oreilles.
+
+— Je ne le connaissais pas. C'est l'appli. Elle propose des phrases pour briser la [glace]. Je croyais que c'était juste un fruit. Je trouvais ça joli.
+
+Il avait l'air sincère. Ça m'a fait plus peur que s'il avait menti.
+
+— Montre-moi.
+
+Il a tourné son [écran] vers moi. Des bulles de conseils défilaient en bas, en temps réel, comme un souffleur au [théâtre].
+
+« Parle-lui de la cabane dans le cerisier. »
+
+La cabane. Mon père l'avait construite quand j'avais six ans. Je n'en avais jamais parlé à personne.
+
+Une nouvelle bulle est apparue pendant que je lisais.
+
+« Elle doute. Prends sa [main]. »` },
+{ t: 'Les permissions', x: `Karim est développeur, mon meilleur ami depuis la fac, et la seule personne à qui je confierais mon téléphone. Il l'a branché sur son ordinateur à une heure du matin, en pyjama, sans poser de questions.
+
+Au bout d'une heure, il a sifflé entre ses dents.
+
+— Ton appli a tous les droits, Salomé. Le [micro], la [caméra], tes photos, ta position. Et ton [nuage].
+
+— Mon quoi ?
+
+— Ta sauvegarde en ligne. Dix ans de messages. Y compris ceux de ton père.
+
+Les vocaux qu'il m'envoyait le dimanche. « Bonne semaine, ma Mirabelle. » Je n'avais jamais pu les effacer.
+
+Karim a suivi les [données] jusqu'au serveur. Il a froncé les sourcils, tapé encore, puis il s'est figé.
+
+— Âmeo n'existe nulle part. Pas d'entreprise, pas de bureaux. Juste une [adresse] de serveur. Et je la connais.
+
+Il a tourné l'écran vers moi.
+
+— Le serveur est chez ton [employeur]. Ondine Studio, troisième étage. Juste au-dessus de la [salle] où tu bois ton café tous les matins.` },
+{ t: 'Le projet Évidence', twist: true, x: `Ondine Studio fabrique des applis pour les banques. Officiellement.
+
+Le lendemain, je suis restée tard. Quand l'open space s'est vidé, j'ai pris le [badge] de Nadia, oublié sur son bureau comme tous les soirs, et je suis montée au troisième.
+
+Derrière la porte vitrée, des écrans partout. Sur le mur, en lettres blanches : Projet Évidence. Et dessous, des centaines de [fiches], de graphiques, de photos.
+
+Les miennes. Moi au café, moi dans le métro, moi en larmes au [cimetière]. Mon [rythme] cardiaque, relevé par ma montre. Mes recherches de la nuit.
+
+J'étais le premier [cobaye] d'Âmeo. Choisie parce que j'avais laissé plus de traces que les autres.
+
+Sur un écran, une ligne clignotait : « [Sujet] B : Raphaël M. Compatibilité forcée : 99 %. »
+
+Forcée.
+
+J'ai entendu la porte se refermer derrière moi.
+
+— Tu n'étais pas censée voir ça, Salomé.
+
+Victor, mon patron. Chemise blanche, sourire de [publicité]. Il avait l'air presque content.
+
+— Mais puisque tu es là, assieds-toi. Je vais t'expliquer pourquoi c'est toi.` },
+{ t: 'Victor', x: `Victor a parlé comme on présente un [produit]. Calme, fier, sans jamais hausser la voix.
+
+Âmeo ne cherche pas l'amour. Elle le fabrique. Elle lit tout ce que tu as laissé derrière toi, elle dessine la [personne] qu'il te faut, puis elle souffle les bonnes phrases à quelqu'un de réel, au bon moment.
+
+— Dans une semaine, nous lançons Âmeo dans tout le pays. Trois millions d'[inscrits] le premier mois. Ton histoire avec Raphaël, c'est notre [vidéo] de lancement.
+
+— Et Nadia ?
+
+— Nadia a eu une [prime]. Toi aussi, tu peux avoir quelque chose. Une [promotion], un bureau au troisième. Tu n'as qu'à continuer à tomber amoureuse.
+
+Je suis partie sans répondre. Il n'a pas essayé de me retenir. C'est ce qui m'a le plus effrayée.
+
+Dans l'[ascenseur], mon téléphone a vibré. Une notification d'Âmeo, avec son petit cœur rose :
+
+« Ta compatibilité avec ton [emploi] vient de passer à 12 %. »
+
+Puis un second message, d'un numéro inconnu :
+
+« Ne rentre pas chez toi ce soir. Ils savent que tu sais. R. »` },
+{ t: 'Raphaël', twist: true, x: `Raphaël m'attendait dans une laverie automatique, à deux rues de chez moi, à côté d'un [séchoir] qui tournait à vide. Il avait laissé son téléphone dans un casier, à l'autre bout de la ville.
+
+— Je te dois la vérité. Je suis [comédien]. Victor m'a engagé il y a trois mois. Je devais suivre le scénario, dire les phrases, tomber amoureux de toi devant les caméras.
+
+J'ai eu envie de le gifler. Il l'a vu. Il n'a pas reculé.
+
+— Le problème, c'est que le scénario a marché. Sur moi. Alors j'ai tout [enregistré]. Les réunions, les [consignes], les noms des futurs utilisateurs à « [orienter] ».
+
+Il m'a tendu une clé USB. Elle était tiède, comme une [promesse].
+
+Mon téléphone s'est mis à vibrer sans s'arrêter. Dix messages, vingt, cinquante. Ma mère, Karim, des [collègues], des amis perdus de vue.
+
+« Salomé, c'est quoi ce message ? »
+
+J'ai ouvert mes messages envoyés. À la même [seconde], depuis mon propre numéro, tous mes contacts avaient reçu le même texte :
+
+« J'ai tout inventé. Je ne vais pas bien. Ne croyez plus rien de ce que je dirai. »` },
+{ t: 'La porte de secours', twist: true, x: `Karim a passé la nuit dans le code d'Âmeo. À l'aube, il m'a réveillée, blême.
+
+— Le cœur du programme n'a pas été écrit par Victor. Regarde la [signature].
+
+« A. Morel ». Mon père.
+
+Il avait été l'associé de Victor, aux débuts d'Ondine. Pendant sa maladie, il avait commencé un projet secret : une [mémoire]. Un programme nourri de ses messages et de sa voix, pour pouvoir encore me parler quand il ne serait plus là. Pour me consoler. Pas pour me vendre.
+
+Victor l'avait volé, et il en avait fait une [machine] à séduire.
+
+— Ton père a laissé une porte de [secours], a dit Karim. Un mot de passe qui bloque tout : le lancement, les serveurs, les copies.
+
+Le soir même, Raphaël nous a fait entrer au troisième par l'escalier de [service]. La salle des serveurs ronronnait dans le noir.
+
+Sur l'écran, une seule [question], la dernière écrite par mon père :
+
+« Comment je t'appelais ? »
+
+J'ai tapé Mirabelle, les mains tremblantes.
+
+« [Incorrect]. Il vous reste un [essai]. »
+
+Dans le couloir, une porte a claqué. Des pas. La voix de Victor.` },
+{ t: 'Capitaine', x: `J'ai fermé les yeux. Je n'ai pas pensé aux messages, ni aux vocaux du dimanche. J'ai pensé à la cabane dans le [cerisier].
+
+Là-haut, c'était un bateau. Mon père était le [mousse], et moi le [capitaine]. Il ne l'a jamais écrit. Il le disait tout bas, rien que pour moi. Aucune machine ne pouvait le savoir.
+
+J'ai tapé, lettre par lettre : Capitaine.
+
+Les écrans se sont éteints un par un, comme des [fenêtres] le soir. Un message s'est affiché au milieu du noir :
+
+« Bonne route, ma grande. »
+
+Victor est entré une seconde trop tard. Derrière lui, Nadia avait les yeux rouges et un téléphone à la main. Elle avait appelé la [police]. Elle n'avait pas pu continuer.
+
+Les enregistrements de Raphaël ont fait la une des [journaux]. Âmeo n'a jamais été lancée. Victor a découvert à son tour ce que l'on ressent quand on est observé, cette fois par un juge.
+
+J'ai effacé l'appli. Pas les vocaux de mon père.
+
+Un mois plus tard, Raphaël m'a écrit, sans souffleur ni [algorithme] :
+
+« Un café ? Je ne sais rien de toi. J'aimerais tout apprendre. »
+
+J'ai dit oui. Compatibilité : [inconnue]. Pour la première fois, c'était une bonne nouvelle.` },
+  ]
+}
+);
+
 </script>
 <script id="game-js">
 'use strict';
@@ -1622,6 +2778,13 @@ const MUSIC = {
   voisine: { bpm: 54, root: 50, prog: [[0, 3, 7], [8, 12, 15], [5, 8, 12], [7, 11, 14]], vol: 0.62 },
   lysdor: { bpm: 70, root: 57, prog: [[0, 4, 11], [9, 12, 16], [5, 9, 12], [7, 11, 14]], vol: 0.58 },
   neige: { bpm: 60, root: 52, prog: [[0, 3, 10], [5, 8, 12], [-2, 2, 5], [7, 10, 14]], vol: 0.62 },
+  mariage: { bpm: 84, root: 60, prog: [[0, 4, 11], [9, 12, 16], [5, 9, 14], [7, 11, 14]], vol: 0.55 },
+  chalet: { bpm: 50, root: 49, prog: [[0, 3, 7], [-4, 0, 3], [1, 5, 8], [-1, 2, 7]], vol: 0.62 },
+  appli: { bpm: 76, root: 53, prog: [[0, 3, 10], [1, 5, 8], [0, 3, 7], [6, 10, 13]], vol: 0.6 },
+  jumelle: { bpm: 58, root: 55, prog: [[0, 3, 7], [8, 12, 15], [0, 4, 8], [7, 11, 14]], vol: 0.6 },
+  pacte: { bpm: 64, root: 51, prog: [[0, 3, 10], [8, 12, 15], [3, 7, 14], [7, 11, 17]], vol: 0.6 },
+  phare: { bpm: 56, root: 50, prog: [[0, 3, 7], [5, 9, 12], [0, 3, 10], [-2, 2, 5]], vol: 0.6 },
+  lettres: { bpm: 62, root: 55, prog: [[0, 4, 7], [-3, 0, 4], [5, 8, 12], [7, 11, 14]], vol: 0.58 },
 };
 let musicKey = '';
 const music = k => { if (k === musicKey) return; musicKey = k; ZVK.music.play(MUSIC[k] || MUSIC.lib); };
@@ -1695,6 +2858,58 @@ const ART = {
     + '<path d="M94 248v-14a6 6 0 0 1 12 0v14z" fill="#1f3d49"/><circle cx="100" cy="236" r="1.6" fill="#ffc861"/>'
     + '<g fill="#07161c"><path d="M14 262l11-40 11 40z"/><path d="M34 258l8-30 8 30z"/><path d="M152 260l10-38 10 38z"/><path d="M170 266l12-44 12 44z"/></g>'
     + '<g fill="#fff">' + Array.from({ length: 34 }, (_, i) => '<circle cx="' + ((i * 47 + 13) % 200) + '" cy="' + ((i * 71 + 29) % 290) + '" r="' + (0.8 + (i % 3) * 0.45) + '" opacity="' + (0.45 + (i % 4) * 0.12) + '"/>').join('') + '</g></svg>',
+  mariage: '<svg class="art" viewBox="0 0 200 300" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="gma" gradientUnits="userSpaceOnUse" x1="50" y1="160" x2="150" y2="240"><stop offset="0" stop-color="#fbe7b0"/><stop offset=".5" stop-color="#d9a441"/><stop offset="1" stop-color="#9c6b1f"/></linearGradient><radialGradient id="gmb" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6f2" stop-opacity=".9"/><stop offset="1" stop-color="#fff6f2" stop-opacity="0"/></radialGradient></defs>'
+    + '<g>' + Array.from({ length: 18 }, (_, i) => { const x = (i * 53 + 17) % 200, y = 104 + (i * 37) % 176; return '<ellipse cx="' + x + '" cy="' + y + '" rx="5.5" ry="2.8" fill="' + (i % 3 ? '#c9576f' : '#fff') + '" transform="rotate(' + (i * 47 % 180) + ' ' + x + ' ' + y + ')" opacity="' + (0.35 + (i % 3) * 0.2) + '"/>'; }).join('') + '</g>'
+    + '<circle cx="100" cy="198" r="74" fill="url(#gmb)"/>'
+    + '<circle cx="84" cy="204" r="30" fill="none" stroke="url(#gma)" stroke-width="7"/><circle cx="118" cy="196" r="30" fill="none" stroke="url(#gma)" stroke-width="7"/><path d="M111.2 216.7A30 30 0 0 1 99 230" fill="none" stroke="url(#gma)" stroke-width="7"/>'
+    + '<path d="M110 157l8-8 8 8-8 10z" fill="#f4fbff" stroke="#9fc3d6" stroke-width=".8"/><path d="M110 157h16M114 157l4 10 4-10" fill="none" stroke="#9fc3d6" stroke-width=".6"/>'
+    + '<path d="M146 140l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#fff"/><path d="M58 158l1.4 4 4 1.4-4 1.4-1.4 4-1.4-4-4-1.4 4-1.4z" fill="#fff" opacity=".8"/></svg>',
+  chalet: '<svg class="art" viewBox="0 0 200 300" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="gca" cx=".45" cy=".4" r=".6"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c9d0dc"/></radialGradient><radialGradient id="gcb" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#9fc0e8" stop-opacity=".35"/><stop offset="1" stop-color="#9fc0e8" stop-opacity="0"/></radialGradient></defs>'
+    + '<g fill="#fff">' + Array.from({ length: 30 }, (_, i) => '<circle cx="' + ((i * 43 + 11) % 200) + '" cy="' + ((i * 67 + 19) % 300) + '" r="' + (0.7 + (i % 3) * 0.4) + '" opacity="' + (0.25 + (i % 4) * 0.1) + '"/>').join('') + '</g>'
+    + '<circle cx="100" cy="206" r="80" fill="url(#gcb)"/>'
+    + '<circle cx="100" cy="206" r="46" fill="url(#gca)"/><circle cx="100" cy="206" r="42.5" fill="none" stroke="#c9a24b" stroke-width=".9"/><circle cx="100" cy="206" r="31" fill="none" stroke="#b3bccb" stroke-width="1"/>'
+    + '<g fill="#b9c0cc"><path d="M34 150v18M37.6 150v18M41.2 150v18M44.8 150v18" stroke="#b9c0cc" stroke-width="1.6"/><path d="M33 166h13v6a6.5 6.5 0 0 1-13 0z"/><rect x="37.5" y="176" width="4" height="66" rx="2"/>'
+    + '<path d="M157 148c7 5 8 24 7 42h-7z"/><rect x="156.5" y="190" width="7.5" height="52" rx="3.5"/></g>'
+    + '<g transform="rotate(-9 100 206)"><path d="M76 194h48v24H76z" fill="#f6f1e6"/><path d="M76 206h48" stroke="#d6ccb8" stroke-width=".8"/><circle cx="100" cy="212" r="3.4" fill="#a3182a"/></g>'
+    + '<circle cx="152" cy="128" r="11" fill="none" stroke="#dfe7f2" stroke-opacity=".55" stroke-width="1.2"/><circle cx="152" cy="128" r="7" fill="#7a1a26" opacity=".75"/><circle cx="128" cy="262" r="2.2" fill="#8e1c26"/></svg>',
+  appli: '<svg class="art" viewBox="0 0 200 300" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="gaa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4f9a"/><stop offset="1" stop-color="#5b2bd0"/></linearGradient><radialGradient id="gab" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#d63fb0" stop-opacity=".5"/><stop offset="1" stop-color="#d63fb0" stop-opacity="0"/></radialGradient></defs>'
+    + '<g stroke="#a86bff" stroke-opacity=".1">' + Array.from({ length: 22 }, (_, i) => '<path d="M0 ' + (100 + i * 9) + 'h200"/>').join('') + '</g>'
+    + '<circle cx="100" cy="192" r="92" fill="url(#gab)"/>'
+    + '<rect x="58" y="112" width="84" height="160" rx="14" fill="#0d0a14" stroke="#5b4a7a" stroke-width="2"/><rect x="64" y="124" width="72" height="136" rx="8" fill="url(#gaa)"/><rect x="90" y="116.5" width="20" height="3.5" rx="1.7" fill="#2a2238"/>'
+    + '<path d="M97 206C77 192 69 180 69 170a14 14 0 0 1 28-4a14 14 0 0 1 28 4c0 10-8 22-28 36z" fill="#3ff0e0" opacity=".6"/><path d="M103 206C83 192 75 180 75 170a14 14 0 0 1 28-4a14 14 0 0 1 28 4c0 10-8 22-28 36z" fill="#ff2f7e" opacity=".6"/>'
+    + '<path d="M100 206C80 192 72 180 72 170a14 14 0 0 1 28-4a14 14 0 0 1 28 4c0 10-8 22-28 36z" fill="#fff"/><path d="M100 166l-5 11 7 8-6 10 4 11" fill="none" stroke="#5b2bd0" stroke-width="1.6" stroke-linejoin="round"/>'
+    + '<rect x="76" y="222" width="48" height="5" rx="2.5" fill="#fff" opacity=".25"/><rect x="76" y="222" width="47.5" height="5" rx="2.5" fill="#fff"/>'
+    + '<circle cx="86" cy="245" r="7" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.4"/><circle cx="114" cy="245" r="7" fill="#fff" opacity=".9"/><path d="M114 248c-3-2-4.5-3.6-4.5-5a2.2 2.2 0 0 1 4.5-.6a2.2 2.2 0 0 1 4.5.6c0 1.4-1.5 3-4.5 5z" fill="#ff2f7e"/></svg>',
+  jumelle: '<svg class="art" viewBox="0 0 200 300" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="gja" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe6dc"/><stop offset="1" stop-color="#b3a3ad"/></linearGradient><radialGradient id="gjb" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f3d9a6" stop-opacity=".45"/><stop offset="1" stop-color="#f3d9a6" stop-opacity="0"/></radialGradient></defs>'
+    + '<circle cx="100" cy="190" r="60" fill="url(#gjb)"/>'
+    + ['#17121b', 'url(#gja)'].map((f, i) => '<path d="M-2 300V150C-2 128 30 112 58 114C76 116 86 126 88 142C89 150 88 156 90 162L98 180C99 183 97 185 94 185L92 186C93 190 93 194 92 196C94 198 94 201 91 203C93 206 93 210 90 213C88 220 84 224 77 225C72 226 70 230 70 240L72 300Z" fill="' + f + '"' + (i ? ' transform="translate(200 0) scale(-1 1)"' : '') + '/>').join('')
+    + '<path d="M100 104l-1.5 22 2 16-1.6 20 1.8 24-1.4 30 1.6 28-1.2 26 .8 30" fill="none" stroke="#e7c98b" stroke-width=".9" stroke-opacity=".8"/>'
+    + '<path d="M80 150c3-2 6-2 8 0" fill="none" stroke="#6a5a6e" stroke-width="1.2" stroke-linecap="round"/><path d="M120 150c-3-2-6-2-8 0" fill="none" stroke="#5a4a58" stroke-width="1.2" stroke-linecap="round"/></svg>',
+  pacte: '<svg class="art" viewBox="0 0 200 300" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="gpa" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#e04654"/><stop offset=".6" stop-color="#a3182a"/><stop offset="1" stop-color="#5e0a16"/></radialGradient><radialGradient id="gpb" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#d9b25e" stop-opacity=".28"/><stop offset="1" stop-color="#d9b25e" stop-opacity="0"/></radialGradient></defs>'
+    + '<circle cx="100" cy="196" r="88" fill="url(#gpb)"/>'
+    + '<g transform="rotate(-6 100 190)"><rect x="28" y="142" width="144" height="96" rx="2" fill="#140608" stroke="#8a6a2e" stroke-width=".9"/><path d="M28 238l56-50M172 238l-56-50" stroke="#8a6a2e" stroke-width=".7" stroke-opacity=".6"/><path d="M28 142l72 56 72-56" fill="#1c080c" stroke="#8a6a2e" stroke-width=".9"/></g>'
+    + '<path d="M93 212c-1 8 1 14 3 18c1 2 3 2 3 0c0-5-2-10-1-17z" fill="#7d0f1c"/>'
+    + '<path d="' + Array.from({ length: 20 }, (_, i) => { const a = i / 20 * Math.PI * 2, r = i % 2 ? 20 : 23; return (i ? 'L' : 'M') + (100 + Math.cos(a) * r).toFixed(1) + ' ' + (198 + Math.sin(a) * r).toFixed(1); }).join('') + 'Z" fill="url(#gpa)" stroke="#7d0f1c" stroke-width="2" stroke-linejoin="round"/>'
+    + '<circle cx="100" cy="198" r="14" fill="none" stroke="#5e0a16" stroke-width="1.6"/><path d="M106 198a6 6 0 1 1-6-6M97 198a3 3 0 1 1 3 3M94 198a6 6 0 0 0 6 6" fill="none" stroke="#5e0a16" stroke-width="1.3" stroke-linecap="round"/>'
+    + '<g fill="#7d0f1c">' + [[40, 262, 20], [150, 120, 70], [166, 258, 130], [58, 124, 160]].map(([x, y, r]) => '<path d="M' + x + ' ' + y + 'c4-6 12-6 13 0c-3 5-9 6-13 0z" transform="rotate(' + r + ' ' + x + ' ' + y + ')" opacity=".8"/>').join('') + '</g></svg>',
+  phare: '<svg class="art" viewBox="0 0 200 300" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="gfa" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#fff3c4" stop-opacity=".75"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></linearGradient><radialGradient id="gfb" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".85"/><stop offset="1" stop-color="#ffd36e" stop-opacity="0"/></radialGradient><linearGradient id="gfc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d4a66"/><stop offset="1" stop-color="#0a1a2a"/></linearGradient></defs>'
+    + '<g fill="#fff">' + Array.from({ length: 22 }, (_, i) => '<circle cx="' + ((i * 59 + 7) % 200) + '" cy="' + ((i * 41 + 13) % 240) + '" r="' + (0.6 + (i % 3) * 0.35) + '" opacity="' + (0.3 + (i % 4) * 0.12) + '"/>').join('') + '</g>'
+    + '<path d="M122 147L-10 108v74z" fill="url(#gfa)"/><path d="M122 147l90-16v30z" fill="#fff3c4" opacity=".1"/>'
+    + '<circle cx="122" cy="148" r="30" fill="url(#gfb)"/>'
+    + '<path d="M0 262h200v38H0z" fill="url(#gfc)"/><g fill="none" stroke="#6fa3c0" stroke-opacity=".45" stroke-width="1.2"><path d="M-4 270q10-4 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0"/><path d="M-14 282q10-4 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0" stroke-opacity=".3"/></g>'
+    + '<path d="M54 300l20-44 26-8 12 2h20l18 8 28 42z" fill="#0a121d"/><path d="M74 256l26-8 12 2" fill="none" stroke="#2c3f55" stroke-width="1.2"/>'
+    + '<path d="M112 250l3-90h14l3 90z" fill="#e9e4da"/><path d="M114.4 178h15.2l.47 14h-16.14zM113.33 210h17.34l.46 14h-18.26z" fill="#b8323a"/><path d="M125 160l2 90" stroke="#7d8696" stroke-width="4" stroke-opacity=".3"/>'
+    + '<rect x="109" y="156" width="26" height="4" fill="#1b2433"/><rect x="115" y="140" width="14" height="16" fill="#ffe9a8"/><path d="M119.7 140v16M124.3 140v16" stroke="#c9a24b" stroke-width=".8"/><path d="M112 140l10-12 10 12z" fill="#b8323a"/><circle cx="122" cy="126" r="1.6" fill="#b8323a"/></svg>',
+  lettres: '<svg class="art" viewBox="0 0 200 300" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="gla" cx=".5" cy=".55" r=".7"><stop offset=".55" stop-color="#5a3a1c" stop-opacity="0"/><stop offset="1" stop-color="#5a3a1c" stop-opacity=".35"/></radialGradient><linearGradient id="glb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#faf3e3"/><stop offset="1" stop-color="#ecdfc2"/></linearGradient></defs>'
+    + '<rect width="200" height="300" fill="url(#gla)"/>'
+    + '<g transform="rotate(7 100 200)"><rect x="40" y="164" width="124" height="78" rx="2" fill="#e6d6b4" stroke="#a58a5c" stroke-width=".8"/><path d="M40 164l62 42 62-42" fill="none" stroke="#a58a5c" stroke-width=".8"/></g>'
+    + '<g transform="rotate(-6 100 206)"><rect x="34" y="168" width="132" height="82" rx="2" fill="url(#glb)" stroke="#a58a5c" stroke-width=".9"/>'
+    + '<rect x="138" y="175" width="20" height="24" fill="#7b8f6a" stroke="#faf3e3" stroke-width="1.6" stroke-dasharray="2 1.4"/><rect x="142" y="179" width="12" height="16" fill="#a9b88f"/>'
+    + '<circle cx="134" cy="190" r="10.5" fill="none" stroke="#6b4a3a" stroke-opacity=".55" stroke-width="1"/><path d="M144 186q4-3 8 0t8 0M144 191q4-3 8 0t8 0M144 196q4-3 8 0t8 0" fill="none" stroke="#6b4a3a" stroke-opacity=".5" stroke-width=".8"/>'
+    + '<g fill="none" stroke="#4a3426" stroke-width="1.1" stroke-linecap="round" opacity=".6"><path d="M50 216q5-5 9 0t9 0t9 0t9 0"/><path d="M50 230q5-5 9 0t9 0t9 0"/><path d="M118 230q5-5 9 0t9 0t9 0"/></g>'
+    + '<path d="M34 206h132M100 168v82" stroke="#9c3b2e" stroke-width="2.4"/><path d="M100 206c-12-10-18-4-12 2zM100 206c12-10 18-4 12 2zM100 206l-7 14M100 206l7 14" fill="none" stroke="#9c3b2e" stroke-width="2"/></g>'
+    + '<path d="M146 262c-6-10-10-20-22-26" fill="none" stroke="#5d6b3d" stroke-width="1.6"/><path d="M124 236c-2-3-1-7 2-8c3 1 3 5 1 8z" fill="#5d6b3d"/>'
+    + '<g transform="translate(150 250)">' + Array.from({ length: 9 }, (_, k) => '<path d="M0-3l-4-10 2 1 2-2.4 2 2.4 2-1z" fill="' + (k % 2 ? '#3f6fc4' : '#5a86d6') + '" transform="rotate(' + k * 40 + ')"/>').join('') + '<circle r="3.6" fill="#2a2f6a"/>' + Array.from({ length: 5 }, (_, k) => '<circle cx="' + (Math.cos(k * 1.26) * 2).toFixed(1) + '" cy="' + (Math.sin(k * 1.26) * 2).toFixed(1) + '" r=".7" fill="#9fb8ef"/>').join('') + '</g></svg>',
 };
 const coverHTML = (b, cls) => { const pc = Math.round(done(b.id) / b.ch.length * 100); return '<div class="' + (cls || '') + '"><div class="cover cv-' + b.id + '">' + (ART[b.id] || '') + '<div class="ct cg">' + esc(b.tag || b.genre) + '</div><div class="ct cn">' + esc(b.title) + '</div><div class="cpb" role="progressbar" aria-valuenow="' + pc + '" aria-valuemin="0" aria-valuemax="100" aria-label="' + esc(fmt(T().readPct, { p: pc })) + '"><i style="width:' + pc + '%"></i></div></div></div>'; };
 
@@ -1782,7 +2997,11 @@ function draw() {
   fit(); lines(); hintBtn();
 }
 function hintBtn() { const v = ADS && ZVADS.ok(); $('hint').innerHTML = I(S.hints <= 0 && v ? 'video' : 'hint') + '<b class="hn">' + Math.max(0, S.hints) + '</b>'; $('hint').style.opacity = S.hints > 0 || v ? 1 : 0.4; $('hint').setAttribute('aria-label', T().hint); }
-const HL = { neige: ['#3a9bb3', '#e0a43a', '#7a8fc4', '#5fae8f', '#c46a6a', '#9a7cc0', '#d08a4c', '#4f8fa8'], daily: ['#8c1d3a', '#c9a24b', '#4f7d7a', '#7a63a8', '#b0763a', '#6f8ab8', '#a64b6a', '#5d8f5b'], voisine: ['#c2343c', '#6f8ab8', '#a64b6a', '#4f7d7a', '#b0763a', '#7a63a8', '#5d8f5b', '#c25b3c'], lysdor: ['#c9a24b', '#d4677e', '#b48ad0', '#e09a5a', '#7fb2a0', '#e2c26e', '#cf7f9a', '#9fb3d4'] };
+const HL = { neige: ['#3a9bb3', '#e0a43a', '#7a8fc4', '#5fae8f', '#c46a6a', '#9a7cc0', '#d08a4c', '#4f8fa8'], daily: ['#8c1d3a', '#c9a24b', '#4f7d7a', '#7a63a8', '#b0763a', '#6f8ab8', '#a64b6a', '#5d8f5b'], voisine: ['#c2343c', '#6f8ab8', '#a64b6a', '#4f7d7a', '#b0763a', '#7a63a8', '#5d8f5b', '#c25b3c'], lysdor: ['#c9a24b', '#d4677e', '#b48ad0', '#e09a5a', '#7fb2a0', '#e2c26e', '#cf7f9a', '#9fb3d4'],
+  mariage: ['#d6577a', '#c9a24b', '#8a6fc0', '#e0875a', '#5fa39a', '#b04a6a', '#7c9bd0', '#d4a03c'], chalet: ['#4d78a8', '#b8323a', '#6f9a8a', '#c08a3e', '#8a72b0', '#3f8fa3', '#a85a6a', '#7a8a9c'],
+  appli: ['#c13aa8', '#3fb7c9', '#7a4fd0', '#e0567f', '#4f8fd8', '#a83ad6', '#2fa88a', '#d8743a'], jumelle: ['#8a5a8c', '#5a8a9c', '#b0654f', '#6c7ab0', '#9c8a4a', '#b04e6e', '#4f8a6a', '#7a6aa8'],
+  pacte: ['#a3182a', '#c9a24b', '#6a3a7a', '#b0564a', '#8a1c4a', '#9c7a3a', '#4f5a8a', '#c2343c'], phare: ['#2f7fa8', '#d6a23a', '#b8323a', '#4f9a8a', '#6a7ab8', '#c27a3a', '#3a8fb0', '#8a6aa8'],
+  lettres: ['#9c3b2e', '#3f6fc4', '#a8823a', '#6a5a8c', '#b0654a', '#4f7a8c', '#8a4a5a', '#7a8a3e'] };
 function lines() {
   const n = G.n, u = 100 / n, c = v => (v + 0.5) * u, pal = HL[G.sid] || HL.voisine; let h = '';
   G.words.forEach((w, i) => { if (w.found) h += '<line class="' + (G.fresh === i ? 'new' : '') + '" x1="' + c(w.x0) + '%" y1="' + c(w.y0) + '%" x2="' + c(w.x1) + '%" y2="' + c(w.y1) + '%" stroke="' + pal[i % pal.length] + '" stroke-opacity=".55" stroke-width="' + u * 0.78 + '%" stroke-linecap="round"/>'; });
@@ -1808,7 +3027,7 @@ const endSel = () => { if (!sel) return; const s = sel; sel = null;
   else if (len > 1) ZVK.sfx('error', { vol: 0.3 });
   lines(); };
 function found(s, w, target, cb) {
-  const a = cellCenter(s.x0, s.y0), b = cellCenter(s.x1, s.y1), cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2; ZVK.sparkle(cx, cy, { count: 12, color: ({ lysdor: '#e7c879', neige: '#bfe9f2', daily: '#c9a24b' })[G.sid] || '#ff8a8a' });
+  const a = cellCenter(s.x0, s.y0), b = cellCenter(s.x1, s.y1), cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2; ZVK.sparkle(cx, cy, { count: 12, color: ({ lysdor: '#e7c879', neige: '#bfe9f2', daily: '#c9a24b', mariage: '#f4a3b8', chalet: '#dfe9f5', appli: '#ff5fa2', jumelle: '#e7c98b', pacte: '#d9b25e', phare: '#ffe9a8', lettres: '#7fa2e6' })[G.sid] || '#ff8a8a' });
   const tag = document.createElement('span'); tag.textContent = w.p;
   tag.style.cssText = 'position:fixed;left:' + cx + 'px;top:' + cy + 'px;transform:translate(-50%,-50%);background:var(--accent);color:var(--onAccent);font:800 15px var(--ui);letter-spacing:.06em;padding:4px 10px;border-radius:999px;z-index:60;pointer-events:none';
   document.body.appendChild(tag); setTimeout(() => { ZVK.flyTo(tag, target, { ms: 520, scale: 0.7 }).then(cb); tag.style.visibility = 'hidden'; setTimeout(() => tag.remove(), 30); }, 160);
@@ -1823,7 +3042,9 @@ function complete() {
   if (dy) gift = dailyWin(); else { S.prog[sid] = Math.max(done(sid), ci + 1); S.plays++; S.hints++; }
   S.cur = null; G = null; save();
   ZVK.sfx('unlock'); ZVK.haptic('success'); ZVG.won();
-  const CF = { lysdor: ['#c9a24b', '#f1d58e', '#8c1d3a', '#f8f0e1'], neige: ['#bfe9f2', '#ffffff', '#3a9bb3', '#ffc861'], daily: ['#8c1d3a', '#c9a24b', '#f3ece0', '#4f7d7a'] };
+  const CF = { lysdor: ['#c9a24b', '#f1d58e', '#8c1d3a', '#f8f0e1'], neige: ['#bfe9f2', '#ffffff', '#3a9bb3', '#ffc861'], daily: ['#8c1d3a', '#c9a24b', '#f3ece0', '#4f7d7a'],
+    mariage: ['#f4b6c2', '#ffffff', '#d9a441', '#e8708e'], chalet: ['#ffffff', '#bcd2e8', '#b8323a', '#c9a24b'], appli: ['#ff5fa2', '#3ff0e0', '#a86bff', '#ffffff'], jumelle: ['#e8ddd6', '#8a5a8c', '#e7c98b', '#3d3443'],
+    pacte: ['#a3182a', '#d9b25e', '#1a0509', '#f1d58e'], phare: ['#ffe9a8', '#6fa3c0', '#ffffff', '#b8323a'], lettres: ['#3f6fc4', '#f6eedb', '#a8823a', '#9fb8ef'] };
   const r = $('story').getBoundingClientRect(); ZVK.confetti({ x: r.left + r.width / 2, y: r.top + 40, colors: CF[sid] || ['#c2343c', '#7d93b5', '#ece6da', '#4f6d9c'] });
   setTimeout(() => openReader(sid, ci, true, dy ? gift : 1), 650);
 }
