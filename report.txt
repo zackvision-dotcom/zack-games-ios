@@ -1,7 +1,9 @@
-TESTFLIGHT dungeondash ERROR POST /betaAppReviewSubmissions -> 422 {
-  "errors" : [ {
-    "id" : "0c736b2e-e6ab-4ceb-96aa-1ebb531cb49e",
-    "status" : "422",
-    "code" : "ENTITY_UNPROCESSABLE.ANOTHER_BUILD_IN_REVIEW",
-    "title" : "Another build is in review.",
-    "detail" : "Another build in the same train is already in be
+SUBMIT coralstack marketingUrl https://zackvision.fr on every locale
+SUBMIT coralstack release type AFTER_APPROVAL
+SUBMIT coralstack version item added
+SUBMIT coralstack iap shells ERR STATE_ERROR.INVALID_REQUEST_ENTITY_STATE_INVALID | This in-app purchase cannot be reviewed, please check associated errors. | STATE_ERROR.FIRST_CONSUMABLE_MUST_BE_SUBMITTED_ON_VERSION
+SUBMIT coralstack iap starter APPROVED skipped
+SUBMIT coralstack iap noads APPROVED skipped
+SUBMIT coralstack iap theme APPROVED skipped
+SUBMIT coralstack submission WAITING_FOR_REVIEW
+SUBMIT coralstack version 1.1.1 WAITING_FOR_REVIEW
