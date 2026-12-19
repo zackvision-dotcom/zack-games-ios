@@ -112,4 +112,6 @@
 # 18/12 ASO version + privacy text fix (Expert)
 # CoralStack ADS_TEST=0 VERSION=1.1.1
 # 18/12 ASO version + privacy text fix (Expert)
-DungeonDash ADS_TEST=0 VERSION=1.1.1
+# DungeonDash ADS_TEST=0 VERSION=1.1.1  (built)
+# 19/12 Chapitres Caches first build (web MotsHistoires 2dffb3c, real AdMob ~8395076202); registers com.zvisionclub.chapitrescaches
+ChapitresCaches ADS_TEST=0 VERSION=1.0
