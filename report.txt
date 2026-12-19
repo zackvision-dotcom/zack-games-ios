@@ -1,1 +1,1 @@
-COPYRIGHT chapitrescaches ok
+TESTFLIGHT chapitrescaches build 1118 | group created, tester invited | beta review submitted
