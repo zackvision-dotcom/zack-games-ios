@@ -185,5 +185,12 @@
   "label": "Shelf Sort",
   "landscape": false,
   "consumables": []
+ },
+ {
+  "flavor": "chapitrescaches",
+  "web": "ChapitresCaches",
+  "label": "Chapitres Cachés",
+  "landscape": false,
+  "consumables": []
  }
 ]
