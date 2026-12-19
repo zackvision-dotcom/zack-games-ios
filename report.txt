@@ -1,3 +1,1 @@
-IAPNEW com.zvisionclub.chapitrescaches.noads created 6849649111
-IAPNEW com.zvisionclub.chapitrescaches.noads price 2.99
-IAPNEW com.zvisionclub.chapitrescaches.noads availability 174
+COPYRIGHT chapitrescaches ok
