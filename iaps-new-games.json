@@ -199,5 +199,20 @@
     "description": "Winter tree, Christmas hat and a gift."
    }
   }
+ ],
+ "chapitrescaches": [
+  {
+   "productId": "com.zvisionclub.chapitrescaches.noads",
+   "type": "NON_CONSUMABLE",
+   "priceEUR": 2.99,
+   "fr-FR": {
+    "name": "Sans pub",
+    "description": "Retire les pubs et ouvre toutes les histoires."
+   },
+   "en-US": {
+    "name": "No ads",
+    "description": "Removes ads and unlocks every story."
+   }
+  }
  ]
 }

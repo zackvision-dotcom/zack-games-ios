@@ -634,5 +634,14 @@
    "promotionalText": "Sortuj kulki według kolorów w słoikach. Relaksująca łamigłówka bez wifi!",
    "description": "Błyszczące kulki i szklane słoiki na drewnianej półce: umieść każdy kolor w jego słoiku!\n\n• Dotknij słoika, by podnieść górną kulkę, potem dotknij słoika docelowego\n• Kulka trafia tylko na kulkę tego samego koloru albo do pustego słoika\n• Słoik pełen jednego koloru zamyka się wieczkiem\n• 300 poziomów, od 3 do 10 kolorów, na mapie do przejścia\n• Utknąłeś? Cofnij 5 ruchów albo dodaj pusty słoik za monety\n• Zdobywaj gwiazdki, bij rekord ruchów, otwieraj prezent co 5 poziomów\n• 3 motywy kulek do odblokowania: Klasyczny, Klejnoty, Cukierki\n• Każdy kolor ma też swój symbol, łatwo je odróżnić\n\nŁagodny zegar na poziom dla gwiazdek, bez stresu. Gra offline, bez konta. 10 języków."
   }
+ },
+ "chapitrescaches": {
+  "fr-FR": {
+   "name": "Mots Mêlés : Chapitres Cachés",
+   "subtitle": "10 histoires à lire mot à mot",
+   "keywords": "histoire,roman,lecture,livre,thriller,romance,policier,mystère,suspense,énigme,puzzle,secret,amour",
+   "promotionalText": "Chaque mot trouvé te fait lire la suite.",
+   "description": "Des mots mêlés qui racontent une histoire : chaque mot trouvé dans la grille te fait lire la suite du récit.\n\n• 10 histoires originales, 80 chapitres : thriller, romance, policier, mystère, drame historique\n• Un chapitre par grille, et une fin de chapitre qui donne envie de lire la suite\n• Une grille du jour avec son énigme « Qui suis-je ? » et une série à entretenir\n• Chaque histoire a son ambiance : couverture, couleurs et musique\n• Indices quand tu bloques, lecture reprise là où tu l'as laissée\n• Hors ligne, sans compte\n\nLes 3 premières histoires sont ouvertes. Finis une histoire pour en débloquer une autre gratuitement, ou regarde une courte pub. L'achat « Sans pub » retire les publicités et ouvre toutes les histoires.\n\nDe nouvelles histoires arrivent régulièrement."
+  }
  }
 }
