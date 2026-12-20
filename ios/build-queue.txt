@@ -116,4 +116,6 @@
 # 19/12 Chapitres Caches first build (web MotsHistoires 2dffb3c, real AdMob ~8395076202); registers com.zvisionclub.chapitrescaches
 # ChapitresCaches ADS_TEST=0 VERSION=1.0  (built, before ASC record)
 # 19/12 21h Chapitres Caches 1.0 v3 (web MotsHistoires 5273b64: 10 stories, locks), ASC app 6849647912
+# ChapitresCaches ADS_TEST=0 VERSION=1.0  (built)
+# 20/12 Chapitres Caches 1.0 v3 + couverture Compatible (web MotsHistoires b808403)
 ChapitresCaches ADS_TEST=0 VERSION=1.0

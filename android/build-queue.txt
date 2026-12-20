@@ -54,4 +54,6 @@
 # lanternhold ADS_TEST=0 VERSION=1.1 (built 41)
 # clockpawsquad ADS_TEST=0 VERSION=1.1 (built)
 # nimbuscatch ADS_TEST=0 VERSION=1.1 (built)
+# chapitrescaches ADS_TEST=0 VERSION=1.0  (built)
+# 20/12 chapitrescaches 1.0 v3 + couverture Compatible (web MotsHistoires b808403)
 chapitrescaches ADS_TEST=0 VERSION=1.0
