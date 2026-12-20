@@ -1,1 +1,4 @@
-TESTFLIGHT chapitrescaches build 1118 | group created, tester invited | beta review submitted
+SETBUILD chapitrescaches version 1.0 PREPARE_FOR_SUBMISSION -> build 1119 VALID
+  notes 807 chars, UMP/ATT sentence: False | attachments []
+  appInfo PREPARE_FOR_SUBMISSION lootBox False advertising True
+  privacy fr-FR https://zackvision.fr/jeux/confidentialite/
